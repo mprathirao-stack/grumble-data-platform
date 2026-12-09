@@ -89,5 +89,12 @@ function Home() {
 }
 
 function Placeholder() {
-	return <div className="h-72 animate-pulse rounded-3xl border bg-card" aria-hidden="true" />;
+	return (
+		<div
+			role="status"
+			className="flex h-72 animate-pulse items-center justify-center rounded-3xl border bg-card text-sm text-muted-foreground"
+		>
+			Loading the latest numbers…
+		</div>
+	);
 }
