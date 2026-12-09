@@ -88,6 +88,7 @@ uv run grumble publish
 ## Project docs
 
 - [Plan and milestones](docs/plan.md): scope, tooling decisions, the roadmap from M1 to M6.
+- [Decision log](docs/decisions.md): what was decided, what else was considered, and why.
 
 ## About the data
 
