@@ -88,8 +88,10 @@ is gone; there is no per-record last-updated field, so changes are found by diff
   tests → small gold Parquet → a first web page with a few charts and pipeline stats. README first
   screen, CI green, live on Cloudflare.
 - **M2: incremental and history.** Daily API pull with dlt; Iceberg bronze with snapshots; diff by
-  `complaint_id` + hash of mutable fields; SCD2 status history (e.g. time from "In progress" to closed).
-- **M3: engines and orchestration.** Polars diff job; the same PySpark job on Sail and Spark; engine benchmark page; Airflow DAG; scheduled run;
+  `complaint_id` + hash of mutable fields; SCD2 status history via **dbt snapshots** and **incremental dbt
+  models** (e.g. time from "In progress" to closed); **hosted dbt docs** at `/docs`; **Findings** report v1.
+- **M3: operations, engines and orchestration.** **SLOs + public status page**; **postmortems** for real
+  incidents; data-product specs per gold table; Polars diff job; the same PySpark job on Sail and Spark; engine benchmark page; Airflow DAG; scheduled run;
   run-log table and Pipeline health page.
 - **M4: unstructured + NoSQL.** Enforcement-action extractor → FerretDB → lake → warehouse; entity
   resolution; "complaints before enforcement" company pages; KV company profiles.
@@ -174,6 +176,23 @@ and **Cloudflare** (free hosting). No R, Kubernetes, n8n or DVC: each would dupl
 - **Topic grouping:** sentence embeddings (sentence-transformers on **PyTorch**, Apache 2.0 model) to cluster
   actions by theme.
 - **Downloads:** CSV / XLSX / ODS for every published table.
+
+## Showcase extras (all in scope; the top five are folded into M2-M3)
+- **Run it like a platform:** SLOs (freshness < 36 h, reconciled row counts, tests green) and a public
+  status page from the run log; blameless postmortems in `docs/incidents/`; one data-product spec per gold
+  table (owner, consumers, SLA, contract, breaking-change policy); GitHub issues, milestones, project board,
+  changelog.
+- **Testing:** dbt unit tests; an idempotency test (two runs, same result); one JSON Schema for `site.json`
+  checked by Python and by the site's zod parser (contract test).
+- **Cost and performance:** cost per run (CI minutes, storage bytes), Parquet file sizing and Iceberg
+  compaction, `EXPLAIN ANALYZE` before/after an optimisation (ties to real storage-cost work).
+- **Lineage:** OpenLineage from Airflow and dbt into Marquez (Apache 2.0), column-level graph.
+- **Security:** Dependabot, secret scanning, least-privilege tokens, an SBOM attached to each release.
+- **On the public site:** dbt docs at `/docs`; a small read-only data API on Workers with an OpenAPI spec;
+  a Findings report (three insights with charts and caveats).
+- **Ask Grumble:** natural-language questions answered by a local open model through the MetricFlow
+  semantic layer (governed metrics); local, with examples shown on the site.
+- **Reach:** devcontainer + Codespaces button; a silent demo GIF; a write-up for LinkedIn; README talk track.
 
 ## Non-goals
 - No paid cloud services. No visitor uploads. No claims about companies beyond what the data shows.
