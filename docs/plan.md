@@ -90,6 +90,9 @@ is gone; there is no per-record last-updated field, so changes are found by diff
 - **M2: incremental and history.** Daily API pull with dlt; Iceberg bronze with snapshots; diff by
   `complaint_id` + hash of mutable fields; SCD2 status history via **dbt snapshots** and **incremental dbt
   models** (e.g. time from "In progress" to closed); **hosted dbt docs** at `/docs`; **Findings** report v1.
+  **Cold archive:** raw snapshot zips older than ~14 days move to Google Drive with **rclone** (MIT),
+  keeping only recent snapshots and the Iceberg tables on local disk; restore is one rclone command.
+  The remote is configured outside the repo (`GRUMBLE_ARCHIVE_REMOTE`), so no account details are committed.
 - **M3: operations, engines and orchestration.** **SLOs + public status page**; **postmortems** for real
   incidents; data-product specs per gold table; Polars diff job; the same PySpark job on Sail and Spark; engine benchmark page; Airflow DAG; scheduled run;
   run-log table and Pipeline health page.
