@@ -37,7 +37,8 @@ is gone; there is no per-record last-updated field, so changes are found by diff
 | Source and ingest | Bulk file + API JSON, incremental, schema drift handled | **dlt** (Apache 2.0), httpx |
 | Unstructured extract | Enforcement HTML/PDF → text → nested documents | pypdf / pdfplumber, BeautifulSoup |
 | Document store (NoSQL) | Enforcement actions as documents | **FerretDB 2** (Apache 2.0) on PostgreSQL + DocumentDB (MIT), pymongo |
-| Data lake (bronze) | Raw files and raw JSON kept as-is, plus Iceberg tables with snapshots | **Apache Iceberg** via PyIceberg, SQLite catalog |
+| Object storage | The lake on the S3 API, same code paths as AWS S3 | **SeaweedFS** (Apache 2.0), in Docker |
+| Data lake (bronze) | Raw files and raw JSON kept as-is, plus Iceberg tables with snapshots | **Apache Iceberg** with the **Lakekeeper** REST catalog (Rust, Apache 2.0); PyIceberg and DuckDB as clients |
 | Batch processing | Full-history dedupe and change detection over 19.7M rows | **DuckDB** and **Polars** (MIT); one PySpark job run on **Sail** (Rust, Spark Connect, no JVM) and on Apache Spark in CI |
 | Clean (silver) | Types, nulls, product-taxonomy mapping across years, company-name normalisation | **dbt-core 1.12** + dbt-duckdb, **DuckDB 2.0** |
 | Warehouse (gold) | Star schema: `fct_complaints`, `dim_company`, `dim_product`, `dim_date`, `dim_geo`, SCD2 complaint status history, `fct_enforcement_actions` | dbt |
@@ -72,7 +73,10 @@ is gone; there is no per-record last-updated field, so changes are found by diff
 - **uv project** at the root (`src/grumble/`: ingest, extract, Python logic) with the dbt project in
   `transform/`. A uv workspace shares one lock, so if Airflow's pins conflict it becomes its own uv project in
   `orchestration/`. `web/` is a bun project.
-- **Persistent Iceberg catalog** (SQLite file); dlt's default in-memory catalog would recreate tables each run.
+- **Iceberg REST catalog (Lakekeeper) on S3-API storage (SeaweedFS):** DuckDB can only write Iceberg through a
+  REST catalog backed by S3/GCS, and dlt's default in-memory catalog would recreate tables each run. DuckDB's
+  Iceberg writer has no MERGE INTO, so upserts go through PyIceberg (or Polars). MinIO is out: its community
+  edition was archived in 2026.
 - **Cloudflare free tier only:** R2, Basin Catalog / Basin SQL (formerly R2 Data Catalog / R2 SQL) need a card;
   Basin Pipelines needs Workers Paid. So the full lake stays on the local machine and only gold
   data is published. Static assets don't support range requests, so gold Parquet files stay a few MB each.
@@ -131,6 +135,42 @@ is gone; there is no per-record last-updated field, so changes are found by diff
   n8n / Fingerprint insights (KPI strip → wide chart → table) for the control room; Perplexity Finance
   company page for report cards; Clay "serendipity" big live numbers for the landing hero.
 - marimo story notebook exported as html-wasm at `/story`, themed with the same CSS via `css_file`.
+
+## Open-source first (proprietary tool → what Grumble uses)
+| Usual tool in postings | Open-source equivalent here (licence) |
+|---|---|
+| Snowflake / BigQuery / Databricks SQL | DuckDB (MIT) on Apache Iceberg; optional Trino (Apache 2.0) for distributed SQL |
+| Databricks / EMR Spark | Apache Spark (CI) and Sail (Rust, Apache 2.0) running the same PySpark code |
+| AWS S3 | SeaweedFS S3 API (Apache 2.0) |
+| AWS Glue Data Catalog / Unity Catalog | Lakekeeper Iceberg REST catalog (Rust, Apache 2.0) |
+| Power BI / Tableau / Sigma | Apache Superset (Apache 2.0) on the gold tables, run locally in Docker; the public site is the hosted BI layer |
+| Fivetran / Airbyte Cloud | dlt (Apache 2.0) |
+| Confluent / MSK | Apache Kafka (Apache 2.0); Debezium (Apache 2.0) for CDC |
+| MongoDB Atlas | FerretDB (Apache 2.0) on PostgreSQL + DocumentDB (MIT) |
+| SageMaker / Databricks ML | scikit-learn / LightGBM (BSD / MIT), MLflow (Apache 2.0), FastAPI (MIT) for serving |
+| OpenAI / Claude / Gemini APIs | A local open-weights model with an OSI licence (e.g. IBM Granite, Qwen or OLMo, Apache 2.0) via llama.cpp or vLLM; Llama and Gemma licences are not OSI open source |
+| Excel / Google Sheets | CSV, XLSX and ODS downloads (open formats; LibreOffice opens all three) |
+| Terraform Cloud | OpenTofu (MPL 2.0) |
+| Alteryx | dbt + Python (KNIME is GPL but GUI-only; not needed) |
+
+Honest exceptions, kept because recruiters look there or they're free: **GitHub** (code, issues, Actions CI)
+and **Cloudflare** (free hosting). No R, Kubernetes, n8n or DVC: each would duplicate something already here
+(Python; one machine; Airflow; Iceberg snapshots). The decision log says why.
+
+## M6: data science (after the site is live)
+- **Classification:** which complaints get an untimely response (about 0.6%): class imbalance, leakage checks,
+  baseline, precision/recall, calibration. scikit-learn / LightGBM, runs tracked in **MLflow**.
+- **Serving:** the model behind a small **FastAPI** service in Docker (local; the public site shows results only).
+- **Forecasting:** daily complaint volume with weekly seasonality, against a naive baseline.
+- **Statistical testing:** before/after a rule change, reported as an effect size with a confidence interval.
+- **Probabilistic record linkage:** **Splink** (MIT, DuckDB backend) to match company names across sources.
+
+## M4 additions (enforcement actions)
+- **AI-assisted extraction:** a local open-weights model reads each consent order into fields validated by
+  Pydantic; low-confidence results go to the human review queue (the Postgres table Debezium streams).
+- **Topic grouping:** sentence embeddings (sentence-transformers on **PyTorch**, Apache 2.0 model) to cluster
+  actions by theme.
+- **Downloads:** CSV / XLSX / ODS for every published table.
 
 ## Non-goals
 - No paid cloud services. No visitor uploads. No claims about companies beyond what the data shows.
