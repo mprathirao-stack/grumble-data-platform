@@ -1,0 +1,113 @@
+# Roadmap
+
+Grumble ingests every public CFPB consumer complaint (about 19.7 million rows, updated daily), keeps
+the history the CFPB doesn't, models it into a tested warehouse and publishes a fast, free website.
+The question it works toward: **do complaints against a company rise before the CFPB takes action?**
+
+Decisions and their reasons are in the [decision log](decisions.md); this page is the what and when.
+
+## The question and its limits
+
+- Complaints are not a statistical sample (the CFPB says so). Companies are compared only after
+  normalising (share of a company's own history, or per dollar of deposits), never by raw counts.
+- Any "rise before enforcement" finding is a correlation, and the site says so next to it.
+- Coverage depends on when each product was added, and complaints referred to other regulators are
+  not in the data.
+
+## Sources (all public domain)
+
+| Source | Shape | How it arrives |
+|---|---|---|
+| Bulk complaints file (`complaints.csv.zip`, ~377 MB zipped, 15 columns) | Structured | Daily download, skipped if `Last-Modified` is unchanged |
+| Past copies of the bulk file (Internet Archive, 49 copies 2020–2026) | Structured | Backfill on request, dated by the CFPB's release date |
+| Complaint search API (no key) | Semi-structured JSON | Daily pull of a rolling window of recent complaints |
+| CFPB enforcement actions (pages and PDF consent orders) | Unstructured | Polite scrape of the index, PDFs to text, stored as documents |
+
+The CFPB removed narratives, "consumer disputed" and consent fields in 2026, and there is no
+per-record "last updated" field, so changes are found by comparing snapshots.
+
+## Pipeline
+
+| Stage | What happens | Tool (licence) |
+|---|---|---|
+| Ingest | Bulk file and archive copies (done); API JSON, incremental (M2) | httpx; **dlt** (Apache 2.0) |
+| Lake (bronze) | Every file kept as published, all text, with checksums | Parquet; **Apache Iceberg** via PyIceberg (Apache 2.0) in M2 |
+| Clean (silver) | Types, product taxonomy across four eras, one row per complaint per snapshot | **dbt-core** + dbt-duckdb, **DuckDB** (MIT) |
+| Warehouse (gold) | Star schema, type 2 complaint history, change and transition aggregates | dbt |
+| Data quality | dbt tests, reconciliation between layers, source freshness, a data contract with the site | dbt, JSON Schema, zod |
+| Batch engines | Single-machine DuckDB and Polars; one PySpark job on Sail (Rust) and Spark (CI) | Polars (MIT), Sail (Apache 2.0) |
+| Orchestration | One DAG: ingest → lake → transform → test → publish, scheduled daily | **Airflow** (Apache 2.0) |
+| Documents (NoSQL) | Enforcement actions as nested documents | **FerretDB** (Apache 2.0) |
+| Serving | Small published files on a static site | Cloudflare Workers (free tier) |
+| Web | Charts, history, pipeline status, in-browser SQL | TanStack Start, React, Tailwind, DuckDB-WASM |
+| CI | Lint, types, tests, end-to-end run on sample data, browser and accessibility tests, secret scan | GitHub Actions, uv, ruff, ty, pytest, Playwright, gitleaks |
+
+## Milestones
+
+- **M1, the thin slice (v0.1, done).** Download → bronze → dbt warehouse with tests → small published
+  files → the website with the latest days, fifteen years of trends and the pipeline's own run.
+- **M2, history and incremental loads.** Backfilled snapshots and a type 2 history of every complaint
+  (v0.2); a daily API pull with dlt; Iceberg tables with time travel; hosted dbt docs; a first
+  Findings report; a cold archive for raw files.
+- **M3, operations.** A scheduled daily run orchestrated by Airflow; a run log, service-level
+  objectives and a public status page; postmortems for real incidents; a spec for each published
+  table; an engine benchmark (DuckDB, Polars, Sail, Spark).
+- **M4, unstructured data and NoSQL.** Enforcement-action extraction into documents, entity resolution
+  between enforcement and complaint companies, and "complaints before enforcement" company pages.
+- **M5, exploration.** In-browser SQL, a marimo story notebook, infrastructure as code (OpenTofu) for
+  the Cloudflare side, downloads in open formats.
+- **M6, modelling.** Which complaints get an untimely response (a rare outcome: imbalance, leakage
+  checks, calibration), daily volume forecasting against a naive baseline, and record linkage of
+  company names with Splink.
+- **Later.** A semantic layer (dbt MetricFlow) and dashboards (Apache Superset) on the same metrics;
+  lineage with OpenLineage; replaying daily changes as events through Kafka.
+
+## Features planned for the site
+
+- **History the CFPB doesn't keep:** how complaints change after publication, and an "as of" view.
+- **Early-warning view:** complaint trends against enforcement actions, backtested, misses shown.
+- **Fair comparisons:** complaints per dollar of deposits (FDIC and NCUA data), peer groups.
+- **An annotated timeline:** rules, enforcement actions and the CFPB's own changes to the dataset.
+- **Pipeline control room and status page:** what ran, what passed, how fresh the data is.
+- Tone: neutral and factual. Complaints are not proof of wrongdoing; no "worst company" rankings.
+
+## Open-source equivalents
+
+| Common commercial tool | Used here instead (licence) |
+|---|---|
+| Snowflake / BigQuery / Databricks SQL | DuckDB (MIT) on Parquet and Iceberg |
+| Databricks / EMR Spark | Apache Spark (CI) and Sail (Apache 2.0) running the same PySpark code |
+| Glue Data Catalog / Unity Catalog | Iceberg catalog via PyIceberg; a REST catalog (Lakekeeper) is the upgrade path |
+| Fivetran / Airbyte Cloud | dlt (Apache 2.0) |
+| MongoDB Atlas | FerretDB (Apache 2.0) on PostgreSQL |
+| Looker / Power BI semantic model | dbt MetricFlow (Apache 2.0) |
+| Tableau / Power BI | Apache Superset (Apache 2.0), and the public site itself |
+| SageMaker / Databricks ML | scikit-learn, LightGBM, MLflow (BSD / MIT / Apache 2.0) |
+| Hosted LLM APIs | A local open-weights model with an OSI licence |
+| Terraform Cloud | OpenTofu (MPL 2.0) |
+
+GitHub (code, issues, CI) and Cloudflare's free tier (hosting) are the two services used that are
+not open source.
+
+## Out of scope
+
+- **Kubernetes:** the whole platform runs on one machine; a cluster would add operations without
+  adding capability at this size.
+- **R:** Python already covers the analysis, and one language keeps the project easy to follow.
+- **n8n and other workflow tools:** Airflow is the orchestrator.
+- **DVC:** raw files are versioned by their snapshot date and checksum, and Iceberg keeps table history.
+- **Paid cloud services, visitor uploads, and claims about companies beyond what the data shows.**
+- **Consumer narratives:** the CFPB withdrew them in 2026. Older copies of the file contain them, so
+  bronze drops those columns on load; they are never stored or published.
+
+## Risks
+
+- **The source may shrink or stop.** The database has faced funding cuts and legal challenges.
+  Freshness tests flag a stale source, the site shows when it was last updated, and Grumble's own
+  snapshots become the record.
+- **Upstream changes.** The CFPB changed the dataset several times in 2026. Missing columns fail the
+  load; new ones are reported.
+- **Disk space.** Raw history grows by about 360 MB a day; it stays out of git, and older raw files
+  move to a cold archive.
+- **Extraction quality for enforcement PDFs.** Layouts vary, so matches are reviewed and labelled
+  with a confidence.

@@ -58,6 +58,11 @@ def check_columns(headers: list[str]) -> list[str]:
     return [n for n in names if n not in EXPECTED_COLUMNS]
 
 
+# Columns never stored. Copies of the file from before 2026 carry consumers' own written accounts;
+# the CFPB withdrew them, so Grumble drops them on load rather than keep personal stories.
+DROPPED_COLUMNS = {"consumer_complaint_narrative"}
+
+
 def load_snapshot(snapshot_dir: Path, bronze_dir: Path) -> BronzeResult:
     """Convert raw/bulk/<date>/complaints.csv.zip to bronze/complaints/snapshot_date=<date>/."""
     manifest = json.loads((snapshot_dir / "manifest.json").read_text())
@@ -81,7 +86,9 @@ def load_snapshot(snapshot_dir: Path, bronze_dir: Path) -> BronzeResult:
             ).fetchall()
         ]
         new_columns = check_columns(headers)
-        select_list = ", ".join(f'"{h}" AS {snake_case(h)}' for h in headers)
+        select_list = ", ".join(
+            f'"{h}" AS {snake_case(h)}' for h in headers if snake_case(h) not in DROPPED_COLUMNS
+        )
         loaded_at = datetime.now(UTC).isoformat(timespec="seconds")
         con.execute(
             f"""

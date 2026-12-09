@@ -64,12 +64,13 @@ The Wayback Machine holds 49 copies of the bulk file from 2020 to 2026. `grumble
 downloads chosen copies into the same raw layout as live downloads, with a manifest marked
 `internet-archive`. The snapshot date is the CFPB's own Last-Modified date recorded by the archive,
 not the capture date, so a copy captured days after release is still dated by release. Older
-copies have 18 columns (they include narratives, which the CFPB removed in 2026); bronze keeps every
-column and silver reads them by name.
+copies have 18 columns. Bronze keeps the extra structured ones (consent, "consumer disputed") and
+drops the consumer narratives: the CFPB withdrew them in 2026, and Grumble has no reason to hold
+personal stories. Silver reads columns by name, so files of either shape load the same way.
 
 ## D9. Iceberg through PyIceberg with a local catalog, not a catalog server (2026-12-09, proposed)
 
-The plan named Lakekeeper (a Rust Iceberg REST catalog) on SeaweedFS object storage. Both need
+The first design used Lakekeeper (a Rust Iceberg REST catalog) on SeaweedFS object storage. Both need
 containers, and giving the pipeline's account Docker access would effectively give it root on the
 machine. PyIceberg's SQL catalog (a SQLite file) needs no server and DuckDB reads the tables
 directly. The tables are the same open format, so moving to a REST catalog later is a configuration

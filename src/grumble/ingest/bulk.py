@@ -15,7 +15,7 @@ from pathlib import Path
 import httpx
 
 BULK_URL = "https://files.consumerfinance.gov/ccdb/complaints.csv.zip"
-USER_AGENT = "grumble-data-platform (open-source portfolio project)"
+USER_AGENT = "grumble-data-platform (+https://github.com/mprathirao-stack/grumble-data-platform)"
 
 
 @dataclass(frozen=True)

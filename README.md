@@ -19,8 +19,8 @@ it passed. The CFPB complaint database is a good, honest test of all three: it i
 changes after publication, and its categories have been renamed four times since 2011. Grumble is
 the platform I would want a team to own, at a scale one person can run and explain.
 
-It speaks to **data platform, data engineering and technical program/product roles**: ingestion,
-modelling, data quality, governance and the product decisions around them.
+It covers the whole job of a **data platform**: ingestion, a lake and a warehouse, data quality,
+change history, governance, and the product decisions around them.
 
 ## What I decided
 
@@ -87,7 +87,7 @@ uv run grumble publish
 
 ## Project docs
 
-- [Plan and milestones](docs/plan.md): scope, tooling decisions, the roadmap from M1 to M6.
+- [Roadmap](docs/roadmap.md): sources, the pipeline, milestones M1 to M6, and what's out of scope.
 - [Decision log](docs/decisions.md): what was decided, what else was considered, and why.
 
 ## About the data
