@@ -1,4 +1,4 @@
-# Plan: CFPB Complaints Lakehouse (working name)
+# Plan: Grumble, an open data platform for CFPB consumer complaints
 
 Status: draft plan, 2026-12-09. Local only, no repo yet.
 
@@ -69,7 +69,7 @@ is gone; there is no per-record last-updated field, so changes are found by diff
   so kept to one job) and on Apache Spark 4.1 in CI only (Java there via `actions/setup-java`; no Java locally).
   A benchmark page times one transform on DuckDB, Polars, Sail and Spark; the decision log explains
   "why this isn't a Spark pipeline, and when it should be".
-- **uv project** at the root (`src/cfpb_lakehouse/`: ingest, extract, Python logic) with the dbt project in
+- **uv project** at the root (`src/grumble/`: ingest, extract, Python logic) with the dbt project in
   `transform/`. A uv workspace shares one lock, so if Airflow's pins conflict it becomes its own uv project in
   `orchestration/`. `web/` is a bun project.
 - **Persistent Iceberg catalog** (SQLite file); dlt's default in-memory catalog would recreate tables each run.
@@ -124,9 +124,9 @@ is gone; there is no per-record last-updated field, so changes are found by diff
 
 ## Design (family with the other demos)
 - Same base as the pinned demos: Vite + React + Tailwind v4 + shadcn, shared `--chart-1..5` palette.
-- Own identity in the same pattern: a mascot in the family style (candidates: lighthouse with an amber
-  beam; envelope with a megaphone), an unused brand hue (amber on charcoal), its own display font
-  (e.g. Instrument Sans) + a mono for numbers, a subdomain on the personal domain (ask before deploying).
+- Own identity in the same pattern: a mascot in the family style (Grumble: a small, friendly grumbling
+  envelope; grumpy-cute, never angry at anyone), an unused brand hue (amber on charcoal), its own display font
+  (e.g. Instrument Sans) + a mono for numbers, `grumble.` on the personal domain (ask before deploying).
 - Refero references (patterns, not copies): Hex (warm paper, annotation marks) for story/method pages;
   n8n / Fingerprint insights (KPI strip → wide chart → table) for the control room; Perplexity Finance
   company page for report cards; Clay "serendipity" big live numbers for the landing hero.

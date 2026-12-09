@@ -1,5 +1,5 @@
 [project]
-name = "cfpb-lakehouse"
+name = "grumble"
 version = "0.1.0"
 description = "An open-source data platform for public CFPB consumer complaints: ingest, lakehouse, warehouse and a free web app."
 authors = [
@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
-cfpb = "cfpb_lakehouse.cli:main"
+grumble = "grumble.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

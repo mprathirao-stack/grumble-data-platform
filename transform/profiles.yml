@@ -1,4 +1,4 @@
-cfpb_lakehouse:
+grumble:
   target: local
   outputs:
     local:
