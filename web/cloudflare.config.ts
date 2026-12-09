@@ -4,10 +4,12 @@ import { defineConfig } from "cf/config";
 // (bindings). `bun run cf-types` regenerates the TypeScript types after a change here.
 export default defineConfig({
 	worker: {
-		name: "web",
+		name: "grumble",
 		compatibilityDate: "2025-09-02",
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "@tanstack/react-start/server-entry",
 		observability: { enabled: true },
+		// The live site's address (a Custom Domain on the mprathi.com zone; Cloudflare adds the DNS record).
+		domains: ["grumble.mprathi.com"],
 	},
 });
