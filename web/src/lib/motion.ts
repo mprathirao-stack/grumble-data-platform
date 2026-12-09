@@ -32,7 +32,7 @@ export function useReveal(): void {
 			},
 			{ rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
 		);
-		const watch = (root: ParentNode) => {
+		const watch = (root: Document | HTMLElement | SVGElement) => {
 			for (const element of root.querySelectorAll(".reveal:not(.is-in), .draw:not(.is-in)")) {
 				observer.observe(element);
 			}
@@ -42,7 +42,8 @@ export function useReveal(): void {
 		const mutations = new MutationObserver((records) => {
 			for (const record of records) {
 				for (const node of record.addedNodes) {
-					if (!(node instanceof Element)) continue;
+					// HTMLElement/SVGElement, not Element: the Workers types define a different Element.
+					if (!(node instanceof HTMLElement || node instanceof SVGElement)) continue;
 					if (node.matches(".reveal, .draw")) observer.observe(node);
 					watch(node);
 				}
