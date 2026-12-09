@@ -1,0 +1,7 @@
+# Secret scanning (gitleaks). Default rules, plus: lockfile integrity hashes are not secrets.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Package integrity hashes in lockfiles"
+paths = ['''(^|/)bun\.lock$''', '''(^|/)uv\.lock$''']

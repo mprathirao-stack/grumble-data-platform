@@ -2,6 +2,7 @@
 #   pipeline: Python (ruff, ty, pytest) and the dbt project, including an end-to-end run on the
 #             synthetic fixture that validates the site's data contract.
 #   web:      the site (Biome, types, unit tests, production build, browser and accessibility tests).
+#   secrets:  every push, the whole history is scanned for keys and tokens with gitleaks (MIT).
 name: ci
 on:
   push:
@@ -35,6 +36,17 @@ jobs:
               - 'web/**'
               - 'contracts/**'
               - '.github/workflows/ci.yml'
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # scan every commit, not just the latest
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   pipeline:
     needs: changes
