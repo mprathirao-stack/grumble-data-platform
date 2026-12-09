@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T23:23:59+00:00",
+  "generated_at": "2026-12-09T23:39:44+00:00",
   "source": {
     "url": "https://example.test/complaints.csv.zip",
     "last_modified": "Wed, 09 Dec 2026 10:14:52 GMT",
@@ -89,71 +89,71 @@
     ]
   },
   "pipeline": {
-    "finished_at": "2026-12-09T23:23:58.571395Z",
+    "finished_at": "2026-12-09T23:39:43.924007Z",
     "elapsed_seconds": 0.9,
     "models": 12,
     "tests": 31,
     "tests_passed": 31,
     "steps": [
       {
+        "name": "product_families",
+        "kind": "seed",
+        "status": "success",
+        "seconds": 0.15
+      },
+      {
         "name": "stg_complaint_versions",
         "kind": "model",
         "status": "success",
-        "seconds": 0.11
-      },
-      {
-        "name": "stg_complaints",
-        "kind": "model",
-        "status": "success",
-        "seconds": 0.13
+        "seconds": 0.18
       },
       {
         "name": "credit_bureaus",
         "kind": "seed",
         "status": "success",
-        "seconds": 0.13
+        "seconds": 0.17
       },
       {
-        "name": "product_families",
-        "kind": "seed",
+        "name": "stg_complaints",
+        "kind": "model",
         "status": "success",
-        "seconds": 0.13
-      },
-      {
-        "name": "3846a92c48",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.08
-      },
-      {
-        "name": "f5ad3429be",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.08
+        "seconds": 0.21
       },
       {
         "name": "d1af512bcf",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.11
+        "seconds": 0.09
       },
       {
         "name": "98c59e511f",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.11
+        "seconds": 0.12
       },
       {
-        "name": "ef70ca1230",
+        "name": "3846a92c48",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
+        "seconds": 0.1
       },
       {
         "name": "34fee3db28",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
+        "seconds": 0.12
+      },
+      {
+        "name": "e02d199d9a",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.13
+      },
+      {
+        "name": "f5ad3429be",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.12
       },
       {
         "name": "4de8e4799a",
@@ -162,49 +162,73 @@
         "seconds": 0.08
       },
       {
-        "name": "e02d199d9a",
+        "name": "ef70ca1230",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
-      },
-      {
-        "name": "4f09031ebf",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.07
-      },
-      {
-        "name": "0d0bc726b0",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.05
+        "seconds": 0.11
       },
       {
         "name": "dea73cf1ed",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
+        "seconds": 0.08
+      },
+      {
+        "name": "4f09031ebf",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.08
       },
       {
         "name": "dim_product",
         "kind": "model",
         "status": "success",
-        "seconds": 0.1
+        "seconds": 0.21
+      },
+      {
+        "name": "0d0bc726b0",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.07
+      },
+      {
+        "name": "1753236bd0",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.07
       },
       {
         "name": "agg_response_transitions",
         "kind": "model",
         "status": "success",
-        "seconds": 0.14
+        "seconds": 0.11
+      },
+      {
+        "name": "agg_snapshot_changes",
+        "kind": "model",
+        "status": "success",
+        "seconds": 0.12
+      },
+      {
+        "name": "f0e1d838d3",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.08
+      },
+      {
+        "name": "5e2cae77aa",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.08
       },
       {
         "name": "dim_complaint_history",
         "kind": "model",
         "status": "success",
-        "seconds": 0.14
+        "seconds": 0.13
       },
       {
-        "name": "agg_snapshot_changes",
+        "name": "dim_company",
         "kind": "model",
         "status": "success",
         "seconds": 0.14
@@ -213,58 +237,10 @@
         "name": "dim_date",
         "kind": "model",
         "status": "success",
-        "seconds": 0.11
-      },
-      {
-        "name": "fct_complaints",
-        "kind": "model",
-        "status": "success",
-        "seconds": 0.11
-      },
-      {
-        "name": "dim_company",
-        "kind": "model",
-        "status": "success",
-        "seconds": 0.13
-      },
-      {
-        "name": "f0e1d838d3",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.09
-      },
-      {
-        "name": "5e2cae77aa",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.09
-      },
-      {
-        "name": "1753236bd0",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.1
+        "seconds": 0.14
       },
       {
         "name": "fa999690e7",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.1
-      },
-      {
-        "name": "686e93e02d",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.1
-      },
-      {
-        "name": "39a99f1e35",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.08
-      },
-      {
-        "name": "e85633b290",
         "kind": "test",
         "status": "pass",
         "seconds": 0.09
@@ -279,40 +255,70 @@
         "name": "1896199984",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.1
+        "seconds": 0.09
       },
       {
-        "name": "e3f312efb2",
+        "name": "39a99f1e35",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.1
+        "seconds": 0.07
       },
       {
-        "name": "589824903f",
+        "name": "686e93e02d",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.12
+        "seconds": 0.07
       },
       {
-        "name": "d56fd19199",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.12
+        "name": "fct_complaints",
+        "kind": "model",
+        "status": "success",
+        "seconds": 0.15
       },
       {
-        "name": "060ae6d81f",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.12
-      },
-      {
-        "name": "259fb8a6aa",
+        "name": "3585db4feb",
         "kind": "test",
         "status": "pass",
         "seconds": 0.09
       },
       {
-        "name": "2333362484",
+        "name": "e85633b290",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.09
+      },
+      {
+        "name": "e3f312efb2",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.09
+      },
+      {
+        "name": "d56fd19199",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.09
+      },
+      {
+        "name": "3f18c191a0",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.09
+      },
+      {
+        "name": "589824903f",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.09
+      },
+      {
+        "name": "060ae6d81f",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.09
+      },
+      {
+        "name": "511067cd51",
         "kind": "test",
         "status": "pass",
         "seconds": 0.09
@@ -321,31 +327,25 @@
         "name": "6e6b6e30bf",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.1
+        "seconds": 0.05
       },
       {
-        "name": "3585db4feb",
+        "name": "259fb8a6aa",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.07
+        "seconds": 0.05
       },
       {
-        "name": "511067cd51",
+        "name": "2333362484",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.07
-      },
-      {
-        "name": "3f18c191a0",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.03
+        "seconds": 0.04
       },
       {
         "name": "agg_monthly_by_family",
         "kind": "model",
         "status": "success",
-        "seconds": 0.02
+        "seconds": 0.03
       },
       {
         "name": "e27948556e",
