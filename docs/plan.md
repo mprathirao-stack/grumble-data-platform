@@ -143,7 +143,10 @@ is gone; there is no per-record last-updated field, so changes are found by diff
 | Databricks / EMR Spark | Apache Spark (CI) and Sail (Rust, Apache 2.0) running the same PySpark code |
 | AWS S3 | SeaweedFS S3 API (Apache 2.0) |
 | AWS Glue Data Catalog / Unity Catalog | Lakekeeper Iceberg REST catalog (Rust, Apache 2.0) |
-| Power BI / Tableau / Sigma | Apache Superset (Apache 2.0) on the gold tables, run locally in Docker; the public site is the hosted BI layer |
+| Looker / Power BI semantic model | **dbt MetricFlow** semantic layer (Apache 2.0 since v0.209, Oct 2025): metrics defined once in YAML |
+| Power BI / Tableau / Sigma | **Apache Superset** (Apache 2.0), local in Docker, dashboards on the gold tables and the same metrics; dashboard definitions exported to the repo as YAML; screenshots/GIF in the README |
+| Tableau self-serve exploration | **Perspective** (FINOS, Apache 2.0) drag-and-drop pivot explorer in the public site (its ~40 MB WASM is over the 25 MiB static-asset limit, so it loads from a CDN) |
+| Hosted BI reports | The public site itself; optional **Evidence** (MIT) report pages, BI-as-code built to static files |
 | Fivetran / Airbyte Cloud | dlt (Apache 2.0) |
 | Confluent / MSK | Apache Kafka (Apache 2.0); Debezium (Apache 2.0) for CDC |
 | MongoDB Atlas | FerretDB (Apache 2.0) on PostgreSQL + DocumentDB (MIT) |
