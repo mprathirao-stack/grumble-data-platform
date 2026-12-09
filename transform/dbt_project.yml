@@ -19,3 +19,7 @@ models:
 seeds:
   grumble:
     +schema: reference
+
+flags:
+  # No usage tracking: dbt would also write a per-machine ID into the published docs.
+  send_anonymous_usage_stats: false

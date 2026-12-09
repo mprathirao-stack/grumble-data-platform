@@ -70,6 +70,7 @@ On the real data (a 377 MB download, about a minute end to end):
 ```sh
 uv run grumble fetch && uv run grumble bronze
 uv run dbt build --project-dir transform --profiles-dir transform
+uv run dbt docs generate --project-dir transform --profiles-dir transform --static
 uv run grumble publish
 ```
 
@@ -89,6 +90,8 @@ uv run grumble publish
 
 - [Roadmap](docs/roadmap.md): sources, the pipeline, milestones M1 to M6, and what's out of scope.
 - [Decision log](docs/decisions.md): what was decided, what else was considered, and why.
+- Warehouse docs (dbt): every table and column, its tests, its SQL and the lineage graph, published with
+  the site at `/data/dbt/`. Column definitions live once in [`transform/models/columns.md`](transform/models/columns.md).
 
 ## About the data
 

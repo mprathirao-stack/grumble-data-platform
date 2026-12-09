@@ -5,32 +5,103 @@ models:
     description: One row per complaint, as of the newest CFPB snapshot. Typed, cleaned, no business logic.
     columns:
       - name: complaint_id
-        data_tests: [unique, not_null]
+        description: "{{ doc('complaint_id') }}"
+        data_tests:
+          - unique
+          - not_null
       - name: date_received
-        data_tests: [not_null]
-      - name: company
-        data_tests: [not_null]
+        description: "{{ doc('date_received') }}"
+        data_tests:
+          - not_null
+      - name: date_sent_to_company
+        description: "{{ doc('date_sent_to_company') }}"
+      - name: days_to_company
+        description: "{{ doc('days_to_company') }}"
       - name: product
+        description: "{{ doc('product') }}"
         data_tests:
           - not_null
           - relationships:
-              arguments: {to: ref('product_families'), field: product}
-      - name: days_to_company
-        description: Days from the CFPB receiving the complaint to sending it to the company.
+              arguments:
+                to: ref('product_families')
+                field: product
+      - name: sub_product
+        description: "{{ doc('sub_product') }}"
+      - name: issue
+        description: "{{ doc('issue') }}"
+      - name: sub_issue
+        description: "{{ doc('sub_issue') }}"
+      - name: company
+        description: "{{ doc('company') }}"
+        data_tests:
+          - not_null
+      - name: state
+        description: "{{ doc('state') }}"
+      - name: zip5
+        description: "{{ doc('zip5') }}"
+      - name: zip3
+        description: "{{ doc('zip3') }}"
+      - name: is_older_american
+        description: "{{ doc('is_older_american') }}"
+      - name: is_servicemember
+        description: "{{ doc('is_servicemember') }}"
+      - name: submitted_via
+        description: "{{ doc('submitted_via') }}"
+      - name: company_response
+        description: "{{ doc('company_response') }}"
+      - name: is_in_progress
+        description: "{{ doc('is_in_progress') }}"
+      - name: is_closed_with_relief
+        description: "{{ doc('is_closed_with_relief') }}"
       - name: is_timely
-        data_tests: [not_null]
+        description: "{{ doc('is_timely') }}"
+        data_tests:
+          - not_null
+      - name: company_public_response
+        description: "{{ doc('company_public_response') }}"
+      - name: snapshot_date
+        description: "{{ doc('snapshot_date') }}"
 
   - name: stg_complaint_versions
-    description: >
-      Every complaint as it looked in every stored snapshot (incremental: each run adds only the
-      snapshots not stored yet). version_hash fingerprints the fields that can change after publication.
+    description: 'Every complaint as it looked in every stored snapshot (incremental: each run adds only
+      the snapshots not stored yet). version_hash fingerprints the fields that can change after publication.'
     data_tests:
       - unique_combination:
-          arguments: {columns: [complaint_id, snapshot_date]}
+          arguments:
+            columns:
+              - complaint_id
+              - snapshot_date
       - latest_snapshot_matches:
-          arguments: {compare_model: ref('stg_complaints')}
+          arguments:
+            compare_model: ref('stg_complaints')
     columns:
       - name: complaint_id
-        data_tests: [not_null]
+        description: "{{ doc('complaint_id') }}"
+        data_tests:
+          - not_null
+      - name: snapshot_date
+        description: "{{ doc('snapshot_date') }}"
+      - name: product
+        description: "{{ doc('product') }}"
+      - name: sub_product
+        description: "{{ doc('sub_product') }}"
+      - name: issue
+        description: "{{ doc('issue') }}"
+      - name: sub_issue
+        description: "{{ doc('sub_issue') }}"
+      - name: company
+        description: "{{ doc('company') }}"
+      - name: state
+        description: "{{ doc('state') }}"
+      - name: tags
+        description: "{{ doc('tags') }}"
+      - name: company_response
+        description: "{{ doc('company_response') }}"
+      - name: company_public_response
+        description: "{{ doc('company_public_response') }}"
+      - name: is_timely
+        description: "{{ doc('is_timely') }}"
       - name: version_hash
-        data_tests: [not_null]
+        description: "{{ doc('version_hash') }}"
+        data_tests:
+          - not_null

@@ -5,6 +5,7 @@ must be small enough to download whole. The full warehouse stays local.
 """
 
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -141,6 +142,22 @@ def history(con: duckdb.DuckDBPyConnection, raw_bulk: Path) -> dict[str, Any]:
     return {"snapshots": snapshots, "changes": changes, "transitions": transitions}
 
 
+def publish_docs(dbt_target: Path, out_dir: Path) -> Path | None:
+    """Copy dbt's single-file docs site (`dbt docs generate --static`) to out_dir/dbt/index.html.
+
+    dbt's tracking ID for the machine is blanked first; nothing else in the file identifies it
+    (dbt stores project paths relative to the project).
+    """
+    source = dbt_target / "static_index.html"
+    if not source.exists():
+        return None
+    html = re.sub(r'"user_id": "[^"]*"', '"user_id": null', source.read_text())
+    target = out_dir / "dbt" / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html)
+    return target
+
+
 def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) -> list[Path]:
     """Write the site's data files and return their paths."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -173,6 +190,10 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
     site_json = out_dir / "site.json"
     site_json.write_text(json.dumps(site, indent=2, default=str) + "\n")
     written.append(site_json)
+
+    docs = publish_docs(dbt_target, out_dir)
+    if docs is not None:
+        written.append(docs)
 
     too_big = [p for p in written if p.stat().st_size > MAX_FILE_BYTES]
     if too_big:
