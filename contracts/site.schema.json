@@ -131,6 +131,126 @@
 				"additionalProperties": false
 			}
 		},
+		"history": {
+			"type": "object",
+			"properties": {
+				"snapshots": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"snapshot_date": {
+								"type": "string"
+							},
+							"complaints": {
+								"type": "number"
+							},
+							"source": {
+								"type": "string",
+								"enum": [
+									"cfpb",
+									"internet-archive"
+								]
+							}
+						},
+						"required": [
+							"snapshot_date",
+							"complaints",
+							"source"
+						],
+						"additionalProperties": false
+					}
+				},
+				"changes": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"from_snapshot": {
+								"type": "string"
+							},
+							"to_snapshot": {
+								"type": "string"
+							},
+							"complaints": {
+								"type": "number"
+							},
+							"added": {
+								"type": "number"
+							},
+							"removed": {
+								"type": "number"
+							},
+							"changed": {
+								"type": "number"
+							},
+							"response_changed": {
+								"type": "number"
+							},
+							"recategorized": {
+								"type": "number"
+							},
+							"company_changed": {
+								"type": "number"
+							},
+							"unchanged": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"from_snapshot",
+							"to_snapshot",
+							"complaints",
+							"added",
+							"removed",
+							"changed",
+							"response_changed",
+							"recategorized",
+							"company_changed",
+							"unchanged"
+						],
+						"additionalProperties": false
+					}
+				},
+				"transitions": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"from_snapshot": {
+								"type": "string"
+							},
+							"to_snapshot": {
+								"type": "string"
+							},
+							"from_response": {
+								"type": "string"
+							},
+							"to_response": {
+								"type": "string"
+							},
+							"complaints": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"from_snapshot",
+							"to_snapshot",
+							"from_response",
+							"to_response",
+							"complaints"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"snapshots",
+				"changes",
+				"transitions"
+			],
+			"additionalProperties": false
+		},
 		"pipeline": {
 			"type": "object",
 			"properties": {
@@ -194,6 +314,7 @@
 		"summary",
 		"latest_days",
 		"monthly",
+		"history",
 		"pipeline"
 	],
 	"additionalProperties": false

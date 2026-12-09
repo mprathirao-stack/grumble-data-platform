@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "#/components/grumble/hero";
+import { HistorySection } from "#/components/grumble/history";
 import { LatestDays } from "#/components/grumble/latest-days";
 import { Monthly } from "#/components/grumble/monthly";
 import { Pipeline } from "#/components/grumble/pipeline";
@@ -57,7 +58,16 @@ function Home() {
 				<div className="mt-12">{data ? <Monthly data={data} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="pipeline" tone="muted">
+			<Section id="changes" tone="muted">
+				<SectionHeader
+					eyebrow="History"
+					title="Complaints keep changing after they're published"
+					lead="The CFPB only publishes today's file, so yesterday's version of each complaint is lost. Grumble keeps every copy it downloads, plus older copies saved by the Internet Archive, and compares them."
+				/>
+				<div className="mt-12">{data ? <HistorySection history={data.history} /> : <Placeholder />}</div>
+			</Section>
+
+			<Section id="pipeline">
 				<SectionHeader
 					eyebrow="Pipeline control room"
 					title="How today's numbers were made"

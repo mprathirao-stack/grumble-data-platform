@@ -19,3 +19,18 @@ models:
         description: Days from the CFPB receiving the complaint to sending it to the company.
       - name: is_timely
         data_tests: [not_null]
+
+  - name: stg_complaint_versions
+    description: >
+      Every complaint as it looked in every stored snapshot (incremental: each run adds only the
+      snapshots not stored yet). version_hash fingerprints the fields that can change after publication.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [complaint_id, snapshot_date]}
+      - latest_snapshot_matches:
+          arguments: {compare_model: ref('stg_complaints')}
+    columns:
+      - name: complaint_id
+        data_tests: [not_null]
+      - name: version_hash
+        data_tests: [not_null]

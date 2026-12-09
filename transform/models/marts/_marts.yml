@@ -39,3 +39,29 @@ models:
     data_tests:
       - total_matches:
           arguments: {column: complaints, compare_model: ref('fct_complaints')}
+
+  - name: dim_complaint_history
+    description: >
+      Type 2 slowly changing dimension: one row per version of a complaint, valid from the first
+      snapshot that showed it until the snapshot that showed something else. is_removed marks
+      complaints missing from the newest file.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [complaint_id, valid_from]}
+      - scd2_valid:
+          arguments: {key: complaint_id, valid_from: valid_from, valid_to: valid_to}
+    columns:
+      - name: complaint_id
+        data_tests: [not_null]
+
+  - name: agg_snapshot_changes
+    description: Between each pair of consecutive snapshots, complaints added, removed and changed.
+    columns:
+      - name: to_snapshot
+        data_tests: [unique, not_null]
+
+  - name: agg_response_transitions
+    description: Company-response moves between consecutive snapshots, e.g. In progress -> Closed.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [to_snapshot, from_response, to_response]}
