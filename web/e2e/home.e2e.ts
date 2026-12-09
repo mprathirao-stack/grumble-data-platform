@@ -1,0 +1,55 @@
+import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+// The browser tests use the small sample built from the synthetic fixture (4 complaints), unless a real
+// published file is already there (local runs after `grumble publish`).
+test.beforeAll(() => {
+	const target = new URL("../public/data/site.json", import.meta.url);
+	if (!existsSync(target)) {
+		mkdirSync(new URL("../public/data/", import.meta.url), { recursive: true });
+		copyFileSync(new URL("./fixtures/site.json", import.meta.url), target);
+	}
+});
+
+test("the home page shows the headline and the complaint count", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.getByRole("heading", { level: 1 })).toContainText("consumer complaints");
+	await expect(page.getByText("Complaints on record")).toBeVisible();
+	await expect(page.getByText("Data tests")).toBeVisible(); // the pipeline panel rendered from site.json
+});
+
+test("every chart has a table view", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.getByText("Show the numbers").first()).toBeVisible();
+	expect(await page.getByText("Show the numbers").count()).toBe(3);
+});
+
+test("the theme button reaches dark mode", async ({ page }) => {
+	await page.goto("/");
+	await page.locator("html.hydrated").waitFor(); // React is running, so the button works
+	const toggle = page.getByRole("button", { name: /Theme/ });
+	// light → dark → system: at most two clicks from any starting point
+	for (let i = 0; i < 3 && !(await page.locator("html.dark").count()); i++) await toggle.click();
+	await expect(page.locator("html")).toHaveClass(/dark/);
+});
+
+test("an unknown address shows the not-found page", async ({ page }) => {
+	await page.goto("/no-such-page");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page doesn't exist");
+	await page.getByRole("link", { name: "Back to the home page" }).click();
+	await expect(page).toHaveURL("/");
+});
+
+for (const colorScheme of ["light", "dark"] as const) {
+	test(`no accessibility problems axe can find (${colorScheme})`, async ({ page }) => {
+		// Reduced motion: nothing mid-animation or waiting to reveal, so colours measure true.
+		await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+		await page.goto("/");
+		await expect(page.getByText("Data tests")).toBeVisible();
+		const results = await new AxeBuilder({ page }).analyze();
+		expect(results.violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(" ")}`))).toEqual(
+			[],
+		);
+	});
+}

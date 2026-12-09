@@ -51,7 +51,7 @@ def summary(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
     return {**row, **bureaus, **snap}
 
 
-def latest_days(con: duckdb.DuckDBPyConnection, days: int = 14) -> list[dict[str, Any]]:
+def latest_days(con: duckdb.DuckDBPyConnection, days: int = 60) -> list[dict[str, Any]]:
     """Complaints received per day for the most recent days, by product family."""
     return _rows(
         con,
@@ -61,6 +61,20 @@ def latest_days(con: duckdb.DuckDBPyConnection, days: int = 14) -> list[dict[str
         where f.date_received > (select max(date_received) from gold.fct_complaints)
                                 - interval {int(days)} day
         group by all order by day, complaints desc
+        """,
+    )
+
+
+def monthly_totals(con: duckdb.DuckDBPyConnection) -> list[dict[str, Any]]:
+    """Complaints per month, credit bureaus and everyone else, for the long-run chart."""
+    return _rows(
+        con,
+        """
+        select month_start::varchar as month,
+               coalesce(sum(complaints) filter (where is_credit_bureau), 0)     as credit_bureaus,
+               coalesce(sum(complaints) filter (where not is_credit_bureau), 0) as other_companies
+        from gold.agg_monthly_by_family
+        group by all order by month
         """,
     )
 
@@ -114,6 +128,7 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
         "source": {k: source.get(k) for k in ("url", "last_modified", "snapshot_date", "bytes")},
         "summary": summary(con),
         "latest_days": latest_days(con),
+        "monthly": monthly_totals(con),
         "pipeline": pipeline_run(dbt_target),
     }
     con.close()

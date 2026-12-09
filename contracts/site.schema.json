@@ -1,0 +1,200 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"generated_at": {
+			"type": "string"
+		},
+		"source": {
+			"type": "object",
+			"properties": {
+				"url": {
+					"type": [
+						"string",
+						"null"
+					]
+				},
+				"last_modified": {
+					"type": [
+						"string",
+						"null"
+					]
+				},
+				"snapshot_date": {
+					"type": [
+						"string",
+						"null"
+					]
+				},
+				"bytes": {
+					"type": [
+						"number",
+						"null"
+					]
+				}
+			},
+			"required": [
+				"url",
+				"last_modified",
+				"snapshot_date",
+				"bytes"
+			],
+			"additionalProperties": false
+		},
+		"summary": {
+			"type": "object",
+			"properties": {
+				"complaints": {
+					"type": "number"
+				},
+				"companies": {
+					"type": "number"
+				},
+				"first_complaint": {
+					"type": "string"
+				},
+				"last_complaint": {
+					"type": "string"
+				},
+				"in_progress": {
+					"type": "number"
+				},
+				"timely_share": {
+					"type": "number"
+				},
+				"last_30_days": {
+					"type": "number"
+				},
+				"credit_bureau_share": {
+					"type": "number"
+				},
+				"snapshot_date": {
+					"type": "string"
+				}
+			},
+			"required": [
+				"complaints",
+				"companies",
+				"first_complaint",
+				"last_complaint",
+				"in_progress",
+				"timely_share",
+				"last_30_days",
+				"credit_bureau_share",
+				"snapshot_date"
+			],
+			"additionalProperties": false
+		},
+		"latest_days": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"day": {
+						"type": "string"
+					},
+					"product_family": {
+						"type": "string"
+					},
+					"complaints": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"day",
+					"product_family",
+					"complaints"
+				],
+				"additionalProperties": false
+			}
+		},
+		"monthly": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"month": {
+						"type": "string"
+					},
+					"credit_bureaus": {
+						"type": "number"
+					},
+					"other_companies": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"month",
+					"credit_bureaus",
+					"other_companies"
+				],
+				"additionalProperties": false
+			}
+		},
+		"pipeline": {
+			"type": "object",
+			"properties": {
+				"finished_at": {
+					"type": "string"
+				},
+				"elapsed_seconds": {
+					"type": "number"
+				},
+				"models": {
+					"type": "number"
+				},
+				"tests": {
+					"type": "number"
+				},
+				"tests_passed": {
+					"type": "number"
+				},
+				"steps": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"name": {
+								"type": "string"
+							},
+							"kind": {
+								"type": "string"
+							},
+							"status": {
+								"type": "string"
+							},
+							"seconds": {
+								"type": "number"
+							}
+						},
+						"required": [
+							"name",
+							"kind",
+							"status",
+							"seconds"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"finished_at",
+				"elapsed_seconds",
+				"models",
+				"tests",
+				"tests_passed",
+				"steps"
+			],
+			"additionalProperties": false
+		}
+	},
+	"required": [
+		"generated_at",
+		"source",
+		"summary",
+		"latest_days",
+		"monthly",
+		"pipeline"
+	],
+	"additionalProperties": false
+}

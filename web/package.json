@@ -1,0 +1,64 @@
+{
+	"name": "web",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#/*": "./src/*"
+	},
+	"scripts": {
+		"dev": "cf dev",
+		"build": "cf deploy --dry-run",
+		"deploy": "cf deploy",
+		"cf-types": "cf workers types",
+		"routes": "tsr generate",
+		"typecheck": "tsr generate && cf workers types >/dev/null && tsgo --noEmit",
+		"test": "bun test",
+		"test:e2e": "playwright test",
+		"lint": "biome check --error-on-warnings .",
+		"format": "biome check --write .",
+		"check": "biome check --error-on-warnings . && bun run typecheck && bun test && cf deploy --dry-run",
+		"contract": "bun scripts/write-contract.ts"
+	},
+	"dependencies": {
+		"@fontsource-variable/instrument-sans": "^5.3.1",
+		"@fontsource-variable/jetbrains-mono": "^5.3.1",
+		"@tailwindcss/vite": "^4.1.18",
+		"@tanstack/react-router": "1.171.0",
+		"@tanstack/react-start": "1.170.1",
+		"class-variance-authority": "^0.7.1",
+		"clsx": "^2.1.1",
+		"cn": "^0.5.2",
+		"lucide-react": "^0.577.0",
+		"radix-ui": "^1.8.4",
+		"react": "^19.2.0",
+		"react-dom": "^19.2.0",
+		"recharts": "3.8.0",
+		"tailwind-merge": "^3.0.2",
+		"tailwindcss": "^4.1.18",
+		"tw-animate-css": "^1.3.6",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
+		"@biomejs/biome": "^2.6.10",
+		"@cloudflare/vite-plugin": "^2.0.0-rc.0",
+		"@playwright/test": "^1.65.2",
+		"@tailwindcss/typography": "^0.5.16",
+		"@tanstack/intent": "^0.5.7",
+		"@tanstack/router-cli": "^1.132.0",
+		"@types/bun": "^1.4.5",
+		"@types/node": "^22.10.2",
+		"@types/react": "^19.2.0",
+		"@types/react-dom": "^19.2.0",
+		"@typescript/native-preview": "^7.0.0-dev.20260707.2",
+		"@vitejs/plugin-react": "^6.0.1",
+		"cf": "^1.0.0",
+		"typescript": "^6.0.2",
+		"vite": "^8.0.0"
+	},
+	"intent": {
+		"skills": [
+			"@tanstack/*"
+		]
+	}
+}

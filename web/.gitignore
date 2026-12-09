@@ -1,0 +1,27 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
+
+# local Cloudflare state, build output and generated types
+.wrangler/
+.cloudflare/
+.dev.vars
+!.dev.vars.example
+dist/
+
+# end-to-end test output
+test-results/
+playwright-report/
+
+# personal Claude Code settings
+.claude/settings.local.json

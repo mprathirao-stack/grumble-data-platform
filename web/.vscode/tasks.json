@@ -1,0 +1,33 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run check",
+			"detail": "lint, types, tests and a production build (Ctrl+Shift+B)",
+			"type": "shell",
+			"command": "bun run check",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Start dev server",
+			"type": "shell",
+			"command": "bun run dev",
+			"isBackground": true,
+			"problemMatcher": {
+				"owner": "vite",
+				"pattern": {
+					"regexp": "^__never_matches__$"
+				},
+				"background": {
+					"activeBegins": true,
+					"beginsPattern": ".",
+					"endsPattern": "Local:"
+				}
+			}
+		}
+	]
+}

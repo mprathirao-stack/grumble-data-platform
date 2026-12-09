@@ -37,3 +37,8 @@ __marimo__/
 
 .DS_Store
 transform/.user.yml
+
+# local assistant and editor helpers from the web template (not part of the project)
+web/.claude/
+web/CLAUDE.md
+web/.mcp.json

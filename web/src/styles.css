@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Dark mode is a `dark` class on <html>, set before first paint by the script in __root.tsx. */
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn/ui neutral theme plus the house accents. Change the colours here; every component reads
+   these variables. --brand is the one accent colour (see the design skill); chart-1..5 are the
+   category colours, the same hue in light and dark so a colour keeps its meaning. */
+/* Grumble's palette, taken from the mascot: charcoal ink on warm envelope paper, with one amber accent
+   (the envelope's warm edge). Every component reads these variables. --brand is the one accent colour
+   (see the design skill). chart-1 (teal) = everyone except the credit bureaus, chart-2 (violet) = the
+   three credit bureaus; both pass the colour-blind validator in light and dark. --arriving shades the
+   recent days whose complaints are still being published. */
+:root {
+	--radius: 0.625rem;
+	--brand: oklch(0.52 0.12 60); /* amber ink; AA for small text on the paper background */
+	--brand-foreground: oklch(0.99 0.006 80);
+	--paper: oklch(0.955 0.02 75); /* envelope cream, for tinted panels */
+	--arriving: oklch(0.52 0.12 60 / 8%);
+	--chart-1: oklch(0.6 0.12 185);
+	--chart-2: oklch(0.56 0.2 290);
+	--chart-3: oklch(0.72 0.16 75);
+	--chart-4: oklch(0.64 0.19 30);
+	--chart-5: oklch(0.6 0.14 235);
+	--background: oklch(0.99 0.006 80);
+	--foreground: oklch(0.22 0.012 50);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.22 0.012 50);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.22 0.012 50);
+	--primary: oklch(0.25 0.012 50);
+	--primary-foreground: oklch(0.99 0.006 80);
+	--secondary: oklch(0.96 0.01 75);
+	--secondary-foreground: oklch(0.25 0.012 50);
+	--muted: oklch(0.965 0.01 75);
+	--muted-foreground: oklch(0.48 0.015 55); /* AA on the paper and on tinted panels */
+	--accent: oklch(0.96 0.01 75);
+	--accent-foreground: oklch(0.25 0.012 50);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.91 0.012 70);
+	--input: oklch(0.91 0.012 70);
+	--ring: oklch(0.52 0.12 60);
+}
+
+.dark {
+	--brand: oklch(0.78 0.13 70);
+	--brand-foreground: oklch(0.18 0.008 60);
+	--paper: oklch(0.24 0.015 65);
+	--arriving: oklch(0.78 0.13 70 / 9%);
+	--chart-1: oklch(0.69 0.12 185);
+	--chart-2: oklch(0.7 0.18 290);
+	--chart-3: oklch(0.8 0.15 75);
+	--chart-4: oklch(0.74 0.17 30);
+	--chart-5: oklch(0.72 0.13 235);
+	--background: oklch(0.18 0.008 60);
+	--foreground: oklch(0.96 0.008 80);
+	--card: oklch(0.215 0.01 60);
+	--card-foreground: oklch(0.96 0.008 80);
+	--popover: oklch(0.215 0.01 60);
+	--popover-foreground: oklch(0.96 0.008 80);
+	--primary: oklch(0.93 0.01 80);
+	--primary-foreground: oklch(0.2 0.01 60);
+	--secondary: oklch(0.27 0.012 60);
+	--secondary-foreground: oklch(0.96 0.008 80);
+	--muted: oklch(0.26 0.012 60);
+	--muted-foreground: oklch(0.72 0.015 70);
+	--accent: oklch(0.27 0.012 60);
+	--accent-foreground: oklch(0.96 0.008 80);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.78 0.13 70);
+}
+
+@theme inline {
+	--font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+	--color-paper: var(--paper);
+	--color-arriving: var(--arriving);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-brand: var(--brand);
+	--color-brand-foreground: var(--brand-foreground);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground antialiased;
+	}
+	::selection {
+		background: color-mix(in oklab, var(--brand) 22%, transparent);
+	}
+}
+
+/* Motion (see the design skill). Only opacity and transform move, everything is off for people who
+   ask for reduced motion, and hidden states apply only once JavaScript is running (.motion-ready,
+   set by useReveal), so the page is readable without it. Stagger with style={stagger(i)}. */
+@media (prefers-reduced-motion: no-preference) {
+	.rise {
+		animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation-delay: var(--delay, 0ms);
+	}
+	.motion-ready .reveal {
+		opacity: 0;
+		transform: translateY(20px);
+		transition:
+			opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+			transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+			translate 0.2s ease,
+			box-shadow 0.2s ease;
+		transition-delay: var(--delay, 0ms), var(--delay, 0ms), 0ms, 0ms;
+	}
+	.motion-ready .reveal.is-in {
+		opacity: 1;
+		transform: none;
+	}
+	.motion-ready .draw {
+		stroke-dasharray: 3000;
+		stroke-dashoffset: 3000;
+		transition: stroke-dashoffset 1.4s ease-in-out var(--delay, 0ms);
+	}
+	.motion-ready .draw.is-in {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		translate: 0 14px;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}

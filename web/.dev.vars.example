@@ -1,0 +1,2 @@
+# Copy this file to .dev.vars for local secrets. .dev.vars is git-ignored; this file is not,
+# so never put a real secret here. Production secrets are set with `cf` (see CLAUDE.md).

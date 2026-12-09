@@ -1,0 +1,79 @@
+# Checks every push and pull request. Two jobs, each only when its part of the repo changed:
+#   pipeline: Python (ruff, ty, pytest) and the dbt project, including an end-to-end run on the
+#             synthetic fixture that validates the site's data contract.
+#   web:      the site (Biome, types, unit tests, production build, browser and accessibility tests).
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      pipeline: ${{ steps.filter.outputs.pipeline }}
+      web: ${{ steps.filter.outputs.web }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            pipeline:
+              - 'src/**'
+              - 'tests/**'
+              - 'transform/**'
+              - 'contracts/**'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - '.python-version'
+              - '.github/workflows/ci.yml'
+            web:
+              - 'web/**'
+              - 'contracts/**'
+              - '.github/workflows/ci.yml'
+
+  pipeline:
+    needs: changes
+    if: needs.changes.outputs.pipeline == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: uv run ruff check
+      - name: Format
+        run: uv run ruff format --check
+      - name: Types
+        run: uv run ty check
+      - name: Tests (unit + end-to-end on the fixture, incl. dbt build and data contract)
+        run: uv run pytest
+
+  web:
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Install
+        run: bun install --frozen-lockfile
+      - name: Cloudflare CLI
+        run: bun add -g cf
+      - name: Check (lint, types, unit and contract tests, production build)
+        run: bun run check
+      - name: Browser and accessibility tests
+        run: bun run test:e2e

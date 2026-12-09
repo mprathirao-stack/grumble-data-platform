@@ -1,0 +1,92 @@
+import { useEffect, useState } from "react";
+import { z } from "zod";
+
+// The contract between the data pipeline and the site. `grumble publish` (Python) writes
+// public/data/site.json; this schema checks it before anything renders, so a change on one side
+// fails loudly instead of drawing a wrong chart.
+
+const Step = z.object({
+	name: z.string(),
+	kind: z.string(),
+	status: z.string(),
+	seconds: z.number(),
+});
+
+export const SiteData = z.object({
+	generated_at: z.string(),
+	source: z.object({
+		url: z.string().nullable(),
+		last_modified: z.string().nullable(),
+		snapshot_date: z.string().nullable(),
+		bytes: z.number().nullable(),
+	}),
+	summary: z.object({
+		complaints: z.number(),
+		companies: z.number(),
+		first_complaint: z.string(),
+		last_complaint: z.string(),
+		in_progress: z.number(),
+		timely_share: z.number(),
+		last_30_days: z.number(),
+		credit_bureau_share: z.number(),
+		snapshot_date: z.string(),
+	}),
+	latest_days: z.array(z.object({ day: z.string(), product_family: z.string(), complaints: z.number() })),
+	monthly: z.array(
+		z.object({
+			month: z.string(),
+			credit_bureaus: z.number(),
+			other_companies: z.number(),
+		}),
+	),
+	pipeline: z.object({
+		finished_at: z.string(),
+		elapsed_seconds: z.number(),
+		models: z.number(),
+		tests: z.number(),
+		tests_passed: z.number(),
+		steps: z.array(Step),
+	}),
+});
+export type SiteData = z.infer<typeof SiteData>;
+
+type State =
+	| { status: "loading" }
+	| { status: "ready"; data: SiteData }
+	| { status: "error"; message: string };
+
+/** Load and validate /data/site.json in the browser. */
+export function useSiteData(): State {
+	const [state, setState] = useState<State>({ status: "loading" });
+	useEffect(() => {
+		let cancelled = false;
+		fetch("/data/site.json")
+			.then((r) => {
+				if (!r.ok) throw new Error(`site data: HTTP ${r.status}`);
+				return r.json();
+			})
+			.then((json) => {
+				const parsed = SiteData.safeParse(json);
+				if (cancelled) return;
+				setState(
+					parsed.success
+						? { status: "ready", data: parsed.data }
+						: { status: "error", message: "The published data doesn't match what this page expects." },
+				);
+			})
+			.catch((e: unknown) => {
+				if (!cancelled) setState({ status: "error", message: e instanceof Error ? e.message : String(e) });
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, []);
+	return state;
+}
+
+/** Complaints are published after the company responds or 15 days pass, so recent days are incomplete. */
+export const ARRIVING_DAYS = 15;
+
+export function daysBetween(a: string, b: string): number {
+	return Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
+}

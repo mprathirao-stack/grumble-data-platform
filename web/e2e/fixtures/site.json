@@ -1,0 +1,237 @@
+{
+	"generated_at": "2026-12-09T22:20:17+00:00",
+	"source": {
+		"url": "https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+		"last_modified": "Wed, 09 Dec 2026 10:14:52 GMT",
+		"snapshot_date": "2026-12-09",
+		"bytes": 1234
+	},
+	"summary": {
+		"complaints": 4,
+		"companies": 3,
+		"first_complaint": "2026-10-02",
+		"last_complaint": "2026-12-01",
+		"in_progress": 1,
+		"timely_share": 0.75,
+		"last_30_days": 3,
+		"credit_bureau_share": 0.0,
+		"snapshot_date": "2026-12-09"
+	},
+	"latest_days": [
+		{
+			"day": "2026-11-15",
+			"product_family": "Debt collection",
+			"complaints": 1
+		},
+		{
+			"day": "2026-11-20",
+			"product_family": "Credit cards",
+			"complaints": 1
+		},
+		{
+			"day": "2026-12-01",
+			"product_family": "Mortgage",
+			"complaints": 1
+		}
+	],
+	"monthly": [
+		{
+			"month": "2026-10-01",
+			"credit_bureaus": 0,
+			"other_companies": 1
+		},
+		{
+			"month": "2026-11-01",
+			"credit_bureaus": 0,
+			"other_companies": 2
+		},
+		{
+			"month": "2026-12-01",
+			"credit_bureaus": 0,
+			"other_companies": 1
+		}
+	],
+	"pipeline": {
+		"finished_at": "2026-12-09T22:20:16.754932Z",
+		"elapsed_seconds": 0.6,
+		"models": 8,
+		"tests": 21,
+		"tests_passed": 21,
+		"steps": [
+			{
+				"name": "product_families",
+				"kind": "seed",
+				"status": "success",
+				"seconds": 0.1
+			},
+			{
+				"name": "stg_complaints",
+				"kind": "model",
+				"status": "success",
+				"seconds": 0.1
+			},
+			{
+				"name": "credit_bureaus",
+				"kind": "seed",
+				"status": "success",
+				"seconds": 0.1
+			},
+			{
+				"name": "4f09031ebf",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.09
+			},
+			{
+				"name": "ef70ca1230",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.1
+			},
+			{
+				"name": "f5ad3429be",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.1
+			},
+			{
+				"name": "0d0bc726b0",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.1
+			},
+			{
+				"name": "4de8e4799a",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.1
+			},
+			{
+				"name": "dea73cf1ed",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.11
+			},
+			{
+				"name": "34fee3db28",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.1
+			},
+			{
+				"name": "dim_product",
+				"kind": "model",
+				"status": "success",
+				"seconds": 0.12
+			},
+			{
+				"name": "f0e1d838d3",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.05
+			},
+			{
+				"name": "1753236bd0",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.06
+			},
+			{
+				"name": "dim_company",
+				"kind": "model",
+				"status": "success",
+				"seconds": 0.07
+			},
+			{
+				"name": "5e2cae77aa",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.06
+			},
+			{
+				"name": "fct_complaints",
+				"kind": "model",
+				"status": "success",
+				"seconds": 0.07
+			},
+			{
+				"name": "dim_date",
+				"kind": "model",
+				"status": "success",
+				"seconds": 0.13
+			},
+			{
+				"name": "3f18c191a0",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.1
+			},
+			{
+				"name": "2333362484",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.11
+			},
+			{
+				"name": "511067cd51",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.11
+			},
+			{
+				"name": "259fb8a6aa",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.11
+			},
+			{
+				"name": "6e6b6e30bf",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.11
+			},
+			{
+				"name": "589824903f",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.11
+			},
+			{
+				"name": "3585db4feb",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.11
+			},
+			{
+				"name": "e3f312efb2",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.05
+			},
+			{
+				"name": "060ae6d81f",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.04
+			},
+			{
+				"name": "d56fd19199",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.01
+			},
+			{
+				"name": "agg_monthly_by_family",
+				"kind": "model",
+				"status": "success",
+				"seconds": 0.02
+			},
+			{
+				"name": "e27948556e",
+				"kind": "test",
+				"status": "pass",
+				"seconds": 0.01
+			}
+		]
+	}
+}
