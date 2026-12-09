@@ -24,7 +24,7 @@ export function Pipeline({ data }: { data: SiteData }) {
 					value={data.source.last_modified ? fmt.date(data.source.last_modified) : "—"}
 				/>
 				<Kpi label="Rows loaded" value={fmt.full(data.summary.complaints)} />
-				<Kpi label="Models built" value={String(p.models)} />
+				<Kpi label="Tables built" value={String(p.models)} />
 				<Kpi
 					label="Data tests"
 					value={`${p.tests_passed} / ${p.tests}`}
