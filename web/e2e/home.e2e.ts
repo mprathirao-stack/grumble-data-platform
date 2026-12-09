@@ -25,6 +25,15 @@ test("every chart has a table view", async ({ page }) => {
 	expect(await page.getByText("Show the numbers").count()).toBe(3);
 });
 
+test("charts fade in once scrolled to, even though they render after the data loads", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.getByText("Data tests")).toBeAttached();
+	for (const figure of await page.locator("figure.reveal").all()) {
+		await figure.scrollIntoViewIfNeeded();
+		await expect(figure).toHaveCSS("opacity", "1");
+	}
+});
+
 test("the theme button reaches dark mode", async ({ page }) => {
 	await page.goto("/");
 	await page.locator("html.hydrated").waitFor(); // React is running, so the button works
