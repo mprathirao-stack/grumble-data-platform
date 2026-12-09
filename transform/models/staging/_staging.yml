@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_complaints
+    description: One row per complaint, as of the newest CFPB snapshot. Typed, cleaned, no business logic.
+    columns:
+      - name: complaint_id
+        data_tests: [unique, not_null]
+      - name: date_received
+        data_tests: [not_null]
+      - name: company
+        data_tests: [not_null]
+      - name: product
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('product_families'), field: product}
+      - name: days_to_company
+        description: Days from the CFPB receiving the complaint to sending it to the company.
+      - name: is_timely
+        data_tests: [not_null]

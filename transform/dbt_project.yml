@@ -1,0 +1,21 @@
+name: cfpb_lakehouse
+version: "0.1.0"
+profile: cfpb_lakehouse
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  cfpb_lakehouse:
+    staging:
+      +schema: silver
+      +materialized: table
+    marts:
+      +schema: gold
+      +materialized: table
+
+seeds:
+  cfpb_lakehouse:
+    +schema: reference
