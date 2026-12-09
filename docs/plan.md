@@ -1,0 +1,147 @@
+# Plan: CFPB Complaints Lakehouse (working name)
+
+Status: draft plan, 2026-12-09. Local only, no repo yet.
+
+## One line
+An end-to-end, open-source data platform that ingests every public CFPB consumer complaint (about 19.7M
+rows, updated daily) and CFPB enforcement actions, models them into a warehouse, and serves a fast,
+free web app that answers: **do complaints against a company rise before the CFPB takes action?**
+
+## Who it is for
+- **Recruiters (30 seconds):** a live site, a green daily pipeline, a clear diagram, familiar keywords
+  (Spark, Airflow, dbt, Iceberg, SQL, Python, NoSQL, CI/CD).
+- **Hiring managers (5 minutes):** the decision log, the data-quality and change-tracking story, honest
+  limits of the data.
+- **Roles it speaks to:** data engineer, analytics engineer, data platform TPM / technical PM, risk and
+  compliance data roles in financial services.
+
+## The question and its honest limits
+- Complaints are not a statistical sample; the CFPB says so. Compare companies only after normalising
+  (share of a company's own history, not raw counts). Any "rise before enforcement" finding is
+  correlation, shown with the caveat on the page.
+- Coverage differs by product start date, and complaints referred to other regulators are excluded.
+
+## Sources (all public domain / CC0)
+| Source | Shape | How it arrives |
+|---|---|---|
+| Bulk complaints file (`complaints.csv.zip`, ~377 MB zipped, 15 columns) | **Structured** | Daily download, skipped if `Last-Modified` is unchanged |
+| Complaint search API (no auth, `search_after` paging) | **Semi-structured JSON** | Daily pull of a rolling window for fresh and still-"In progress" complaints |
+| CFPB enforcement actions (HTML pages + PDF consent orders) | **Unstructured** | Scrape the index politely, download PDFs, extract text, store as documents |
+
+Notes from research: narratives, "consumer disputed" and consent were removed in 2026; the JSON bulk file
+is gone; there is no per-record last-updated field, so changes are found by diffing.
+
+## Pipeline map (every stage of a data platform)
+| Stage | What happens | Tool (licence) |
+|---|---|---|
+| Source and ingest | Bulk file + API JSON, incremental, schema drift handled | **dlt** (Apache 2.0), httpx |
+| Unstructured extract | Enforcement HTML/PDF → text → nested documents | pypdf / pdfplumber, BeautifulSoup |
+| Document store (NoSQL) | Enforcement actions as documents | **FerretDB 2** (Apache 2.0) on PostgreSQL + DocumentDB (MIT), pymongo |
+| Data lake (bronze) | Raw files and raw JSON kept as-is, plus Iceberg tables with snapshots | **Apache Iceberg** via PyIceberg, SQLite catalog |
+| Batch processing | Full-history dedupe and change detection over 19.7M rows | **DuckDB** and **Polars** (MIT); one PySpark job run on **Sail** (Rust, Spark Connect, no JVM) and on Apache Spark in CI |
+| Clean (silver) | Types, nulls, product-taxonomy mapping across years, company-name normalisation | **dbt-core 1.12** + dbt-duckdb, **DuckDB 2.0** |
+| Warehouse (gold) | Star schema: `fct_complaints`, `dim_company`, `dim_product`, `dim_date`, `dim_geo`, SCD2 complaint status history, `fct_enforcement_actions` | dbt |
+| Entity resolution | Match enforcement-action companies to complaint companies | dbt + a small Python matcher, reviewed match table |
+| Data quality and contracts | dbt tests, model contracts, source freshness, row-count reconciliation bronze→gold | dbt |
+| Orchestration | One DAG: ingest → lake → transform → test → publish | **Airflow 3.4**; daily run on a GitHub Actions schedule via `dag.test()` |
+| Observability and lineage | Run log table: rows in/out, test results, freshness, duration; dbt docs lineage | dbt docs, our own run table |
+| Serving | Gold Parquet (small, partitioned) + per-company JSON | Cloudflare Workers static assets, **Workers KV** |
+| Web app | Dashboard, company pages, in-browser SQL, pipeline health | Vite + React + Tailwind + shadcn, DuckDB-WASM |
+| Analysis | Profiling notebook; story notebook | **marimo** |
+| Infra as code | Cloudflare KV namespace and Worker config | **OpenTofu 1.13** (MPL 2.0) |
+| CI/CD | Lint, type-check, unit tests, dbt build on a sample, deploy | GitHub Actions, uv, ruff, ty, pytest |
+| Streaming (stretch) | Replay daily changes as events through a topic | Apache Kafka (KRaft), local only |
+
+## Data types handled
+- **Structured:** the bulk CSV → typed columns → star schema.
+- **Semi-structured:** API JSON kept raw in bronze; flattened by dlt into parent/child tables; unpacked
+  in dbt with DuckDB JSON functions; schema drift recorded.
+- **Unstructured:** enforcement PDFs and pages → text → extracted fields (date, company, penalty, laws
+  cited) → documents in FerretDB → lake → warehouse columns.
+- **NoSQL:** document store for nested enforcement records (the shape fits; no fixed schema up front);
+  key-value (Workers KV) for ready-to-serve company profiles. The warehouse stays relational because the
+  questions are joins and aggregates.
+
+## Tooling decisions already made (see research, 2026-12-09)
+- **Python 3.14**, not 3.15: Airflow 3.4 and dlt exclude 3.15 (a dependency reason, allowed by the house rules).
+- **Rust/single-node engines first:** DuckDB (via dbt) and Polars do the work; 19.7M rows / 6 GB fits one machine.
+  Spark knowledge is shown with real PySpark code run on **Sail** (Apache 2.0, Rust on DataFusion/Arrow, pre-1.0,
+  so kept to one job) and on Apache Spark 4.1 in CI only (Java there via `actions/setup-java`; no Java locally).
+  A benchmark page times one transform on DuckDB, Polars, Sail and Spark; the decision log explains
+  "why this isn't a Spark pipeline, and when it should be".
+- **uv project** at the root (`src/cfpb_lakehouse/`: ingest, extract, Python logic) with the dbt project in
+  `transform/`. A uv workspace shares one lock, so if Airflow's pins conflict it becomes its own uv project in
+  `orchestration/`. `web/` is a bun project.
+- **Persistent Iceberg catalog** (SQLite file); dlt's default in-memory catalog would recreate tables each run.
+- **Cloudflare free tier only:** R2, Basin Catalog / Basin SQL (formerly R2 Data Catalog / R2 SQL) need a card;
+  Basin Pipelines needs Workers Paid. So the full lake stays on the local machine and only gold
+  data is published. Static assets don't support range requests, so gold Parquet files stay a few MB each.
+- **dbt-core over SQLMesh:** far more common in postings. **Airflow over Dagster:** same reason.
+- **FerretDB over MongoDB:** MongoDB's SSPL is not an OSI licence; FerretDB speaks the same protocol.
+
+## Milestones
+- **M1: thin slice (about 3 days).** Download bulk file → bronze Parquet → dbt silver/gold on DuckDB with
+  tests → small gold Parquet → a first web page with a few charts and pipeline stats. README first
+  screen, CI green, live on Cloudflare.
+- **M2: incremental and history.** Daily API pull with dlt; Iceberg bronze with snapshots; diff by
+  `complaint_id` + hash of mutable fields; SCD2 status history (e.g. time from "In progress" to closed).
+- **M3: engines and orchestration.** Polars diff job; the same PySpark job on Sail and Spark; engine benchmark page; Airflow DAG; scheduled run;
+  run-log table and Pipeline health page.
+- **M4: unstructured + NoSQL.** Enforcement-action extractor → FerretDB → lake → warehouse; entity
+  resolution; "complaints before enforcement" company pages; KV company profiles.
+- **M5: polish.** In-browser SQL, marimo story notebook, OpenTofu, docs (PRD, decision log, roadmap),
+  résumé bullet and LinkedIn blurb, screenshots.
+- **Stretch:** Kafka replay of daily changes.
+
+## More ingestion patterns (sources checked live 2026-12-09)
+| Pattern | Source | Notes |
+|---|---|---|
+| Conditional bulk download | CFPB `complaints.csv.zip` (377 MB zipped, 6.0 GB unzipped) | Skip if `Last-Modified` unchanged; checksum; keep raw |
+| Paginated REST, incremental | CFPB search API | `search_after` paging, no key |
+| Snapshot-diff CDC | Day-over-day bulk files | No per-record updated-at field upstream |
+| Historical backfill | Internet Archive: 49 captures of the bulk file, 2020-02 to 2026-10 | One at a time, keep only structured columns (drop narratives), delete the zip; skip truncated captures (2022-05-16, one 2024-11-28 copy); gaps Jun-Nov 2025 and Dec 2025-Aug 2026 |
+| Log-based CDC | Debezium on a small Postgres review queue (human confirms company matches) | Debezium → Kafka → Iceberg |
+| Streaming | Kafka topic of daily change events | Local only |
+| Scraping + PDF | CFPB enforcement actions (`/enforcement/actions/?page=N`, detail pages, PDFs) | robots.txt allows `/enforcement/`; rate-limit |
+| NoSQL source | FerretDB collection of enforcement documents | dlt MongoDB source |
+| Enrichment APIs | FDIC BankFind (keyless, quarterly financials), NCUA call reports (quarterly zips), GLEIF LEI + parents (keyless, CC0) | Normalise by size; resolve legal entities and parents |
+| Event data | Federal Register API (CFPB docs, keyless), FRED CSV downloads (keyless: MORTGAGE30US, UNRATE) | Timeline annotations; check PMMS terms before publishing |
+| Geospatial | Census cartographic boundaries (state), TIGER ZCTA5 dissolved to ZCTA3 | GeoParquet via DuckDB spatial |
+| Needs a decision | Census ACS API (free key now required), SEC EDGAR (User-Agent must carry a contact email) | Key goes in `.env` / CI secret; EDGAR optional |
+| Reverse ETL | Workers KV company profiles; static gold files | Within the 1,000 writes/day free limit |
+
+## Features (making it interesting)
+- **Early-warning radar**, backtested against enforcement actions: hit rate and lead time, misses shown.
+- **History the CFPB doesn't keep:** daily Iceberg snapshots (plus the archive backfill) → status-change
+  history and an "as of" time-travel slider.
+- **Today in complaints:** a daily change log and RSS feed.
+- **Fair report cards:** per $1B deposits (FDIC/NCUA), peer comparison, response speed.
+- **Annotated timeline:** rates, CFPB rules, enforcement actions, notable events.
+- **Dataset archaeology:** timeline of the CFPB's own changes to the dataset (fields removed in 2026).
+- **Pipeline control room:** DAG status, row counts, test badges, a log of real data-quality catches.
+- **Ask the warehouse:** in-browser SQL with an example gallery.
+- Tone: neutral and factual. Complaints are not proof of wrongdoing; no "worst bank" rankings.
+
+## Design (family with the other demos)
+- Same base as the pinned demos: Vite + React + Tailwind v4 + shadcn, shared `--chart-1..5` palette.
+- Own identity in the same pattern: a mascot in the family style (candidates: lighthouse with an amber
+  beam; envelope with a megaphone), an unused brand hue (amber on charcoal), its own display font
+  (e.g. Instrument Sans) + a mono for numbers, a subdomain on the personal domain (ask before deploying).
+- Refero references (patterns, not copies): Hex (warm paper, annotation marks) for story/method pages;
+  n8n / Fingerprint insights (KPI strip → wide chart → table) for the control room; Perplexity Finance
+  company page for report cards; Clay "serendipity" big live numbers for the landing hero.
+- marimo story notebook exported as html-wasm at `/story`, themed with the same CSS via `css_file`.
+
+## Non-goals
+- No paid cloud services. No visitor uploads. No claims about companies beyond what the data shows.
+- No archived consumer narratives (the CFPB withdrew them; republishing personal stories is a bad look).
+
+## Risks
+- **Time:** the job search comes first; each milestone must be shippable on its own.
+- **Disk:** the local machine has about 59 GB free; keep raw history bounded and out of git.
+- **Enforcement extraction quality:** PDFs vary; keep a reviewed match table and label confidence.
+- **Source may shrink or stop:** 2026 funding cuts, a states' lawsuit naming the database, and a Fed
+  OIG report on disruption. Freshness tests must flag a stale source, and the site shows "last updated".
+  Our own snapshots then become the record.
+- **Upstream changes:** the CFPB has changed the dataset several times in 2026; source freshness
+  tests and schema-drift alerts make that visible instead of silently wrong.

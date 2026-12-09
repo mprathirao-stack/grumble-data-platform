@@ -1,0 +1,38 @@
+# local secrets and environment files
+.env*
+!.env.example
+.dev.vars
+!.dev.vars.example
+
+# data: raw downloads, lake, warehouse and caches never go in git
+data/
+*.duckdb
+*.duckdb.wal
+*.parquet
+!web/public/data/**/*.parquet
+*.zip
+*.csv
+!tests/fixtures/*.csv
+!transform/seeds/*.csv
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# dbt
+transform/target/
+transform/dbt_packages/
+transform/logs/
+
+# web
+node_modules/
+dist/
+.wrangler/
+
+# marimo
+__marimo__/
+
+.DS_Store
+transform/.user.yml

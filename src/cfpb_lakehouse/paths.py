@@ -1,0 +1,11 @@
+"""Where each layer of the lake lives on disk. Override the root with CFPB_DATA_DIR."""
+
+import os
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = Path(os.environ.get("CFPB_DATA_DIR", PROJECT_ROOT / "data"))
+
+RAW_BULK = DATA_DIR / "raw" / "bulk"  # the zip files exactly as downloaded
+BRONZE = DATA_DIR / "bronze"  # raw rows as Parquet, all text, plus load metadata
+WAREHOUSE = DATA_DIR / "warehouse.duckdb"  # dbt builds silver and gold here
