@@ -3,7 +3,7 @@
 import argparse
 import sys
 
-from grumble import paths
+from grumble import paths, publish
 from grumble.ingest import bronze, bulk
 
 
@@ -12,6 +12,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="step", required=True)
     sub.add_parser("fetch", help="download the bulk file if the CFPB published a new one")
     sub.add_parser("bronze", help="land the newest raw snapshot as bronze Parquet")
+    sub.add_parser("publish", help="write the small gold files the web app reads")
     args = parser.parse_args(argv)
 
     if args.step == "fetch":
@@ -30,6 +31,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"bronze: {result.rows:,} rows -> {result.path}")
         if result.new_columns:
             print(f"warning: new columns upstream: {result.new_columns}", file=sys.stderr)
+    elif args.step == "publish":
+        for path in publish.publish(
+            paths.WAREHOUSE, paths.DBT_TARGET, paths.RAW_BULK, paths.WEB_DATA
+        ):
+            print(
+                f"published {path.relative_to(paths.PROJECT_ROOT)} ({path.stat().st_size:,} bytes)"
+            )
     return 0
 
 

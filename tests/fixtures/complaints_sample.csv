@@ -1,0 +1,5 @@
+Date received,Product,Sub-product,Issue,Sub-issue,Company public response,Company,State,ZIP code,Tags,Submitted via,Date sent to company,Company response to consumer,Timely response?,Complaint ID
+2026-12-01,Mortgage,Conventional home mortgage,Trouble during payment process,,,EXAMPLE BANK N.A.,MA,02134,,Web,2026-12-02,In progress,Yes,1001
+2026-11-20,Credit card,General-purpose credit card or charge card,Fees or interest,Unexpected increase in interest rate,Company has responded to the consumer and the CFPB and chooses not to provide a public response,SAMPLE CARD SERVICES LLC,IL,606XX,Older American,Phone,2026-11-21,Closed with explanation,Yes,1002
+2026-11-15,Debt collection,I do not know,Attempts to collect debt not owed,Debt is not yours,,DEMO RECOVERY INC.,TX,75201,Servicemember,Web,2026-11-15,Closed with non-monetary relief,No,1003
+2026-10-02,Checking or savings account,Checking account,Managing an account,Deposits and withdrawals,,EXAMPLE BANK N.A.,,,,Referral,2026-10-09,Closed with monetary relief,Yes,1004
