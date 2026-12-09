@@ -59,6 +59,8 @@
 		"includes": [
 			"**",
 			"!**/src/routeTree.gen.ts",
+			"!**/public/data",
+			"!**/e2e/fixtures",
 			"!**/.cloudflare",
 			"!**/.wrangler",
 			"!**/dist",
