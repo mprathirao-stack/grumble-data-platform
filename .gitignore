@@ -5,11 +5,12 @@
 !.dev.vars.example
 
 # data: raw downloads, lake, warehouse and caches never go in git
-data/
+/data/
+# published site data is rebuilt by `grumble publish` (locally or in CI), not committed
+web/public/data/
 *.duckdb
 *.duckdb.wal
 *.parquet
-!web/public/data/**/*.parquet
 *.zip
 *.csv
 !tests/fixtures/*.csv
