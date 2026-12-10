@@ -179,3 +179,104 @@ models:
         description: "{{ doc('pulled_at') }}"
         data_tests:
           - not_null
+
+  - name: stg_enforcement_actions
+    description: >
+      One row per CFPB enforcement action, from the newest weekly copy of consumerfinance.gov. The
+      dollar columns sum the amounts read from the action's own text, by kind; an action whose
+      text names no amount has 0. Empty until the first `grumble enforcement` run.
+    columns:
+      - name: action_id
+        description: The action's address on consumerfinance.gov (its slug), e.g. wise-us-inc.
+        data_tests:
+          - unique
+          - not_null
+      - name: action_title
+        description: The action's title as the CFPB gives it, usually the companies (and sometimes people) it was brought against.
+        data_tests:
+          - not_null
+      - name: filed_on
+        description: The initial filing date.
+      - name: forum
+        description: Administrative Proceeding or Civil Action.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Administrative Proceeding', 'Civil Action', 'Administrative Proceeding; Civil Action']
+      - name: court
+        description: The court, for a civil action.
+      - name: docket_number
+        description: The docket number, e.g. 2025-CFPB-0004 or 1:13-cv-21183.
+      - name: status
+        description: The CFPB's status for the action, e.g. Pending Litigation or Post Order/Post Judgment.
+      - name: is_closed
+        description: True when the status is Expired/Terminated/Dismissed.
+      - name: product_count
+        description: How many product categories the action names.
+      - name: document_count
+        description: How many PDF documents the action's page links to.
+      - name: civil_penalty_usd
+        description: Civil money penalties ordered, in US dollars, read from the action's text.
+        data_tests:
+          - not_null
+      - name: redress_usd
+        description: Money ordered back to consumers (redress, restitution, refunds), in US dollars, read from the action's text.
+        data_tests:
+          - not_null
+      - name: disgorgement_usd
+        description: Profits ordered given up, in US dollars, read from the action's text.
+      - name: url
+        description: The action's page on consumerfinance.gov.
+      - name: fetched_at
+        description: When the page was fetched.
+
+  - name: stg_enforcement_amounts
+    description: >
+      One row per dollar amount stated in an enforcement action's text: its kind (civil penalty,
+      redress, disgorgement or other, such as a bank's assets), whether it was suspended, and the
+      sentence it came from. Reviewed corrections from enforcement_amount_corrections are applied.
+    columns:
+      - name: action_id
+        description: The action (stg_enforcement_actions.action_id).
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_enforcement_actions')
+                field: action_id
+      - name: amount_number
+        description: The amount's position among the action's amounts, from 1.
+      - name: kind
+        description: What the amount is for, from the words next to it.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['civil_penalty', 'redress', 'disgorgement', 'other']
+      - name: reported_usd
+        description: The amount as the page states it.
+      - name: usd
+        description: The amount after any reviewed correction.
+        data_tests:
+          - not_null
+      - name: is_corrected
+        description: True when a reviewed correction replaced the stated amount.
+      - name: is_suspended
+        description: True when the text says the amount is suspended (usually for inability to pay).
+      - name: sentence
+        description: The sentence the amount came from, so every figure can be checked by eye.
+
+  - name: stg_enforcement_products
+    description: One row per enforcement action and product category it names.
+    columns:
+      - name: action_id
+        description: The action (stg_enforcement_actions.action_id).
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_enforcement_actions')
+                field: action_id
+      - name: product
+        description: The CFPB's product category for the action, e.g. Mortgage Servicing.
+        data_tests:
+          - not_null

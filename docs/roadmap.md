@@ -56,8 +56,10 @@ per-record "last updated" field, so changes are found by comparing snapshots.
   (v0.7). A spec for each table the site reads, checked in CI ([table specs](table-specs.md)) (v0.10).
   Next: storing only the changes between copies, so daily copies fit on disk; an engine
   benchmark (DuckDB, Polars, Sail, Spark).
-- **M4, unstructured data and NoSQL.** Enforcement-action extraction into documents, entity resolution
-  between enforcement and complaint companies, and "complaints before enforcement" company pages.
+- **M4, unstructured data and NoSQL.** The CFPB's 386 enforcement actions read into nested
+  records, with the money ordered and a reviewed match to complaint companies
+  ([enforcement actions](enforcement.md)) (v0.11). Next: "complaints before enforcement" on the
+  site and in the findings report; fields from the PDF orders.
 - **M5, exploration.** In-browser SQL, a marimo story notebook, infrastructure as code (OpenTofu) for
   the Cloudflare side, downloads in open formats.
 - **M6, modelling.** Which complaints get an untimely response (a rare outcome: imbalance, leakage

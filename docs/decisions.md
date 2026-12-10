@@ -159,3 +159,29 @@ just for the check costs about 20 seconds and no lasting disk. The alternatives 
 copy, which fills the disk, or relabelling the differences as expected. That would be true, but
 the check could then not catch a real disagreement for most of each week.
 
+
+## D15. Enforcement actions from the CFPB's pages, with rules for the amounts (2026-12-10, accepted)
+
+Each action's page on consumerfinance.gov has structured details (forum, docket number, filing
+date, status, products) and a few paragraphs that state the money ordered, so the first version
+reads the pages and not the PDF orders. Amounts are read by rules: a dollar figure is a penalty,
+redress or disgorgement when the words next to it say so, and "other" otherwise (a bank's assets,
+an investment in compliance). Each amount keeps the sentence it came from, so every figure can be
+checked by eye, and suspended amounts are flagged and left out of the totals. Rules were chosen
+over a language model because they are fast, repeatable and testable, and the pages use a small
+set of phrasings. A model reading the PDF orders stays on the roadmap for the fields the pages do
+not state. The records are kept as nested documents (lists of products, documents and amounts) in
+DuckDB, not in a separate document database. Every question about them joins them to the
+complaints, and a second database would be one more service to run with no query that needs it.
+
+## D16. Company matches: exact names automatically, close names only after review (2026-12-10, accepted)
+
+An action's parties are matched to complaint companies by a key: the name without case,
+punctuation or legal suffixes ("Wells Fargo Bank, N.A." becomes "wells fargo bank"). The same key
+is accepted. A close key is only a candidate, and a person accepts or rejects it with a reason in
+`transform/seeds/enforcement_company_matches.csv`; decisions are kept on every run. A wrong match
+would put another company's complaints next to an action, so a candidate is rejected when it is
+not clear. Actions often name a bank and complaints its parent or brand ("JPMorgan Chase Bank,
+N.A." and "JPMORGAN CHASE & CO."); those are accepted, because the brand is what consumers
+complain about. The alternative, a probabilistic matcher (Splink), is planned for M6, where the
+reviewed table becomes its test set.

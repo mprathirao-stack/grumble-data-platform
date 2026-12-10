@@ -16,6 +16,7 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | bronze | `grumble bronze` | Lands a new copy as Parquet and commits it to the Iceberg table | 1 |
 | api | `grumble api` | Pulls the last 30 days from the CFPB API (dlt) | 2 |
 | check | `grumble check` | Keeps today's bulk file as one Parquet file, only to check the API against; the zip is deleted | 2 |
+| enforcement | `grumble enforcement --every-days 7` | Fetches the CFPB's enforcement actions if a weekly copy is due (one page every 1.5 seconds), then loads the newest copy | 2 |
 | build | `grumble build` | `dbt build`: every model and every data test; then the dbt docs | 0 |
 | publish | `grumble publish --out web/.data-next` | The site's data files, validated against the contract, into a staging folder | 1 |
 | report | `grumble report --out web/.data-next` | The findings report, into the same staging folder | 1 |
@@ -87,6 +88,7 @@ All in the Airflow service's environment file on the machine, never in the repo:
 | `GRUMBLE_DRIVE_KEEP` | archived copies to keep on Drive (default 8) |
 | `GRUMBLE_PRUNE_KEEP` | delete downloaded zips already in bronze, keeping the newest N; unset, keep all |
 | `GRUMBLE_BULK_EVERY_DAYS` | days between full copies of the bulk file (default 7) |
+| `GRUMBLE_ENFORCEMENT_EVERY_DAYS` | days between copies of the enforcement actions (default 7) |
 | `GRUMBLE_DUCKDB_MEMORY` | DuckDB's memory limit for dbt (default 16GB) |
 
 ## When a run fails

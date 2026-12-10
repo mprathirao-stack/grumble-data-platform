@@ -1,0 +1,59 @@
+version: 2
+
+seeds:
+  - name: enforcement_amount_corrections
+    config:
+      column_types: {reported_usd: bigint, corrected_usd: bigint}
+    description: >
+      Reviewed fixes for dollar amounts that an enforcement action's page states wrongly. Each row
+      names the source that shows the right amount (usually the order itself) and why. The test
+      enforcement_amounts_plausible fails on a new implausible amount until it is checked and either
+      added here or found to be right.
+    columns:
+      - name: action_id
+        description: The action (stg_enforcement_actions.action_id).
+        data_tests:
+          - not_null
+      - name: kind
+        description: The kind of amount, as the parser classified it.
+      - name: reported_usd
+        description: The amount as the page states it.
+      - name: corrected_usd
+        description: The amount the source shows.
+      - name: source
+        description: Where the corrected amount comes from.
+        data_tests:
+          - not_null
+      - name: reason
+        description: What was wrong, in a sentence.
+
+  - name: enforcement_company_matches
+    description: >
+      Which complaint companies each enforcement action's parties are. `grumble match` proposes
+      rows: an exact match (the same name once case, punctuation and legal suffixes are removed) is
+      accepted; a close name is a candidate, which a person accepts or rejects with a reason before
+      it is used. Earlier decisions are kept on every run, so a rejected candidate does not return.
+      A match to a parent or brand company is accepted when that is the name the complaints use.
+    columns:
+      - name: action_id
+        description: The action (stg_enforcement_actions.action_id).
+        data_tests:
+          - not_null
+      - name: party
+        description: The company as the action's title names it.
+      - name: company_name
+        description: The company as the complaint data names it (dim_company.company_name).
+      - name: method
+        description: exact or candidate.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['exact', 'candidate']
+      - name: decision
+        description: accept or reject; empty means no one has reviewed the candidate yet.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: note
+        description: Why, in a few words.

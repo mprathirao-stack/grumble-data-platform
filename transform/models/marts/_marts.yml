@@ -392,3 +392,65 @@ models:
         description: "{{ doc('weekdays_in_window') }}"
       - name: per_day
         description: "{{ doc('per_day') }}"
+
+  - name: fct_enforcement_actions
+    description: >
+      One row per CFPB enforcement action: when it was filed, its status, the money ordered as
+      stated on its page (suspended amounts left out, reviewed corrections applied), and how many
+      complaint companies it was matched to. Amounts are what was ordered, not what was collected.
+    columns:
+      - name: action_id
+        description: The action's address on consumerfinance.gov (its slug).
+        data_tests:
+          - unique
+          - not_null
+      - name: action_title
+        description: The action's title as the CFPB gives it.
+      - name: filed_on
+        description: The initial filing date.
+      - name: forum
+        description: Administrative Proceeding, Civil Action, or both.
+      - name: status
+        description: The CFPB's status for the action.
+      - name: is_closed
+        description: True when the status is Expired/Terminated/Dismissed.
+      - name: product_count
+        description: How many product categories the action names.
+      - name: civil_penalty_usd
+        description: Civil money penalties ordered, in US dollars.
+      - name: redress_usd
+        description: Money ordered back to consumers, in US dollars.
+      - name: disgorgement_usd
+        description: Profits ordered given up, in US dollars.
+      - name: matched_companies
+        description: How many complaint companies the action was matched to (0 when none).
+        data_tests:
+          - not_null
+      - name: url
+        description: The action's page on consumerfinance.gov.
+
+  - name: bridge_enforcement_companies
+    description: >
+      Which complaint companies each enforcement action covers, from the accepted rows of the
+      reviewed match table. One row per action and company.
+    columns:
+      - name: action_id
+        description: The action (fct_enforcement_actions.action_id).
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_enforcement_actions')
+                field: action_id
+      - name: company_key
+        description: "{{ doc('company_key') }}"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: company_name
+        description: The company as the complaint data names it.
+      - name: match_method
+        description: exact when a party's name matched the company's exactly, else candidate (a reviewed, accepted match).
