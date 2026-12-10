@@ -27,6 +27,7 @@ def test_the_steps_run_in_pipeline_order(dag):
         "bronze",
         "api",
         "check",
+        "enforcement",
         "build",
         "publish",
         "report",

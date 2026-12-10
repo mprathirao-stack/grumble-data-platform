@@ -90,6 +90,15 @@ with DAG(
         bash_command=grumble("check"),
         retries=2,
     )
+    enforcement = BashOperator(
+        task_id="enforcement",
+        doc_md=(
+            "Fetch the CFPB's enforcement actions once a week (one page every 1.5 seconds, about"
+            " 10 minutes) and load the newest copy into the warehouse."
+        ),
+        bash_command=grumble("enforcement --every-days ${GRUMBLE_ENFORCEMENT_EVERY_DAYS:-7}"),
+        retries=2,
+    )
     build = BashOperator(
         task_id="build",
         doc_md="dbt build: every model and every data test. One failed test stops the run here.",
@@ -143,7 +152,18 @@ with DAG(
         trigger_rule=TriggerRule.ALL_DONE,
     )
 
-    preflight >> fetch >> bronze >> api >> check >> build >> publish >> report >> promote
+    (
+        preflight
+        >> fetch
+        >> bronze
+        >> api
+        >> check
+        >> enforcement
+        >> build
+        >> publish
+        >> report
+        >> promote
+    )
     # a leaf: if any data step or the archive failed, the whole run is marked failed
     promote >> drive >> prune
     promote >> status >> deploy
