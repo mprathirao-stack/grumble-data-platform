@@ -6,7 +6,7 @@ import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from grumble import lake, ops, paths, publish, report
+from grumble import drive, lake, ops, paths, publish, report
 from grumble.ingest import api, archive, bronze, bulk, check
 
 
@@ -40,6 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     prom.add_argument("staging", type=Path)
     status = sub.add_parser("status", help="close a run: write the status page's data")
     status.add_argument("--run-id", required=True)
+    drv = sub.add_parser("drive", help="copy downloaded zips to the Google Drive cold archive")
+    drv.add_argument("--keep", type=int, default=8, help="newest archived copies to keep")
     prune = sub.add_parser("prune", help="delete downloaded zips already landed in bronze")
     prune.add_argument("--keep", type=int, default=2, help="newest zips to keep regardless")
     args = parser.parse_args(argv)
@@ -141,6 +143,16 @@ def run(args: argparse.Namespace) -> int:
             + (f" at {latest['failed_step']}" if latest["failed_step"] else "")
         )
         return 0 if latest["status"] == "succeeded" else 1
+    elif args.step == "drive":
+        folder = os.environ.get("GRUMBLE_DRIVE_FOLDER")
+        if not folder:
+            print("drive: set GRUMBLE_DRIVE_FOLDER to the archive folder's name", file=sys.stderr)
+            return 2
+        result = drive.sync(paths.RAW_BULK, drive.Drive(), folder, args.keep)
+        print(
+            f"drive: uploaded {len(result.uploaded)} ({', '.join(result.uploaded) or 'none'}), "
+            f"{len(result.already)} already archived, removed {len(result.removed)} older"
+        )
     elif args.step == "prune":
         removed = ops.prune_raw(paths.RAW_BULK, paths.BRONZE, args.keep)
         print(f"prune: removed {len(removed)} zip(s) already in bronze")

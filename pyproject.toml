@@ -12,6 +12,7 @@ dependencies = [
     "dbt-duckdb>=1.11.1",
     "dlt[duckdb]>=1.33",
     "duckdb>=2.0.1",
+    "google-auth[requests]>=2.40",
     "httpx>=0.29.0",
     "marimo>=0.26",
     "polars>=2.2.0",

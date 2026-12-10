@@ -9,6 +9,9 @@ Settings come from the service's environment, never from this file:
   CFPB_DATA_DIR             the data folder (raw files, lake, warehouse, run logs)
   GRUMBLE_UPDATE_CHECKOUT   "1": move this checkout to the newest release before each run
   GRUMBLE_DEPLOY_COMMAND    the command that deploys the refreshed data; unset: no deploy
+  GRUMBLE_DRIVE_FOLDER      copy downloaded zips to this Google Drive folder before pruning
+                            (the machine's own gcloud sign-in); unset: no cold archive
+  GRUMBLE_DRIVE_KEEP        archived copies to keep on Drive (default 8)
   GRUMBLE_PRUNE_KEEP        delete downloaded zips already in bronze but the newest N;
                             unset: keep them all
   GRUMBLE_BULK_EVERY_DAYS   how often to take a full copy of the bulk file (default 7)
@@ -108,11 +111,21 @@ with DAG(
         doc_md="Swap the staging folder in as the site's data, all at once.",
         bash_command=grumble(f"promote {STAGING}"),
     )
+    drive = BashOperator(
+        task_id="drive",
+        doc_md="Copy downloaded zips to the Google Drive cold archive (checked by MD5) and keep "
+        "its newest few. Skipped when no archive folder is set.",
+        bash_command='[ -n "${GRUMBLE_DRIVE_FOLDER:-}" ] || exit 99; '
+        + grumble("drive --keep ${GRUMBLE_DRIVE_KEEP:-8}"),
+        retries=2,
+    )
     prune = BashOperator(
         task_id="prune",
         doc_md="Delete downloaded zips already landed in bronze, keeping the newest few.",
         bash_command='[ -n "${GRUMBLE_PRUNE_KEEP:-}" ] || exit 99; '
         + grumble("prune --keep $GRUMBLE_PRUNE_KEEP"),
+        # after the archive: runs if it succeeded or is switched off, never if it failed
+        trigger_rule=TriggerRule.NONE_FAILED,
     )
     status = BashOperator(
         task_id="status",
@@ -131,5 +144,6 @@ with DAG(
     )
 
     preflight >> fetch >> bronze >> api >> check >> build >> publish >> report >> promote
-    promote >> prune  # a leaf: if any data step failed, the whole run is marked failed
+    # a leaf: if any data step or the archive failed, the whole run is marked failed
+    promote >> drive >> prune
     promote >> status >> deploy

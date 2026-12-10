@@ -34,15 +34,18 @@ def test_the_steps_run_in_pipeline_order(dag):
     ]
     for before, after in pairwise(order):
         assert downstream(dag, before) == {after}
-    assert downstream(dag, "promote") == {"prune", "status"}
+    assert downstream(dag, "promote") == {"drive", "status"}
+    assert downstream(dag, "drive") == {"prune"}
     assert downstream(dag, "status") == {"deploy"}
 
 
 def test_status_and_deploy_run_even_when_a_step_failed(dag):
     assert dag.get_task("status").trigger_rule == "all_done"
     assert dag.get_task("deploy").trigger_rule == "all_done"
-    # prune is a leaf that only runs after a good promote, so a failed run is marked failed
-    assert dag.get_task("prune").trigger_rule == "all_success"
+    # the archive and prune only run after a good promote, so a failed run is marked failed;
+    # prune runs when the archive is switched off (skipped), never when it failed
+    assert dag.get_task("drive").trigger_rule == "all_success"
+    assert dag.get_task("prune").trigger_rule == "none_failed"
     assert downstream(dag, "prune") == set()
 
 
