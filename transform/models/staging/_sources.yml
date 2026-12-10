@@ -33,3 +33,17 @@ sources:
         freshness:
           warn_after: {count: 2, period: day}
           error_after: {count: 7, period: day}
+
+  - name: bronze_enforcement
+    description: >
+      The CFPB's public enforcement actions (`grumble enforcement`), parsed from consumerfinance.gov
+      into nested records: lists of products, documents and dollar amounts. Optional: models that
+      read it return no rows until the first fetch.
+    schema: bronze_enforcement
+    tables:
+      - name: actions
+        description: One row per enforcement action, as of the newest weekly copy.
+        loaded_at_field: fetched_at
+        freshness:
+          warn_after: {count: 10, period: day}
+          error_after: {count: 30, period: day}
