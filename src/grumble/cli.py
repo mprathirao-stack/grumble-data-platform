@@ -4,7 +4,7 @@ import argparse
 import sys
 from datetime import date
 
-from grumble import lake, paths, publish
+from grumble import lake, paths, publish, report
 from grumble.ingest import api, archive, bronze, bulk
 
 
@@ -23,6 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub.add_parser("lake", help="register bronze files in the Iceberg table and list its commits")
     sub.add_parser("api", help="pull the last 30 days of complaints from the CFPB API (dlt)")
+    sub.add_parser("report", help="run the findings notebook and export it for the site")
     sub.add_parser("publish", help="write the small gold files the web app reads")
     args = parser.parse_args(argv)
 
@@ -85,6 +86,9 @@ def main(argv: list[str] | None = None) -> int:
     elif args.step == "api":
         info = api.run(paths.WAREHOUSE, paths.DLT_STATE)
         print(info)
+    elif args.step == "report":
+        page = report.export(paths.WEB_DATA)
+        print(f"published {page.relative_to(paths.PROJECT_ROOT)} ({page.stat().st_size:,} bytes)")
     elif args.step == "publish":
         for path in publish.publish(
             paths.WAREHOUSE, paths.DBT_TARGET, paths.RAW_BULK, paths.WEB_DATA

@@ -109,3 +109,17 @@ that differ, only warn, since either download can be a few hours newer. Building
 real trap: the CFPB's dates are UTC dates, and DuckDB converts timestamps to dates in the machine's
 own time zone, which moved evening complaints to the next day. The warehouse session is now pinned
 to UTC. The API models build empty until the first pull, so the quickstart needs no network.
+
+## D12. Findings as a marimo notebook, published as a static page (2026-12-10, accepted)
+
+The findings report is a marimo notebook (`notebooks/findings.py`): a plain Python file, so it
+diffs and reviews like code, and it runs headless as a script. Every number in its text is computed
+from the warehouse when it runs, so the report cannot drift from the data; headings stay neutral
+and each section opens with a computed key sentence, since a typed claim could go stale with the
+next release. `grumble report` exports it with the code hidden to `/data/findings/`, and refuses to
+publish a page that names a local folder. CI runs it on the synthetic sample. A WebAssembly export
+(the notebook running in the browser) was the alternative; it cannot reach a 2 GB warehouse, and
+the static page loads instantly. Writing it turned up two pipeline issues: parts of a total that
+did not add up (one complaint with a blank response) and DuckDB's default memory limit, which
+ignores other processes on the machine and let the build be killed; the warehouse now runs with a
+fixed limit (16 GB by default, `GRUMBLE_DUCKDB_MEMORY`) and spills to disk beyond it.

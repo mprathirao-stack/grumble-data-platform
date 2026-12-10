@@ -66,6 +66,11 @@ test("the pipeline panel lists the lake's commits", async ({ page }) => {
 	await expect(section.getByText("current", { exact: true })).toBeVisible();
 });
 
+test("the header links to the findings report", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.getByRole("link", { name: "Findings" })).toHaveAttribute("href", "/data/findings/");
+});
+
 test("the theme button reaches dark mode", async ({ page }) => {
 	await page.goto("/");
 	await page.locator("html.hydrated").waitFor(); // React is running, so the button works

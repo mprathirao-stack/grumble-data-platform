@@ -12,7 +12,7 @@ import duckdb
 import jsonschema
 import pytest
 
-from grumble import publish
+from grumble import publish, report
 from grumble.sample import EARLIER, ROOT, dbt_build, fixture_api_hits, land, pull_api
 from grumble.sample import TODAY as FIXTURE
 
@@ -120,3 +120,11 @@ def test_api_pull_reconciles_with_the_bulk_file(built: tuple[Path, Path]):
         ("2026-11-20", 1, 0, 0, 0, 1),
         ("2026-12-01", 1, 0, 0, 0, 0),
     ]
+
+
+def test_the_findings_report_runs_on_the_sample(built: tuple[Path, Path], tmp_path: Path):
+    data, _ = built
+    page = report.export(tmp_path / "site", data_dir=data)
+    html = page.read_text()
+    assert "What the complaints show" in html
+    assert "Checking the data against itself" in html

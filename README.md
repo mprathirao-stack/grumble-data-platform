@@ -9,7 +9,8 @@ build data platforms and want to see one done in the open.
 
 ![The Grumble home page: nearly 20 million complaints, the latest 60 days, and the pipeline behind them](docs/img/home-light.png)
 
-**Live site:** [grumble.mprathi.com](https://grumble.mprathi.com) (Cloudflare Workers, free tier).
+**Live site:** [grumble.mprathi.com](https://grumble.mprathi.com) (Cloudflare Workers, free tier) ·
+**[Findings report](https://grumble.mprathi.com/data/findings/)**: what the data shows, every number computed.
 
 ## Why I built this
 
@@ -55,10 +56,11 @@ change history, governance, and the product decisions around them.
 | Lake | Four releases (67,731,745 rows) registered in Iceberg in place, no rewrite | < 1 s |
 | Backfill | Three past copies from the Internet Archive (Dec 2025, Aug and Oct 2026) | download-bound |
 | API pull | 625,042 complaints from the last 30 days, in pages of 10,000 | ~9 min, waiting on the API |
-| Warehouse | dbt loads 2 seeds, builds 13 models and runs 46 data tests on four snapshots, all passing | ~17 s |
+| Warehouse | dbt loads 2 seeds, builds 13 models and runs 46 data tests on four snapshots, all passing | ~2 min (DuckDB capped at 16 GB) |
 | Publish | Small files for the site, each checked under 5 MB and against the contract | < 1 s |
 
-What the data showed:
+What the data showed (the [findings report](https://grumble.mprathi.com/data/findings/) has more,
+rebuilt from the warehouse with every release):
 
 - **Complaints change after publication.** Between Dec 7, 2025 and Dec 9, 2026, 744,811 complaints
   changed (mostly "In progress" to closed), 11,423 moved to a different company name, and 90,113
@@ -73,7 +75,7 @@ Timings are from local runs and vary by machine.
 ## Tech stack
 
 Python 3.14 with uv, ruff and ty · DuckDB · Polars · dbt-core + dbt-duckdb · dlt · Apache Iceberg
-(PyIceberg) · Parquet · pytest ·
+(PyIceberg) · marimo + Altair · Parquet · pytest ·
 TypeScript, TanStack Start, React, Tailwind and shadcn/ui on Cloudflare Workers · Recharts · zod ·
 Playwright + axe · GitHub Actions.
 
@@ -93,7 +95,7 @@ uv run grumble fetch && uv run grumble bronze    # bronze also commits the relea
 uv run grumble api                # optional: the last 30 days from the API (about 9 minutes)
 uv run dbt build --project-dir transform --profiles-dir transform
 uv run dbt docs generate --project-dir transform --profiles-dir transform --static --target-path target/docs
-uv run grumble publish
+uv run grumble publish && uv run grumble report   # site data, then the findings page
 ```
 
 Time travel: `uv run grumble lake` lists the lake's commits; rebuild the warehouse as it was after
@@ -122,6 +124,8 @@ any of them with `uv run dbt build --project-dir transform --profiles-dir transf
 
 - [Roadmap](docs/roadmap.md): sources, the pipeline, milestones M1 to M6, and what's out of scope.
 - [Decision log](docs/decisions.md): what was decided, what else was considered, and why.
+- [Findings](notebooks/findings.py): a marimo notebook over the warehouse, exported with the site
+  (code hidden) to `/data/findings/`. It runs in CI on the synthetic sample.
 - Warehouse docs (dbt): every table and column, its tests, its SQL and the lineage graph, published with
   the site at `/data/dbt/`. Column definitions live once in [`transform/models/columns.md`](transform/models/columns.md).
 
