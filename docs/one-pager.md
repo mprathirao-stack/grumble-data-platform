@@ -20,7 +20,7 @@ dashboard is right, or when it last changed.
 
 - **Fresh data:** the site's data comes from a run that finished in the last 30 hours.
 - **Runs that succeed:** 95% of daily runs over 30 days.
-- **Nothing untested is published:** all 48 dbt data tests pass before new data reaches the site.
+- **Nothing untested is published:** all 75 dbt data tests pass before new data reaches the site.
 - **Sources agree:** the daily API pull and a same-day copy of the bulk file match complaint for
   complaint on the days both cover.
 - **Traceable numbers:** every published figure leads back to a downloaded file (by SHA-256) and an

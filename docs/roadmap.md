@@ -21,7 +21,7 @@ Decisions and their reasons are in the [decision log](decisions.md); this page i
 | Bulk complaints file (`complaints.csv.zip`, ~377 MB zipped, 15 columns) | Structured | Daily download, skipped if `Last-Modified` is unchanged |
 | Past copies of the bulk file (Internet Archive, 49 copies 2020–2026) | Structured | Backfill on request, dated by the CFPB's release date |
 | Complaint search API (no key) | Semi-structured JSON | Daily pull of a rolling window of recent complaints |
-| CFPB enforcement actions (pages and PDF consent orders) | Unstructured | Polite scrape of the index, PDFs to text, stored as documents |
+| CFPB enforcement actions (pages and PDF orders) | Unstructured | The pages read weekly into nested records (done); the PDF orders next |
 
 The CFPB removed narratives, "consumer disputed" and consent fields in 2026, and there is no
 per-record "last updated" field, so changes are found by comparing snapshots.
@@ -32,15 +32,15 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 |---|---|---|
 | Ingest | Bulk file and archive copies; API JSON, incremental and cross-checked (done) | httpx; **dlt** (Apache 2.0) |
 | Lake (bronze) | Every file kept as published, all text, with checksums; an Iceberg table, one commit per release (done) | Parquet; **Apache Iceberg** via PyIceberg (Apache 2.0) |
-| Clean (silver) | Types, product taxonomy across four eras, one row per complaint per snapshot | **dbt-core** + dbt-duckdb, **DuckDB** (MIT) |
-| Warehouse (gold) | Star schema, type 2 complaint history, change and transition aggregates | dbt |
-| Data quality | dbt tests, reconciliation between layers, source freshness, a data contract with the site | dbt, JSON Schema, zod |
-| Batch engines | Single-machine DuckDB and Polars; one PySpark job on Sail (Rust) and Spark (CI) | Polars (MIT), Sail (Apache 2.0) |
-| Orchestration | One DAG: ingest → lake → transform → test → publish, scheduled daily | **Airflow** (Apache 2.0) |
-| Documents (NoSQL) | Enforcement actions as nested documents | **FerretDB** (Apache 2.0) |
-| Serving | Small published files on a static site | Cloudflare Workers (free tier) |
-| Web | Charts, history, pipeline status, in-browser SQL | TanStack Start, React, Tailwind, DuckDB-WASM |
-| CI | Lint, types, tests, end-to-end run on sample data, browser and accessibility tests, secret scan | GitHub Actions, uv, ruff, ty, pytest, Playwright, gitleaks |
+| Clean (silver) | Types, product taxonomy across four eras, one row per complaint per snapshot (done) | **dbt-core** + dbt-duckdb, **DuckDB** (MIT) |
+| Warehouse (gold) | Star schema, type 2 complaint history, change and transition aggregates, enforcement actions (done) | dbt |
+| Data quality | dbt tests, reconciliation between layers, source freshness, a data contract with the site, table specs (done) | dbt, JSON Schema, zod |
+| Batch engines | Single-machine DuckDB and Polars (done); one PySpark job on Sail (Rust) and Spark in CI (planned) | Polars (MIT), Sail (Apache 2.0) |
+| Orchestration | One DAG: ingest → lake → transform → test → publish, scheduled daily (done) | **Airflow** (Apache 2.0) |
+| Documents | Enforcement actions as nested records (lists of products, documents and amounts) (done) | DuckDB nested types; a document database was not needed ([D15](decisions.md)) |
+| Serving | Small published files on a static site (done) | Cloudflare Workers (free tier) |
+| Web | Charts, history and pipeline status (done); in-browser SQL (M5) | TanStack Start, React, Tailwind, DuckDB-WASM |
+| CI | Lint, types, tests, end-to-end run on sample data, browser and accessibility tests, secret scan (done) | GitHub Actions, uv, ruff, ty, pytest, Playwright, gitleaks |
 
 ## Milestones
 
@@ -85,7 +85,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Databricks / EMR Spark | Apache Spark (CI) and Sail (Apache 2.0) running the same PySpark code |
 | Glue Data Catalog / Unity Catalog | Iceberg catalog via PyIceberg; a REST catalog (Lakekeeper) is the upgrade path |
 | Fivetran / Airbyte Cloud | dlt (Apache 2.0) |
-| MongoDB Atlas | FerretDB (Apache 2.0) on PostgreSQL |
+| MongoDB Atlas | Not needed: nested records in DuckDB ([D15](decisions.md)) |
 | Looker / Power BI semantic model | dbt MetricFlow (Apache 2.0) |
 | Tableau / Power BI | Apache Superset (Apache 2.0), and the public site itself |
 | SageMaker / Databricks ML | scikit-learn, LightGBM, MLflow (BSD / MIT / Apache 2.0) |
@@ -115,5 +115,6 @@ not open source.
   load; new ones are reported.
 - **Disk space.** Each weekly copy of the bulk file is about 377 MB. Raw files stay out of git, and
   older ones move to a cold archive on Google Drive.
-- **Extraction quality for enforcement PDFs.** Layouts vary, so matches are reviewed and labelled
-  with a confidence.
+- **Reading enforcement actions.** Amounts are read from page text by rules, so an unusual
+  phrasing can be misread. Each amount keeps its sentence, a plausibility test flags outsized
+  figures, and fixes go in a reviewed corrections table. Company matches are reviewed by a person.
