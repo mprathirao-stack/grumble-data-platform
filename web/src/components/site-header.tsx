@@ -13,7 +13,10 @@ export function SiteHeader() {
 						Latest
 					</a>
 					<a href="/#history" className="hover:text-foreground">
-						History
+						Trends
+					</a>
+					<a href="/#changes" className="hover:text-foreground">
+						Changes
 					</a>
 					<a href="/#pipeline" className="hover:text-foreground">
 						Pipeline

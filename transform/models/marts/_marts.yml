@@ -2,40 +2,244 @@ version: 2
 
 models:
   - name: dim_product
+    description: One row per product name the CFPB has used, mapped to a stable product family.
     columns:
       - name: product_key
-        data_tests: [unique, not_null]
+        description: "{{ doc('product_key') }}"
+        data_tests:
+          - unique
+          - not_null
+      - name: product
+        description: "{{ doc('product') }}"
       - name: product_family
-        data_tests: [not_null]
+        description: "{{ doc('product_family') }}"
+        data_tests:
+          - not_null
+      - name: taxonomy_era
+        description: "{{ doc('taxonomy_era') }}"
+
   - name: dim_company
+    description: One row per company name in the newest snapshot, with first and last complaint dates.
     columns:
       - name: company_key
-        data_tests: [unique, not_null]
+        description: "{{ doc('company_key') }}"
+        data_tests:
+          - unique
+          - not_null
+      - name: company_name
+        description: "{{ doc('company_name') }}"
+      - name: is_credit_bureau
+        description: "{{ doc('is_credit_bureau') }}"
+      - name: first_complaint_date
+        description: "{{ doc('first_complaint_date') }}"
+      - name: last_complaint_date
+        description: "{{ doc('last_complaint_date') }}"
+      - name: complaints_all_time
+        description: "{{ doc('complaints_all_time') }}"
+
   - name: dim_date
+    description: One row per calendar day, from the first complaint to the snapshot date.
     columns:
       - name: date_day
-        data_tests: [unique, not_null]
+        description: "{{ doc('date_day') }}"
+        data_tests:
+          - unique
+          - not_null
+      - name: year
+        description: "{{ doc('year') }}"
+      - name: quarter
+        description: "{{ doc('quarter') }}"
+      - name: month
+        description: "{{ doc('month') }}"
+      - name: month_start
+        description: "{{ doc('month_start') }}"
+      - name: week_start
+        description: "{{ doc('week_start') }}"
+      - name: day_of_week
+        description: "{{ doc('day_of_week') }}"
+
   - name: fct_complaints
     description: One row per complaint (current state). Grain checked against silver.
     data_tests:
       - row_count_matches:
-          arguments: {compare_model: ref('stg_complaints')}
+          arguments:
+            compare_model: ref('stg_complaints')
     columns:
       - name: complaint_id
-        data_tests: [unique, not_null]
-      - name: company_key
+        description: "{{ doc('complaint_id') }}"
         data_tests:
-          - relationships:
-              arguments: {to: ref('dim_company'), field: company_key}
-      - name: product_key
-        data_tests:
-          - relationships:
-              arguments: {to: ref('dim_product'), field: product_key}
+          - unique
+          - not_null
       - name: date_received
+        description: "{{ doc('date_received') }}"
         data_tests:
           - relationships:
-              arguments: {to: ref('dim_date'), field: date_day}
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: date_sent_to_company
+        description: "{{ doc('date_sent_to_company') }}"
+      - name: company_key
+        description: "{{ doc('company_key') }}"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: product_key
+        description: "{{ doc('product_key') }}"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: sub_product
+        description: "{{ doc('sub_product') }}"
+      - name: issue
+        description: "{{ doc('issue') }}"
+      - name: sub_issue
+        description: "{{ doc('sub_issue') }}"
+      - name: state
+        description: "{{ doc('state') }}"
+      - name: zip3
+        description: "{{ doc('zip3') }}"
+      - name: submitted_via
+        description: "{{ doc('submitted_via') }}"
+      - name: company_response
+        description: "{{ doc('company_response') }}"
+      - name: company_public_response
+        description: "{{ doc('company_public_response') }}"
+      - name: is_in_progress
+        description: "{{ doc('is_in_progress') }}"
+      - name: is_closed_with_relief
+        description: "{{ doc('is_closed_with_relief') }}"
+      - name: is_timely
+        description: "{{ doc('is_timely') }}"
+      - name: is_older_american
+        description: "{{ doc('is_older_american') }}"
+      - name: is_servicemember
+        description: "{{ doc('is_servicemember') }}"
+      - name: days_to_company
+        description: "{{ doc('days_to_company') }}"
+
   - name: agg_monthly_by_family
+    description: Complaints per month, product family and credit-bureau flag. Its total matches fct_complaints.
     data_tests:
       - total_matches:
-          arguments: {column: complaints, compare_model: ref('fct_complaints')}
+          arguments:
+            column: complaints
+            compare_model: ref('fct_complaints')
+    columns:
+      - name: month_start
+        description: "{{ doc('month_start') }}"
+      - name: product_family
+        description: "{{ doc('product_family') }}"
+      - name: is_credit_bureau
+        description: "{{ doc('is_credit_bureau') }}"
+      - name: complaints
+        description: "{{ doc('complaints') }}"
+      - name: timely
+        description: "{{ doc('timely') }}"
+      - name: closed_with_relief
+        description: "{{ doc('closed_with_relief') }}"
+
+  - name: dim_complaint_history
+    description: 'Type 2 slowly changing dimension: one row per version of a complaint, valid from the
+      first snapshot that showed it until the snapshot that showed something else. is_removed marks complaints
+      missing from the newest file.'
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns:
+              - complaint_id
+              - valid_from
+      - scd2_valid:
+          arguments:
+            key: complaint_id
+            valid_from: valid_from
+            valid_to: valid_to
+    columns:
+      - name: complaint_id
+        description: "{{ doc('complaint_id') }}"
+        data_tests:
+          - not_null
+      - name: valid_from
+        description: "{{ doc('valid_from') }}"
+      - name: valid_to
+        description: "{{ doc('valid_to') }}"
+      - name: version
+        description: "{{ doc('version') }}"
+      - name: product
+        description: "{{ doc('product') }}"
+      - name: sub_product
+        description: "{{ doc('sub_product') }}"
+      - name: issue
+        description: "{{ doc('issue') }}"
+      - name: sub_issue
+        description: "{{ doc('sub_issue') }}"
+      - name: company
+        description: "{{ doc('company') }}"
+      - name: state
+        description: "{{ doc('state') }}"
+      - name: tags
+        description: "{{ doc('tags') }}"
+      - name: company_response
+        description: "{{ doc('company_response') }}"
+      - name: company_public_response
+        description: "{{ doc('company_public_response') }}"
+      - name: is_timely
+        description: "{{ doc('is_timely') }}"
+      - name: version_hash
+        description: "{{ doc('version_hash') }}"
+      - name: last_seen
+        description: "{{ doc('last_seen') }}"
+      - name: is_removed
+        description: "{{ doc('is_removed') }}"
+
+  - name: agg_snapshot_changes
+    description: Between each pair of consecutive snapshots, complaints added, removed and changed.
+    columns:
+      - name: from_snapshot
+        description: "{{ doc('from_snapshot') }}"
+      - name: to_snapshot
+        description: "{{ doc('to_snapshot') }}"
+        data_tests:
+          - unique
+          - not_null
+      - name: complaints
+        description: "{{ doc('complaints') }}"
+      - name: added
+        description: "{{ doc('added') }}"
+      - name: removed
+        description: "{{ doc('removed') }}"
+      - name: changed
+        description: "{{ doc('changed') }}"
+      - name: response_changed
+        description: "{{ doc('response_changed') }}"
+      - name: recategorized
+        description: "{{ doc('recategorized') }}"
+      - name: company_changed
+        description: "{{ doc('company_changed') }}"
+      - name: unchanged
+        description: "{{ doc('unchanged') }}"
+
+  - name: agg_response_transitions
+    description: Company-response moves between consecutive snapshots, e.g. In progress -> Closed.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns:
+              - to_snapshot
+              - from_response
+              - to_response
+    columns:
+      - name: from_snapshot
+        description: "{{ doc('from_snapshot') }}"
+      - name: to_snapshot
+        description: "{{ doc('to_snapshot') }}"
+      - name: from_response
+        description: "{{ doc('from_response') }}"
+      - name: to_response
+        description: "{{ doc('to_response') }}"
+      - name: complaints
+        description: "{{ doc('complaints') }}"

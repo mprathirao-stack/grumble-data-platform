@@ -39,6 +39,38 @@ export const SiteData = z.object({
 			other_companies: z.number(),
 		}),
 	),
+	history: z.object({
+		snapshots: z.array(
+			z.object({
+				snapshot_date: z.string(),
+				complaints: z.number(),
+				source: z.enum(["cfpb", "internet-archive"]),
+			}),
+		),
+		changes: z.array(
+			z.object({
+				from_snapshot: z.string(),
+				to_snapshot: z.string(),
+				complaints: z.number(),
+				added: z.number(),
+				removed: z.number(),
+				changed: z.number(),
+				response_changed: z.number(),
+				recategorized: z.number(),
+				company_changed: z.number(),
+				unchanged: z.number(),
+			}),
+		),
+		transitions: z.array(
+			z.object({
+				from_snapshot: z.string(),
+				to_snapshot: z.string(),
+				from_response: z.string(),
+				to_response: z.string(),
+				complaints: z.number(),
+			}),
+		),
+	}),
 	pipeline: z.object({
 		finished_at: z.string(),
 		elapsed_seconds: z.number(),

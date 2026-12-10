@@ -15,7 +15,7 @@ from pathlib import Path
 import httpx
 
 BULK_URL = "https://files.consumerfinance.gov/ccdb/complaints.csv.zip"
-USER_AGENT = "grumble-data-platform (open-source portfolio project)"
+USER_AGENT = "grumble-data-platform (+https://github.com/mprathirao-stack/grumble-data-platform)"
 
 
 @dataclass(frozen=True)
@@ -27,6 +27,8 @@ class Manifest:
     bytes: int
     sha256: str
     downloaded_at: str
+    # Where the file came from: "cfpb" (the live file) or "internet-archive" (a past capture).
+    source: str = "cfpb"
 
 
 def snapshot_date_from_http(last_modified: str) -> str:
@@ -40,6 +42,36 @@ def latest_manifest(raw_dir: Path) -> Manifest | None:
     if not manifests:
         return None
     return Manifest(**json.loads(manifests[-1].read_text()))
+
+
+def download(
+    client: httpx.Client, url: str, target_dir: Path, expected: str | None
+) -> tuple[int, str]:
+    """Stream url to target_dir/complaints.csv.zip; return its size and SHA-256.
+
+    Writes to a .part file first and renames it only when complete, so a failed download never
+    looks like a finished one.
+    """
+    target_dir.mkdir(parents=True, exist_ok=True)
+    part = target_dir / "complaints.csv.zip.part"
+    digest = hashlib.sha256()
+    size = 0
+    with client.stream("GET", url) as response:
+        response.raise_for_status()
+        with part.open("wb") as out:
+            for chunk in response.iter_bytes(1 << 20):
+                out.write(chunk)
+                digest.update(chunk)
+                size += len(chunk)
+    if expected is not None and int(expected) != size:
+        part.unlink()
+        raise RuntimeError(f"incomplete download: got {size} bytes, expected {expected}")
+    part.rename(target_dir / "complaints.csv.zip")
+    return size, digest.hexdigest()
+
+
+def write_manifest(target_dir: Path, manifest: Manifest) -> None:
+    (target_dir / "manifest.json").write_text(json.dumps(asdict(manifest), indent=2) + "\n")
 
 
 def fetch(
@@ -62,34 +94,17 @@ def fetch(
             return None
 
         snapshot = snapshot_date_from_http(last_modified)
-        target_dir = raw_dir / snapshot
-        target_dir.mkdir(parents=True, exist_ok=True)
-        part = target_dir / "complaints.csv.zip.part"
-        digest = hashlib.sha256()
-        size = 0
-        with client.stream("GET", url) as response:
-            response.raise_for_status()
-            with part.open("wb") as out:
-                for chunk in response.iter_bytes(1 << 20):
-                    out.write(chunk)
-                    digest.update(chunk)
-                    size += len(chunk)
-        expected = head.headers.get("content-length")
-        if expected is not None and int(expected) != size:
-            part.unlink()
-            raise RuntimeError(f"incomplete download: got {size} bytes, expected {expected}")
-        part.rename(target_dir / "complaints.csv.zip")
-
+        size, sha256 = download(client, url, raw_dir / snapshot, head.headers.get("content-length"))
         manifest = Manifest(
             url=url,
             last_modified=last_modified,
             etag=head.headers.get("etag"),
             snapshot_date=snapshot,
             bytes=size,
-            sha256=digest.hexdigest(),
+            sha256=sha256,
             downloaded_at=datetime.now(UTC).isoformat(timespec="seconds"),
         )
-        (target_dir / "manifest.json").write_text(json.dumps(asdict(manifest), indent=2) + "\n")
+        write_manifest(raw_dir / snapshot, manifest)
         return manifest
     finally:
         if own_client:

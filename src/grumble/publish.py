@@ -5,6 +5,7 @@ must be small enough to download whole. The full warehouse stays local.
 """
 
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -104,6 +105,59 @@ def pipeline_run(dbt_target: Path) -> dict[str, Any]:
     }
 
 
+def history(con: duckdb.DuckDBPyConnection, raw_bulk: Path) -> dict[str, Any]:
+    """Every stored snapshot, and what changed between consecutive ones."""
+    sources = {
+        m.parent.name: json.loads(m.read_text()).get("source", "cfpb")
+        for m in raw_bulk.glob("*/manifest.json")
+    }
+    snapshots = _rows(
+        con,
+        """
+        select snapshot_date::varchar as snapshot_date, count(*) as complaints
+        from silver.stg_complaint_versions group by all order by snapshot_date
+        """,
+    )
+    for snap in snapshots:
+        snap["source"] = sources.get(snap["snapshot_date"], "cfpb")
+    changes = _rows(
+        con,
+        """
+        select from_snapshot::varchar as from_snapshot, to_snapshot::varchar as to_snapshot,
+               complaints, added, removed, changed, response_changed, recategorized,
+               company_changed, unchanged
+        from gold.agg_snapshot_changes order by to_snapshot
+        """,
+    )
+    transitions = _rows(
+        con,
+        """
+        select from_snapshot::varchar as from_snapshot, to_snapshot::varchar as to_snapshot,
+               from_response, to_response, complaints
+        from gold.agg_response_transitions
+        qualify row_number() over (partition by to_snapshot order by complaints desc) <= 8
+        order by to_snapshot, complaints desc
+        """,
+    )
+    return {"snapshots": snapshots, "changes": changes, "transitions": transitions}
+
+
+def publish_docs(dbt_target: Path, out_dir: Path) -> Path | None:
+    """Copy dbt's single-file docs site (`dbt docs generate --static`) to out_dir/dbt/index.html.
+
+    dbt's tracking ID for the machine is blanked first; nothing else in the file identifies it
+    (dbt stores project paths relative to the project).
+    """
+    source = dbt_target / "static_index.html"
+    if not source.exists():
+        return None
+    html = re.sub(r'"user_id": "[^"]*"', '"user_id": null', source.read_text())
+    target = out_dir / "dbt" / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html)
+    return target
+
+
 def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) -> list[Path]:
     """Write the site's data files and return their paths."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -129,12 +183,17 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
         "summary": summary(con),
         "latest_days": latest_days(con),
         "monthly": monthly_totals(con),
+        "history": history(con, raw_bulk),
         "pipeline": pipeline_run(dbt_target),
     }
     con.close()
     site_json = out_dir / "site.json"
     site_json.write_text(json.dumps(site, indent=2, default=str) + "\n")
     written.append(site_json)
+
+    docs = publish_docs(dbt_target, out_dir)
+    if docs is not None:
+        written.append(docs)
 
     too_big = [p for p in written if p.stat().st_size > MAX_FILE_BYTES]
     if too_big:

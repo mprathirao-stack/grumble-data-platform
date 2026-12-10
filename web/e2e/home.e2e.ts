@@ -22,7 +22,7 @@ test("the home page shows the headline and the complaint count", async ({ page }
 test("every chart has a table view", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByText("Show the numbers").first()).toBeVisible();
-	expect(await page.getByText("Show the numbers").count()).toBe(3);
+	expect(await page.getByText("Show the numbers").count()).toBe(4);
 });
 
 test("charts fade in once scrolled to, even though they render after the data loads", async ({ page }) => {
@@ -32,6 +32,14 @@ test("charts fade in once scrolled to, even though they render after the data lo
 		await figure.scrollIntoViewIfNeeded();
 		await expect(figure).toHaveCSS("opacity", "1");
 	}
+});
+
+test("the history section compares two snapshots", async ({ page }) => {
+	await page.goto("/");
+	const section = page.locator("#changes");
+	await expect(section.getByText("Nov 25, 2026").first()).toBeVisible();
+	await expect(section.getByText("In progress", { exact: true }).first()).toBeVisible();
+	await expect(section.getByText("Closed with explanation", { exact: true }).first()).toBeVisible();
 });
 
 test("the theme button reaches dark mode", async ({ page }) => {

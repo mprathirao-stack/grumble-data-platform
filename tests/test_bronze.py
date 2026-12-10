@@ -66,3 +66,13 @@ def test_a_new_upstream_column_is_kept_and_reported():
 
 def _headers() -> list[str]:
     return FIXTURE.read_text().splitlines()[0].split(",")
+
+
+def test_older_files_load_without_consumer_narratives(tmp_path):
+    # Copies of the file from before 2026 have 18 columns, including consumers' written accounts.
+    earlier = (Path(__file__).parent / "fixtures" / "complaints_sample_earlier.csv").read_text()
+    result = bronze.load_snapshot(make_snapshot(tmp_path, earlier), tmp_path / "bronze")
+    columns = duckdb.read_parquet(str(result.path)).columns
+    assert "consumer_complaint_narrative" not in columns
+    assert {"consumer_consent_provided", "consumer_disputed"} <= set(columns)
+    assert result.rows == 4

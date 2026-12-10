@@ -58,7 +58,10 @@ export function Pipeline({ data }: { data: SiteData }) {
 				<div className="flex flex-wrap items-baseline justify-between gap-2 border-b px-6 py-4">
 					<p className="font-semibold">Last warehouse build</p>
 					<p className="text-[13px] text-muted-foreground">
-						Finished <time dateTime={p.finished_at}>{fmt.date(p.finished_at)}</time> · dbt on DuckDB
+						Finished <time dateTime={p.finished_at}>{fmt.date(p.finished_at)}</time> · dbt on DuckDB ·{" "}
+						<a href="/data/dbt/" className="font-semibold text-brand underline-offset-4 hover:underline">
+							Browse the warehouse docs and lineage
+						</a>
 					</p>
 				</div>
 				<table className="w-full text-left text-[13px]">
