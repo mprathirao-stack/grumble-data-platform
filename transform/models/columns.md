@@ -114,7 +114,6 @@
 
 {% docs week_start %}The Monday that starts the day's week.{% enddocs %}
 
-{% docs day_of_week %}Day of the week, 0 (Sunday) to 6 (Saturday). Note: the API tables' weekday column runs 1 (Monday) to 7 (Sunday).{% enddocs %}
 
 {# The daily API pull #}
 
@@ -134,7 +133,7 @@
 
 {% docs response_differs %}Complaints whose company response differs between the two sources, usually because the company responded between the two downloads.{% enddocs %}
 
-{% docs weekday %}Day of the week in US Eastern time, 1 = Monday to 7 = Sunday (ISO). Note: day_of_week in the warehouse runs 0 (Sunday) to 6.{% enddocs %}
+{% docs weekday %}Day of the week, 1 = Monday to 7 = Sunday (ISO 8601), the same numbering in every table. In the arrival tables it is the weekday in US Eastern time.{% enddocs %}
 
 {% docs hour_eastern %}Hour of the day in US Eastern time, 0 to 23.{% enddocs %}
 
