@@ -59,7 +59,7 @@ models:
         description: "{{ doc('day_of_week') }}"
 
   - name: fct_complaints
-    description: One row per complaint (current state). Grain checked against silver.
+    description: One row per complaint, in its current state. A test checks there is exactly one row per complaint, as in silver.
     data_tests:
       - row_count_matches:
           arguments:
@@ -197,7 +197,7 @@ models:
         description: "{{ doc('is_removed') }}"
 
   - name: agg_snapshot_changes
-    description: Between each pair of consecutive snapshots, complaints added, removed and changed.
+    description: One row per pair of consecutive snapshots, counting the complaints added, removed and changed between them.
     columns:
       - name: from_snapshot
         description: "{{ doc('from_snapshot') }}"
@@ -245,7 +245,7 @@ models:
         description: "{{ doc('complaints') }}"
 
   - name: agg_api_reconciliation
-    description: The API pull against the newest bulk file, one row per day both cover. Two downloads of the same CFPB database should agree complaint for complaint.
+    description: The newest API pull compared with a same-day check copy of the bulk file (the newest snapshot when there is no check copy), one row per day the pull covers in full. Both come from the same CFPB database, so they should agree complaint for complaint.
     columns:
       - name: date_received
         description: "{{ doc('date_received') }}"
