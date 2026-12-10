@@ -2,7 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { ThemeToggle } from "#/components/theme-toggle";
 export function SiteHeader() {
 	return (
-		<header id="top" className="border-b">
+		<header
+			id="top"
+			className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70"
+		>
 			<div className="mx-auto flex max-w-6xl items-center gap-6 px-6 py-3">
 				<Link to="/" className="flex items-center gap-2 font-semibold text-lg tracking-tight">
 					<img src="/brand/grumble-192.png" alt="" width={32} height={32} className="size-8" />

@@ -48,7 +48,7 @@ function Reconciliation({ feed }: { feed: Feed }) {
 			note:
 				r.days_from && r.days_to ? `received ${fmt.shortDay(r.days_from)} to ${fmt.shortDay(r.days_to)}` : "",
 		},
-		{ label: "Missing from one side", value: fmt.full(missing), note: "in one download, not the other" },
+		{ label: "Missing from one side", value: fmt.full(missing), note: "in one source, not the other" },
 		{
 			label: "Dates that disagree",
 			value: fmt.full(r.date_mismatch),
