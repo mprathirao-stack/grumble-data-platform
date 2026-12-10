@@ -5,8 +5,14 @@ sources:
     description: Raw CFPB complaint snapshots, all text, one partition per CFPB release.
     tables:
       - name: complaints
+        description: >
+          An Apache Iceberg table (one commit per CFPB release), read through DuckDB. Pass
+          --vars '{lake_snapshot_id: <id>}' to build from an earlier commit (`grumble lake` lists them).
         meta:
-          external_location: "read_parquet('{{ env_var('CFPB_DATA_DIR', 'data') }}/bronze/complaints/*/*.parquet', hive_partitioning = false, union_by_name = true)"
+          external_location: >-
+            iceberg_scan('{{ env_var('CFPB_DATA_DIR', 'data') }}/bronze/complaints',
+            version_name_format = '%s%s.metadata.json'
+            {%- if var('lake_snapshot_id', none) %}, snapshot_from_id = {{ var('lake_snapshot_id') }}{% endif %})
         loaded_at_field: _snapshot_date::timestamp
         freshness:
           # the CFPB "generally updates daily"; it marks its own data stale after 5 business days

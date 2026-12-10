@@ -51,6 +51,13 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
     # one warning by design: complaint 1002's response differs between the API and the bulk file
     assert run["tests"] == run["tests_passed"] + run["tests_warned"]
     assert run["tests_passed"] > 0 and run["tests_warned"] == 1
+    # bronze is an Iceberg table: today's release first, then the older one backfilled
+    commits = site["lake"]["commits"]
+    assert [(c["release"], c["added_rows"]) for c in commits] == [
+        ("2026-12-09", 4),
+        ("2026-11-25", 4),
+    ]
+    assert site["lake"]["schemas"] == 2  # the older file brought columns the table lacked
     feed = site["api"]
     assert (feed["window_from"], feed["window_to"], feed["complaints"]) == (
         "2026-11-15",

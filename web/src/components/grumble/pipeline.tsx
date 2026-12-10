@@ -2,10 +2,11 @@ import { CheckCircle2, CircleAlert } from "lucide-react";
 import { fmt } from "#/lib/format";
 import { stagger } from "#/lib/motion";
 import type { SiteData } from "#/lib/site-data";
+import { LakeCommits } from "./lake-commits";
 
 const STAGES = [
 	{ name: "Download", detail: "CFPB bulk file, only when it changed; size and SHA-256 recorded" },
-	{ name: "Bronze", detail: "Every row as published, all text, plus load metadata" },
+	{ name: "Bronze", detail: "Every row as published, all text, in an Iceberg table: one commit per release" },
 	{ name: "Silver", detail: "Typed and cleaned: the current state of each complaint" },
 	{ name: "Gold", detail: "Star schema: complaints fact, company, product and date dimensions" },
 	{ name: "Publish", detail: "Small files for this page, each under 5 MB" },
@@ -54,6 +55,8 @@ export function Pipeline({ data }: { data: SiteData }) {
 					</li>
 				))}
 			</ol>
+
+			{data.lake && <LakeCommits lake={data.lake} />}
 
 			<div className="reveal overflow-hidden rounded-3xl border bg-card shadow-sm">
 				<div className="flex flex-wrap items-baseline justify-between gap-2 border-b px-6 py-4">

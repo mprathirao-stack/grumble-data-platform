@@ -31,7 +31,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Stage | What happens | Tool (licence) |
 |---|---|---|
 | Ingest | Bulk file and archive copies; API JSON, incremental and cross-checked (done) | httpx; **dlt** (Apache 2.0) |
-| Lake (bronze) | Every file kept as published, all text, with checksums | Parquet; **Apache Iceberg** via PyIceberg (Apache 2.0) in M2 |
+| Lake (bronze) | Every file kept as published, all text, with checksums; an Iceberg table, one commit per release (done) | Parquet; **Apache Iceberg** via PyIceberg (Apache 2.0) |
 | Clean (silver) | Types, product taxonomy across four eras, one row per complaint per snapshot | **dbt-core** + dbt-duckdb, **DuckDB** (MIT) |
 | Warehouse (gold) | Star schema, type 2 complaint history, change and transition aggregates | dbt |
 | Data quality | dbt tests, reconciliation between layers, source freshness, a data contract with the site | dbt, JSON Schema, zod |
@@ -48,7 +48,8 @@ per-record "last updated" field, so changes are found by comparing snapshots.
   files → the website with the latest days, fifteen years of trends and the pipeline's own run.
 - **M2, history and incremental loads.** Backfilled snapshots and a type 2 history of every
   complaint, with hosted dbt docs (v0.2); a daily API pull with dlt, reconciled against the bulk
-  file (v0.3); Iceberg tables with time travel; a first Findings report; a cold archive for raw files.
+  file (v0.3); bronze as an Iceberg table with time travel (v0.4); a first Findings report; a cold
+  archive for raw files.
 - **M3, operations.** A scheduled daily run orchestrated by Airflow; a run log, service-level
   objectives and a public status page; postmortems for real incidents; a spec for each published
   table; an engine benchmark (DuckDB, Polars, Sail, Spark).

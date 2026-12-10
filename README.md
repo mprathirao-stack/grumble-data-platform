@@ -25,8 +25,9 @@ change history, governance, and the product decisions around them.
 ## What I decided
 
 1. **A medallion lake, then a Kimball warehouse.** Bronze keeps every row exactly as published (all
-   text, plus load metadata and the file's SHA-256), silver types and cleans it, gold is a star
-   schema. Any number on the site can be traced back to a specific downloaded file.
+   text, plus load metadata and the file's SHA-256) in an **Apache Iceberg** table, one commit per
+   CFPB release; silver types and cleans it, gold is a star schema. Any number on the site can be
+   traced back to a specific downloaded file, and the warehouse rebuilt from any past commit.
 2. **Rust-first engines, no JVM by default.** DuckDB and Polars do the work on one machine in
    seconds; Spark-style code is planned on Sail, with real Spark only in CI. Smaller, faster and
    cheaper, while still showing the Spark API.
@@ -51,6 +52,7 @@ change history, governance, and the product decisions around them.
 |---|---|---|
 | Fetch | Downloads the 377 MB bulk file only if it changed; records size and SHA-256 | ~6 s |
 | Bronze | 19,739,532 rows to Parquet (zstd), all columns kept as text | ~10 s |
+| Lake | Four releases (67,731,745 rows) registered in Iceberg in place, no rewrite | < 1 s |
 | Backfill | Three past copies from the Internet Archive (Dec 2025, Aug and Oct 2026) | download-bound |
 | API pull | 625,042 complaints from the last 30 days, in pages of 10,000 | ~9 min, waiting on the API |
 | Warehouse | dbt loads 2 seeds, builds 13 models and runs 46 data tests on four snapshots, all passing | ~17 s |
@@ -70,7 +72,8 @@ Timings are from local runs and vary by machine.
 
 ## Tech stack
 
-Python 3.14 with uv, ruff and ty · DuckDB · Polars · dbt-core + dbt-duckdb · dlt · Parquet · pytest ·
+Python 3.14 with uv, ruff and ty · DuckDB · Polars · dbt-core + dbt-duckdb · dlt · Apache Iceberg
+(PyIceberg) · Parquet · pytest ·
 TypeScript, TanStack Start, React, Tailwind and shadcn/ui on Cloudflare Workers · Recharts · zod ·
 Playwright + axe · GitHub Actions.
 
@@ -86,19 +89,23 @@ cd web && bun install && bun run dev
 On the real data (a 377 MB download, about a minute end to end):
 
 ```sh
-uv run grumble fetch && uv run grumble bronze
+uv run grumble fetch && uv run grumble bronze    # bronze also commits the release to the lake
 uv run grumble api                # optional: the last 30 days from the API (about 9 minutes)
 uv run dbt build --project-dir transform --profiles-dir transform
 uv run dbt docs generate --project-dir transform --profiles-dir transform --static --target-path target/docs
 uv run grumble publish
 ```
 
+Time travel: `uv run grumble lake` lists the lake's commits; rebuild the warehouse as it was after
+any of them with `uv run dbt build --project-dir transform --profiles-dir transform --vars '{lake_snapshot_id: <id>}'`.
+
 ## How it works
 
 1. **Fetch** asks the CFPB server whether the file changed (`Last-Modified`). If it did, it streams
    the zip to disk, checks its length and records a manifest with its SHA-256.
 2. **Bronze** unzips it and writes one Parquet file per snapshot, every column as text, so nothing
-   is lost to a wrong type guess. It fails loudly if an expected column disappears.
+   is lost to a wrong type guess. It fails loudly if an expected column disappears. The file is then
+   registered in the Iceberg table `bronze.complaints` as one commit, without being rewritten.
 3. **Backfill** (optional) adds past copies of the bulk file from the Internet Archive, dated by the
    CFPB's own release date.
 4. **API pull** (`grumble api`, dlt) reads the last 30 days from the CFPB's search API and merges

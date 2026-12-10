@@ -14,6 +14,7 @@ dependencies = [
     "httpx>=0.29.0",
     "polars>=2.2.0",
     "pyarrow>=26.0.1",
+    "pyiceberg[pyarrow,sql-sqlite]>=0.12",
 ]
 
 [project.scripts]

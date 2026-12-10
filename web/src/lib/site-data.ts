@@ -71,6 +71,29 @@ export const SiteData = z.object({
 			}),
 		),
 	}),
+	/** Bronze as an Iceberg table: its commits, oldest first; null before the first. */
+	lake: z
+		.object({
+			table: z.string(),
+			format_version: z.number(),
+			current_snapshot_id: z.string(),
+			schemas: z.number(),
+			columns: z.number(),
+			partitioned_by: z.string(),
+			commits: z.array(
+				z.object({
+					snapshot_id: z.string(),
+					committed_at: z.string(),
+					operation: z.string().nullable(),
+					release: z.string().nullable(),
+					added_rows: z.number(),
+					total_rows: z.number(),
+					schema_id: z.number().nullable(),
+				}),
+			),
+		})
+		.nullable()
+		.default(null),
 	/** The daily API pull; null until the first one. */
 	api: z
 		.object({
