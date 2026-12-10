@@ -1,7 +1,8 @@
 # 2026-12-10: the cross-check showed 46,000 false differences after the first scheduled run
 
-**Impact:** from the first scheduled deploy (15:26 UTC) until the fix was released the same day, the site's "Daily pull" section showed 35,991 complaints "missing from
-one side" and 10,866 "responses that differ", where it had shown 0 and 0. The data was right; the
+**Impact:** the site's "Daily pull" section showed 35,991 complaints "missing from one side" and
+10,866 "responses that differ", where it had shown 0 and 0. This lasted from the first scheduled
+deploy (15:26 UTC) until the fix was released the same day. The data was right; the
 comparison was not. Dates still agreed on every complaint, and three data tests warned (by design
 they warn, not fail).
 

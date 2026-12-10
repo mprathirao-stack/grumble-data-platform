@@ -35,8 +35,8 @@ schedule only through a reviewed pull request and a release; data reaches the si
 dbt test has passed. The checkout shares the data folder with development (`CFPB_DATA_DIR`).
 
 **Why weekly copies and daily API pulls.** Each full copy of the bulk file is a 340 MB to 1.6 GB zip
-and 140 to 175 MB of bronze Parquet, and grows the warehouse, which is 4.9 GB with four copies (most
-of it `stg_complaint_versions`: 67.7 million rows, every complaint in every copy). A daily copy would
+and 140 to 175 MB of bronze Parquet, and it grows the warehouse. With four copies the warehouse is
+4.9 GB, most of it `stg_complaint_versions`: 67.7 million rows, every complaint in every copy. A daily copy would
 fill the machine's disk within weeks. The API pull is small and keeps the last 30 days current every
 day; the weekly copy keeps the history. Storing only the changes between copies (planned) would
 make daily copies affordable.

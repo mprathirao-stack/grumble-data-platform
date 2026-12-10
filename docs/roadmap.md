@@ -53,7 +53,8 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 - **M3, operations.** A scheduled daily run orchestrated by Airflow, deploying from released code
   only; a run log, two service-level objectives and a public status page; postmortems for real
   incidents ([operations](operations.md)) (v0.6); a cold archive of raw files on Google Drive
-  (v0.7). Next: storing only the changes between copies, so daily copies fit on disk; a spec for each published table; an
+  (v0.7). Next: storing only the changes between copies, so daily copies fit on disk; a spec for
+  each published table; an
   engine benchmark (DuckDB, Polars, Sail, Spark).
 - **M4, unstructured data and NoSQL.** Enforcement-action extraction into documents, entity resolution
   between enforcement and complaint companies, and "complaints before enforcement" company pages.
