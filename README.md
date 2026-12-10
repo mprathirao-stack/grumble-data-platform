@@ -137,6 +137,8 @@ any of them with `uv run dbt build --project-dir transform --profiles-dir transf
 - [One-pager](docs/one-pager.md): the problem, the users, success metrics and scope.
 - [Roadmap](docs/roadmap.md): sources, the pipeline, milestones M1 to M6, and what's out of scope.
 - [Decision log](docs/decisions.md): what was decided, what else was considered, and why.
+- [Table specs](docs/table-specs.md): what each table the site reads promises, and what counts as a
+  breaking change.
 - [Operations](docs/operations.md): the daily run, its objectives, settings, what to do when it
   fails, and [postmortems](docs/postmortems/).
 - [Findings](notebooks/findings.py): a marimo notebook over the warehouse, exported with the site

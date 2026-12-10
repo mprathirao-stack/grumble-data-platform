@@ -2,6 +2,15 @@ version: 2
 
 models:
   - name: dim_product
+    config:
+      meta:
+        spec:
+          grain: "One row per product name the CFPB has used."
+          owner: Grumble maintainers
+          freshness: "Changes when a new weekly copy of the bulk file arrives; rebuilt by every daily run."
+          used_by:
+            - "site: Latest days chart (product family)"
+          breaking_changes: docs/table-specs.md
     description: One row per product name the CFPB has used, mapped to a stable product family.
     columns:
       - name: product_key
@@ -19,6 +28,15 @@ models:
         description: "{{ doc('taxonomy_era') }}"
 
   - name: dim_company
+    config:
+      meta:
+        spec:
+          grain: "One row per company name in the newest snapshot."
+          owner: Grumble maintainers
+          freshness: "Changes when a new weekly copy of the bulk file arrives; rebuilt by every daily run."
+          used_by:
+            - "site: the company count in the hero"
+          breaking_changes: docs/table-specs.md
     description: One row per company name in the newest snapshot, with first and last complaint dates.
     columns:
       - name: company_key
@@ -65,6 +83,16 @@ models:
                 quote: false
 
   - name: fct_complaints
+    config:
+      meta:
+        spec:
+          grain: "One row per complaint, in its current state."
+          owner: Grumble maintainers
+          freshness: "Changes when a new weekly copy of the bulk file arrives; rebuilt by every daily run."
+          used_by:
+            - "site: the hero numbers"
+            - "site: Latest days chart"
+          breaking_changes: docs/table-specs.md
     description: One row per complaint, in its current state. A test checks there is exactly one row per complaint, as in silver.
     data_tests:
       - row_count_matches:
@@ -129,6 +157,16 @@ models:
         description: "{{ doc('days_to_company') }}"
 
   - name: agg_monthly_by_family
+    config:
+      meta:
+        spec:
+          grain: "One row per month, product family and credit-bureau flag."
+          owner: Grumble maintainers
+          freshness: "Changes when a new weekly copy of the bulk file arrives; rebuilt by every daily run."
+          used_by:
+            - "site: Trends charts"
+            - "findings report"
+          breaking_changes: docs/table-specs.md
     description: Complaints per month, product family and credit-bureau flag. Its total matches fct_complaints.
     data_tests:
       - total_matches:
@@ -203,6 +241,15 @@ models:
         description: "{{ doc('is_removed') }}"
 
   - name: agg_snapshot_changes
+    config:
+      meta:
+        spec:
+          grain: "One row per pair of consecutive snapshots."
+          owner: Grumble maintainers
+          freshness: "Gains one snapshot for each weekly copy of the bulk file."
+          used_by:
+            - "site: Changes section"
+          breaking_changes: docs/table-specs.md
     description: One row per pair of consecutive snapshots, counting the complaints added, removed and changed between them.
     columns:
       - name: from_snapshot
@@ -230,6 +277,15 @@ models:
         description: "{{ doc('unchanged') }}"
 
   - name: agg_response_transitions
+    config:
+      meta:
+        spec:
+          grain: "One row per pair of consecutive snapshots and company-response move."
+          owner: Grumble maintainers
+          freshness: "Gains one snapshot for each weekly copy of the bulk file."
+          used_by:
+            - "site: Changes section"
+          breaking_changes: docs/table-specs.md
     description: Company-response moves between consecutive snapshots, e.g. In progress -> Closed.
     data_tests:
       - unique_combination:
@@ -251,6 +307,16 @@ models:
         description: "{{ doc('complaints') }}"
 
   - name: agg_api_reconciliation
+    config:
+      meta:
+        spec:
+          grain: "One row per day the API pull covers in full."
+          owner: Grumble maintainers
+          freshness: "Rebuilt by every daily run from the newest API pull; the site's data is at most 30 hours old (the freshness objective)."
+          used_by:
+            - "site: Daily pull section"
+            - "findings report: the API pull checked against the bulk file"
+          breaking_changes: docs/table-specs.md
     description: The newest API pull compared with a same-day check copy of the bulk file (the newest snapshot when there is no check copy), one row per day the pull covers in full. Both come from the same CFPB database, so they should agree complaint for complaint.
     columns:
       - name: date_received
@@ -296,6 +362,16 @@ models:
                 severity: warn
 
   - name: agg_arrivals_by_hour
+    config:
+      meta:
+        spec:
+          grain: "One row per weekday and hour, in US Eastern time."
+          owner: Grumble maintainers
+          freshness: "Rebuilt by every daily run from the newest API pull; the site's data is at most 30 hours old (the freshness objective)."
+          used_by:
+            - "site: Daily pull section (arrivals by hour)"
+            - "findings report: the API pull checked against the bulk file"
+          breaking_changes: docs/table-specs.md
     description: When complaints arrive, by weekday and hour in US Eastern time, averaged over the whole days in the API pull.
     data_tests:
       - unique_combination:

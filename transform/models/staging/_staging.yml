@@ -2,6 +2,16 @@ version: 2
 
 models:
   - name: stg_complaints
+    config:
+      meta:
+        spec:
+          grain: "One row per complaint in the newest snapshot."
+          owner: Grumble maintainers
+          freshness: "Changes when a new weekly copy of the bulk file arrives; rebuilt by every daily run."
+          used_by:
+            - "site: the snapshot date in the hero"
+            - "findings report: which complaints disappear"
+          breaking_changes: docs/table-specs.md
     description: One row per complaint, as of the newest CFPB snapshot. Typed, cleaned, no business logic.
     columns:
       - name: complaint_id
@@ -63,6 +73,16 @@ models:
         description: "{{ doc('snapshot_date') }}"
 
   - name: stg_complaint_versions
+    config:
+      meta:
+        spec:
+          grain: "One row per complaint per stored snapshot."
+          owner: Grumble maintainers
+          freshness: "Gains one snapshot for each weekly copy of the bulk file."
+          used_by:
+            - "site: Changes section (the list of snapshots)"
+            - "findings report"
+          breaking_changes: docs/table-specs.md
     description: 'Every complaint as it looked in every stored snapshot (incremental: each run adds only
       the snapshots not stored yet). version_hash fingerprints the fields that can change after publication.'
     data_tests:
@@ -107,6 +127,15 @@ models:
           - not_null
 
   - name: stg_api_complaints
+    config:
+      meta:
+        spec:
+          grain: "One row per complaint in the newest API pull (the last 30 days)."
+          owner: Grumble maintainers
+          freshness: "Rebuilt by every daily run from the newest API pull; the site's data is at most 30 hours old (the freshness objective)."
+          used_by:
+            - "site: Daily pull section (the window it covers)"
+          breaking_changes: docs/table-specs.md
     description: Complaints from the daily API pull (last 30 days), typed like stg_complaints, with the time of day. Empty until the first pull.
     columns:
       - name: complaint_id
