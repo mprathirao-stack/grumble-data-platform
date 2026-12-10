@@ -11,3 +11,6 @@ grumble:
         # The CFPB's dates are UTC dates. DuckDB otherwise turns a timestamp into a date in the
         # machine's own time zone, which moves evening complaints to the next day or the last.
         TimeZone: UTC
+        # DuckDB's default is 80% of the machine's memory, which ignores everything else running
+        # on it; with a fixed limit, big queries spill to disk instead of being killed.
+        memory_limit: "{{ env_var('GRUMBLE_DUCKDB_MEMORY', '16GB') }}"

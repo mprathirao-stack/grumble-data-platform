@@ -7,11 +7,13 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "altair>=6.4",
     "dbt-core>=1.12.8",
     "dbt-duckdb>=1.11.1",
     "dlt[duckdb]>=1.33",
     "duckdb>=2.0.1",
     "httpx>=0.29.0",
+    "marimo>=0.26",
     "polars>=2.2.0",
     "pyarrow>=26.0.1",
     "pyiceberg[pyarrow,sql-sqlite]>=0.12",

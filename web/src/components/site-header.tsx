@@ -24,6 +24,9 @@ export function SiteHeader() {
 					<a href="/#pipeline" className="hover:text-foreground">
 						Pipeline
 					</a>
+					<a href="/data/findings/" className="font-semibold text-brand hover:underline">
+						Findings
+					</a>
 				</nav>
 				<div className="ml-auto flex items-center gap-2">
 					<ThemeToggle />

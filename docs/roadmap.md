@@ -48,8 +48,8 @@ per-record "last updated" field, so changes are found by comparing snapshots.
   files → the website with the latest days, fifteen years of trends and the pipeline's own run.
 - **M2, history and incremental loads.** Backfilled snapshots and a type 2 history of every
   complaint, with hosted dbt docs (v0.2); a daily API pull with dlt, reconciled against the bulk
-  file (v0.3); bronze as an Iceberg table with time travel (v0.4); a first Findings report; a cold
-  archive for raw files.
+  file (v0.3); bronze as an Iceberg table with time travel (v0.4); a first Findings report (v0.5).
+  The cold archive for raw files moves to M3.
 - **M3, operations.** A scheduled daily run orchestrated by Airflow; a run log, service-level
   objectives and a public status page; postmortems for real incidents; a spec for each published
   table; an engine benchmark (DuckDB, Polars, Sail, Spark).
