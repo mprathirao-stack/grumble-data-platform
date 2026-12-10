@@ -13,7 +13,7 @@ export function LakeCommits({ lake }: { lake: Lake }) {
 	return (
 		<div className="reveal overflow-hidden rounded-3xl border bg-card shadow-sm">
 			<div className="flex flex-wrap items-baseline justify-between gap-2 border-b px-6 py-4">
-				<p className="font-semibold">Lake commits</p>
+				<p className="font-semibold">Iceberg table commits</p>
 				<p className="text-[13px] text-muted-foreground">
 					<span className="font-mono">{lake.table}</span> · Apache Iceberg v{lake.format_version} ·{" "}
 					{lake.columns} columns · {lake.schemas} schema version{lake.schemas === 1 ? "" : "s"} · partitioned
@@ -23,11 +23,11 @@ export function LakeCommits({ lake }: { lake: Lake }) {
 			<table className="w-full text-left text-[13px]">
 				<thead className="bg-muted/60">
 					<tr>
-						<th className="px-6 py-2 font-semibold">CFPB release</th>
+						<th className="px-6 py-2 font-semibold">CFPB file published</th>
 						<th className="px-6 py-2 font-semibold">Committed</th>
 						<th className="px-6 py-2 text-right font-semibold">Rows added</th>
 						<th className="hidden px-6 py-2 text-right font-semibold sm:table-cell">Table total</th>
-						<th className="hidden px-6 py-2 font-semibold md:table-cell">Snapshot ID</th>
+						<th className="hidden px-6 py-2 font-semibold md:table-cell">Iceberg snapshot ID</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -59,8 +59,8 @@ export function LakeCommits({ lake }: { lake: Lake }) {
 				</tbody>
 			</table>
 			<p className="border-t px-6 py-3 text-[12px] text-muted-foreground">
-				Files are registered in place, never rewritten. Any commit can be read again as it was, and the
-				warehouse rebuilt from it.
+				Each commit adds the Parquet files for one copy of the bulk file without rewriting earlier files. The
+				table can be read as it was at any commit, and the warehouse rebuilt from it.
 			</p>
 		</div>
 	);

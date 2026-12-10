@@ -25,7 +25,7 @@ export function LiveFeed({ feed }: { feed: Feed | null }) {
 	if (!feed) {
 		return (
 			<p className="reveal rounded-3xl border bg-card p-7 text-muted-foreground">
-				No API pull has been published yet. Run <code>uv run grumble api</code> to add one.
+				No API pull has been published yet. The next daily run adds one.
 			</p>
 		);
 	}
@@ -43,7 +43,7 @@ function Reconciliation({ feed }: { feed: Feed }) {
 	const healthy = !feed.status.is_data_stale && !feed.status.has_data_issue;
 	const tiles = [
 		{
-			label: "Checked in both",
+			label: "In both sources",
 			value: fmt.full(r.in_both),
 			note:
 				r.days_from && r.days_to ? `received ${fmt.shortDay(r.days_from)} to ${fmt.shortDay(r.days_to)}` : "",
@@ -57,7 +57,7 @@ function Reconciliation({ feed }: { feed: Feed }) {
 		{
 			label: "Responses that differ",
 			value: fmt.full(r.response_differs),
-			note: "the company answered in between",
+			note: "the company answered between the two downloads",
 		},
 	];
 	return (

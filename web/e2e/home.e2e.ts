@@ -45,7 +45,7 @@ test("the history section compares two snapshots", async ({ page }) => {
 test("the daily pull is checked against the bulk file and shows arrival times", async ({ page }) => {
 	await page.goto("/");
 	const section = page.locator("#feed");
-	await expect(section.getByText("Checked in both")).toBeVisible();
+	await expect(section.getByText("In both sources")).toBeVisible();
 	await expect(section.getByText("Dates that disagree")).toBeVisible();
 	await expect(section.getByText("The CFPB reports its data as fresh")).toBeVisible();
 	const map = section.getByRole("img", { name: /Heat map of complaints/ });
@@ -58,7 +58,7 @@ test("the daily pull is checked against the bulk file and shows arrival times", 
 test("the pipeline panel lists the lake's commits", async ({ page }) => {
 	await page.goto("/");
 	const section = page.locator("#pipeline");
-	await expect(section.getByText("Lake commits")).toBeVisible();
+	await expect(section.getByText("Iceberg table commits")).toBeVisible();
 	await expect(section.getByText("Apache Iceberg v2", { exact: false })).toBeVisible();
 	// the sample has two releases: today's, then an older one backfilled
 	await expect(section.getByRole("cell", { name: /Dec 9, 2026/ })).toBeVisible();
@@ -73,7 +73,7 @@ test("the header links to the findings report", async ({ page }) => {
 
 test("the status page shows the objectives and every recent run", async ({ page }) => {
 	await page.goto("/status");
-	await expect(page.getByRole("heading", { level: 1, name: "Is the data fresh?" })).toBeVisible();
+	await expect(page.getByRole("heading", { level: 1, name: "Data freshness and recent runs" })).toBeVisible();
 	await expect(page.getByText("Fresh data")).toBeVisible();
 	await expect(page.getByText("Runs that succeed")).toBeVisible();
 	const rows = page.getByRole("table").getByRole("row");

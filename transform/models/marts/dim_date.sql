@@ -11,5 +11,5 @@ select
     month(d)                              as month,
     cast(date_trunc('month', d) as date)  as month_start,
     cast(date_trunc('week', d) as date)   as week_start,
-    dayofweek(d)                          as day_of_week
+    isodow(d)                             as weekday  -- ISO: 1 = Monday to 7 = Sunday
 from bounds, range(bounds.first_day, bounds.last_day + interval 1 day, interval 1 day) as t(d)

@@ -143,7 +143,7 @@ def _(by_year, latest, mo):
         complaints against {pct(_old[1], _old[0])} in {_y - 2}. Any company comparison has to take
         them out first, or every other company looks flat; the site charts them separately.
         """
-    mo.md(prose(f"## 1. Growth, and who it comes from\n\n{_body}"))
+    mo.md(prose(f"## 1. Complaint growth, by company\n\n{_body}"))
 
 
 @app.cell
@@ -217,18 +217,19 @@ def _(fate, mo, snapshots):
         assert _removed + _open + _closed == _start, "the parts must add up to the whole"
         _body = f"""
         The CFPB publishes a complaint while the company is still answering it, marked
-        "In progress", and later replaces the record. It does not keep the old version, so Grumble
-        does. **Of the {num(_start)} complaints "In progress" on {day(snapshots[0])}, the copy of
-        {day(snapshots[1])} shows:**
+        "In progress", and later replaces the record. The CFPB does not keep the old version;
+        Grumble keeps it by storing copies of the file. **Of the {num(_start)} complaints
+        "In progress" on {day(snapshots[0])}, the copy of {day(snapshots[1])} shows:**
 
         - **{num(_closed)} closed** ({pct(_closed, _start)}): the company responded;
         - **{num(_removed)} gone** ({pct(_removed, _start)}): no longer in the database at all;
         - **{num(_open)} still "In progress"** ({pct(_open, _start, 2)}).
 
-        Anyone counting complaints from a single download is counting some that will later vanish:
-        here {pct(_removed, _start)} of the open ones never reached a final answer in public.
+        Anyone counting complaints from a single download is counting some that will later
+        be removed: here {pct(_removed, _start)} of the open ones never reached a final answer
+        in public.
         """
-    mo.md(prose(f'## 2. What becomes of "In progress"\n\n{_body}'))
+    mo.md(prose(f'## 2. What happens to complaints marked "In progress"\n\n{_body}'))
 
 
 @app.cell
@@ -338,11 +339,11 @@ def _(first, latest, mo, removals, removed_by_company):
             ),
             mo.md(
                 prose("""
-                Removals do not follow the open complaints: one company's share of the removals can
-                be far above or far below its share of what was open. **Why** they were removed is
-                not in the data. The CFPB can withdraw complaints (duplicates, complaints filed for
-                someone else, ones that do not meet its criteria), and the public file does not say
-                which applied.
+                Removals are not in proportion to open complaints: a company's share of the removals
+                can be far above or far below its share of what was open. **Why** they were removed
+                is not in the data. The CFPB can withdraw complaints (duplicates, complaints filed
+                for someone else, ones that do not meet its criteria), and the public file does not
+                say which applied.
                 """)
             ),
         ]
@@ -384,7 +385,7 @@ def _(latest, mo, servicers, student):
             ## 4. Late responses for student loans
 
             A company has 15 days to respond to a complaint, and across all products almost every
-            response is on time. Student loans are the exception.
+            response is on time, except for student loans.
             """)
         )
     ]
@@ -396,7 +397,7 @@ def _(latest, mo, servicers, student):
             mo.md(
                 prose(f"""
                 **The share of student-loan complaints answered late was
-                {pct(_then["untimely"], _then["complaints"])} in {_then["year"]}, and {_rates}**
+                {pct(_then["untimely"], _then["complaints"])} in {_then["year"]}; it was {_rates}**
                 ({_y} to {day(latest)}). Servicers with at least 1,000 student-loan complaints
                 since {_y - 2}, most late responses first:
                 """)
@@ -551,8 +552,11 @@ def _(busiest, checks, mo):
         Grumble reads the same database two ways: the bulk file, and a daily pull from the CFPB's
         search API. **For complaints received {day(_a)} to {day(_b)} ({_n} days), {num(_both)} are
         in both; {num(_one)} are in only one, {num(_dates)} disagree on the date and {num(_resp)}
-        on the company's response.** The numbers above rest on data two independent downloads
-        agree on.
+        on the company's response.**
+        """
+        if _one == _dates == _resp == 0:
+            _body += """
+        For those days, the API and the bulk file agree on every complaint.
         """
         if busiest:
             _h = busiest[1]
@@ -561,7 +565,7 @@ def _(busiest, checks, mo):
         {_h % 12 or 12} {"a.m." if _h < 12 else "p.m."} Eastern, with about {num(busiest[2])}
         complaints an hour on average.
         """
-    mo.md(prose(f"## 6. Checking the data against itself\n\n{_body}"))
+    mo.md(prose(f"## 6. The API pull checked against the bulk file\n\n{_body}"))
 
 
 @app.cell
@@ -570,10 +574,12 @@ def _(mo):
         prose("""
         ## Limits
 
-        - **Not a sample.** People choose to complain; volumes reflect awareness, campaigns and
-          credit-repair services as much as company conduct. No finding here ranks companies.
-        - **Copies, not a log.** Changes are seen only between stored copies of the file, so a
-          complaint that changed twice between copies shows once.
+        - **Complaints are not a sample.** People choose to complain; volumes reflect awareness,
+          campaigns and credit-repair services as much as company conduct. No finding here ranks
+          companies.
+        - **Changes show only between stored copies.** A complaint that changed twice between copies
+          shows once. Copies are now taken weekly; the older ones come from the Internet Archive and
+          are months apart.
         - **The latest year is partial**, and the most recent two weeks of any copy are still
           filling in.
         - **Removals are unexplained** in the public data.
@@ -581,9 +587,9 @@ def _(mo):
         ## How this was made
 
         A [marimo](https://marimo.io) notebook (`notebooks/findings.py`) that queries Grumble's
-        DuckDB warehouse: silver and gold tables built by dbt from an Apache Iceberg lake, behind
-        data tests that must pass. It is rebuilt with the site, and runs in CI on a small synthetic
-        sample so it cannot drift from the warehouse. Code:
+        DuckDB warehouse: silver and gold tables built by dbt from an Apache Iceberg lake, published
+        only after every data test passes. It is rebuilt with the site, and runs in CI on a small
+        synthetic sample, so a warehouse change that breaks the report fails the build. Code:
         [github.com/mprathirao-stack/grumble-data-platform](https://github.com/mprathirao-stack/grumble-data-platform).
         """)
     )

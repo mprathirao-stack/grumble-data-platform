@@ -9,7 +9,7 @@ const SERIES: { key: Key; title: string; color: string; note: string }[] = [
 		key: "credit_bureaus",
 		title: "The three credit bureaus",
 		color: "var(--chart-2)",
-		note: "Equifax, Experian and TransUnion: most complaints are about credit reports.",
+		note: "Equifax, Experian and TransUnion. Most complaints name one of them, so they get their own chart.",
 	},
 	{
 		key: "other_companies",
