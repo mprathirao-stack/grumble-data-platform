@@ -83,3 +83,20 @@ than about 14 days move to Google Drive with rclone, keeping recent snapshots an
 disk; restoring is one command. rclone gets Drive's `drive.file` permission, so it can see only
 the files it created, not the rest of the account. The remote's name comes from
 `GRUMBLE_ARCHIVE_REMOTE`, so no account details are in the repository.
+
+## D11. A daily API pull with dlt, cross-checked against the bulk file (2026-12-10, accepted)
+
+The bulk file is the full record, but it has no time of day and is 377 MB to fetch. The CFPB's
+search API has both: exact timestamps, and a cheap way to read only recent complaints. `grumble
+api` uses dlt to pull the last 30 days each run (about 625,000 complaints, in pages of 10,000
+chained by the API's `search_after` cursor) and merges on complaint_id, so a complaint that changed
+is updated in place. dlt keeps the newest date loaded; each run looks back 30 days from it, so a
+missed day is caught up, not skipped. Hand-written paging with httpx was the alternative; dlt was
+chosen for its state, schema handling and merge loads, which would otherwise be written by hand.
+
+Because both sources come from the same database, they are compared complaint by complaint
+(`agg_api_reconciliation`). Dates that disagree fail the build; rows on one side only, or responses
+that differ, only warn, since either download can be a few hours newer. Building the check found a
+real trap: the CFPB's dates are UTC dates, and DuckDB converts timestamps to dates in the machine's
+own time zone, which moved evening complaints to the next day. The warehouse session is now pinned
+to UTC. The API models build empty until the first pull, so the quickstart needs no network.
