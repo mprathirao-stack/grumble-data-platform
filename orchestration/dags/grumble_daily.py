@@ -81,6 +81,12 @@ with DAG(
         bash_command=grumble("api"),
         retries=2,
     )
+    check = BashOperator(
+        task_id="check",
+        doc_md="Keep a same-day copy of the bulk file (Parquet only) to check the API against.",
+        bash_command=grumble("check"),
+        retries=2,
+    )
     build = BashOperator(
         task_id="build",
         doc_md="dbt build: every model and every data test. One failed test stops the run here.",
@@ -124,6 +130,6 @@ with DAG(
         trigger_rule=TriggerRule.ALL_DONE,
     )
 
-    preflight >> fetch >> bronze >> api >> build >> publish >> report >> promote
+    preflight >> fetch >> bronze >> api >> check >> build >> publish >> report >> promote
     promote >> prune  # a leaf: if any data step failed, the whole run is marked failed
     promote >> status >> deploy

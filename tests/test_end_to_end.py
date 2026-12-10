@@ -154,3 +154,60 @@ def test_a_logged_run_writes_status_data_that_meets_the_contract(
     assert run["steps"][-1]["status"] == "failed"  # promote
     assert str(tmp_path) not in json.dumps(status)  # no local folder on the public page
     assert [s["step"] for s in run["steps"]] == ops.STEPS
+
+
+def test_the_reconciliation_reads_the_same_day_check_copy_when_there_is_one(tmp_path: Path):
+    """The lake's newest copy is a week old; the API is compared with today's copy instead."""
+    import shutil
+
+    data, target = tmp_path / "data", tmp_path / "dbt-target"
+    land(data, EARLIER, "2026-11-25")  # the lake's newest copy: two weeks old
+    same_day = data / "check" / "complaints" / "snapshot_date=2026-12-09" / "complaints.parquet"
+    land(tmp_path / "today", FIXTURE, "2026-12-09")
+    same_day.parent.mkdir(parents=True)
+    shutil.copyfile(
+        tmp_path / "today/bronze/complaints/snapshot_date=2026-12-09/complaints.parquet", same_day
+    )
+    pull_api(data, fixture_api_hits(FIXTURE), datetime(2026, 12, 9, 20, tzinfo=UTC))
+    dbt_build(data, target, tmp_path / "logs", dbt_vars="{check_copy: true}")
+    con = duckdb.connect(str(data / "warehouse.duckdb"), read_only=True)
+    in_both, latest_day = con.sql(
+        "select sum(in_both), max(date_received) from gold.agg_api_reconciliation"
+    ).fetchall()[0]
+    con.close()
+    # compared with the 2026-12-09 copy: days up to Dec 8 are checked, not only those before Nov 25
+    assert str(latest_day) > "2026-11-25"
+    assert in_both > 0
+
+
+def test_a_complaint_removed_between_pulls_is_not_counted_as_api_only(tmp_path: Path):
+    """dlt merges pulls, so the API table keeps complaints an earlier pull saw. The CFPB removed
+    1003 after the first pull: it is in neither today's file nor today's pull, so it is no
+    difference; only what the newest pull returned is compared."""
+    import csv
+
+    with FIXTURE.open(newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["Complaint ID"] != "1003"]
+    without = tmp_path / "without_1003.csv"
+    with without.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+    data, target = tmp_path / "data", tmp_path / "dbt-target"
+    land(data, without, "2026-12-09")
+    hits = fixture_api_hits(FIXTURE)
+    pull_api(data, hits, datetime(2026, 12, 9, 20, tzinfo=UTC))
+    removed = [h for h in hits if h["_source"]["complaint_id"] != "1003"]
+    assert len(removed) == len(hits) - 1
+    pull_api(data, removed, datetime(2026, 12, 9, 21, tzinfo=UTC))
+    dbt_build(data, target, tmp_path / "logs")
+    con = duckdb.connect(str(data / "warehouse.duckdb"), read_only=True)
+    api_only, bulk_only = con.sql(
+        "select sum(api_only), sum(bulk_only) from gold.agg_api_reconciliation"
+    ).fetchall()[0]
+    stale = con.sql("select count(*) from silver.stg_api_complaints where complaint_id = 1003")
+    still_stored = stale.fetchall()[0][0]
+    con.close()
+    assert still_stored == 1  # the merged table still has it...
+    assert (api_only, bulk_only) == (0, 0)  # ...but it is not reported as a difference

@@ -15,6 +15,7 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | fetch | `grumble fetch --every-days 7` | Downloads the bulk file if a weekly copy is due and the CFPB published a new one | 2 |
 | bronze | `grumble bronze` | Lands a new copy as Parquet and commits it to the Iceberg table | 1 |
 | api | `grumble api` | Pulls the last 30 days from the CFPB API (dlt) | 2 |
+| check | `grumble check` | Keeps today's bulk file as one Parquet file, only to check the API against; the zip is deleted | 2 |
 | build | `grumble build` | `dbt build`: every model and every data test; then the dbt docs | 0 |
 | publish | `grumble publish --out web/.data-next` | The site's data files, validated against the contract, into a staging folder | 1 |
 | report | `grumble report --out web/.data-next` | The findings report, into the same staging folder | 1 |
@@ -38,6 +39,17 @@ of it `stg_complaint_versions`: 67.7 million rows, every complaint in every copy
 fill the machine's disk within weeks. The API pull is small and keeps the last 30 days current every
 day; the weekly copy keeps the history. Storing only the changes between copies (planned) would
 make daily copies affordable.
+
+**Why a same-day check copy.** The API pull is checked against the bulk file complaint by complaint.
+Against a copy up to a week old, every complaint published since and every response changed since
+would count as a difference. So `check` turns today's file into one Parquet file in `data/check/`
+(about 170 MB, replacing yesterday's, never added to the lake or the history) and deletes the zip;
+on a weekly-copy day it reuses the copy just landed. The reconciliation compares it with what the
+newest API pull returned, over the days that pull covers in full.
+
+**Downloaded zips are deleted** once they are in bronze, keeping the newest two
+(`GRUMBLE_PRUNE_KEEP=2`): bronze keeps every row and column of the file, as text, and the manifest
+of each download (its size and SHA-256) stays.
 
 ## Service-level objectives
 
@@ -78,3 +90,4 @@ All in the Airflow service's environment file on the machine, never in the repo:
 Blameless, short: what happened, the impact, the cause, what fixed it, what changes.
 
 - [2026-12-10: the warehouse build was killed for running out of memory](postmortems/2026-12-10-warehouse-build-killed.md)
+- [2026-12-10: the cross-check showed 46,000 false differences after the first scheduled run](postmortems/2026-12-10-cross-check-false-differences.md)

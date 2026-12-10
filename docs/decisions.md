@@ -139,3 +139,15 @@ through publishing cannot ship a mix of days. Full copies of the bulk file are t
 API pull daily, because a daily full copy would fill the disk within weeks (see
 [operations](operations.md)); the run also refuses to start with less than 15 GB free.
 
+## D14. A same-day copy for the cross-check, and only the newest pull (2026-12-10, accepted)
+
+With weekly full copies (D13), the API-to-file reconciliation compared today's pull with a file up
+to a week old and reported every complaint published since as a difference. Each run now keeps a
+same-day copy of the file only for this check (`grumble check`: one Parquet file, replaced daily,
+never in the lake) and the reconciliation reads it when it exists. It also compares only what the
+newest API pull returned, over the days that pull covers in full: dlt merges pulls and never
+deletes, so the API table keeps complaints the CFPB has since removed. Downloading the file daily
+just for the check costs about 20 seconds and no lasting disk; the alternatives were a daily full
+copy (fills the disk) or relabelling the differences as expected (true, but it would make the
+check unable to catch a real disagreement for most of each week).
+

@@ -20,7 +20,7 @@ from typing import Any
 
 # The steps of a daily run, in order. The status page lists them all, so a step that never ran
 # (because an earlier one failed) shows as "not run" instead of disappearing.
-STEPS = ["preflight", "fetch", "bronze", "api", "build", "publish", "report", "promote"]
+STEPS = ["preflight", "fetch", "bronze", "api", "check", "build", "publish", "report", "promote"]
 
 # Service-level objectives (docs/operations.md explains each).
 FRESHNESS_HOURS = 30  # the site's data comes from a run that finished at most this long ago
@@ -187,11 +187,14 @@ def bulk_is_due(newest_snapshot: str | None, today: date, every_days: int) -> bo
     return (today - date.fromisoformat(newest_snapshot)).days >= every_days
 
 
-def dbt_build(project_dir: Path, target: Path) -> None:
+def dbt_build(project_dir: Path, target: Path, check_copy: bool = False) -> None:
     """dbt build (every model and test), then the docs into a separate folder so the build's
-    run_results.json, which the site reports, is never overwritten."""
+    run_results.json, which the site reports, is never overwritten. check_copy: reconcile the API
+    pull against the same-day copy in data/check instead of the lake's newest copy."""
     dbt = Path(sys.executable).parent / "dbt"
     common = ["--project-dir", str(project_dir), "--profiles-dir", str(project_dir)]
+    if check_copy:
+        common += ["--vars", "{check_copy: true}"]
     for args in (
         ["build", *common, "--target-path", str(target)],
         ["docs", "generate", *common, "--static", "--target-path", str(target / "docs")],
