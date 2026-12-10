@@ -146,7 +146,11 @@ any of them with `uv run dbt build --project-dir transform --profiles-dir transf
 ## Project docs
 
 - [One-pager](docs/one-pager.md): the problem, the users, success metrics and scope.
-- [Roadmap](docs/roadmap.md): sources, the pipeline, milestones M1 to M6, and what's out of scope.
+- [Progress board](https://github.com/users/mprathirao-stack/projects/1): every issue as Next, Later or
+  Done, filterable by role or milestone.
+- [Roadmap](docs/roadmap.md): what Grumble shows for each data role (engineering, analytics, BI,
+  data science, ML, AI, governance, platform, streaming, product), the ideas for each, and
+  milestones M1 to M8.
 - [Decision log](docs/decisions.md): what was decided, what else was considered, and why.
 - [Enforcement actions](docs/enforcement.md): where they come from, how the money is read, and
   how actions are matched to complaint companies.

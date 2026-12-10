@@ -4,7 +4,13 @@ Grumble ingests every public CFPB consumer complaint (about 19.7 million rows, u
 the history the CFPB doesn't, models it into a tested warehouse and publishes a fast, free website.
 The question it works toward: **do complaints against a company rise before the CFPB takes action?**
 
-Decisions and their reasons are in the [decision log](decisions.md); this page is the what and when.
+The project is meant to show the whole range of data work on one dataset, from the pipeline to the
+dashboard, the analysis, the models and the AI on top. This page shows what Grumble covers for each
+data role today, the ideas planned for each, and the milestones they ship in. Every idea is a
+[GitHub issue](https://github.com/mprathirao-stack/grumble-data-platform/issues) with a "done when"
+line, labelled by the role it speaks to.
+The [progress board](https://github.com/users/mprathirao-stack/projects/1) shows every issue as
+Next, Later or Done. Decisions and their reasons are in the [decision log](decisions.md).
 
 ## The question and its limits
 
@@ -13,18 +19,242 @@ Decisions and their reasons are in the [decision log](decisions.md); this page i
 - Any "rise before enforcement" finding is a correlation, and the site says so next to it.
 - Coverage depends on when each product was added, and complaints referred to other regulators are
   not in the data.
+- The tone stays neutral and factual: complaints are not proof of wrongdoing, and there are no
+  "worst company" rankings.
 
 ## Sources (all public domain)
 
 | Source | Shape | How it arrives |
 |---|---|---|
-| Bulk complaints file (`complaints.csv.zip`, ~377 MB zipped, 15 columns) | Structured | Daily download, skipped if `Last-Modified` is unchanged |
-| Past copies of the bulk file (Internet Archive, 49 copies 2020–2026) | Structured | Backfill on request, dated by the CFPB's release date |
-| Complaint search API (no key) | Semi-structured JSON | Daily pull of a rolling window of recent complaints |
-| CFPB enforcement actions (pages and PDF orders) | Unstructured | The pages read weekly into nested records (done); the PDF orders next |
+| Bulk complaints file (`complaints.csv.zip`, ~377 MB zipped, 15 columns) | Structured | Weekly full copy, skipped if `Last-Modified` is unchanged (done) |
+| Past copies of the bulk file (Internet Archive, 49 copies 2020–2026) | Structured | Backfill on request, dated by the CFPB's release date (done) |
+| Complaint search API (no key) | Semi-structured JSON | Daily pull of the last 30 days, cross-checked against the file (done) |
+| CFPB enforcement actions (pages and PDF orders) | Unstructured | The pages read weekly into nested records (done); the PDF orders in M7 |
+| FDIC bank financials and Census population | Structured | Quarterly and yearly downloads, for fair comparisons (M4) |
 
 The CFPB removed narratives, "consumer disputed" and consent fields in 2026, and there is no
 per-record "last updated" field, so changes are found by comparing snapshots.
+
+## What Grumble shows for each data role
+
+| Role | Shows today | Planned |
+|---|---|---|
+| Data engineering | Three sources, incremental loads, a versioned Iceberg lake, a dbt warehouse, a daily Airflow run | Diagrams, a rerun test, Spark, S3-style storage, change-only storage |
+| Analytics engineering | A star schema, 75 data tests, a type 2 history, table specs, published dbt docs | Metrics defined once in a semantic layer |
+| Data analysis | Six findings with caveats, a reconciliation of two sources | Complaints before enforcement, statistics, fair comparisons |
+| BI | A public site with charts and a status page | Company pages, a BI dashboard, downloads, in-browser SQL |
+| Data science | Not yet | A late-response classifier, a forecast, an early-warning backtest, segmentation |
+| ML engineering | Not yet | Experiment tracking, a model card, scoring in the daily run, drift checks |
+| AI engineering | Not yet | Language-model extraction with an evaluation, themes, plain-English questions |
+| Data governance | Contracts, specs, reviewed corrections and matches, freshness and reconciliation tests | Volume checks, lineage, a metadata catalog |
+| Platform | Runs from releases only, objectives, a status page, postmortems, an archive | Alerts, environments, a restore drill, cost per run, infrastructure as code |
+| Streaming | Not yet | Daily changes replayed as events through Kafka |
+| Product and program | One-pager, roadmap, decision log, milestones and issues, release notes | Each milestone's results written up against its goal |
+
+### Data engineering
+
+Shows today:
+
+- Batch ingestion from a bulk file, an API (dlt, incremental with a high-water mark) and web pages.
+- A lake that keeps every file as published, as an Iceberg table with time travel.
+- Reconciliation between sources.
+- A daily Airflow run.
+
+Ideas:
+
+- Architecture and data-model diagrams
+  ([#46](https://github.com/mprathirao-stack/grumble-data-platform/issues/46)).
+- A rerun test that proves the same day twice gives the same result
+  ([#50](https://github.com/mprathirao-stack/grumble-data-platform/issues/50)).
+- One PySpark job run on Spark and on Sail
+  ([#65](https://github.com/mprathirao-stack/grumble-data-platform/issues/65)).
+- The lake on S3-style storage with a catalog service
+  ([#66](https://github.com/mprathirao-stack/grumble-data-platform/issues/66)).
+- Storing only the changes between copies so daily copies fit on disk
+  ([#32](https://github.com/mprathirao-stack/grumble-data-platform/issues/32)).
+- An engine benchmark ([#33](https://github.com/mprathirao-stack/grumble-data-platform/issues/33)).
+
+### Analytics engineering
+
+Shows today:
+
+- A star schema with conformed company, product and date dimensions.
+- Product names mapped across four taxonomy eras.
+- 75 data tests.
+- A type 2 history.
+- A spec for every table the site reads.
+- Column definitions written once and published as dbt docs.
+
+Ideas:
+
+- Complaints, timely-response rate and complaint share defined once with dbt MetricFlow and read by
+  the site and the dashboard
+  ([#57](https://github.com/mprathirao-stack/grumble-data-platform/issues/57)).
+
+### Data analysis
+
+Shows today:
+
+- A findings report with six findings, each number computed from the warehouse and each caveat
+  stated.
+- Late-arriving data shaded rather than hidden.
+
+Ideas:
+
+- Complaints before enforcement, as an event study against peer companies with a confidence interval
+  and the misses shown ([#36](https://github.com/mprathirao-stack/grumble-data-platform/issues/36)).
+- Effect sizes and intervals for every comparison in the report
+  ([#54](https://github.com/mprathirao-stack/grumble-data-platform/issues/54)).
+- Complaints per dollar of deposits and per person by state, with a map
+  ([#55](https://github.com/mprathirao-stack/grumble-data-platform/issues/55)).
+
+### BI
+
+Shows today:
+
+- A public site with the latest days, fifteen years of trends, how complaints change after
+  publication, and a status page.
+- Every chart has a table view.
+
+Ideas:
+
+- A page per company with its complaints, responses and enforcement actions on one timeline
+  ([#53](https://github.com/mprathirao-stack/grumble-data-platform/issues/53)).
+- A dashboard with filters on the semantic layer, built with Evidence
+  ([#58](https://github.com/mprathirao-stack/grumble-data-platform/issues/58)).
+- Downloads in open formats
+  ([#38](https://github.com/mprathirao-stack/grumble-data-platform/issues/38)).
+- In-browser SQL over the published data
+  ([#37](https://github.com/mprathirao-stack/grumble-data-platform/issues/37)).
+
+### Data science
+
+Ideas:
+
+- Which complaints get a late response, a rare outcome that needs care with imbalance, leakage and
+  calibration ([#40](https://github.com/mprathirao-stack/grumble-data-platform/issues/40)).
+- A daily volume forecast against a naive baseline
+  ([#41](https://github.com/mprathirao-stack/grumble-data-platform/issues/41)).
+- An early-warning signal backtested against past enforcement actions
+  ([#56](https://github.com/mprathirao-stack/grumble-data-platform/issues/56)).
+- Companies grouped by their complaint profile
+  ([#61](https://github.com/mprathirao-stack/grumble-data-platform/issues/61)).
+- Probabilistic matching of company names, tested against the reviewed match table
+  ([#42](https://github.com/mprathirao-stack/grumble-data-platform/issues/42)).
+
+### ML engineering
+
+Ideas:
+
+- Experiments tracked in MLflow and a model card
+  ([#59](https://github.com/mprathirao-stack/grumble-data-platform/issues/59)).
+- New complaints scored in the daily run, with checks for drift
+  ([#60](https://github.com/mprathirao-stack/grumble-data-platform/issues/60)).
+
+### AI engineering
+
+Ideas:
+
+- A local open model reading the enforcement orders into validated fields, scored against a hand-
+  checked sample ([#62](https://github.com/mprathirao-stack/grumble-data-platform/issues/62)).
+- Themes in enforcement actions from sentence embeddings
+  ([#63](https://github.com/mprathirao-stack/grumble-data-platform/issues/63)).
+- Plain-English questions answered through the semantic layer, scored on questions with known
+  answers ([#64](https://github.com/mprathirao-stack/grumble-data-platform/issues/64)).
+
+### Data governance
+
+Shows today:
+
+- A data contract between pipeline and site.
+- Table specs with owners and breaking-change rules.
+- Freshness and reconciliation tests.
+- Reviewed corrections and company matches, each with a reason.
+- Consumer narratives dropped on load.
+
+Ideas:
+
+- A check that fails when a new copy has far fewer rows than the last
+  ([#48](https://github.com/mprathirao-stack/grumble-data-platform/issues/48)).
+- Lineage from Airflow and dbt into a metadata catalog
+  ([#67](https://github.com/mprathirao-stack/grumble-data-platform/issues/67)).
+
+### Platform
+
+Shows today:
+
+- Runs only from released code.
+- Two service-level objectives on a public status page.
+- Postmortems.
+- A cold archive on Google Drive with least-privilege access.
+- Free hosting.
+
+Ideas:
+
+- An alert when a run fails
+  ([#47](https://github.com/mprathirao-stack/grumble-data-platform/issues/47)).
+- Separate dev and production data
+  ([#51](https://github.com/mprathirao-stack/grumble-data-platform/issues/51)).
+- A restore drill for the archive
+  ([#49](https://github.com/mprathirao-stack/grumble-data-platform/issues/49)).
+- Time and cost per run
+  ([#52](https://github.com/mprathirao-stack/grumble-data-platform/issues/52)).
+- The Cloudflare side as code
+  ([#39](https://github.com/mprathirao-stack/grumble-data-platform/issues/39)).
+
+### Streaming
+
+Ideas:
+
+- Each day's changes published as events to Kafka, with a streaming job whose result matches the
+  batch one ([#68](https://github.com/mprathirao-stack/grumble-data-platform/issues/68)).
+
+### Product and program
+
+Shows today:
+
+- A [one-pager](one-pager.md) with users, metrics and scope.
+- This roadmap.
+- A [decision log](decisions.md) with the alternatives considered.
+- Milestones and issues on GitHub.
+- Release notes for every change.
+- An [operations guide](operations.md) and postmortems.
+
+Ideas:
+
+- A results note for each finished milestone: what was planned, what shipped, what slipped and why
+  ([#69](https://github.com/mprathirao-stack/grumble-data-platform/issues/69)).
+
+## Milestones
+
+Sizes are rough estimates in working days.
+
+- **M1, the thin slice (v0.1, done).** Download → bronze → dbt warehouse with tests → small
+  published files → the website with the latest days, fifteen years of trends and the pipeline's own
+  run.
+- **M2, history and incremental loads (v0.2 to v0.5, done).** Backfilled snapshots and a type 2
+  history with hosted dbt docs; a daily API pull with dlt, reconciled against the bulk file; bronze
+  as an Iceberg table with time travel; a first findings report.
+- **M3, operations (v0.6 to v0.10; next about 3 days).** Done: a daily Airflow run from released
+  code, objectives and a status page, postmortems, a cold archive, table specs. Next: diagrams,
+  milestone results notes, alerts, a row-count check, a restore drill, a rerun test, dev and production data, cost per run,
+  the Cloudflare side as code.
+- **M4, enforcement and analysis (v0.11; next about 6 days).** Done: the 386 enforcement actions
+  read into records and matched to complaint companies ([enforcement actions](enforcement.md)).
+  Next: complaints before enforcement, company pages, statistics in the report, fair comparisons, an
+  early-warning backtest.
+- **M5, BI and self-serve (about 4 days).** A semantic layer, a dashboard on it, downloads,
+  in-browser SQL.
+- **M6, data science and ML (about 7 days).** The late-response classifier with tracking, a model
+  card and daily scoring; a forecast; segmentation; probabilistic name matching.
+- **M7, AI (about 6 days).** Reading the orders with a language model, themes, and plain-English
+  questions, each with an evaluation.
+- **M8, platform at scale (about 9 days).** Spark, S3-style storage and a catalog service, lineage
+  and a metadata catalog, Kafka, change-only storage, a benchmark.
+
+The order follows what each step adds: first the operations gaps a reviewer would notice, then the
+project's own question, then BI, models and AI, and the scale-out work last because the one-machine
+platform already answers every question here.
 
 ## Pipeline
 
@@ -42,55 +272,23 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Web | Charts, history and pipeline status (done); in-browser SQL (M5) | TanStack Start, React, Tailwind, DuckDB-WASM |
 | CI | Lint, types, tests, end-to-end run on sample data, browser and accessibility tests, secret scan (done) | GitHub Actions, uv, ruff, ty, pytest, Playwright, gitleaks |
 
-## Milestones
-
-- **M1, the thin slice (v0.1, done).** Download → bronze → dbt warehouse with tests → small published
-  files → the website with the latest days, fifteen years of trends and the pipeline's own run.
-- **M2, history and incremental loads.** Backfilled snapshots and a type 2 history of every
-  complaint, with hosted dbt docs (v0.2); a daily API pull with dlt, reconciled against the bulk
-  file (v0.3); bronze as an Iceberg table with time travel (v0.4); a first Findings report (v0.5).
-  The cold archive for raw files moves to M3.
-- **M3, operations.** A scheduled daily run orchestrated by Airflow, deploying from released code
-  only; a run log, two service-level objectives and a public status page; postmortems for real
-  incidents ([operations](operations.md)) (v0.6); a cold archive of raw files on Google Drive
-  (v0.7). A spec for each table the site reads, checked in CI ([table specs](table-specs.md)) (v0.10).
-  Next: storing only the changes between copies, so daily copies fit on disk; an engine
-  benchmark (DuckDB, Polars, Sail, Spark).
-- **M4, unstructured data and NoSQL.** The CFPB's 386 enforcement actions read into nested
-  records, with the money ordered and a reviewed match to complaint companies
-  ([enforcement actions](enforcement.md)) (v0.11). Next: "complaints before enforcement" on the
-  site and in the findings report; fields from the PDF orders.
-- **M5, exploration.** In-browser SQL, a marimo story notebook, infrastructure as code (OpenTofu) for
-  the Cloudflare side, downloads in open formats.
-- **M6, modelling.** Which complaints get an untimely response (a rare outcome: imbalance, leakage
-  checks, calibration), daily volume forecasting against a naive baseline, and record linkage of
-  company names with Splink.
-- **Later.** A semantic layer (dbt MetricFlow) and dashboards (Apache Superset) on the same metrics;
-  lineage with OpenLineage; replaying daily changes as events through Kafka.
-
-## Features planned for the site
-
-- **History the CFPB doesn't keep:** how complaints change after publication, and an "as of" view.
-- **Early-warning view:** complaint trends against enforcement actions, backtested, misses shown.
-- **Fair comparisons:** complaints per dollar of deposits (FDIC and NCUA data), peer groups.
-- **An annotated timeline:** rules, enforcement actions and the CFPB's own changes to the dataset.
-- **Pipeline control room and status page:** what ran, what passed, how fresh the data is.
-- Tone: neutral and factual. Complaints are not proof of wrongdoing; no "worst company" rankings.
-
 ## Open-source equivalents
 
 | Common commercial tool | Used here instead (licence) |
 |---|---|
 | Snowflake / BigQuery / Databricks SQL | DuckDB (MIT) on Parquet and Iceberg |
-| Databricks / EMR Spark | Apache Spark (CI) and Sail (Apache 2.0) running the same PySpark code |
-| Glue Data Catalog / Unity Catalog | Iceberg catalog via PyIceberg; a REST catalog (Lakekeeper) is the upgrade path |
+| Databricks / EMR Spark | Apache Spark (CI) and Sail (Apache 2.0) running the same PySpark code (M8) |
+| Glue Data Catalog / Unity Catalog | Iceberg catalog via PyIceberg; a REST catalog (Lakekeeper) in M8 |
+| Amazon S3 | Local disk; SeaweedFS (Apache 2.0) through the S3 API in M8 |
 | Fivetran / Airbyte Cloud | dlt (Apache 2.0) |
 | MongoDB Atlas | Not needed: nested records in DuckDB ([D15](decisions.md)) |
-| Looker / Power BI semantic model | dbt MetricFlow (Apache 2.0) |
-| Tableau / Power BI | Apache Superset (Apache 2.0), and the public site itself |
-| SageMaker / Databricks ML | scikit-learn, LightGBM, MLflow (BSD / MIT / Apache 2.0) |
-| Hosted LLM APIs | A local open-weights model with an OSI licence |
-| Terraform Cloud | OpenTofu (MPL 2.0) |
+| Looker / Power BI semantic model | dbt MetricFlow (Apache 2.0) (M5) |
+| Tableau / Power BI | Evidence (MIT) (M5), and the public site itself |
+| Collibra / Alation | OpenMetadata (Apache 2.0) with OpenLineage (M8) |
+| SageMaker / Databricks ML | scikit-learn, LightGBM, MLflow (BSD / MIT / Apache 2.0) (M6) |
+| Hosted LLM APIs | A local open-weights model with an OSI licence (M7) |
+| Confluent Cloud | Redpanda or Apache Kafka (M8) |
+| Terraform Cloud | OpenTofu (MPL 2.0) (M3) |
 
 GitHub (code, issues, CI) and Cloudflare's free tier (hosting) are the two services used that are
 not open source.
@@ -101,7 +299,8 @@ not open source.
   adding capability at this size.
 - **R:** Python already covers the analysis, and one language keeps the project easy to follow.
 - **n8n and other workflow tools:** Airflow is the orchestrator.
-- **DVC:** raw files are versioned by their snapshot date and checksum, and Iceberg keeps table history.
+- **DVC:** raw files are versioned by their snapshot date and checksum, and Iceberg keeps table
+  history.
 - **Paid cloud services, visitor uploads, and claims about companies beyond what the data shows.**
 - **Consumer narratives:** the CFPB withdrew them in 2026. Older copies of the file contain them, so
   bronze drops those columns on load; they are never stored or published.
@@ -115,6 +314,6 @@ not open source.
   load; new ones are reported.
 - **Disk space.** Each weekly copy of the bulk file is about 377 MB. Raw files stay out of git, and
   older ones move to a cold archive on Google Drive.
-- **Reading enforcement actions.** Amounts are read from page text by rules, so an unusual
-  phrasing can be misread. Each amount keeps its sentence, a plausibility test flags outsized
-  figures, and fixes go in a reviewed corrections table. Company matches are reviewed by a person.
+- **Reading enforcement actions.** Amounts are read from page text by rules, so an unusual phrasing
+  can be misread. Each amount keeps its sentence, a plausibility test flags outsized figures, and
+  fixes go in a reviewed corrections table. Company matches are reviewed by a person.
