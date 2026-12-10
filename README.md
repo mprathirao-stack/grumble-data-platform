@@ -103,7 +103,8 @@ uv run grumble publish && uv run grumble report   # site data, then the findings
 ```
 
 The scheduled run uses the same commands, one per Airflow task: `grumble preflight`, `fetch`,
-`bronze`, `api`, `build`, `publish`, `report`, `promote`, `status` (see [operations](docs/operations.md)).
+`bronze`, `api`, `check`, `build`, `publish`, `report`, `promote`, `status`, then `drive` (a cold
+archive of the raw files on Google Drive) and `prune` (see [operations](docs/operations.md)).
 To try the DAG: `cd orchestration && uv sync && uv run pytest`.
 
 Time travel: `uv run grumble lake` lists the lake's commits; rebuild the warehouse as it was after
@@ -129,6 +130,7 @@ any of them with `uv run dbt build --project-dir transform --profiles-dir transf
    and records the dbt run (models, tests, timings) so the site shows how its own numbers were made.
 8. **Every morning** Airflow runs steps 1, 2, 4 to 7 and the findings report, swaps the new data in
    whole, writes the run's status and deploys. A failed step stops the data; the status still ships.
+   Downloaded files are copied to a Google Drive archive (checked by MD5) before they are deleted.
 
 ## Project docs
 

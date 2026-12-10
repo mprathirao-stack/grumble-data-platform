@@ -22,7 +22,8 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | promote | `grumble promote web/.data-next` | Swaps the staging folder in as the site's data, all at once | 1 |
 | status | `grumble status --run-id …` | Writes the status page's data: always runs, even after a failure | 0 |
 | deploy | the deploy command | Deploys the site's data (portfolio-ship's `ship-data`) | 1 |
-| prune | `grumble prune --keep N` | Optional: deletes downloaded zips already landed in bronze | 1 |
+| drive | `grumble drive --keep 8` | Optional: copies downloaded zips to the Google Drive cold archive, keeps the newest 8 | 2 |
+| prune | `grumble prune --keep N` | Optional: deletes downloaded zips already landed in bronze, once the archive step passed or is off | 1 |
 
 **A failed step stops the data.** The steps after it don't run, nothing is promoted, and the live
 site keeps yesterday's data. `status` and `deploy` still run, so the status page shows the failure
@@ -51,6 +52,17 @@ newest API pull returned, over the days that pull covers in full.
 (`GRUMBLE_PRUNE_KEEP=2`): bronze keeps every row and column of the file, as text, and the manifest
 of each download (its size and SHA-256) stays.
 
+**Cold archive.** Before that, `drive` copies each downloaded zip to a Google Drive folder, checks
+it against the local file's MD5, and keeps the newest eight copies there (about 3 GB). It signs in
+with the machine's own Google credentials, limited to the files it created
+([D10](decisions.md#d10-cold-archive-of-raw-files-on-google-drive-least-privilege-2026-12-09-accepted-2026-12-10)).
+If it fails, nothing is deleted locally and the run is marked failed in Airflow; the public status
+page reports on the site's data only. To set it up on a new machine:
+`gcloud auth application-default login --scopes=openid,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/drive.file`,
+then `gcloud auth application-default set-quota-project <a project with the Drive API on>`, then
+set `GRUMBLE_DRIVE_FOLDER`. To restore a file, download it from that folder into
+`data/raw/bulk/<snapshot date>/`.
+
 ## Service-level objectives
 
 | Objective | Target | Measured from |
@@ -71,6 +83,8 @@ All in the Airflow service's environment file on the machine, never in the repo:
 | `CFPB_DATA_DIR` | the data folder: raw files, lake, warehouse, run logs |
 | `GRUMBLE_UPDATE_CHECKOUT=1` | move the run's checkout to the newest release before each run |
 | `GRUMBLE_DEPLOY_COMMAND` | the deploy command; unset, the deploy step is skipped |
+| `GRUMBLE_DRIVE_FOLDER` | the Google Drive folder for the cold archive; unset, the archive step is skipped |
+| `GRUMBLE_DRIVE_KEEP` | archived copies to keep on Drive (default 8) |
 | `GRUMBLE_PRUNE_KEEP` | delete downloaded zips already in bronze, keeping the newest N; unset, keep all |
 | `GRUMBLE_BULK_EVERY_DAYS` | days between full copies of the bulk file (default 7) |
 | `GRUMBLE_DUCKDB_MEMORY` | DuckDB's memory limit for dbt (default 16GB) |

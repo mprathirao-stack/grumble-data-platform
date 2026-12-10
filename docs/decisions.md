@@ -85,13 +85,21 @@ table with DuckDB's Iceberg extension; DuckDB can't ask a SQLite catalog, so eac
 reproducibility: `dbt build --vars '{lake_snapshot_id: <id>}'` rebuilds the warehouse from any past
 commit. Rebuilding through Iceberg gave results identical to the Parquet-folder version.
 
-## D10. Cold archive of raw files on Google Drive, least privilege (2026-12-09, proposed)
+## D10. Cold archive of raw files on Google Drive, least privilege (2026-12-09; accepted 2026-12-10)
 
-Raw snapshot zips are about 360 MB a day (1–1.6 GB for older copies with narratives). Copies older
-than about 14 days move to Google Drive with rclone, keeping recent snapshots and the lake on local
-disk; restoring is one command. rclone gets Drive's `drive.file` permission, so it can see only
-the files it created, not the rest of the account. The remote's name comes from
-`GRUMBLE_ARCHIVE_REMOTE`, so no account details are in the repository.
+Downloaded zips are deleted once they are in bronze (D14), so before that the `drive` step copies
+each one to a Google Drive folder and keeps the newest eight there (about 3 GB of a free 15 GB
+account). Each upload is checked against the local file's MD5, and a zip is deleted locally only
+after the archive step succeeded or is switched off, never after it failed.
+
+It signs in with the machine's own Google credentials (`gcloud auth application-default login`)
+and Drive's `drive.file` permission, so it can see only the files it created. The first plan used
+rclone with its own OAuth client, but an unpublished client's sign-in expires every 7 days and
+publishing one needs a privacy policy and branding; gcloud's client is already published.
+Nothing about the account is in the repository, CI or the site: the credentials stay in gcloud's
+settings on the machine, the folder name comes from `GRUMBLE_DRIVE_FOLDER`, Drive's error text
+is never logged (only the HTTP status), and the public status page doesn't report on the archive.
+The Internet Archive's copies remain a second source for older files (D8).
 
 ## D11. A daily API pull with dlt, cross-checked against the bulk file (2026-12-10, accepted)
 
