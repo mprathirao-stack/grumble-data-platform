@@ -5,3 +5,7 @@ grumble:
       type: duckdb
       path: "{{ env_var('CFPB_DATA_DIR', 'data') }}/warehouse.duckdb"
       threads: 8
+      settings:
+        # The CFPB's dates are UTC dates. DuckDB otherwise turns a timestamp into a date in the
+        # machine's own time zone, which moves evening complaints to the next day or the last.
+        TimeZone: UTC

@@ -22,7 +22,7 @@ test("the home page shows the headline and the complaint count", async ({ page }
 test("every chart has a table view", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByText("Show the numbers").first()).toBeVisible();
-	expect(await page.getByText("Show the numbers").count()).toBe(4);
+	expect(await page.getByText("Show the numbers").count()).toBe(5);
 });
 
 test("charts fade in once scrolled to, even though they render after the data loads", async ({ page }) => {
@@ -40,6 +40,19 @@ test("the history section compares two snapshots", async ({ page }) => {
 	await expect(section.getByText("Nov 25, 2026").first()).toBeVisible();
 	await expect(section.getByText("In progress", { exact: true }).first()).toBeVisible();
 	await expect(section.getByText("Closed with explanation", { exact: true }).first()).toBeVisible();
+});
+
+test("the daily pull is checked against the bulk file and shows arrival times", async ({ page }) => {
+	await page.goto("/");
+	const section = page.locator("#feed");
+	await expect(section.getByText("Checked in both")).toBeVisible();
+	await expect(section.getByText("Dates that disagree")).toBeVisible();
+	await expect(section.getByText("The CFPB reports its data as fresh")).toBeVisible();
+	const map = section.getByRole("img", { name: /Heat map of complaints/ });
+	await expect(map).toBeVisible();
+	await expect(section.getByText("Busiest:")).toBeVisible();
+	// every square names its hour in a tooltip (the first span in the row is the row label)
+	await expect(map.locator("span").nth(1)).toHaveAttribute("title", /^Monday, 12 a\.m\. to 1 a\.m\.: about/);
 });
 
 test("the theme button reaches dark mode", async ({ page }) => {

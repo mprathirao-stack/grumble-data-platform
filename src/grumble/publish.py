@@ -81,7 +81,7 @@ def monthly_totals(con: duckdb.DuckDBPyConnection) -> list[dict[str, Any]]:
 
 
 def pipeline_run(dbt_target: Path) -> dict[str, Any]:
-    """What the last dbt build did, from its run_results.json: models built and tests passed."""
+    """What the last dbt build did (its run_results.json): models built, tests passed and warned."""
     path = dbt_target / "run_results.json"
     if not path.exists():
         return {}
@@ -101,6 +101,8 @@ def pipeline_run(dbt_target: Path) -> dict[str, Any]:
         "models": sum(s["kind"] in ("model", "seed") for s in steps),
         "tests": sum(s["kind"] == "test" for s in steps),
         "tests_passed": sum(s["kind"] == "test" and s["status"] == "pass" for s in steps),
+        # tests set to warn: a known, explained difference (see the dbt docs), not a failure
+        "tests_warned": sum(s["kind"] == "test" and s["status"] == "warn" for s in steps),
         "steps": steps,
     }
 
@@ -140,6 +142,49 @@ def history(con: duckdb.DuckDBPyConnection, raw_bulk: Path) -> dict[str, Any]:
         """,
     )
     return {"snapshots": snapshots, "changes": changes, "transitions": transitions}
+
+
+def api_feed(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
+    """The daily API pull: its window, the CFPB's health flags, the check against the bulk file,
+    and when complaints arrive. None until the first pull."""
+    window = _rows(
+        con,
+        """
+        select min(date_received)::varchar as window_from, max(date_received)::varchar as window_to,
+               max(pulled_at)::varchar as pulled_at, count(*) as complaints
+        from silver.stg_api_complaints
+        """,
+    )[0]
+    if not window["complaints"]:
+        return None
+    status = _rows(
+        con,
+        """
+        select last_updated::varchar as last_updated, is_data_stale, has_data_issue
+        from bronze_api.api_status order by pulled_at desc limit 1
+        """,
+    )[0]
+    reconciliation = _rows(
+        con,
+        """
+        select count(*) as days, min(date_received)::varchar as days_from,
+               max(date_received)::varchar as days_to,
+               coalesce(sum(in_both), 0)::bigint as in_both,
+               coalesce(sum(api_only), 0)::bigint as api_only,
+               coalesce(sum(bulk_only), 0)::bigint as bulk_only,
+               coalesce(sum(date_mismatch), 0)::bigint as date_mismatch,
+               coalesce(sum(response_differs), 0)::bigint as response_differs
+        from gold.agg_api_reconciliation
+        """,
+    )[0]
+    arrivals = _rows(
+        con,
+        """
+        select weekday, hour_eastern as hour, per_day
+        from gold.agg_arrivals_by_hour order by weekday, hour_eastern
+        """,
+    )
+    return {**window, "status": status, "reconciliation": reconciliation, "arrivals": arrivals}
 
 
 def publish_docs(dbt_target: Path, out_dir: Path) -> Path | None:
@@ -184,6 +229,7 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
         "latest_days": latest_days(con),
         "monthly": monthly_totals(con),
         "history": history(con, raw_bulk),
+        "api": api_feed(con),
         "pipeline": pipeline_run(dbt_target),
     }
     con.close()

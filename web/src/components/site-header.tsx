@@ -18,6 +18,9 @@ export function SiteHeader() {
 					<a href="/#changes" className="hover:text-foreground">
 						Changes
 					</a>
+					<a href="/#feed" className="hover:text-foreground">
+						Daily pull
+					</a>
 					<a href="/#pipeline" className="hover:text-foreground">
 						Pipeline
 					</a>

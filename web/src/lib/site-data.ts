@@ -71,12 +71,39 @@ export const SiteData = z.object({
 			}),
 		),
 	}),
+	/** The daily API pull; null until the first one. */
+	api: z
+		.object({
+			window_from: z.string(),
+			window_to: z.string(),
+			pulled_at: z.string(),
+			complaints: z.number(),
+			status: z.object({
+				last_updated: z.string().nullable(),
+				is_data_stale: z.boolean().nullable(),
+				has_data_issue: z.boolean().nullable(),
+			}),
+			reconciliation: z.object({
+				days: z.number(),
+				days_from: z.string().nullable(),
+				days_to: z.string().nullable(),
+				in_both: z.number(),
+				api_only: z.number(),
+				bulk_only: z.number(),
+				date_mismatch: z.number(),
+				response_differs: z.number(),
+			}),
+			arrivals: z.array(z.object({ weekday: z.number(), hour: z.number(), per_day: z.number() })),
+		})
+		.nullable()
+		.default(null),
 	pipeline: z.object({
 		finished_at: z.string(),
 		elapsed_seconds: z.number(),
 		models: z.number(),
 		tests: z.number(),
 		tests_passed: z.number(),
+		tests_warned: z.number().default(0),
 		steps: z.array(Step),
 	}),
 });

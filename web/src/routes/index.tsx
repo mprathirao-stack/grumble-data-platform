@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "#/components/grumble/hero";
 import { HistorySection } from "#/components/grumble/history";
 import { LatestDays } from "#/components/grumble/latest-days";
+import { LiveFeed } from "#/components/grumble/live-feed";
 import { Monthly } from "#/components/grumble/monthly";
 import { Pipeline } from "#/components/grumble/pipeline";
 import { Section, SectionHeader } from "#/components/site/section";
@@ -67,7 +68,16 @@ function Home() {
 				<div className="mt-12">{data ? <HistorySection history={data.history} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="pipeline">
+			<Section id="feed">
+				<SectionHeader
+					eyebrow="Daily pull"
+					title="Two downloads, one answer"
+					lead="Each day Grumble also pulls the last 30 days from the CFPB's search API. Both come from the same database, so they're checked against each other complaint by complaint, and the API adds what the file leaves out: the time of day."
+				/>
+				<div className="mt-12">{data ? <LiveFeed feed={data.api} /> : <Placeholder />}</div>
+			</Section>
+
+			<Section id="pipeline" tone="muted">
 				<SectionHeader
 					eyebrow="Pipeline control room"
 					title="How today's numbers were made"

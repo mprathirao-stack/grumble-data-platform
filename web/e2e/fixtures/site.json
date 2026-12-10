@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T23:39:44+00:00",
+  "generated_at": "2026-12-10T01:10:31+00:00",
   "source": {
     "url": "https://example.test/complaints.csv.zip",
     "last_modified": "Wed, 09 Dec 2026 10:14:52 GMT",
@@ -88,66 +88,136 @@
       }
     ]
   },
+  "api": {
+    "window_from": "2026-11-15",
+    "window_to": "2026-12-09",
+    "pulled_at": "2026-12-09 19:10:26.6558-06",
+    "complaints": 4,
+    "status": {
+      "last_updated": "2026-12-09 14:00:00-06",
+      "is_data_stale": false,
+      "has_data_issue": false
+    },
+    "reconciliation": {
+      "days": 3,
+      "days_from": "2026-11-15",
+      "days_to": "2026-12-01",
+      "in_both": 3,
+      "api_only": 0,
+      "bulk_only": 0,
+      "date_mismatch": 0,
+      "response_differs": 1
+    },
+    "arrivals": [
+      {
+        "weekday": 1,
+        "hour": 22,
+        "per_day": 1.0
+      },
+      {
+        "weekday": 5,
+        "hour": 10,
+        "per_day": 1.0
+      }
+    ]
+  },
   "pipeline": {
-    "finished_at": "2026-12-09T23:39:43.924007Z",
-    "elapsed_seconds": 0.9,
-    "models": 12,
-    "tests": 31,
-    "tests_passed": 31,
+    "finished_at": "2026-12-10T01:10:30.684068Z",
+    "elapsed_seconds": 1.8,
+    "models": 15,
+    "tests": 46,
+    "tests_passed": 45,
+    "tests_warned": 1,
     "steps": [
+      {
+        "name": "api_reports_healthy",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.25
+      },
       {
         "name": "product_families",
         "kind": "seed",
         "status": "success",
-        "seconds": 0.15
-      },
-      {
-        "name": "stg_complaint_versions",
-        "kind": "model",
-        "status": "success",
-        "seconds": 0.18
+        "seconds": 0.27
       },
       {
         "name": "credit_bureaus",
         "kind": "seed",
         "status": "success",
-        "seconds": 0.17
+        "seconds": 0.27
+      },
+      {
+        "name": "stg_complaint_versions",
+        "kind": "model",
+        "status": "success",
+        "seconds": 0.29
       },
       {
         "name": "stg_complaints",
         "kind": "model",
         "status": "success",
-        "seconds": 0.21
+        "seconds": 0.3
+      },
+      {
+        "name": "stg_api_complaints",
+        "kind": "model",
+        "status": "success",
+        "seconds": 0.3
       },
       {
         "name": "d1af512bcf",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
+        "seconds": 0.12
       },
       {
         "name": "98c59e511f",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.12
+        "seconds": 0.13
       },
       {
         "name": "3846a92c48",
         "kind": "test",
         "status": "pass",
+        "seconds": 0.13
+      },
+      {
+        "name": "b963932b5a",
+        "kind": "test",
+        "status": "pass",
         "seconds": 0.1
       },
       {
-        "name": "34fee3db28",
+        "name": "9a470942a0",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.12
+        "seconds": 0.1
+      },
+      {
+        "name": "91303eafda",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.11
       },
       {
         "name": "e02d199d9a",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.13
+        "seconds": 0.11
+      },
+      {
+        "name": "dim_product",
+        "kind": "model",
+        "status": "success",
+        "seconds": 0.2
+      },
+      {
+        "name": "446d1e5557",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.12
       },
       {
         "name": "f5ad3429be",
@@ -156,154 +226,226 @@
         "seconds": 0.12
       },
       {
-        "name": "4de8e4799a",
+        "name": "34fee3db28",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.08
+        "seconds": 0.12
       },
       {
         "name": "ef70ca1230",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.11
+        "seconds": 0.13
       },
       {
-        "name": "dea73cf1ed",
+        "name": "4de8e4799a",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.08
+        "seconds": 0.12
       },
       {
         "name": "4f09031ebf",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.08
+        "seconds": 0.1
       },
       {
-        "name": "dim_product",
-        "kind": "model",
-        "status": "success",
-        "seconds": 0.21
+        "name": "dea73cf1ed",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.1
+      },
+      {
+        "name": "e15ccaafd4",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.1
       },
       {
         "name": "0d0bc726b0",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.07
-      },
-      {
-        "name": "1753236bd0",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.07
-      },
-      {
-        "name": "agg_response_transitions",
-        "kind": "model",
-        "status": "success",
-        "seconds": 0.11
-      },
-      {
-        "name": "agg_snapshot_changes",
-        "kind": "model",
-        "status": "success",
-        "seconds": 0.12
-      },
-      {
-        "name": "f0e1d838d3",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.08
+        "seconds": 0.35
       },
       {
         "name": "5e2cae77aa",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.08
+        "seconds": 0.35
+      },
+      {
+        "name": "1753236bd0",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.35
+      },
+      {
+        "name": "f0e1d838d3",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.36
+      },
+      {
+        "name": "agg_response_transitions",
+        "kind": "model",
+        "status": "success",
+        "seconds": 0.43
       },
       {
         "name": "dim_complaint_history",
         "kind": "model",
         "status": "success",
-        "seconds": 0.13
+        "seconds": 0.43
+      },
+      {
+        "name": "agg_snapshot_changes",
+        "kind": "model",
+        "status": "success",
+        "seconds": 0.44
+      },
+      {
+        "name": "agg_arrivals_by_hour",
+        "kind": "model",
+        "status": "success",
+        "seconds": 0.16
+      },
+      {
+        "name": "agg_api_reconciliation",
+        "kind": "model",
+        "status": "success",
+        "seconds": 0.18
       },
       {
         "name": "dim_company",
         "kind": "model",
         "status": "success",
-        "seconds": 0.14
-      },
-      {
-        "name": "dim_date",
-        "kind": "model",
-        "status": "success",
-        "seconds": 0.14
+        "seconds": 0.18
       },
       {
         "name": "fa999690e7",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
-      },
-      {
-        "name": "6ba410359d",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.09
-      },
-      {
-        "name": "1896199984",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.09
-      },
-      {
-        "name": "39a99f1e35",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.07
+        "seconds": 0.12
       },
       {
         "name": "686e93e02d",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.07
+        "seconds": 0.12
+      },
+      {
+        "name": "6ba410359d",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.12
+      },
+      {
+        "name": "dim_date",
+        "kind": "model",
+        "status": "success",
+        "seconds": 0.19
       },
       {
         "name": "fct_complaints",
         "kind": "model",
         "status": "success",
-        "seconds": 0.15
+        "seconds": 0.18
       },
       {
-        "name": "3585db4feb",
+        "name": "39a99f1e35",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
+        "seconds": 0.1
+      },
+      {
+        "name": "1896199984",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.12
+      },
+      {
+        "name": "651533c26c",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.1
       },
       {
         "name": "e85633b290",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
+        "seconds": 0.13
       },
       {
-        "name": "e3f312efb2",
+        "name": "fcfb9a96f5",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
+        "seconds": 0.12
       },
       {
-        "name": "d56fd19199",
+        "name": "70d09cdacc",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
+        "seconds": 0.11
+      },
+      {
+        "name": "6931b0bde7",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.11
+      },
+      {
+        "name": "b26f208d73",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.11
+      },
+      {
+        "name": "db8612663f",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.1
+      },
+      {
+        "name": "98a19c8639",
+        "kind": "test",
+        "status": "warn",
+        "seconds": 0.12
+      },
+      {
+        "name": "9c49279796",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.12
+      },
+      {
+        "name": "e0647b826b",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.12
+      },
+      {
+        "name": "3585db4feb",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.11
       },
       {
         "name": "3f18c191a0",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
+        "seconds": 0.1
+      },
+      {
+        "name": "e3f312efb2",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.11
+      },
+      {
+        "name": "d56fd19199",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.12
       },
       {
         "name": "589824903f",
@@ -312,34 +454,34 @@
         "seconds": 0.09
       },
       {
-        "name": "060ae6d81f",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.09
-      },
-      {
         "name": "511067cd51",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.09
-      },
-      {
-        "name": "6e6b6e30bf",
-        "kind": "test",
-        "status": "pass",
-        "seconds": 0.05
+        "seconds": 0.1
       },
       {
         "name": "259fb8a6aa",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.05
+        "seconds": 0.07
+      },
+      {
+        "name": "060ae6d81f",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.08
       },
       {
         "name": "2333362484",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.04
+        "seconds": 0.06
+      },
+      {
+        "name": "6e6b6e30bf",
+        "kind": "test",
+        "status": "pass",
+        "seconds": 0.07
       },
       {
         "name": "agg_monthly_by_family",
@@ -351,7 +493,7 @@
         "name": "e27948556e",
         "kind": "test",
         "status": "pass",
-        "seconds": 0.02
+        "seconds": 0.01
       }
     ]
   }

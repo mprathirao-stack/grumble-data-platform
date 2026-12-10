@@ -118,7 +118,21 @@ def source(client: httpx.Client, today: datetime | None = None, pause: float = P
             for hit in page["hits"]["hits"]:
                 yield to_row(hit["_source"])
 
-    @dlt.resource(name="api_status", write_disposition="append")
+    @dlt.resource(
+        name="api_status",
+        write_disposition="append",
+        # declared, so the table keeps its shape even when the API leaves a field out
+        columns={
+            "last_updated": {"data_type": "timestamp"},
+            "last_indexed": {"data_type": "timestamp"},
+            "total_record_count": {"data_type": "bigint"},
+            "is_data_stale": {"data_type": "bool"},
+            "has_data_issue": {"data_type": "bool"},
+            "license": {"data_type": "text"},
+            "received_from": {"data_type": "text"},
+            "pulled_at": {"data_type": "timestamp"},
+        },
+    )
     def api_status() -> Iterator[dict[str, Any]]:
         # Runs after complaints (dlt extracts resources in order), so status is filled in.
         yield {**status, "pulled_at": datetime.now(UTC)}

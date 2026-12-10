@@ -251,6 +251,139 @@
 			],
 			"additionalProperties": false
 		},
+		"api": {
+			"default": null,
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"window_from": {
+							"type": "string"
+						},
+						"window_to": {
+							"type": "string"
+						},
+						"pulled_at": {
+							"type": "string"
+						},
+						"complaints": {
+							"type": "number"
+						},
+						"status": {
+							"type": "object",
+							"properties": {
+								"last_updated": {
+									"type": [
+										"string",
+										"null"
+									]
+								},
+								"is_data_stale": {
+									"type": [
+										"boolean",
+										"null"
+									]
+								},
+								"has_data_issue": {
+									"type": [
+										"boolean",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"last_updated",
+								"is_data_stale",
+								"has_data_issue"
+							],
+							"additionalProperties": false
+						},
+						"reconciliation": {
+							"type": "object",
+							"properties": {
+								"days": {
+									"type": "number"
+								},
+								"days_from": {
+									"type": [
+										"string",
+										"null"
+									]
+								},
+								"days_to": {
+									"type": [
+										"string",
+										"null"
+									]
+								},
+								"in_both": {
+									"type": "number"
+								},
+								"api_only": {
+									"type": "number"
+								},
+								"bulk_only": {
+									"type": "number"
+								},
+								"date_mismatch": {
+									"type": "number"
+								},
+								"response_differs": {
+									"type": "number"
+								}
+							},
+							"required": [
+								"days",
+								"days_from",
+								"days_to",
+								"in_both",
+								"api_only",
+								"bulk_only",
+								"date_mismatch",
+								"response_differs"
+							],
+							"additionalProperties": false
+						},
+						"arrivals": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"weekday": {
+										"type": "number"
+									},
+									"hour": {
+										"type": "number"
+									},
+									"per_day": {
+										"type": "number"
+									}
+								},
+								"required": [
+									"weekday",
+									"hour",
+									"per_day"
+								],
+								"additionalProperties": false
+							}
+						}
+					},
+					"required": [
+						"window_from",
+						"window_to",
+						"pulled_at",
+						"complaints",
+						"status",
+						"reconciliation",
+						"arrivals"
+					],
+					"additionalProperties": false
+				},
+				{
+					"type": "null"
+				}
+			]
+		},
 		"pipeline": {
 			"type": "object",
 			"properties": {
@@ -267,6 +400,10 @@
 					"type": "number"
 				},
 				"tests_passed": {
+					"type": "number"
+				},
+				"tests_warned": {
+					"default": 0,
 					"type": "number"
 				},
 				"steps": {
@@ -303,6 +440,7 @@
 				"models",
 				"tests",
 				"tests_passed",
+				"tests_warned",
 				"steps"
 			],
 			"additionalProperties": false
@@ -315,6 +453,7 @@
 		"latest_days",
 		"monthly",
 		"history",
+		"api",
 		"pipeline"
 	],
 	"additionalProperties": false
