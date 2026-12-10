@@ -3,7 +3,7 @@
 [![ci](https://github.com/mprathirao-stack/grumble-data-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/mprathirao-stack/grumble-data-platform/actions/workflows/ci.yml)
 
 Grumble turns the CFPB's public complaint database (19.7 million rows, 8,259 companies) into a tested
-lakehouse, a star-schema warehouse and a public website, using open-source tools from end to end.
+lakehouse, a star-schema warehouse and a public website. The pipeline uses only open-source tools.
 It is built for anyone who wants to see what consumers complain about, and for the people who
 build data platforms and want to see one done in the open.
 
@@ -33,14 +33,14 @@ change history, governance, and the product decisions around them.
 2. **Rust-first engines, no JVM by default.** DuckDB and Polars do the work on one machine in
    seconds; Spark-style code is planned on Sail, with real Spark only in CI. Smaller, faster and
    cheaper, while still showing the Spark API.
-3. **Tests that refuse to publish.** dbt runs 46 data tests, including reconciliation checks that row
+3. **Tests that refuse to publish.** dbt runs 48 data tests, including reconciliation checks that row
    counts and totals match between layers, and a type 2 history check. If one fails, nothing reaches
    the website.
 4. **A contract between pipeline and site.** The site's data shape is a zod schema; its JSON Schema
    is committed, and the Python pipeline validates every file it publishes against it. Drift between
    the two fails CI.
-5. **Keep the history the CFPB doesn't.** The CFPB publishes only today's file, so Grumble keeps
-   every copy it downloads, backfills older ones from the Internet Archive, and builds a type 2
+5. **Keep the history the CFPB doesn't.** The CFPB publishes only the current file, so Grumble stores
+   a copy every week, backfills older ones from the Internet Archive, and builds a type 2
    history of every complaint from them.
 6. **Two sources, cross-checked.** A daily dlt pull from the CFPB's API adds the time of day and is
    reconciled against the bulk file complaint by complaint; dates that disagree fail the build.
@@ -134,6 +134,7 @@ any of them with `uv run dbt build --project-dir transform --profiles-dir transf
 
 ## Project docs
 
+- [One-pager](docs/one-pager.md): the problem, the users, success metrics and scope.
 - [Roadmap](docs/roadmap.md): sources, the pipeline, milestones M1 to M6, and what's out of scope.
 - [Decision log](docs/decisions.md): what was decided, what else was considered, and why.
 - [Operations](docs/operations.md): the daily run, its objectives, settings, what to do when it
@@ -142,6 +143,7 @@ any of them with `uv run dbt build --project-dir transform --profiles-dir transf
   (code hidden) to `/data/findings/`. It runs in CI on the synthetic sample.
 - Warehouse docs (dbt): every table and column, its tests, its SQL and the lineage graph, published with
   the site at `/data/dbt/`. Column definitions live once in [`transform/models/columns.md`](transform/models/columns.md).
+- [Résumé and LinkedIn text](docs/resume-and-linkedin.md): a résumé bullet and a LinkedIn blurb, with numbers from this repository only.
 
 ## About the data
 

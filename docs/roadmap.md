@@ -111,7 +111,7 @@ not open source.
   snapshots become the record.
 - **Upstream changes.** The CFPB changed the dataset several times in 2026. Missing columns fail the
   load; new ones are reported.
-- **Disk space.** Raw history grows by about 360 MB a day; it stays out of git, and older raw files
-  move to a cold archive.
+- **Disk space.** Each weekly copy of the bulk file is about 377 MB. Raw files stay out of git, and
+  older ones move to a cold archive on Google Drive.
 - **Extraction quality for enforcement PDFs.** Layouts vary, so matches are reviewed and labelled
   with a confidence.
