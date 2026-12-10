@@ -105,3 +105,48 @@ models:
         description: "{{ doc('version_hash') }}"
         data_tests:
           - not_null
+
+  - name: stg_api_complaints
+    description: Complaints from the daily API pull (last 30 days), typed like stg_complaints, with the time of day. Empty until the first pull.
+    columns:
+      - name: complaint_id
+        description: "{{ doc('complaint_id') }}"
+        data_tests:
+          - unique
+          - not_null
+      - name: received_at
+        description: "{{ doc('received_at') }}"
+        data_tests:
+          - not_null
+      - name: date_received
+        description: "{{ doc('date_received') }}"
+        data_tests:
+          - not_null
+      - name: date_sent_to_company
+        description: "{{ doc('date_sent_to_company') }}"
+      - name: received_at_eastern
+        description: "{{ doc('received_at_eastern') }}"
+      - name: product
+        description: "{{ doc('product') }}"
+      - name: sub_product
+        description: "{{ doc('sub_product') }}"
+      - name: issue
+        description: "{{ doc('issue') }}"
+      - name: sub_issue
+        description: "{{ doc('sub_issue') }}"
+      - name: company
+        description: "{{ doc('company') }}"
+      - name: state
+        description: "{{ doc('state') }}"
+      - name: submitted_via
+        description: "{{ doc('submitted_via') }}"
+      - name: company_response
+        description: "{{ doc('company_response') }}"
+      - name: is_in_progress
+        description: "{{ doc('is_in_progress') }}"
+      - name: is_timely
+        description: "{{ doc('is_timely') }}"
+      - name: pulled_at
+        description: "{{ doc('pulled_at') }}"
+        data_tests:
+          - not_null

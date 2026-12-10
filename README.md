@@ -9,7 +9,7 @@ build data platforms and want to see one done in the open.
 
 ![The Grumble home page: nearly 20 million complaints, the latest 60 days, and the pipeline behind them](docs/img/home-light.png)
 
-**Live site:** coming soon on Cloudflare Workers (free tier).
+**Live site:** [grumble.mprathi.com](https://grumble.mprathi.com) (Cloudflare Workers, free tier).
 
 ## Why I built this
 
@@ -30,29 +30,47 @@ change history, governance, and the product decisions around them.
 2. **Rust-first engines, no JVM by default.** DuckDB and Polars do the work on one machine in
    seconds; Spark-style code is planned on Sail, with real Spark only in CI. Smaller, faster and
    cheaper, while still showing the Spark API.
-3. **Tests that refuse to publish.** dbt runs 21 data tests, including reconciliation checks that row
-   counts and totals match between layers. If one fails, nothing reaches the website.
+3. **Tests that refuse to publish.** dbt runs 46 data tests, including reconciliation checks that row
+   counts and totals match between layers, and a type 2 history check. If one fails, nothing reaches
+   the website.
 4. **A contract between pipeline and site.** The site's data shape is a zod schema; its JSON Schema
    is committed, and the Python pipeline validates every file it publishes against it. Drift between
    the two fails CI.
-5. **Be honest about late data.** The CFPB publishes a complaint only once the company responds or
+5. **Keep the history the CFPB doesn't.** The CFPB publishes only today's file, so Grumble keeps
+   every copy it downloads, backfills older ones from the Internet Archive, and builds a type 2
+   history of every complaint from them.
+6. **Two sources, cross-checked.** A daily dlt pull from the CFPB's API adds the time of day and is
+   reconciled against the bulk file complaint by complaint; dates that disagree fail the build.
+7. **Be honest about late data.** The CFPB publishes a complaint only once the company responds or
    15 days pass, so recent days always look low. Grumble shades them as "still arriving" instead of
    hiding them, and leaves the partial month out of long-run charts.
 
-## Results so far (real data, CFPB file of Dec 9, 2026)
+## Results so far (real data, Dec 2025 to Dec 2026)
 
 | Step | What it does | Time on one machine |
 |---|---|---|
 | Fetch | Downloads the 377 MB bulk file only if it changed; records size and SHA-256 | ~6 s |
 | Bronze | 19,739,532 rows to Parquet (zstd), all columns kept as text | ~10 s |
-| Warehouse | dbt loads 2 reference seeds, builds 6 models and runs 21 data tests, all passing | ~4 s |
+| Backfill | Three past copies from the Internet Archive (Dec 2025, Aug and Oct 2026) | download-bound |
+| API pull | 625,042 complaints from the last 30 days, in pages of 10,000 | ~9 min, waiting on the API |
+| Warehouse | dbt loads 2 seeds, builds 13 models and runs 46 data tests on four snapshots, all passing | ~17 s |
 | Publish | Small files for the site, each checked under 5 MB and against the contract | < 1 s |
+
+What the data showed:
+
+- **Complaints change after publication.** Between Dec 7, 2025 and Dec 9, 2026, 744,811 complaints
+  changed (mostly "In progress" to closed), 11,423 moved to a different company name, and 90,113
+  disappeared. Even in a seven-week gap, about 545,000 changed and 55,000 disappeared.
+- **The two sources agree.** All 624,255 complaints received Nov 10 to Dec 8, 2026 appear in both
+  the API pull and the bulk file, with the same date and the same company response.
+- **Complaints arrive on a weekly rhythm.** About 26,000 a weekday (31,500 on Tuesdays) against
+  6,600 to 10,200 on weekend days, peaking mid-afternoon Eastern time.
 
 Timings are from local runs and vary by machine.
 
 ## Tech stack
 
-Python 3.14 with uv, ruff and ty · DuckDB · Polars · dbt-core + dbt-duckdb · Parquet · pytest ·
+Python 3.14 with uv, ruff and ty · DuckDB · Polars · dbt-core + dbt-duckdb · dlt · Parquet · pytest ·
 TypeScript, TanStack Start, React, Tailwind and shadcn/ui on Cloudflare Workers · Recharts · zod ·
 Playwright + axe · GitHub Actions.
 
@@ -69,6 +87,7 @@ On the real data (a 377 MB download, about a minute end to end):
 
 ```sh
 uv run grumble fetch && uv run grumble bronze
+uv run grumble api                # optional: the last 30 days from the API (about 9 minutes)
 uv run dbt build --project-dir transform --profiles-dir transform
 uv run dbt docs generate --project-dir transform --profiles-dir transform --static
 uv run grumble publish
@@ -80,10 +99,16 @@ uv run grumble publish
    the zip to disk, checks its length and records a manifest with its SHA-256.
 2. **Bronze** unzips it and writes one Parquet file per snapshot, every column as text, so nothing
    is lost to a wrong type guess. It fails loudly if an expected column disappears.
-3. **Silver** (`stg_complaints`) types the newest snapshot: dates, booleans, clean names.
-4. **Gold** is a star schema: `fct_complaints` with company, product and date dimensions, plus a
+3. **Backfill** (optional) adds past copies of the bulk file from the Internet Archive, dated by the
+   CFPB's own release date.
+4. **API pull** (`grumble api`, dlt) reads the last 30 days from the CFPB's search API and merges
+   them on complaint ID; dlt remembers where the last run got to.
+5. **Silver** types the newest snapshot (`stg_complaints`), every complaint in every snapshot
+   (`stg_complaint_versions`, incremental) and the API rows (`stg_api_complaints`).
+6. **Gold** is a star schema: `fct_complaints` with company, product and date dimensions, plus a
    monthly aggregate. Seeds map 21 CFPB product names across four taxonomy eras to stable families.
-5. **Publish** writes the few small files the website reads, validates them against the contract,
+   Beside it: the type 2 history, what changed between snapshots, and the API-to-file reconciliation.
+7. **Publish** writes the few small files the website reads, validates them against the contract,
    and records the dbt run (models, tests, timings) so the site shows how its own numbers were made.
 
 ## Project docs

@@ -9,5 +9,6 @@ DATA_DIR = Path(os.environ.get("CFPB_DATA_DIR", PROJECT_ROOT / "data"))
 RAW_BULK = DATA_DIR / "raw" / "bulk"  # the zip files exactly as downloaded
 BRONZE = DATA_DIR / "bronze"  # raw rows as Parquet, all text, plus load metadata
 WAREHOUSE = DATA_DIR / "warehouse.duckdb"  # dbt builds silver and gold here
+DLT_STATE = DATA_DIR / "dlt"  # dlt's pipeline state (the API pull's high-water mark)
 DBT_TARGET = PROJECT_ROOT / "transform" / "target"  # dbt's run_results.json lives here
 WEB_DATA = PROJECT_ROOT / "web" / "public" / "data"  # what the site downloads

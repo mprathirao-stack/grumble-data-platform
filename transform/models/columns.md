@@ -4,7 +4,7 @@
 
 {% docs snapshot_date %}The CFPB release this row comes from: the date the CFPB last changed the bulk file (its Last-Modified date), for live downloads and Internet Archive copies alike.{% enddocs %}
 
-{% docs date_received %}The day the CFPB received the complaint.{% enddocs %}
+{% docs date_received %}The day the CFPB received the complaint, as a UTC date (the CFPB's own convention: the bulk file and the API agree on it).{% enddocs %}
 
 {% docs date_sent_to_company %}The day the CFPB sent the complaint to the company.{% enddocs %}
 
@@ -115,3 +115,29 @@
 {% docs week_start %}The Monday that starts the day's week.{% enddocs %}
 
 {% docs day_of_week %}Day of the week, 0 (Sunday) to 6 (Saturday).{% enddocs %}
+
+{# The daily API pull #}
+
+{% docs received_at %}The moment the CFPB received the complaint (UTC). Only the API publishes the time of day; the bulk file has the date only.{% enddocs %}
+
+{% docs received_at_eastern %}received_at in US Eastern time, the CFPB's own time zone, for time-of-day patterns.{% enddocs %}
+
+{% docs pulled_at %}When the API pull that last updated this row ran.{% enddocs %}
+
+{% docs in_both %}Complaints received that day found in both the API pull and the newest bulk file.{% enddocs %}
+
+{% docs api_only %}Complaints in the API pull but not in the bulk file. Expected zero; a few can appear if a complaint was added between the two downloads.{% enddocs %}
+
+{% docs bulk_only %}Complaints in the bulk file but not in the API pull. Expected zero; a few can appear if a complaint was withdrawn between the two downloads.{% enddocs %}
+
+{% docs date_mismatch %}Complaints whose received date differs between the two sources. Must be zero: anything else means a time-zone bug.{% enddocs %}
+
+{% docs response_differs %}Complaints whose company response differs between the two sources, because one was downloaded after the company responded.{% enddocs %}
+
+{% docs weekday %}Day of the week in US Eastern time, 1 = Monday to 7 = Sunday (ISO).{% enddocs %}
+
+{% docs hour_eastern %}Hour of the day in US Eastern time, 0 to 23.{% enddocs %}
+
+{% docs weekdays_in_window %}How many whole days with this weekday the API pull's window contains.{% enddocs %}
+
+{% docs per_day %}Average complaints in this hour on this weekday: complaints divided by weekdays_in_window.{% enddocs %}

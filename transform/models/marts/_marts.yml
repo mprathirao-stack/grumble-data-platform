@@ -243,3 +243,70 @@ models:
         description: "{{ doc('to_response') }}"
       - name: complaints
         description: "{{ doc('complaints') }}"
+
+  - name: agg_api_reconciliation
+    description: The API pull against the newest bulk file, one row per day both cover. Two downloads of the same CFPB database should agree complaint for complaint.
+    columns:
+      - name: date_received
+        description: "{{ doc('date_received') }}"
+        data_tests:
+          - unique
+          - not_null
+      - name: in_both
+        description: "{{ doc('in_both') }}"
+      - name: api_only
+        description: "{{ doc('api_only') }}"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0]
+                quote: false
+              config:
+                severity: warn
+      - name: bulk_only
+        description: "{{ doc('bulk_only') }}"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0]
+                quote: false
+              config:
+                severity: warn
+      - name: date_mismatch
+        description: "{{ doc('date_mismatch') }}"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0]
+                quote: false
+      - name: response_differs
+        description: "{{ doc('response_differs') }}"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0]
+                quote: false
+              config:
+                severity: warn
+
+  - name: agg_arrivals_by_hour
+    description: When complaints arrive, by weekday and hour in US Eastern time, averaged over the whole days in the API pull.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [weekday, hour_eastern]
+    columns:
+      - name: weekday
+        description: "{{ doc('weekday') }}"
+        data_tests:
+          - not_null
+      - name: hour_eastern
+        description: "{{ doc('hour_eastern') }}"
+        data_tests:
+          - not_null
+      - name: complaints
+        description: "{{ doc('complaints') }}"
+      - name: weekdays_in_window
+        description: "{{ doc('weekdays_in_window') }}"
+      - name: per_day
+        description: "{{ doc('per_day') }}"

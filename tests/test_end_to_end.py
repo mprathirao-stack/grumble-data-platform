@@ -5,6 +5,7 @@ including the site's data contract (contracts/site.schema.json, made from the si
 """
 
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import duckdb
@@ -12,7 +13,7 @@ import jsonschema
 import pytest
 
 from grumble import publish
-from grumble.sample import EARLIER, ROOT, dbt_build, land
+from grumble.sample import EARLIER, ROOT, dbt_build, fixture_api_hits, land, pull_api
 from grumble.sample import TODAY as FIXTURE
 
 SCHEMA = json.loads((ROOT / "contracts" / "site.schema.json").read_text())
@@ -24,11 +25,14 @@ def built(tmp_path: Path) -> tuple[Path, Path]:
 
     The second build is incremental, so this also checks that a backfilled *older* snapshot is
     picked up (the versions model adds snapshots it hasn't stored, not just newer ones).
+    The first build runs before any API pull (the API models must build empty); the second
+    after one, so the reconciliation's tests run on real rows.
     """
     data, target = tmp_path / "data", tmp_path / "dbt-target"
     land(data, FIXTURE, "2026-12-09")
     dbt_build(data, target, tmp_path / "logs")
     land(data, EARLIER, "2026-11-25")
+    pull_api(data, fixture_api_hits(FIXTURE), datetime(2026, 12, 9, 20, tzinfo=UTC))
     dbt_build(data, target, tmp_path / "logs")
     return data, target
 
@@ -43,7 +47,20 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
 
     jsonschema.validate(site, SCHEMA)
     assert site["summary"]["complaints"] == 4
-    assert site["pipeline"]["tests"] == site["pipeline"]["tests_passed"] > 0
+    run = site["pipeline"]
+    # one warning by design: complaint 1002's response differs between the API and the bulk file
+    assert run["tests"] == run["tests_passed"] + run["tests_warned"]
+    assert run["tests_passed"] > 0 and run["tests_warned"] == 1
+    feed = site["api"]
+    assert (feed["window_from"], feed["window_to"], feed["complaints"]) == (
+        "2026-11-15",
+        "2026-12-09",
+        4,
+    )
+    assert feed["reconciliation"] == {
+        "days": 3, "days_from": "2026-11-15", "days_to": "2026-12-01", "in_both": 3, "api_only": 0,
+        "bulk_only": 0, "date_mismatch": 0, "response_differs": 1,
+    }  # fmt: skip
     assert sum(m["credit_bureaus"] + m["other_companies"] for m in site["monthly"]) == 4
     history = site["history"]
     assert [s["snapshot_date"] for s in history["snapshots"]] == ["2026-11-25", "2026-12-09"]
@@ -78,4 +95,21 @@ def test_history_records_every_kind_of_change(built: tuple[Path, Path]):
         (1003, 2, "2026-12-09", None, "Closed with non-monetary relief", False),
         (1004, 1, "2026-11-25", None, "Closed with monetary relief", False),
         (1005, 1, "2026-11-25", None, "Closed with explanation", True),
+    ]
+
+
+def test_api_pull_reconciles_with_the_bulk_file(built: tuple[Path, Path]):
+    data, _ = built
+    with duckdb.connect(str(data / "warehouse.duckdb"), read_only=True) as con:
+        rows = con.sql(
+            """select date_received::varchar, in_both, api_only, bulk_only, date_mismatch,
+                      response_differs
+               from gold.agg_api_reconciliation order by 1"""
+        ).fetchall()
+    # 1004 (Oct 2) is older than the API window and 1099 newer than the bulk file: both left out.
+    # 1001 arrived 03:30 UTC on Dec 1 (Nov 30 in Eastern time) and still matches: UTC dates.
+    assert rows == [
+        ("2026-11-15", 1, 0, 0, 0, 0),
+        ("2026-11-20", 1, 0, 0, 0, 1),
+        ("2026-12-01", 1, 0, 0, 0, 0),
     ]

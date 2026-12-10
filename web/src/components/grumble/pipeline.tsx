@@ -14,7 +14,8 @@ const STAGES = [
 /** The pipeline control room: the last run's numbers, its stages, and every dbt model and test. */
 export function Pipeline({ data }: { data: SiteData }) {
 	const p = data.pipeline;
-	const allPassed = p.tests_passed === p.tests;
+	const allPassed = p.tests_passed + p.tests_warned === p.tests;
+	const warned = p.tests_warned > 0 ? `, ${p.tests_warned} warning${p.tests_warned === 1 ? "" : "s"}` : "";
 	const models = p.steps.filter((s) => s.kind === "model");
 	return (
 		<div className="space-y-5">
@@ -35,7 +36,7 @@ export function Pipeline({ data }: { data: SiteData }) {
 							) : (
 								<CircleAlert className="size-4 text-destructive" aria-hidden="true" />
 							)}
-							{allPassed ? "all passing" : "some failing"}
+							{allPassed ? `all passing${warned}` : "some failing"}
 						</span>
 					}
 				/>

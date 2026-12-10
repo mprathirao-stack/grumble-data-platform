@@ -5,7 +5,7 @@ import sys
 from datetime import date
 
 from grumble import paths, publish
-from grumble.ingest import archive, bronze, bulk
+from grumble.ingest import api, archive, bronze, bulk
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -19,6 +19,7 @@ def main(argv: list[str] | None = None) -> int:
     backfill.add_argument("--list", action="store_true", help="list the captures and stop")
     bronze_cmd = sub.add_parser("bronze", help="land raw snapshots as bronze Parquet")
     bronze_cmd.add_argument("--all", action="store_true", help="every snapshot not yet in bronze")
+    sub.add_parser("api", help="pull the last 30 days of complaints from the CFPB API (dlt)")
     sub.add_parser("publish", help="write the small gold files the web app reads")
     args = parser.parse_args(argv)
 
@@ -61,6 +62,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"bronze: {result.rows:,} rows -> {result.path}")
             if result.new_columns:
                 print(f"note: columns beyond today's 15: {result.new_columns}", file=sys.stderr)
+    elif args.step == "api":
+        info = api.run(paths.WAREHOUSE, paths.DLT_STATE)
+        print(info)
     elif args.step == "publish":
         for path in publish.publish(
             paths.WAREHOUSE, paths.DBT_TARGET, paths.RAW_BULK, paths.WEB_DATA

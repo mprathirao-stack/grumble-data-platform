@@ -12,3 +12,18 @@ sources:
           # the CFPB "generally updates daily"; it marks its own data stale after 5 business days
           warn_after: {count: 3, period: day}
           error_after: {count: 7, period: day}
+
+  - name: bronze_api
+    description: >
+      The daily pull from the CFPB search API (dlt, `grumble api`): the last 30 days, merged on
+      complaint_id. Optional: models that read it return no rows until the first pull.
+    schema: bronze_api
+    tables:
+      - name: complaints
+        description: One row per complaint received in the pull's window, as the API last showed it.
+      - name: api_status
+        description: One row per pull, with the CFPB's own health flags for its data.
+        loaded_at_field: pulled_at
+        freshness:
+          warn_after: {count: 2, period: day}
+          error_after: {count: 7, period: day}
