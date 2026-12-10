@@ -89,7 +89,7 @@ On the real data (a 377 MB download, about a minute end to end):
 uv run grumble fetch && uv run grumble bronze
 uv run grumble api                # optional: the last 30 days from the API (about 9 minutes)
 uv run dbt build --project-dir transform --profiles-dir transform
-uv run dbt docs generate --project-dir transform --profiles-dir transform --static
+uv run dbt docs generate --project-dir transform --profiles-dir transform --static --target-path target/docs
 uv run grumble publish
 ```
 

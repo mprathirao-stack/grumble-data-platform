@@ -5,8 +5,8 @@ from grumble import publish
 
 def test_docs_are_copied_with_the_tracking_id_blanked(tmp_path):
     target = tmp_path / "target"
-    target.mkdir()
-    (target / "static_index.html").write_text(
+    (target / "docs").mkdir(parents=True)
+    (target / "docs" / "static_index.html").write_text(
         '<script>{"metadata": {"user_id": "fd7acf4a-0000-0000-0000-0ad13aa656cb", "x": 1}}</script>'
     )
     out = publish.publish_docs(target, tmp_path / "site")
