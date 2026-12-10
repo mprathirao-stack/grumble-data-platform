@@ -9,7 +9,8 @@ dashboard, the analysis, the models and the AI on top. This page shows what Grum
 data role today, the ideas planned for each, and the milestones they ship in. Every idea is a
 [GitHub issue](https://github.com/mprathirao-stack/grumble-data-platform/issues) with a "done when"
 line, labelled by the role it speaks to.
-Decisions and their reasons are in the [decision log](decisions.md).
+The [progress board](https://github.com/users/mprathirao-stack/projects/1) shows every issue as
+Next, Later or Done. Decisions and their reasons are in the [decision log](decisions.md).
 
 ## The question and its limits
 
