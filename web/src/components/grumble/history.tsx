@@ -38,7 +38,7 @@ export function HistorySection({ history }: { history: History }) {
 
 function Timeline({ snapshots }: { snapshots: History["snapshots"] }) {
 	return (
-		<ol className="reveal flex flex-wrap gap-3" aria-label="Stored snapshots">
+		<ol className="reveal grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Stored snapshots">
 			{snapshots.map((s, i) => {
 				const archived = s.source === "internet-archive";
 				const Icon = archived ? Archive : Download;
@@ -86,7 +86,7 @@ function PairPicker({
 						checked={i === selected}
 						onChange={() => onSelect(i)}
 					/>
-					<span className="block rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-colors hover:bg-muted peer-checked:border-foreground peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background">
+					<span className="block rounded-full border px-4 py-1.5 text-[13px] font-semibold transition-colors hover:bg-muted peer-checked:border-foreground peer-checked:bg-foreground peer-checked:hover:bg-foreground peer-checked:text-background peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background">
 						{fmt.date(p.from_snapshot)} → {fmt.date(p.to_snapshot)}
 					</span>
 				</label>
