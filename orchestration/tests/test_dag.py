@@ -21,7 +21,17 @@ def downstream(dag, task_id: str) -> set[str]:
 
 
 def test_the_steps_run_in_pipeline_order(dag):
-    order = ["preflight", "fetch", "bronze", "api", "build", "publish", "report", "promote"]
+    order = [
+        "preflight",
+        "fetch",
+        "bronze",
+        "api",
+        "check",
+        "build",
+        "publish",
+        "report",
+        "promote",
+    ]
     for before, after in pairwise(order):
         assert downstream(dag, before) == {after}
     assert downstream(dag, "promote") == {"prune", "status"}
@@ -41,6 +51,7 @@ def test_the_schedule_is_daily_with_no_replays_and_one_run_at_a_time(dag):
     assert dag.max_active_runs == 1
     assert dag.get_task("build").retries == 0
     assert dag.get_task("fetch").retries == 2
+    assert dag.get_task("check").retries == 2
 
 
 def test_every_step_is_a_grumble_command_logged_under_the_run_id(dag):

@@ -45,7 +45,7 @@ def land(data: Path, csv: Path, day: str) -> None:
     lake.register(data)
 
 
-def dbt_build(data: Path, target: Path, logs: Path) -> None:
+def dbt_build(data: Path, target: Path, logs: Path, dbt_vars: str | None = None) -> None:
     """dbt runs in its own process, as in production, so its DuckDB connection is closed before
     publish opens the warehouse read-only."""
     dbt = Path(sys.executable).parent / "dbt"
@@ -56,6 +56,7 @@ def dbt_build(data: Path, target: Path, logs: Path) -> None:
             "--profiles-dir", str(ROOT / "transform"),
             "--target-path", str(target),
             "--log-path", str(logs),
+            *(["--vars", dbt_vars] if dbt_vars else []),
         ],
         env={**os.environ, "CFPB_DATA_DIR": str(data)},
         capture_output=True,

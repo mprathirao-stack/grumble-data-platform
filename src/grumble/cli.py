@@ -7,7 +7,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 from grumble import lake, ops, paths, publish, report
-from grumble.ingest import api, archive, bronze, bulk
+from grumble.ingest import api, archive, bronze, bulk, check
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -30,6 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub.add_parser("lake", help="register bronze files in the Iceberg table and list its commits")
     sub.add_parser("api", help="pull the last 30 days of complaints from the CFPB API (dlt)")
+    sub.add_parser("check", help="keep a same-day copy of the bulk file to check the API against")
     sub.add_parser("build", help="dbt build (all models and tests), then the dbt docs")
     rep = sub.add_parser("report", help="run the findings notebook and export it for the site")
     rep.add_argument("--out", type=Path, default=paths.WEB_DATA)
@@ -116,8 +117,12 @@ def run(args: argparse.Namespace) -> int:
     elif args.step == "api":
         info = api.run(paths.WAREHOUSE, paths.DLT_STATE)
         print(info)
+    elif args.step == "check":
+        copy = check.refresh(paths.RAW_BULK, paths.BRONZE, paths.CHECK)
+        print(f"check: copy of {copy.snapshot_date} ({copy.how})")
     elif args.step == "build":
-        ops.dbt_build(paths.PROJECT_ROOT / "transform", paths.DBT_TARGET)
+        has_copy = check.current(paths.CHECK) is not None
+        ops.dbt_build(paths.PROJECT_ROOT / "transform", paths.DBT_TARGET, check_copy=has_copy)
         print("build: every dbt model and test passed; docs generated")
     elif args.step == "report":
         page = report.export(args.out)
