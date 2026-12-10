@@ -123,3 +123,19 @@ the static page loads instantly. Writing it turned up two pipeline issues: parts
 did not add up (one complaint with a blank response) and DuckDB's default memory limit, which
 ignores other processes on the machine and let the build be killed; the warehouse now runs with a
 fixed limit (16 GB by default, `GRUMBLE_DUCKDB_MEMORY`) and spills to disk beyond it.
+
+## D13. A daily run on Airflow, from released code only (2026-12-10, accepted)
+
+Airflow 3.4 schedules the daily run, in its own environment (`orchestration/`, its own lock file)
+because Airflow pins many packages the pipeline also uses. Each task is a `grumble <step>` command,
+so the pipeline does not depend on Airflow and every step runs by hand the same way. A systemd timer
+was the lighter alternative; Airflow adds retries per step, a run history and a UI, and is the
+scheduler most data teams run. The run works in a checkout moved to the newest release tag before
+each run, and the deploy (portfolio-ship's `ship-data`) refuses any other checkout, so the schedule
+never ships unreviewed code; data is deployed with no approval, but only after every dbt test has
+passed. A failed run still deploys its status, so the public status page shows failures, not only
+successes. New site data is built in a staging folder and swapped in whole, so a failure halfway
+through publishing cannot ship a mix of days. Full copies of the bulk file are taken weekly and the
+API pull daily, because a daily full copy would fill the disk within weeks (see
+[operations](operations.md)); the run also refuses to start with less than 15 GB free.
+

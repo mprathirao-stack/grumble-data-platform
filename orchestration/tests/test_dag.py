@@ -1,0 +1,51 @@
+"""The DAG loads in Airflow and runs the pipeline's steps in the right order."""
+
+from itertools import pairwise
+from pathlib import Path
+
+import pytest
+from airflow.dag_processing.dagbag import DagBag
+
+DAGS = Path(__file__).resolve().parents[1] / "dags"
+
+
+@pytest.fixture(scope="module")
+def dag():
+    bag = DagBag(dag_folder=str(DAGS))
+    assert bag.import_errors == {}
+    return bag.dags["grumble_daily"]  # parsed from the file; no database needed
+
+
+def downstream(dag, task_id: str) -> set[str]:
+    return set(dag.get_task(task_id).downstream_task_ids)
+
+
+def test_the_steps_run_in_pipeline_order(dag):
+    order = ["preflight", "fetch", "bronze", "api", "build", "publish", "report", "promote"]
+    for before, after in pairwise(order):
+        assert downstream(dag, before) == {after}
+    assert downstream(dag, "promote") == {"prune", "status"}
+    assert downstream(dag, "status") == {"deploy"}
+
+
+def test_status_and_deploy_run_even_when_a_step_failed(dag):
+    assert dag.get_task("status").trigger_rule == "all_done"
+    assert dag.get_task("deploy").trigger_rule == "all_done"
+    # prune is a leaf that only runs after a good promote, so a failed run is marked failed
+    assert dag.get_task("prune").trigger_rule == "all_success"
+    assert downstream(dag, "prune") == set()
+
+
+def test_the_schedule_is_daily_with_no_replays_and_one_run_at_a_time(dag):
+    assert dag.catchup is False
+    assert dag.max_active_runs == 1
+    assert dag.get_task("build").retries == 0
+    assert dag.get_task("fetch").retries == 2
+
+
+def test_every_step_is_a_grumble_command_logged_under_the_run_id(dag):
+    for task in dag.tasks:
+        if task.task_id not in {"deploy"}:
+            assert "grumble " in task.bash_command, task.task_id
+        assert task.env == {"GRUMBLE_RUN_ID": "{{ run_id }}"}
+        assert task.skip_on_exit_code == [99]

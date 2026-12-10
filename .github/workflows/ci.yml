@@ -1,6 +1,7 @@
-# Checks every push and pull request. Two jobs, each only when its part of the repo changed:
+# Checks every push and pull request. Each job runs only when its part of the repo changed:
 #   pipeline: Python (ruff, ty, pytest) and the dbt project, including an end-to-end run on the
 #             synthetic fixture that validates the site's data contract.
+#   orchestration: the Airflow DAG (its own environment): it loads, and runs the steps in order.
 #   web:      the site (Biome, types, unit tests, production build, browser and accessibility tests).
 #   secrets:  every push, the whole history is scanned for keys and tokens with gitleaks (MIT).
 name: ci
@@ -16,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       pipeline: ${{ steps.filter.outputs.pipeline }}
+      orchestration: ${{ steps.filter.outputs.orchestration }}
       web: ${{ steps.filter.outputs.web }}
     steps:
       - uses: actions/checkout@v7
@@ -31,6 +33,9 @@ jobs:
               - 'pyproject.toml'
               - 'uv.lock'
               - '.python-version'
+              - '.github/workflows/ci.yml'
+            orchestration:
+              - 'orchestration/**'
               - '.github/workflows/ci.yml'
             web:
               - 'web/**'
@@ -71,6 +76,24 @@ jobs:
         run: uv run ty check
       - name: Tests (unit + end-to-end on the fixture, incl. dbt build and data contract)
         run: uv run pytest
+
+  orchestration:
+    needs: changes
+    if: needs.changes.outputs.orchestration == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: orchestration
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install (Airflow 3.4)
+        run: uv sync --locked
+      - name: Types
+        run: uv run ty check
+      - name: DAG tests
+        run: AIRFLOW_HOME="$RUNNER_TEMP/airflow" uv run pytest
 
   web:
     needs: changes

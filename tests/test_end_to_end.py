@@ -128,3 +128,29 @@ def test_the_findings_report_runs_on_the_sample(built: tuple[Path, Path], tmp_pa
     html = page.read_text()
     assert "What the complaints show" in html
     assert "Checking the data against itself" in html
+
+
+def test_a_logged_run_writes_status_data_that_meets_the_contract(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """The CLI logs each step under GRUMBLE_RUN_ID; `status` turns the log into status.json."""
+    from grumble import cli, ops, paths
+
+    data, site = tmp_path / "data", tmp_path / "site"
+    monkeypatch.setattr(paths, "DATA_DIR", data)
+    monkeypatch.setattr(paths, "WEB_DATA", site)
+    monkeypatch.setenv("GRUMBLE_RUN_ID", "manual__2026-12-11T11:30:00+00:00")
+    assert cli.main(["preflight", "--min-free-gb", "0"]) == 0
+    with pytest.raises(RuntimeError):
+        cli.main(["promote", str(tmp_path / "nothing-built")])  # fails, and is logged
+    assert cli.main(["status", "--run-id", "manual__2026-12-11T11:30:00+00:00"]) == 1
+
+    status = json.loads((site / "status.json").read_text())
+    jsonschema.validate(status, json.loads((ROOT / "contracts" / "status.schema.json").read_text()))
+    run = status["runs"][0]
+    assert run["status"] == "failed"
+    assert run["failed_step"] == "fetch"  # the first step that did not succeed: it never ran
+    assert [s["status"] for s in run["steps"]][:1] == ["ok"]
+    assert run["steps"][-1]["status"] == "failed"  # promote
+    assert str(tmp_path) not in json.dumps(status)  # no local folder on the public page
+    assert [s["step"] for s in run["steps"]] == ops.STEPS

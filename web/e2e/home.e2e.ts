@@ -5,10 +5,10 @@ import { expect, test } from "@playwright/test";
 // The browser tests use the small sample built from the synthetic fixture (4 complaints), unless a real
 // published file is already there (local runs after `grumble publish`).
 test.beforeAll(() => {
-	const target = new URL("../public/data/site.json", import.meta.url);
-	if (!existsSync(target)) {
-		mkdirSync(new URL("../public/data/", import.meta.url), { recursive: true });
-		copyFileSync(new URL("./fixtures/site.json", import.meta.url), target);
+	mkdirSync(new URL("../public/data/", import.meta.url), { recursive: true });
+	for (const name of ["site.json", "status.json"]) {
+		const target = new URL(`../public/data/${name}`, import.meta.url);
+		if (!existsSync(target)) copyFileSync(new URL(`./fixtures/${name}`, import.meta.url), target);
 	}
 });
 
@@ -71,6 +71,21 @@ test("the header links to the findings report", async ({ page }) => {
 	await expect(page.getByRole("link", { name: "Findings" })).toHaveAttribute("href", "/data/findings/");
 });
 
+test("the status page shows the objectives and every recent run", async ({ page }) => {
+	await page.goto("/status");
+	await expect(page.getByRole("heading", { level: 1, name: "Is the data fresh?" })).toBeVisible();
+	await expect(page.getByText("Fresh data")).toBeVisible();
+	await expect(page.getByText("Runs that succeed")).toBeVisible();
+	const rows = page.getByRole("table").getByRole("row");
+	expect(await rows.count()).toBeGreaterThan(1);
+	await expect(page.getByText("Failed at api")).toBeVisible();
+});
+
+test("the header links to the status page", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.getByRole("link", { name: "Status" })).toHaveAttribute("href", "/status");
+});
+
 test("the theme button reaches dark mode", async ({ page }) => {
 	await page.goto("/");
 	await page.locator("html.hydrated").waitFor(); // React is running, so the button works
@@ -87,12 +102,17 @@ test("an unknown address shows the not-found page", async ({ page }) => {
 	await expect(page).toHaveURL("/");
 });
 
-for (const colorScheme of ["light", "dark"] as const) {
-	test(`no accessibility problems axe can find (${colorScheme})`, async ({ page }) => {
+for (const [path, ready, colorScheme] of [
+	["/", "Data tests", "light"],
+	["/", "Data tests", "dark"],
+	["/status", "Recent runs", "light"],
+	["/status", "Recent runs", "dark"],
+] as const) {
+	test(`no accessibility problems axe can find on ${path} (${colorScheme})`, async ({ page }) => {
 		// Reduced motion: nothing mid-animation or waiting to reveal, so colours measure true.
 		await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-		await page.goto("/");
-		await expect(page.getByText("Data tests")).toBeVisible();
+		await page.goto(path);
+		await expect(page.getByText(ready)).toBeVisible();
 		const results = await new AxeBuilder({ page }).analyze();
 		expect(results.violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(" ")}`))).toEqual(
 			[],

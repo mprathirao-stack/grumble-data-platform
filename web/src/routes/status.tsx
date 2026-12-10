@@ -1,0 +1,232 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { CheckCircle2, CircleAlert } from "lucide-react";
+import type { ReactNode } from "react";
+import { Eyebrow } from "#/components/site/eyebrow";
+import { Section } from "#/components/site/section";
+import { fmt } from "#/lib/format";
+import { useReveal } from "#/lib/motion";
+import { duration, type Run, runSeconds, type StatusData, useStatusData } from "#/lib/status-data";
+import { cn } from "#/lib/utils";
+
+export const Route = createFileRoute("/status")({
+	head: () => ({
+		meta: [
+			{ title: "Status · Grumble" },
+			{
+				name: "description",
+				content:
+					"Grumble's daily run: whether the data is fresh, and how every recent run went, step by step.",
+			},
+		],
+	}),
+	component: StatusPage,
+});
+
+const REPO = "https://github.com/mprathirao-stack/grumble-data-platform";
+
+function StatusPage() {
+	useReveal();
+	const state = useStatusData();
+	return (
+		<Section>
+			<div className="max-w-3xl">
+				<Eyebrow>Status</Eyebrow>
+				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
+					Is the data fresh?
+				</h1>
+				<p className="mt-5 text-lg text-muted-foreground leading-relaxed md:text-xl">
+					Every morning a scheduled run fetches new complaints, rebuilds the warehouse behind its data tests
+					and redeploys this site. This page is rewritten at the end of every run, including the ones that
+					fail.
+				</p>
+			</div>
+			<div className="mt-12">
+				{state.status === "loading" && <Note role="status">Loading the run history…</Note>}
+				{state.status === "empty" && (
+					<Note role="status">No scheduled run has been recorded yet. The first one will appear here.</Note>
+				)}
+				{state.status === "error" && <Note role="alert">Couldn't load the run history: {state.message}</Note>}
+				{state.status === "ready" && <Status data={state.data} />}
+			</div>
+			<p className="mt-10 text-muted-foreground text-sm">
+				How the run works, the objectives and the postmortems are in{" "}
+				<a className="text-brand underline underline-offset-4" href={`${REPO}/blob/main/docs/operations.md`}>
+					the operations guide
+				</a>
+				.
+			</p>
+		</Section>
+	);
+}
+
+function Status({ data }: { data: StatusData }) {
+	const { freshness, success_rate: rate } = data.objectives;
+	return (
+		<div className="space-y-10">
+			<div className="grid gap-5 md:grid-cols-2">
+				<Objective
+					met={freshness.met}
+					title="Fresh data"
+					target={`Target: the site's data comes from a run that finished in the last ${freshness.target_hours} hours.`}
+					value={freshness.hours_since === null ? "No good run yet" : `${hoursAgo(freshness.hours_since)}`}
+					detail={
+						freshness.last_success_at
+							? `Last good run finished ${fmt.date(freshness.last_success_at)} at ${time(freshness.last_success_at)} UTC`
+							: "No run has succeeded yet"
+					}
+				/>
+				<Objective
+					met={rate.met}
+					title="Runs that succeed"
+					target={`Target: ${fmt.pct(rate.target)} of daily runs over ${rate.window_days} days.`}
+					value={rate.rate === null ? "No runs yet" : fmt.pct(rate.rate)}
+					detail={`${rate.succeeded} of ${rate.runs} runs in the last ${rate.window_days} days`}
+				/>
+			</div>
+			<Runs runs={data.runs} />
+		</div>
+	);
+}
+
+function Objective(props: { met: boolean; title: string; target: string; value: string; detail: string }) {
+	return (
+		<div className="reveal rounded-3xl border bg-card p-7 shadow-sm">
+			<div className="flex items-center gap-2 text-sm">
+				{props.met ? (
+					<CheckCircle2 className="size-4 text-chart-1" aria-hidden="true" />
+				) : (
+					<CircleAlert className="size-4 text-destructive" aria-hidden="true" />
+				)}
+				<span className="font-semibold">{props.title}</span>
+				<span className="text-muted-foreground">· {props.met ? "on target" : "below target"}</span>
+			</div>
+			<p className="mt-4 font-semibold text-3xl tabular-nums tracking-tight md:text-4xl">{props.value}</p>
+			<p className="mt-2 text-muted-foreground text-sm">{props.detail}</p>
+			<p className="mt-4 border-t pt-4 text-muted-foreground text-xs">{props.target}</p>
+		</div>
+	);
+}
+
+function Runs({ runs }: { runs: Run[] }) {
+	return (
+		<div className="reveal overflow-x-auto rounded-3xl border bg-card shadow-sm">
+			<table className="w-full text-sm">
+				<caption className="px-7 pt-6 pb-2 text-left font-semibold text-lg tracking-tight">
+					Recent runs{" "}
+					<span className="font-normal text-muted-foreground text-sm">(newest first, times in UTC)</span>
+				</caption>
+				<thead className="text-left text-muted-foreground text-xs">
+					<tr>
+						<th className="px-7 py-3 font-medium">Finished</th>
+						<th className="px-3 py-3 font-medium">Result</th>
+						<th className="px-3 py-3 font-medium">Steps</th>
+						<th className="px-7 py-3 text-right font-medium">Took</th>
+					</tr>
+				</thead>
+				<tbody>
+					{runs.map((run) => (
+						<tr key={run.run_id} className="border-t align-top">
+							<td className="whitespace-nowrap px-7 py-4 tabular-nums">
+								{fmt.date(run.finished_at)} · {time(run.finished_at)}
+							</td>
+							<td className="px-3 py-4">
+								{run.status === "succeeded" ? (
+									<span className="inline-flex items-center gap-1.5">
+										<CheckCircle2 className="size-4 text-chart-1" aria-hidden="true" />
+										Succeeded
+									</span>
+								) : (
+									<span className="inline-flex items-center gap-1.5">
+										<CircleAlert className="size-4 text-destructive" aria-hidden="true" />
+										Failed at {run.failed_step}
+									</span>
+								)}
+								{run.status === "failed" && (
+									<p className="mt-1 max-w-md text-muted-foreground text-xs">{failure(run)}</p>
+								)}
+							</td>
+							<td className="px-3 py-4">
+								<StepStrip run={run} />
+							</td>
+							<td className="whitespace-nowrap px-7 py-4 text-right tabular-nums">
+								{duration(runSeconds(run))}
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+			<p className="flex flex-wrap gap-4 border-t px-7 py-4 text-muted-foreground text-xs">
+				<Key className="bg-chart-1">step passed</Key>
+				<Key className="bg-destructive">step failed</Key>
+				<Key className="border bg-muted">did not run</Key>
+			</p>
+		</div>
+	);
+}
+
+/** One small square per step, in pipeline order; each names itself for screen readers and on hover. */
+function StepStrip({ run }: { run: Run }) {
+	return (
+		<ol className="flex gap-1" aria-label="Steps">
+			{run.steps.map((s) => {
+				const label = `${s.step}: ${s.status}${s.seconds === null ? "" : ` (${duration(s.seconds)})`}`;
+				return (
+					<li
+						key={s.step}
+						title={label}
+						className={cn(
+							"size-3.5 rounded-[4px]",
+							s.status === "ok" && "bg-chart-1",
+							s.status === "failed" && "bg-destructive",
+							s.status === "not run" && "border bg-muted",
+						)}
+					>
+						<span className="sr-only">{label}</span>
+					</li>
+				);
+			})}
+		</ol>
+	);
+}
+
+function Key({ className, children }: { className: string; children: ReactNode }) {
+	return (
+		<span className="inline-flex items-center gap-1.5">
+			<span className={cn("size-3 rounded-[3px]", className)} aria-hidden="true" />
+			{children}
+		</span>
+	);
+}
+
+function Note({ role, children }: { role: "status" | "alert"; children: ReactNode }) {
+	return (
+		<div role={role} className="rounded-3xl border bg-card p-7 text-muted-foreground text-sm">
+			{children}
+		</div>
+	);
+}
+
+function failure(run: Run) {
+	const step = run.steps.find((s) => s.step === run.failed_step);
+	if (!step) return "";
+	return step.status === "not run"
+		? "This step never started."
+		: (step.error ?? "No error message was recorded.");
+}
+
+function time(iso: string) {
+	return new Date(iso).toLocaleTimeString("en-US", {
+		hour: "2-digit",
+		minute: "2-digit",
+		hour12: false,
+		timeZone: "UTC",
+	});
+}
+
+function hoursAgo(hours: number) {
+	return hours < 1
+		? "Under an hour old"
+		: hours < 48
+			? `${Math.round(hours)} hours old`
+			: `${Math.round(hours / 24)} days old`;
+}

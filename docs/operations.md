@@ -1,0 +1,80 @@
+# Operations
+
+How Grumble runs every day, what it promises, and what to do when a run fails.
+The public view of all this is the [status page](https://grumble.mprathi.com/status).
+
+## The daily run
+
+Airflow 3.4 runs the DAG `grumble_daily` ([orchestration/dags/grumble_daily.py](../orchestration/dags/grumble_daily.py))
+at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every step is a plain
+`grumble <step>` command, so any of them can be run by hand the same way.
+
+| Step | Command | What it does | Retries |
+|---|---|---|---|
+| preflight | `grumble preflight` | Moves the run's checkout to the newest release, then checks there are 15 GB free | 1 |
+| fetch | `grumble fetch --every-days 7` | Downloads the bulk file if a weekly copy is due and the CFPB published a new one | 2 |
+| bronze | `grumble bronze` | Lands a new copy as Parquet and commits it to the Iceberg table | 1 |
+| api | `grumble api` | Pulls the last 30 days from the CFPB API (dlt) | 2 |
+| build | `grumble build` | `dbt build`: every model and every data test; then the dbt docs | 0 |
+| publish | `grumble publish --out web/.data-next` | The site's data files, validated against the contract, into a staging folder | 1 |
+| report | `grumble report --out web/.data-next` | The findings report, into the same staging folder | 1 |
+| promote | `grumble promote web/.data-next` | Swaps the staging folder in as the site's data, all at once | 1 |
+| status | `grumble status --run-id …` | Writes the status page's data: always runs, even after a failure | 0 |
+| deploy | the deploy command | Deploys the site's data (portfolio-ship's `ship-data`) | 1 |
+| prune | `grumble prune --keep N` | Optional: deletes downloaded zips already landed in bronze | 1 |
+
+**A failed step stops the data.** The steps after it don't run, nothing is promoted, and the live
+site keeps yesterday's data. `status` and `deploy` still run, so the status page shows the failure
+(which step, and its error's last line with local folders removed).
+
+**Only released code runs.** The run works in its own checkout, moved to the newest release tag
+before each run, and the deploy refuses a checkout that isn't exactly at it. Code reaches the
+schedule only through a reviewed pull request and a release; data reaches the site only after every
+dbt test has passed. The checkout shares the data folder with development (`CFPB_DATA_DIR`).
+
+**Why weekly copies and daily API pulls.** Each full copy of the bulk file is a 340 MB to 1.6 GB zip
+and 140 to 175 MB of bronze Parquet, and grows the warehouse, which is 4.9 GB with four copies (most
+of it `stg_complaint_versions`: 67.7 million rows, every complaint in every copy). A daily copy would
+fill the machine's disk within weeks. The API pull is small and keeps the last 30 days current every
+day; the weekly copy keeps the history. Storing only the changes between copies (planned) would
+make daily copies affordable.
+
+## Service-level objectives
+
+| Objective | Target | Measured from |
+|---|---|---|
+| **Fresh data** | the site's data comes from a run that finished within the last 30 hours | the newest successful run |
+| **Runs that succeed** | at least 95% of runs over 30 days | every run in the window |
+
+Thirty hours is a daily run plus slack for one retry or a late start; 95% allows one failed run a
+month. Both are computed by `grumble status` from the run history (`data/runs/history.jsonl`) and
+shown on the status page, met or not.
+
+## Settings
+
+All in the Airflow service's environment file on the machine, never in the repo:
+
+| Variable | Meaning |
+|---|---|
+| `CFPB_DATA_DIR` | the data folder: raw files, lake, warehouse, run logs |
+| `GRUMBLE_UPDATE_CHECKOUT=1` | move the run's checkout to the newest release before each run |
+| `GRUMBLE_DEPLOY_COMMAND` | the deploy command; unset, the deploy step is skipped |
+| `GRUMBLE_PRUNE_KEEP` | delete downloaded zips already in bronze, keeping the newest N; unset, keep all |
+| `GRUMBLE_BULK_EVERY_DAYS` | days between full copies of the bulk file (default 7) |
+| `GRUMBLE_DUCKDB_MEMORY` | DuckDB's memory limit for dbt (default 16GB) |
+
+## When a run fails
+
+1. Read the status page or the Airflow UI (served on the machine's private network only) for the
+   failed step and its error.
+2. Fix the cause. A data test that fails is the pipeline working: find out whether the source changed
+   or the code is wrong, and change one of them through a pull request.
+3. Rerun: clear the failed task in Airflow (it reruns that step and everything after it), or run
+   the steps by hand in the checkout with `GRUMBLE_RUN_ID` set to the same run, then `grumble status`.
+4. If it affected the public site or took more than a day to fix, write a postmortem below.
+
+## Postmortems
+
+Blameless, short: what happened, the impact, the cause, what fixed it, what changes.
+
+- [2026-12-10: the warehouse build was killed for running out of memory](postmortems/2026-12-10-warehouse-build-killed.md)

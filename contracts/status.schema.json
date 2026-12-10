@@ -1,0 +1,216 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"generated_at": {
+			"type": "string"
+		},
+		"objectives": {
+			"type": "object",
+			"properties": {
+				"freshness": {
+					"type": "object",
+					"properties": {
+						"target_hours": {
+							"type": "number",
+							"exclusiveMinimum": 0
+						},
+						"last_success_at": {
+							"type": [
+								"string",
+								"null"
+							]
+						},
+						"hours_since": {
+							"anyOf": [
+								{
+									"type": "number",
+									"minimum": 0
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"met": {
+							"type": "boolean"
+						}
+					},
+					"required": [
+						"target_hours",
+						"last_success_at",
+						"hours_since",
+						"met"
+					],
+					"additionalProperties": false
+				},
+				"success_rate": {
+					"type": "object",
+					"properties": {
+						"target": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						},
+						"window_days": {
+							"type": "integer",
+							"exclusiveMinimum": 0,
+							"maximum": 9007199254740991
+						},
+						"runs": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"succeeded": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"rate": {
+							"anyOf": [
+								{
+									"type": "number",
+									"minimum": 0,
+									"maximum": 1
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"met": {
+							"type": "boolean"
+						}
+					},
+					"required": [
+						"target",
+						"window_days",
+						"runs",
+						"succeeded",
+						"rate",
+						"met"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"freshness",
+				"success_rate"
+			],
+			"additionalProperties": false
+		},
+		"runs": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"run_id": {
+						"type": "string"
+					},
+					"started_at": {
+						"type": "string"
+					},
+					"finished_at": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"succeeded",
+							"failed"
+						]
+					},
+					"failed_step": {
+						"anyOf": [
+							{
+								"type": "string",
+								"enum": [
+									"preflight",
+									"fetch",
+									"bronze",
+									"api",
+									"build",
+									"publish",
+									"report",
+									"promote"
+								]
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"steps": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"step": {
+									"type": "string",
+									"enum": [
+										"preflight",
+										"fetch",
+										"bronze",
+										"api",
+										"build",
+										"publish",
+										"report",
+										"promote"
+									]
+								},
+								"status": {
+									"type": "string",
+									"enum": [
+										"ok",
+										"failed",
+										"not run"
+									]
+								},
+								"seconds": {
+									"anyOf": [
+										{
+											"type": "number",
+											"minimum": 0
+										},
+										{
+											"type": "null"
+										}
+									]
+								},
+								"error": {
+									"type": [
+										"string",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"step",
+								"status",
+								"seconds",
+								"error"
+							],
+							"additionalProperties": false
+						}
+					}
+				},
+				"required": [
+					"run_id",
+					"started_at",
+					"finished_at",
+					"status",
+					"failed_step",
+					"steps"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"generated_at",
+		"objectives",
+		"runs"
+	],
+	"additionalProperties": false
+}
