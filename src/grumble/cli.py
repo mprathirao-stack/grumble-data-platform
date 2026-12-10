@@ -50,7 +50,11 @@ def main(argv: list[str] | None = None) -> int:
             print("no raw snapshot yet; run `grumble fetch` first", file=sys.stderr)
             return 1
         paths.BRONZE.mkdir(parents=True, exist_ok=True)
-        done = {p.name.removeprefix("snapshot_date=") for p in paths.BRONZE.glob("complaints/*")}
+        # A snapshot counts as done only when its Parquet file exists (not just its folder).
+        done = {
+            p.parent.name.removeprefix("snapshot_date=")
+            for p in paths.BRONZE.glob("complaints/*/complaints.parquet")
+        }
         todo = [s for s in snapshots if s.name not in done] if args.all else snapshots[-1:]
         for snapshot in todo:
             result = bronze.load_snapshot(snapshot, paths.BRONZE)

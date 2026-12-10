@@ -115,13 +115,13 @@ function PairDetail({
 			value: pair.response_changed,
 			note: "e.g. closed after being in progress",
 		},
-		{ label: "Moved to another category", value: pair.recategorized, note: "product or issue changed" },
+		{ label: "Company name changed", value: pair.company_changed, note: "renamed, merged or re-spelled" },
 		{ label: "Removed", value: pair.removed, note: "in the earlier file, gone from the later one" },
 	];
 	const top = Math.max(1, ...transitions.map((t) => t.complaints));
 	return (
-		<div className="grid gap-5 lg:grid-cols-5">
-			<dl className="reveal grid content-start gap-3 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
+		<div className="space-y-5">
+			<dl className="reveal grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
 				{tiles.map((t) => (
 					<div key={t.label} className="rounded-2xl border bg-card px-5 py-4 shadow-sm">
 						<dt className="text-[13px] font-semibold text-muted-foreground">{t.label}</dt>
@@ -130,7 +130,7 @@ function PairDetail({
 					</div>
 				))}
 			</dl>
-			<div className="lg:col-span-3">
+			<div>
 				<ChartCard
 					title="How company responses moved"
 					subtitle={`Complaints in both files whose response changed between ${fmt.date(pair.from_snapshot)} and ${fmt.date(pair.to_snapshot)}. Most common moves first.`}

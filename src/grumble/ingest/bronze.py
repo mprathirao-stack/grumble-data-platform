@@ -90,18 +90,31 @@ def load_snapshot(snapshot_dir: Path, bronze_dir: Path) -> BronzeResult:
             f'"{h}" AS {snake_case(h)}' for h in headers if snake_case(h) not in DROPPED_COLUMNS
         )
         loaded_at = datetime.now(UTC).isoformat(timespec="seconds")
-        con.execute(
-            f"""
-            COPY (
-                SELECT {select_list},
-                       DATE '{manifest["snapshot_date"]}' AS _snapshot_date,
-                       '{manifest["sha256"]}' AS _source_sha256,
-                       TIMESTAMPTZ '{loaded_at}' AS _loaded_at
-                FROM read_csv(?, all_varchar = true)
-            ) TO '{out_path}' (FORMAT parquet, COMPRESSION zstd)
-            """,
-            [str(csv_path)],
-        )
+        # Write beside the target and rename when complete, so a failed load never leaves a
+        # file that looks finished.
+        part_path = out_dir / "complaints.parquet.part"
+
+        def copy(parallel: bool) -> None:
+            con.execute(
+                f"""
+                COPY (
+                    SELECT {select_list},
+                           DATE '{manifest["snapshot_date"]}' AS _snapshot_date,
+                           '{manifest["sha256"]}' AS _source_sha256,
+                           TIMESTAMPTZ '{loaded_at}' AS _loaded_at
+                    FROM read_csv(?, all_varchar = true, parallel = {str(parallel).lower()})
+                ) TO '{part_path}' (FORMAT parquet, COMPRESSION zstd)
+                """,
+                [str(csv_path)],
+            )
+
+        try:
+            copy(parallel=True)
+        except duckdb.NotImplementedException:
+            # Older files have multi-line quoted narratives, which the parallel reader can't
+            # split safely; DuckDB says so rather than guessing, and one thread reads them fine.
+            copy(parallel=False)
+        part_path.rename(out_path)
         rows = con.execute("SELECT count(*) FROM read_parquet(?)", [str(out_path)]).fetchone()
         con.close()
 
