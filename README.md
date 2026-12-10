@@ -33,7 +33,7 @@ change history, governance, and the product decisions around them.
 2. **Rust-first engines, no JVM by default.** DuckDB and Polars do the work on one machine in
    seconds; Spark-style code is planned on Sail, with real Spark only in CI. Smaller, faster and
    cheaper, while still showing the Spark API.
-3. **Tests that refuse to publish.** dbt runs 48 data tests, including reconciliation checks that row
+3. **Tests that refuse to publish.** dbt runs 75 data tests, including reconciliation checks that row
    counts and totals match between layers, and a type 2 history check. If one fails, nothing reaches
    the website.
 4. **A contract between pipeline and site.** The site's data shape is a zod schema; its JSON Schema
@@ -60,7 +60,8 @@ change history, governance, and the product decisions around them.
 | Lake | Four releases (67,731,745 rows) registered in Iceberg in place, no rewrite | < 1 s |
 | Backfill | Three past copies from the Internet Archive (Dec 2025, Aug and Oct 2026) | download-bound |
 | API pull | 625,042 complaints from the last 30 days, in pages of 10,000 | ~9 min, waiting on the API |
-| Warehouse | dbt loads 2 seeds, builds 13 models and runs 46 data tests on four snapshots, all passing | ~2 min (DuckDB capped at 16 GB) |
+| Enforcement | 386 CFPB enforcement action pages read and parsed, weekly | ~10 min, one page every 1.5 s |
+| Warehouse | dbt loads 4 seeds, builds 18 models and runs 75 data tests on four snapshots, all passing | ~1 min (DuckDB capped at 16 GB) |
 | Publish | Small files for the site, each checked under 5 MB and against the contract | < 1 s |
 
 What the data showed (the [findings report](https://grumble.mprathi.com/data/findings/) has more,
@@ -71,6 +72,10 @@ rebuilt from the warehouse with every release):
   disappeared. Even in a seven-week gap, about 545,000 changed and 55,000 disappeared.
 - **The two sources agree.** All 624,255 complaints received Nov 10 to Dec 8, 2026 appear in both
   the API pull and the bulk file, with the same date and the same company response.
+- **Enforcement actions, read and matched.** The CFPB's 386 public actions (July 2012 to August
+  2025) state $5.25 billion in civil penalties and $11.9 billion in redress ordered. 215 of them
+  match at least one of 177 complaint companies. A data test caught a typo in the source: one
+  page says "$950,000 million" where the court's order says $950,000.
 - **Complaints arrive on a weekly rhythm.** About 26,000 a weekday (31,500 on Tuesdays) against
   6,600 to 10,200 on weekend days, peaking mid-afternoon Eastern time.
 
@@ -79,7 +84,7 @@ Timings are from local runs and vary by machine.
 ## Tech stack
 
 Python 3.14 with uv, ruff and ty · DuckDB · Polars · dbt-core + dbt-duckdb · dlt · Apache Iceberg
-(PyIceberg) · Apache Airflow · marimo + Altair · Parquet · pytest ·
+(PyIceberg) · Apache Airflow · Beautiful Soup + Pydantic · marimo + Altair · Parquet · pytest ·
 TypeScript, TanStack Start, React, Tailwind and shadcn/ui on Cloudflare Workers · Recharts · zod ·
 Playwright + axe · GitHub Actions.
 
@@ -97,13 +102,14 @@ On the real data (a 377 MB download, about a minute end to end):
 ```sh
 uv run grumble fetch && uv run grumble bronze    # bronze also commits the release to the lake
 uv run grumble api                # optional: the last 30 days from the API (about 9 minutes)
+uv run grumble enforcement        # optional: the CFPB's enforcement actions (about 10 minutes)
 uv run dbt build --project-dir transform --profiles-dir transform
 uv run dbt docs generate --project-dir transform --profiles-dir transform --static --target-path target/docs
 uv run grumble publish && uv run grumble report   # site data, then the findings page
 ```
 
 The scheduled run uses the same commands, one per Airflow task: `grumble preflight`, `fetch`,
-`bronze`, `api`, `check`, `build`, `publish`, `report`, `promote`, `status`, then `drive` (a cold
+`bronze`, `api`, `check`, `enforcement`, `build`, `publish`, `report`, `promote`, `status`, then `drive` (a cold
 archive of the raw files on Google Drive) and `prune` (see [operations](docs/operations.md)).
 To try the DAG: `cd orchestration && uv sync && uv run pytest`.
 
@@ -121,14 +127,19 @@ any of them with `uv run dbt build --project-dir transform --profiles-dir transf
    CFPB's own release date.
 4. **API pull** (`grumble api`, dlt) reads the last 30 days from the CFPB's search API and merges
    them on complaint ID; dlt remembers where the last run got to.
-5. **Silver** types the newest snapshot (`stg_complaints`), every complaint in every snapshot
+5. **Enforcement** (`grumble enforcement`, weekly) reads the CFPB's enforcement action pages into
+   nested records: dates, status, products, documents, and each dollar amount with its kind and
+   the sentence it came from. `grumble match` proposes which complaint companies each action names;
+   a person reviews the close calls ([enforcement actions](docs/enforcement.md)).
+6. **Silver** types the newest snapshot (`stg_complaints`), every complaint in every snapshot
    (`stg_complaint_versions`, incremental) and the API rows (`stg_api_complaints`).
-6. **Gold** is a star schema: `fct_complaints` with company, product and date dimensions, plus a
+7. **Gold** is a star schema: `fct_complaints` with company, product and date dimensions, plus a
    monthly aggregate. Seeds map 21 CFPB product names across four taxonomy eras to stable families.
-   Beside it: the type 2 history, what changed between snapshots, and the API-to-file reconciliation.
-7. **Publish** writes the few small files the website reads, validates them against the contract,
+   Beside it: the type 2 history, what changed between snapshots, the API-to-file reconciliation,
+   and the enforcement actions with the complaint companies they match.
+8. **Publish** writes the few small files the website reads, validates them against the contract,
    and records the dbt run (models, tests, timings) so the site shows how its own numbers were made.
-8. **Every morning** Airflow runs steps 1, 2, 4 to 7 and the findings report, swaps the new data in
+9. **Every morning** Airflow runs steps 1, 2, 4 to 8 and the findings report, swaps the new data in
    whole, writes the run's status and deploys. A failed step stops the data; the status still ships.
    Downloaded files are copied to a Google Drive archive (checked by MD5) before they are deleted.
 

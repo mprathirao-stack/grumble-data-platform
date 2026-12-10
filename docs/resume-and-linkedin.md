@@ -7,7 +7,7 @@ Every number below comes from this repository's runs on the public CFPB data, as
 **Short (one line):**
 
 > Built Grumble, an open-source data platform for 19.7 million CFPB complaints: an Iceberg lake, a
-> dbt warehouse with 48 data tests, and a daily Airflow run that publishes only when every test passes.
+> dbt warehouse with 75 data tests, and a daily Airflow run that publishes only when every test passes.
 
 **Longer (projects section):**
 
@@ -20,9 +20,12 @@ Every number below comes from this repository's runs on the public CFPB data, as
 >   year.
 > - Reconciled two sources complaint by complaint: all 624,255 complaints received over four weeks
 >   matched between the API and the bulk file on date and company response.
+> - Turned the CFPB's 386 enforcement actions into checked records, matching 215 of them to
+>   complaint companies after review; a data test caught a typo in the CFPB's own data ("$950,000
+>   million" where the court's order says $950,000).
 > - Ran it as a service: a daily Airflow run from released code only, two service-level objectives
 >   on a public status page, postmortems for real incidents, and a cold archive on Google Drive.
-> - Tested it end to end: 48 dbt data tests, 55 Python tests, 4 Airflow tests and 16 browser tests,
+> - Tested it end to end: 75 dbt data tests, 106 Python tests, 4 Airflow tests and 17 browser tests,
 >   with a data contract that fails CI when the pipeline and the site drift apart.
 
 ## LinkedIn "Featured" blurb
@@ -30,7 +33,7 @@ Every number below comes from this repository's runs on the public CFPB data, as
 > **Grumble: an open data platform for CFPB complaints**
 > The CFPB publishes 19.7 million consumer complaints, but its file changes after publication and
 > old versions disappear. I built a platform that keeps those versions, checks the daily API
-> against the bulk file complaint by complaint, and publishes new data only when all 48 data tests
+> against the bulk file complaint by complaint, and publishes new data only when all 75 data tests
 > pass. A daily Airflow run keeps it current, and a public status page shows every run, including
 > the ones that fail. It is built with open-source tools: dlt, Apache Iceberg, DuckDB, dbt, Airflow
 > and marimo.
