@@ -15,6 +15,7 @@ from typing import Any
 
 import httpx
 
+from grumble import lake
 from grumble.ingest import api, bronze
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,6 +42,7 @@ def land(data: Path, csv: Path, day: str) -> None:
     (raw / "manifest.json").write_text(json.dumps(manifest))
     (data / "bronze").mkdir(exist_ok=True)
     bronze.load_snapshot(raw, data / "bronze")
+    lake.register(data)
 
 
 def dbt_build(data: Path, target: Path, logs: Path) -> None:

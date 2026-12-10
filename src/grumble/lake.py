@@ -1,0 +1,144 @@
+"""Bronze as an Apache Iceberg table: one commit per CFPB release, readable at any past commit.
+
+Bronze files are written as Parquet (bronze.py) and then *registered* in the Iceberg table
+`bronze.complaints` without being rewritten (PyIceberg's add_files): the table is the same files,
+plus metadata that records which files make up each version of the table.
+
+- The catalog is a SQLite file (PyIceberg's SQL catalog): no server to run.
+- One commit per CFPB release, partitioned by _snapshot_date. A commit carries the release date, so
+  the lake's history reads as "added the Dec 9 release", not just an id.
+- Schema evolution: an older file with columns the table lacks (copies from before 2026 have
+  "consumer disputed" and consent) widens the table schema first; newer files read those as null.
+- Readers without catalog support (DuckDB, so dbt) find the current version from
+  metadata/version-hint.text, the convention of Iceberg's file-system catalog, written on every
+  commit.
+- Time travel: dbt can rebuild the warehouse from any past commit
+  (`dbt build --vars '{lake_snapshot_id: <id>}'`).
+"""
+
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+from pyiceberg.catalog.sql import SqlCatalog
+from pyiceberg.table import Table
+
+NAMESPACE = "bronze"
+TABLE = f"{NAMESPACE}.complaints"
+PARTITION_COLUMN = "_snapshot_date"
+RELEASE_PROPERTY = "grumble.cfpb-release"  # the CFPB release a commit added
+
+
+def catalog(data_dir: Path) -> SqlCatalog:
+    """The lake's catalog. Tables live under data_dir (bronze.complaints in data_dir/bronze/...)."""
+    data_dir = data_dir.resolve()
+    data_dir.mkdir(parents=True, exist_ok=True)
+    return SqlCatalog(
+        "grumble",
+        uri=f"sqlite:///{data_dir / 'catalog.db'}",
+        warehouse=data_dir.as_uri(),
+    )
+
+
+def bronze_files(data_dir: Path) -> list[Path]:
+    """Every finished bronze file, oldest release first (unfinished ones end in .part)."""
+    return sorted((data_dir / "bronze" / "complaints").glob("*/complaints.parquet"))
+
+
+def bronze_schema(path: Path) -> pa.Schema:
+    """A bronze file's schema with every column optional: bronze holds raw values, any of which
+    can be missing, and Iceberg can only add optional columns to an existing table."""
+    schema = pq.read_schema(path)
+    return pa.schema([field.with_nullable(True) for field in schema])
+
+
+def _table(cat: SqlCatalog, first_file: Path) -> Table:
+    if cat.table_exists(TABLE):
+        return cat.load_table(TABLE)
+    cat.create_namespace_if_not_exists(NAMESPACE)
+    table = cat.create_table(TABLE, schema=bronze_schema(first_file))
+    with table.update_spec() as spec:
+        spec.add_identity(PARTITION_COLUMN)
+    return table
+
+
+def write_version_hint(table: Table) -> Path:
+    """Point readers without a catalog at the current metadata file."""
+    metadata = Path(table.metadata_location.removeprefix("file://"))
+    hint = metadata.parent / "version-hint.text"
+    # no newline: DuckDB reads the file's whole content as the version name
+    hint.write_text(metadata.name.removesuffix(".metadata.json"))
+    return hint
+
+
+@dataclass(frozen=True)
+class Registered:
+    path: Path
+    release: str
+    rows: int
+
+
+def register(data_dir: Path) -> list[Registered]:
+    """Add every bronze file not yet in the table, one commit each. Safe to run again."""
+    files = bronze_files(data_dir)
+    if not files:
+        return []
+    cat = catalog(data_dir)
+    table = _table(cat, files[0])
+    known = (
+        set(table.inspect.files().column("file_path").to_pylist()) if table.snapshots() else set()
+    )
+    added: list[Registered] = []
+    for path in files:
+        if path.resolve().as_uri() in known or str(path.resolve()) in known:
+            continue
+        with table.update_schema() as update:
+            update.union_by_name(
+                bronze_schema(path)
+            )  # a no-op unless the file has columns the table lacks
+        release = path.parent.name.removeprefix("snapshot_date=")
+        table.add_files([str(path.resolve())], snapshot_properties={RELEASE_PROPERTY: release})
+        added.append(Registered(path, release, pq.ParquetFile(path).metadata.num_rows))
+    write_version_hint(table)
+    return added
+
+
+def history(data_dir: Path) -> dict[str, Any] | None:
+    """The table's commits, oldest first, and what it holds now. None before the first commit."""
+    if not (data_dir / "catalog.db").exists():
+        return None
+    cat = catalog(data_dir)
+    if not cat.table_exists(TABLE):
+        return None
+    table = cat.load_table(TABLE)
+    current = table.current_snapshot()
+    if current is None:
+        return None
+    commits = []
+    for snap in table.snapshots():
+        props = snap.summary.additional_properties if snap.summary else {}
+        commits.append(
+            {
+                "snapshot_id": str(snap.snapshot_id),  # 64-bit: a string, so JavaScript keeps it
+                "committed_at": datetime.fromtimestamp(snap.timestamp_ms / 1000, UTC).isoformat(
+                    timespec="seconds"
+                ),
+                "operation": snap.summary.operation.value if snap.summary else None,
+                "release": props.get(RELEASE_PROPERTY),
+                "added_rows": int(props.get("added-records", 0)),
+                "total_rows": int(props.get("total-records", 0)),
+                "schema_id": snap.schema_id,
+            }
+        )
+    return {
+        "table": TABLE,
+        "format_version": table.format_version,
+        "current_snapshot_id": str(current.snapshot_id),
+        "schemas": len(table.schemas()),
+        "columns": len(table.schema().fields),
+        "partitioned_by": PARTITION_COLUMN,
+        "commits": commits,
+    }

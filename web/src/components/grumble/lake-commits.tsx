@@ -1,0 +1,67 @@
+import { GitCommitVertical } from "lucide-react";
+import { fmt } from "#/lib/format";
+import type { SiteData } from "#/lib/site-data";
+
+type Lake = NonNullable<SiteData["lake"]>;
+
+/**
+ * The bronze Iceberg table's commits, newest first. Each CFPB release is one commit, so the table
+ * can be read, and the warehouse rebuilt, exactly as it was after any of them.
+ */
+export function LakeCommits({ lake }: { lake: Lake }) {
+	const commits = [...lake.commits].reverse();
+	return (
+		<div className="reveal overflow-hidden rounded-3xl border bg-card shadow-sm">
+			<div className="flex flex-wrap items-baseline justify-between gap-2 border-b px-6 py-4">
+				<p className="font-semibold">Lake commits</p>
+				<p className="text-[13px] text-muted-foreground">
+					<span className="font-mono">{lake.table}</span> · Apache Iceberg v{lake.format_version} ·{" "}
+					{lake.columns} columns · {lake.schemas} schema version{lake.schemas === 1 ? "" : "s"} · partitioned
+					by release
+				</p>
+			</div>
+			<table className="w-full text-left text-[13px]">
+				<thead className="bg-muted/60">
+					<tr>
+						<th className="px-6 py-2 font-semibold">CFPB release</th>
+						<th className="px-6 py-2 font-semibold">Committed</th>
+						<th className="px-6 py-2 text-right font-semibold">Rows added</th>
+						<th className="hidden px-6 py-2 text-right font-semibold sm:table-cell">Table total</th>
+						<th className="hidden px-6 py-2 font-semibold md:table-cell">Snapshot ID</th>
+					</tr>
+				</thead>
+				<tbody>
+					{commits.map((c) => (
+						<tr key={c.snapshot_id} className="border-t">
+							<td className="px-6 py-2">
+								<span className="inline-flex items-center gap-1.5 font-semibold">
+									<GitCommitVertical className="size-4 text-brand" aria-hidden="true" />
+									{c.release ? fmt.date(c.release) : "—"}
+									{c.snapshot_id === lake.current_snapshot_id && (
+										<span className="rounded-full bg-brand/10 px-2 py-0.5 font-semibold text-[11px] text-brand">
+											current
+										</span>
+									)}
+								</span>
+							</td>
+							<td className="px-6 py-2 text-muted-foreground">
+								<time dateTime={c.committed_at}>{fmt.date(c.committed_at)}</time>
+							</td>
+							<td className="px-6 py-2 text-right tabular-nums">{fmt.full(c.added_rows)}</td>
+							<td className="hidden px-6 py-2 text-right tabular-nums sm:table-cell">
+								{fmt.full(c.total_rows)}
+							</td>
+							<td className="hidden px-6 py-2 font-mono text-muted-foreground md:table-cell">
+								{c.snapshot_id}
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+			<p className="border-t px-6 py-3 text-[12px] text-muted-foreground">
+				Files are registered in place, never rewritten. Any commit can be read again as it was, and the
+				warehouse rebuilt from it.
+			</p>
+		</div>
+	);
+}

@@ -12,6 +12,8 @@ from typing import Any
 
 import duckdb
 
+from grumble import lake
+
 MAX_FILE_BYTES = 5 * 1024 * 1024  # keep each published file a quick download
 
 
@@ -241,6 +243,8 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
         "monthly": monthly_totals(con),
         "history": history(con, raw_bulk),
         "api": api_feed(con),
+        # the warehouse lives in the data folder, beside the lake's catalog
+        "lake": lake.history(warehouse.parent),
         "pipeline": pipeline_run(dbt_target),
     }
     con.close()

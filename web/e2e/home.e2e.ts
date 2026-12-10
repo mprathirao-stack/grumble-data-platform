@@ -55,6 +55,17 @@ test("the daily pull is checked against the bulk file and shows arrival times", 
 	await expect(map.locator("span").nth(1)).toHaveAttribute("title", /^Monday, 12 a\.m\. to 1 a\.m\.: about/);
 });
 
+test("the pipeline panel lists the lake's commits", async ({ page }) => {
+	await page.goto("/");
+	const section = page.locator("#pipeline");
+	await expect(section.getByText("Lake commits")).toBeVisible();
+	await expect(section.getByText("Apache Iceberg v2", { exact: false })).toBeVisible();
+	// the sample has two releases: today's, then an older one backfilled
+	await expect(section.getByRole("cell", { name: /Dec 9, 2026/ })).toBeVisible();
+	await expect(section.getByRole("cell", { name: /Nov 25, 2026/ })).toBeVisible();
+	await expect(section.getByText("current", { exact: true })).toBeVisible();
+});
+
 test("the theme button reaches dark mode", async ({ page }) => {
 	await page.goto("/");
 	await page.locator("html.hydrated").waitFor(); // React is running, so the button works

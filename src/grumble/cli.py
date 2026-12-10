@@ -4,7 +4,7 @@ import argparse
 import sys
 from datetime import date
 
-from grumble import paths, publish
+from grumble import lake, paths, publish
 from grumble.ingest import api, archive, bronze, bulk
 
 
@@ -18,7 +18,10 @@ def main(argv: list[str] | None = None) -> int:
     backfill.add_argument("days", nargs="*", type=date.fromisoformat, help="YYYY-MM-DD ...")
     backfill.add_argument("--list", action="store_true", help="list the captures and stop")
     bronze_cmd = sub.add_parser("bronze", help="land raw snapshots as bronze Parquet")
-    bronze_cmd.add_argument("--all", action="store_true", help="every snapshot not yet in bronze")
+    bronze_cmd.add_argument(
+        "--all", action="store_true", help="every snapshot not yet in bronze (default: newest)"
+    )
+    sub.add_parser("lake", help="register bronze files in the Iceberg table and list its commits")
     sub.add_parser("api", help="pull the last 30 days of complaints from the CFPB API (dlt)")
     sub.add_parser("publish", help="write the small gold files the web app reads")
     args = parser.parse_args(argv)
@@ -56,12 +59,29 @@ def main(argv: list[str] | None = None) -> int:
             p.parent.name.removeprefix("snapshot_date=")
             for p in paths.BRONZE.glob("complaints/*/complaints.parquet")
         }
-        todo = [s for s in snapshots if s.name not in done] if args.all else snapshots[-1:]
+        # Never rewrite a loaded file: once it is in a lake commit, that version must not change.
+        todo = [s for s in (snapshots if args.all else snapshots[-1:]) if s.name not in done]
+        if not todo:
+            print("bronze: every snapshot is already loaded")
         for snapshot in todo:
             result = bronze.load_snapshot(snapshot, paths.BRONZE)
             print(f"bronze: {result.rows:,} rows -> {result.path}")
             if result.new_columns:
                 print(f"note: columns beyond today's 15: {result.new_columns}", file=sys.stderr)
+        print_registered(lake.register(paths.DATA_DIR))
+    elif args.step == "lake":
+        print_registered(lake.register(paths.DATA_DIR))
+        info = lake.history(paths.DATA_DIR)
+        if info is None:
+            print("lake: no table yet; run `grumble bronze` first")
+            return 0
+        print(f"{info['table']} (Iceberg v{info['format_version']}, {info['columns']} columns,")
+        print(f"  {info['schemas']} schema version(s), partitioned by {info['partitioned_by']})")
+        for c in info["commits"]:
+            print(
+                f"  {c['committed_at']}  {c['snapshot_id']:>20}  release {c['release']}"
+                f"  +{c['added_rows']:,} rows (total {c['total_rows']:,})"
+            )
     elif args.step == "api":
         info = api.run(paths.WAREHOUSE, paths.DLT_STATE)
         print(info)
@@ -73,6 +93,11 @@ def main(argv: list[str] | None = None) -> int:
                 f"published {path.relative_to(paths.PROJECT_ROOT)} ({path.stat().st_size:,} bytes)"
             )
     return 0
+
+
+def print_registered(added: list[lake.Registered]) -> None:
+    for r in added:
+        print(f"lake: committed release {r.release} ({r.rows:,} rows) to {lake.TABLE}")
 
 
 if __name__ == "__main__":

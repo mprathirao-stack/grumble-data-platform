@@ -251,6 +251,95 @@
 			],
 			"additionalProperties": false
 		},
+		"lake": {
+			"default": null,
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"table": {
+							"type": "string"
+						},
+						"format_version": {
+							"type": "number"
+						},
+						"current_snapshot_id": {
+							"type": "string"
+						},
+						"schemas": {
+							"type": "number"
+						},
+						"columns": {
+							"type": "number"
+						},
+						"partitioned_by": {
+							"type": "string"
+						},
+						"commits": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"snapshot_id": {
+										"type": "string"
+									},
+									"committed_at": {
+										"type": "string"
+									},
+									"operation": {
+										"type": [
+											"string",
+											"null"
+										]
+									},
+									"release": {
+										"type": [
+											"string",
+											"null"
+										]
+									},
+									"added_rows": {
+										"type": "number"
+									},
+									"total_rows": {
+										"type": "number"
+									},
+									"schema_id": {
+										"type": [
+											"number",
+											"null"
+										]
+									}
+								},
+								"required": [
+									"snapshot_id",
+									"committed_at",
+									"operation",
+									"release",
+									"added_rows",
+									"total_rows",
+									"schema_id"
+								],
+								"additionalProperties": false
+							}
+						}
+					},
+					"required": [
+						"table",
+						"format_version",
+						"current_snapshot_id",
+						"schemas",
+						"columns",
+						"partitioned_by",
+						"commits"
+					],
+					"additionalProperties": false
+				},
+				{
+					"type": "null"
+				}
+			]
+		},
 		"api": {
 			"default": null,
 			"anyOf": [
@@ -453,6 +542,7 @@
 		"latest_days",
 		"monthly",
 		"history",
+		"lake",
 		"api",
 		"pipeline"
 	],

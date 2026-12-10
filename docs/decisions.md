@@ -68,13 +68,22 @@ copies have 18 columns. Bronze keeps the extra structured ones (consent, "consum
 drops the consumer narratives: the CFPB withdrew them in 2026, and Grumble has no reason to hold
 personal stories. Silver reads columns by name, so files of either shape load the same way.
 
-## D9. Iceberg through PyIceberg with a local catalog, not a catalog server (2026-12-09, proposed)
+## D9. Bronze as an Iceberg table, through PyIceberg with a local catalog (2026-12-10, accepted)
 
 The first design used Lakekeeper (a Rust Iceberg REST catalog) on SeaweedFS object storage. Both need
 containers, and giving the pipeline's account Docker access would effectively give it root on the
-machine. PyIceberg's SQL catalog (a SQLite file) needs no server and DuckDB reads the tables
-directly. The tables are the same open format, so moving to a REST catalog later is a configuration
-change, not a rewrite.
+machine. PyIceberg's SQL catalog (a SQLite file) needs no server, and the tables are the same open
+format, so moving to a REST catalog later is a configuration change, not a rewrite.
+
+Bronze files are *registered* in the table (`add_files`), not rewritten: migrating 67.7 million
+rows in four existing files took under a second. Each CFPB release is one commit, tagged with its
+release date, and partitioned by it. An older file with columns the table lacks widens the schema
+first (columns are always optional, since Iceberg can only add optional ones). Once a file is in a
+commit it is never rewritten, so `grumble bronze` now skips snapshots already loaded. dbt reads the
+table with DuckDB's Iceberg extension; DuckDB can't ask a SQLite catalog, so each commit also writes
+`version-hint.text`, the convention of Iceberg's file-system catalog. Time travel is used for
+reproducibility: `dbt build --vars '{lake_snapshot_id: <id>}'` rebuilds the warehouse from any past
+commit. Rebuilding through Iceberg gave results identical to the Parquet-folder version.
 
 ## D10. Cold archive of raw files on Google Drive, least privilege (2026-12-09, proposed)
 
