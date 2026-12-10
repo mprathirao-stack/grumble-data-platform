@@ -127,7 +127,7 @@ def test_the_findings_report_runs_on_the_sample(built: tuple[Path, Path], tmp_pa
     page = report.export(tmp_path / "site", data_dir=data)
     html = page.read_text()
     assert "What the complaints show" in html
-    assert "Checking the data against itself" in html
+    assert "The API pull checked against the bulk file" in html
 
 
 def test_a_logged_run_writes_status_data_that_meets_the_contract(
