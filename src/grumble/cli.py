@@ -1,17 +1,24 @@
 """Command line for the pipeline steps: `uv run grumble <step>`."""
 
 import argparse
+import os
 import sys
-from datetime import date
+from datetime import UTC, date, datetime
+from pathlib import Path
 
-from grumble import lake, paths, publish, report
+from grumble import lake, ops, paths, publish, report
 from grumble.ingest import api, archive, bronze, bulk
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="grumble", description=__doc__)
     sub = parser.add_subparsers(dest="step", required=True)
-    sub.add_parser("fetch", help="download the bulk file if the CFPB published a new one")
+    pre = sub.add_parser("preflight", help="check there is room on disk before a run")
+    pre.add_argument("--min-free-gb", type=float, default=15)
+    fetch = sub.add_parser("fetch", help="download the bulk file if the CFPB published a new one")
+    fetch.add_argument(
+        "--every-days", type=int, default=0, help="skip unless the newest copy is this old"
+    )
     backfill = sub.add_parser(
         "backfill", help="download past bulk files from the Internet Archive (closest capture)"
     )
@@ -23,11 +30,34 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub.add_parser("lake", help="register bronze files in the Iceberg table and list its commits")
     sub.add_parser("api", help="pull the last 30 days of complaints from the CFPB API (dlt)")
-    sub.add_parser("report", help="run the findings notebook and export it for the site")
-    sub.add_parser("publish", help="write the small gold files the web app reads")
+    sub.add_parser("build", help="dbt build (all models and tests), then the dbt docs")
+    rep = sub.add_parser("report", help="run the findings notebook and export it for the site")
+    rep.add_argument("--out", type=Path, default=paths.WEB_DATA)
+    pub = sub.add_parser("publish", help="write the small gold files the web app reads")
+    pub.add_argument("--out", type=Path, default=paths.WEB_DATA)
+    prom = sub.add_parser("promote", help="swap freshly published site data into place")
+    prom.add_argument("staging", type=Path)
+    status = sub.add_parser("status", help="close a run: write the status page's data")
+    status.add_argument("--run-id", required=True)
+    prune = sub.add_parser("prune", help="delete downloaded zips already landed in bronze")
+    prune.add_argument("--keep", type=int, default=2, help="newest zips to keep regardless")
     args = parser.parse_args(argv)
+    folders = [paths.PROJECT_ROOT, paths.DATA_DIR, Path.home()]
+    run_id = os.environ.get("GRUMBLE_RUN_ID")
+    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))
 
-    if args.step == "fetch":
+
+def run(args: argparse.Namespace) -> int:
+
+    if args.step == "preflight":
+        free = ops.preflight(paths.DATA_DIR, args.min_free_gb)
+        print(f"preflight: {free:.1f} GB free on the data disk")
+    elif args.step == "fetch":
+        newest = bulk.latest_manifest(paths.RAW_BULK)
+        last = newest.snapshot_date if newest else None
+        if not ops.bulk_is_due(last, datetime.now(UTC).date(), args.every_days):
+            print(f"bulk copy of {last} is recent enough; not fetching")
+            return 0
         manifest = bulk.fetch(paths.RAW_BULK)
         if manifest is None:
             print("bulk file unchanged; nothing to download")
@@ -86,16 +116,29 @@ def main(argv: list[str] | None = None) -> int:
     elif args.step == "api":
         info = api.run(paths.WAREHOUSE, paths.DLT_STATE)
         print(info)
+    elif args.step == "build":
+        ops.dbt_build(paths.PROJECT_ROOT / "transform", paths.DBT_TARGET)
+        print("build: every dbt model and test passed; docs generated")
     elif args.step == "report":
-        page = report.export(paths.WEB_DATA)
-        print(f"published {page.relative_to(paths.PROJECT_ROOT)} ({page.stat().st_size:,} bytes)")
+        page = report.export(args.out)
+        print(f"published {page.name} for /findings/ ({page.stat().st_size:,} bytes)")
     elif args.step == "publish":
-        for path in publish.publish(
-            paths.WAREHOUSE, paths.DBT_TARGET, paths.RAW_BULK, paths.WEB_DATA
-        ):
-            print(
-                f"published {path.relative_to(paths.PROJECT_ROOT)} ({path.stat().st_size:,} bytes)"
-            )
+        for path in publish.publish(paths.WAREHOUSE, paths.DBT_TARGET, paths.RAW_BULK, args.out):
+            print(f"published {path.relative_to(args.out)} ({path.stat().st_size:,} bytes)")
+    elif args.step == "promote":
+        ops.promote(args.staging, paths.WEB_DATA)
+        print("promote: the new site data is in place")
+    elif args.step == "status":
+        status = ops.write_status(paths.DATA_DIR, paths.WEB_DATA, args.run_id, datetime.now(UTC))
+        latest = status["runs"][0]
+        print(
+            f"status: run {latest['status']}"
+            + (f" at {latest['failed_step']}" if latest["failed_step"] else "")
+        )
+        return 0 if latest["status"] == "succeeded" else 1
+    elif args.step == "prune":
+        removed = ops.prune_raw(paths.RAW_BULK, paths.BRONZE, args.keep)
+        print(f"prune: removed {len(removed)} zip(s) already in bronze")
     return 0
 
 

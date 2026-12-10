@@ -1,0 +1,29 @@
+{
+ "generated_at": "2026-12-11T11:52:10+00:00",
+ "objectives": {
+  "freshness": {"target_hours": 30, "last_success_at": "2026-12-11T11:52:09+00:00", "hours_since": 0.0, "met": true},
+  "success_rate": {"target": 0.95, "window_days": 30, "runs": 2, "succeeded": 1, "rate": 0.5, "met": false}
+ },
+ "runs": [
+  {"run_id": "scheduled__2026-12-11T11:30:00+00:00", "started_at": "2026-12-11T11:30:04+00:00", "finished_at": "2026-12-11T11:52:09+00:00", "status": "succeeded", "failed_step": null,
+   "steps": [
+    {"step": "preflight", "status": "ok", "seconds": 3.1, "error": null},
+    {"step": "fetch", "status": "ok", "seconds": 1.2, "error": null},
+    {"step": "bronze", "status": "ok", "seconds": 2.0, "error": null},
+    {"step": "api", "status": "ok", "seconds": 312.4, "error": null},
+    {"step": "build", "status": "ok", "seconds": 121.9, "error": null},
+    {"step": "publish", "status": "ok", "seconds": 14.0, "error": null},
+    {"step": "report", "status": "ok", "seconds": 22.5, "error": null},
+    {"step": "promote", "status": "ok", "seconds": 0.4, "error": null}]},
+  {"run_id": "scheduled__2026-12-10T11:30:00+00:00", "started_at": "2026-12-10T11:30:03+00:00", "finished_at": "2026-12-10T11:36:40+00:00", "status": "failed", "failed_step": "api",
+   "steps": [
+    {"step": "preflight", "status": "ok", "seconds": 2.9, "error": null},
+    {"step": "fetch", "status": "ok", "seconds": 1.1, "error": null},
+    {"step": "bronze", "status": "ok", "seconds": 1.9, "error": null},
+    {"step": "api", "status": "failed", "seconds": 60.2, "error": "HTTPStatusError: Server error '503 Service Unavailable'"},
+    {"step": "build", "status": "not run", "seconds": null, "error": null},
+    {"step": "publish", "status": "not run", "seconds": null, "error": null},
+    {"step": "report", "status": "not run", "seconds": null, "error": null},
+    {"step": "promote", "status": "not run", "seconds": null, "error": null}]}
+ ]
+}

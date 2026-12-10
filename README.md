@@ -10,7 +10,8 @@ build data platforms and want to see one done in the open.
 ![The Grumble home page: nearly 20 million complaints, the latest 60 days, and the pipeline behind them](docs/img/home-light.png)
 
 **Live site:** [grumble.mprathi.com](https://grumble.mprathi.com) (Cloudflare Workers, free tier) ·
-**[Findings report](https://grumble.mprathi.com/data/findings/)**: what the data shows, every number computed.
+**[Findings report](https://grumble.mprathi.com/data/findings/)**: what the data shows, every number computed ·
+**[Status](https://grumble.mprathi.com/status)**: the daily run, its objectives and every recent run.
 
 ## Why I built this
 
@@ -43,7 +44,10 @@ change history, governance, and the product decisions around them.
    history of every complaint from them.
 6. **Two sources, cross-checked.** A daily dlt pull from the CFPB's API adds the time of day and is
    reconciled against the bulk file complaint by complaint; dates that disagree fail the build.
-7. **Be honest about late data.** The CFPB publishes a complaint only once the company responds or
+7. **Run it like a service.** Airflow runs the pipeline every morning from the newest *release*
+   only, deploys new data only after every test passes, and publishes a status page with two
+   service-level objectives, failures included. Real incidents get a short postmortem.
+8. **Be honest about late data.** The CFPB publishes a complaint only once the company responds or
    15 days pass, so recent days always look low. Grumble shades them as "still arriving" instead of
    hiding them, and leaves the partial month out of long-run charts.
 
@@ -75,7 +79,7 @@ Timings are from local runs and vary by machine.
 ## Tech stack
 
 Python 3.14 with uv, ruff and ty · DuckDB · Polars · dbt-core + dbt-duckdb · dlt · Apache Iceberg
-(PyIceberg) · marimo + Altair · Parquet · pytest ·
+(PyIceberg) · Apache Airflow · marimo + Altair · Parquet · pytest ·
 TypeScript, TanStack Start, React, Tailwind and shadcn/ui on Cloudflare Workers · Recharts · zod ·
 Playwright + axe · GitHub Actions.
 
@@ -98,6 +102,10 @@ uv run dbt docs generate --project-dir transform --profiles-dir transform --stat
 uv run grumble publish && uv run grumble report   # site data, then the findings page
 ```
 
+The scheduled run uses the same commands, one per Airflow task: `grumble preflight`, `fetch`,
+`bronze`, `api`, `build`, `publish`, `report`, `promote`, `status` (see [operations](docs/operations.md)).
+To try the DAG: `cd orchestration && uv sync && uv run pytest`.
+
 Time travel: `uv run grumble lake` lists the lake's commits; rebuild the warehouse as it was after
 any of them with `uv run dbt build --project-dir transform --profiles-dir transform --vars '{lake_snapshot_id: <id>}'`.
 
@@ -119,11 +127,15 @@ any of them with `uv run dbt build --project-dir transform --profiles-dir transf
    Beside it: the type 2 history, what changed between snapshots, and the API-to-file reconciliation.
 7. **Publish** writes the few small files the website reads, validates them against the contract,
    and records the dbt run (models, tests, timings) so the site shows how its own numbers were made.
+8. **Every morning** Airflow runs steps 1, 2, 4 to 7 and the findings report, swaps the new data in
+   whole, writes the run's status and deploys. A failed step stops the data; the status still ships.
 
 ## Project docs
 
 - [Roadmap](docs/roadmap.md): sources, the pipeline, milestones M1 to M6, and what's out of scope.
 - [Decision log](docs/decisions.md): what was decided, what else was considered, and why.
+- [Operations](docs/operations.md): the daily run, its objectives, settings, what to do when it
+  fails, and [postmortems](docs/postmortems/).
 - [Findings](notebooks/findings.py): a marimo notebook over the warehouse, exported with the site
   (code hidden) to `/data/findings/`. It runs in CI on the synthetic sample.
 - Warehouse docs (dbt): every table and column, its tests, its SQL and the lineage graph, published with

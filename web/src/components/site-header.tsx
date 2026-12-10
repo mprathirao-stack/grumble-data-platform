@@ -27,6 +27,9 @@ export function SiteHeader() {
 					<a href="/data/findings/" className="font-semibold text-brand hover:underline">
 						Findings
 					</a>
+					<Link to="/status" className="hover:text-foreground">
+						Status
+					</Link>
 				</nav>
 				<div className="ml-auto flex items-center gap-2">
 					<ThemeToggle />

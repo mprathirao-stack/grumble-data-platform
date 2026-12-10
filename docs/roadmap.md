@@ -50,9 +50,11 @@ per-record "last updated" field, so changes are found by comparing snapshots.
   complaint, with hosted dbt docs (v0.2); a daily API pull with dlt, reconciled against the bulk
   file (v0.3); bronze as an Iceberg table with time travel (v0.4); a first Findings report (v0.5).
   The cold archive for raw files moves to M3.
-- **M3, operations.** A scheduled daily run orchestrated by Airflow; a run log, service-level
-  objectives and a public status page; postmortems for real incidents; a spec for each published
-  table; an engine benchmark (DuckDB, Polars, Sail, Spark).
+- **M3, operations.** A scheduled daily run orchestrated by Airflow, deploying from released code
+  only; a run log, two service-level objectives and a public status page; postmortems for real
+  incidents ([operations](operations.md)) (v0.6). Next: storing only the changes between copies,
+  so daily copies fit on disk; the cold archive for raw files; a spec for each published table; an
+  engine benchmark (DuckDB, Polars, Sail, Spark).
 - **M4, unstructured data and NoSQL.** Enforcement-action extraction into documents, entity resolution
   between enforcement and complaint companies, and "complaints before enforcement" company pages.
 - **M5, exploration.** In-browser SQL, a marimo story notebook, infrastructure as code (OpenTofu) for
