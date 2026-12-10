@@ -7,7 +7,7 @@ lakehouse, a star-schema warehouse and a public website. The pipeline uses only 
 It is built for anyone who wants to see what consumers complain about, and for the people who
 build data platforms and want to see one done in the open.
 
-![The Grumble home page: nearly 20 million complaints, the latest 60 days, and the pipeline behind them](docs/img/home-light.png)
+![The Grumble home page: the headline, 19.7 million complaints on record, and complaints received per day over the last 60 days](docs/img/home-light.png)
 
 **Live site:** [grumble.mprathi.com](https://grumble.mprathi.com) (Cloudflare Workers, free tier) ·
 **[Findings report](https://grumble.mprathi.com/data/findings/)**: what the data shows, every number computed ·
