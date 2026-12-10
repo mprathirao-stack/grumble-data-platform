@@ -21,7 +21,7 @@ export function HistorySection({ history }: { history: History }) {
 			<Timeline snapshots={history.snapshots} />
 			{!pair ? (
 				<p className="reveal rounded-3xl border bg-card p-7 text-muted-foreground">
-					Only one snapshot is stored so far. Changes appear here once a second one is.
+					Only one copy of the bulk file is stored so far. Changes appear here after the next weekly copy.
 				</p>
 			) : (
 				<>
@@ -113,7 +113,7 @@ function PairDetail({
 		{
 			label: "Company response changed",
 			value: pair.response_changed,
-			note: "e.g. closed after being in progress",
+			note: "for example, closed after being in progress",
 		},
 		{ label: "Company name changed", value: pair.company_changed, note: "renamed, merged or re-spelled" },
 		{ label: "Removed", value: pair.removed, note: "in the earlier file, gone from the later one" },

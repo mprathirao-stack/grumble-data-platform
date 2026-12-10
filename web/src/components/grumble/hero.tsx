@@ -27,8 +27,9 @@ export function Hero({ data }: { data: SiteData | null }) {
 						style={stagger(2, 110, 160)}
 					>
 						Grumble takes a weekly copy of the Consumer Financial Protection Bureau's complaint database and
-						pulls the newest complaints from its API every day. It checks both, models them into a warehouse
-						and publishes what changed. Every tool it uses is open source.
+						pulls the newest complaints from its API every day. It checks one against the other, models them
+						into a warehouse and publishes what changed, with open-source tools: dlt, Apache Iceberg, DuckDB,
+						dbt, marimo and Airflow.
 					</p>
 					<div className="rise mt-8 flex flex-wrap gap-3" style={stagger(3, 110, 160)}>
 						<a

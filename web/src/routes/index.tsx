@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
 			{
 				name: "description",
 				content:
-					"An open-source data platform for the CFPB consumer complaint database: daily ingestion, a lakehouse, a tested warehouse and this site.",
+					"An open-source data platform for the CFPB consumer complaint database: a daily API pull, a weekly copy of the bulk file, an Iceberg lake, a dbt warehouse with data tests, and this site.",
 			},
 		],
 	}),
@@ -41,14 +41,14 @@ function Home() {
 				<SectionHeader
 					eyebrow="Latest days"
 					title="What came in recently"
-					lead="Daily counts from the newest CFPB file. The most recent two weeks always look low at first; Grumble shades them instead of hiding them."
+					lead="Daily counts from the newest weekly copy of the CFPB bulk file. Complaints from the last two weeks are still being published, so those days look low at first and the chart shades them."
 				/>
 				<div className="mt-12">{data ? <LatestDays data={data} /> : <Placeholder />}</div>
 			</Section>
 
 			<Section id="history">
 				<SectionHeader
-					eyebrow="Fifteen years"
+					eyebrow="Trends"
 					title="Complaints per month since 2011"
 					lead={
 						data
@@ -61,9 +61,9 @@ function Home() {
 
 			<Section id="changes" tone="muted">
 				<SectionHeader
-					eyebrow="History"
+					eyebrow="Changes"
 					title="Complaints keep changing after they're published"
-					lead="The CFPB only publishes today's file, so yesterday's version of each complaint is lost. Grumble keeps every copy it downloads, plus older copies saved by the Internet Archive, and compares them."
+					lead="The CFPB publishes only the current version of its bulk file, so earlier versions of each complaint are lost. Grumble stores a copy of the file every week, adds older copies saved by the Internet Archive, and compares them."
 				/>
 				<div className="mt-12">{data ? <HistorySection history={data.history} /> : <Placeholder />}</div>
 			</Section>
@@ -71,8 +71,8 @@ function Home() {
 			<Section id="feed">
 				<SectionHeader
 					eyebrow="Daily pull"
-					title="How the daily API pull compares with the file"
-					lead="Each day Grumble also pulls the last 30 days from the CFPB's search API. Both come from the same database, so Grumble checks them against each other, complaint by complaint. The API also adds what the file leaves out: the time each complaint arrived."
+					title="How the daily API pull compares with the bulk file"
+					lead="Each day Grumble also pulls the last 30 days from the CFPB's search API. Both come from the same database, so Grumble checks the pull, complaint by complaint, against a copy of the bulk file downloaded the same day. The API also adds what the file leaves out: the time each complaint arrived."
 				/>
 				<div className="mt-12">{data ? <LiveFeed feed={data.api} /> : <Placeholder />}</div>
 			</Section>
@@ -81,7 +81,7 @@ function Home() {
 				<SectionHeader
 					eyebrow="Pipeline"
 					title="How today's numbers were made"
-					lead="Each daily run pulls the API, and once a week takes a new copy of the CFPB file if it changed. It lands new data in the lake, rebuilds the warehouse with dbt and publishes nothing if a data test fails."
+					lead="Each daily run pulls the API, and once a week takes a new copy of the CFPB file if it changed. It lands new data in the lake, rebuilds the warehouse with dbt and runs every data test. If any test fails, the site keeps the previous data."
 				/>
 				<div className="mt-12">{data ? <Pipeline data={data} /> : <Placeholder />}</div>
 			</Section>

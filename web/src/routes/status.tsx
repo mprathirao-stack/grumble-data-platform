@@ -32,12 +32,13 @@ function StatusPage() {
 			<div className="max-w-3xl">
 				<Eyebrow>Status</Eyebrow>
 				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					Is the data fresh?
+					Data freshness and recent runs
 				</h1>
 				<p className="mt-5 text-lg text-muted-foreground leading-relaxed md:text-xl">
-					Every morning a scheduled run fetches new complaints, rebuilds the warehouse behind its data tests
-					and redeploys this site. This page is rewritten at the end of every run, including the ones that
-					fail.
+					A scheduled run starts every day at 11:30 UTC. It pulls the last 30 days from the CFPB API, takes a
+					new copy of the bulk file once a week, rebuilds the warehouse and runs every data test. The site's
+					data changes only if every test passes. This page is rewritten at the end of every run, including
+					runs that fail.
 				</p>
 			</div>
 			<div className="mt-12">
