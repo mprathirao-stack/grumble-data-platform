@@ -12,7 +12,7 @@ from typing import Any
 
 import duckdb
 
-from grumble import lake
+from grumble import lake, paths
 
 MAX_FILE_BYTES = 5 * 1024 * 1024  # keep each published file a quick download
 
@@ -197,19 +197,26 @@ def api_feed(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
     return {**window, "status": status, "reconciliation": reconciliation, "arrivals": arrivals}
 
 
-def publish_docs(dbt_target: Path, out_dir: Path) -> Path | None:
-    """Copy dbt's single-file docs site to out_dir/dbt/index.html.
+def publish_docs(
+    dbt_target: Path, out_dir: Path, local: dict[Path, str] | None = None
+) -> Path | None:
+    """Copy dbt's single-file docs site to out_dir/dbt/index.html, with nothing about this machine.
 
     The docs are generated into their own folder (`dbt docs generate --static --target-path
     target/docs`), so they never overwrite the build's run_results.json.
 
-    dbt's tracking ID for the machine is blanked first; nothing else in the file identifies it
-    (dbt stores project paths relative to the project).
+    dbt's tracking ID for the machine is blanked, and local folders are replaced by the names a
+    reader of the repo knows (`local`, longest first; by default the data folder becomes `data`
+    and the project folder `.`): dbt writes absolute paths into the docs when it is given them,
+    as in the project root, compiled file paths and the lake's location inside the SQL.
     """
     source = dbt_target / "docs" / "static_index.html"
     if not source.exists():
         return None
     html = re.sub(r'"user_id": "[^"]*"', '"user_id": null', source.read_text())
+    local = local if local is not None else {paths.DATA_DIR: "data", paths.PROJECT_ROOT: "."}
+    for folder, name in sorted(local.items(), key=lambda item: -len(str(item[0]))):
+        html = html.replace(str(folder), name)
     target = out_dir / "dbt" / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html)
