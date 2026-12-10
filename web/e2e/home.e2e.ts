@@ -14,7 +14,7 @@ test.beforeAll(() => {
 
 test("the home page shows the headline and the complaint count", async ({ page }) => {
 	await page.goto("/");
-	await expect(page.getByRole("heading", { level: 1 })).toContainText("consumer complaints");
+	await expect(page.getByRole("heading", { level: 1 })).toContainText("What consumers tell the CFPB");
 	await expect(page.getByText("Complaints on record")).toBeVisible();
 	await expect(page.getByText("Data tests")).toBeVisible(); // the pipeline panel rendered from site.json
 });
@@ -84,6 +84,20 @@ test("the status page shows the objectives and every recent run", async ({ page 
 test("the header links to the status page", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByRole("link", { name: "Status" })).toHaveAttribute("href", "/status");
+});
+
+test("the header stays on screen and a section link lands below it", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await page.goto("/");
+	await page.locator("html.hydrated").waitFor();
+	await page.getByRole("link", { name: "Pipeline", exact: true }).click();
+	await expect(page).toHaveURL(/#pipeline$/);
+	const header = page.locator("header#top");
+	await expect(header).toBeInViewport();
+	const bar = await header.boundingBox();
+	const title = await page.locator("#pipeline h2").boundingBox();
+	expect(bar?.y).toBe(0);
+	expect(title && bar && title.y >= bar.y + bar.height).toBe(true); // the section title isn't hidden under it
 });
 
 test("the theme button reaches dark mode", async ({ page }) => {

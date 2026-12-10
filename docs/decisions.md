@@ -96,8 +96,8 @@ It signs in with the machine's own Google credentials (`gcloud auth application-
 and Drive's `drive.file` permission, so it can see only the files it created. The first plan used
 rclone with its own OAuth client, but an unpublished client's sign-in expires every 7 days and
 publishing one needs a privacy policy and branding; gcloud's client is already published.
-Nothing about the account is in the repository, CI or the site: the credentials stay in gcloud's
-settings on the machine, the folder name comes from `GRUMBLE_DRIVE_FOLDER`, Drive's error text
+Nothing about the account is in the repository, CI or the site. The credentials stay in gcloud's
+settings on the machine and the folder name comes from `GRUMBLE_DRIVE_FOLDER`. Drive's error text
 is never logged (only the HTTP status), and the public status page doesn't report on the archive.
 The Internet Archive's copies remain a second source for older files (D8).
 
@@ -122,15 +122,15 @@ to UTC. The API models build empty until the first pull, so the quickstart needs
 
 The findings report is a marimo notebook (`notebooks/findings.py`): a plain Python file, so it
 diffs and reviews like code, and it runs headless as a script. Every number in its text is computed
-from the warehouse when it runs, so the report cannot drift from the data; headings stay neutral
+from the warehouse when it runs, so the report cannot drift from the data. Headings stay neutral
 and each section opens with a computed key sentence, since a typed claim could go stale with the
 next release. `grumble report` exports it with the code hidden to `/data/findings/`, and refuses to
 publish a page that names a local folder. CI runs it on the synthetic sample. A WebAssembly export
 (the notebook running in the browser) was the alternative; it cannot reach a 2 GB warehouse, and
-the static page loads instantly. Writing it turned up two pipeline issues: parts of a total that
-did not add up (one complaint with a blank response) and DuckDB's default memory limit, which
-ignores other processes on the machine and let the build be killed; the warehouse now runs with a
-fixed limit (16 GB by default, `GRUMBLE_DUCKDB_MEMORY`) and spills to disk beyond it.
+the static page loads instantly. Writing it turned up two pipeline issues. Parts of a total did
+not add up (one complaint with a blank response). And DuckDB's default memory limit ignores other
+processes on the machine, which let the build be killed. The warehouse now runs with a fixed limit
+(16 GB by default, `GRUMBLE_DUCKDB_MEMORY`) and spills to disk beyond it.
 
 ## D13. A daily run on Airflow, from released code only (2026-12-10, accepted)
 
@@ -140,7 +140,7 @@ so the pipeline does not depend on Airflow and every step runs by hand the same 
 was the lighter alternative; Airflow adds retries per step, a run history and a UI, and is the
 scheduler most data teams run. The run works in a checkout moved to the newest release tag before
 each run, and the deploy (portfolio-ship's `ship-data`) refuses any other checkout, so the schedule
-never ships unreviewed code; data is deployed with no approval, but only after every dbt test has
+never ships unreviewed code. Data is deployed with no approval, but only after every dbt test has
 passed. A failed run still deploys its status, so the public status page shows failures, not only
 successes. New site data is built in a staging folder and swapped in whole, so a failure halfway
 through publishing cannot ship a mix of days. Full copies of the bulk file are taken weekly and the
@@ -155,7 +155,7 @@ same-day copy of the file only for this check (`grumble check`: one Parquet file
 never in the lake) and the reconciliation reads it when it exists. It also compares only what the
 newest API pull returned, over the days that pull covers in full: dlt merges pulls and never
 deletes, so the API table keeps complaints the CFPB has since removed. Downloading the file daily
-just for the check costs about 20 seconds and no lasting disk; the alternatives were a daily full
-copy (fills the disk) or relabelling the differences as expected (true, but it would make the
-check unable to catch a real disagreement for most of each week).
+just for the check costs about 20 seconds and no lasting disk. The alternatives were a daily full
+copy, which fills the disk, or relabelling the differences as expected. That would be true, but
+the check could then not catch a real disagreement for most of each week.
 

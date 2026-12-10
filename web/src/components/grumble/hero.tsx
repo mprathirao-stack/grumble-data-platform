@@ -20,15 +20,15 @@ export function Hero({ data }: { data: SiteData | null }) {
 						className="rise mt-4 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl lg:text-[3.5rem]"
 						style={stagger(1, 110, 160)}
 					>
-						Nearly 20 million consumer complaints, rebuilt every day.
+						What consumers tell the CFPB about banks, lenders and credit bureaus
 					</h1>
 					<p
 						className="rise mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed md:text-xl"
 						style={stagger(2, 110, 160)}
 					>
-						Grumble downloads the Consumer Financial Protection Bureau's complaint database each day, checks
-						it, models it into a warehouse and publishes what changed. Open-source tools only, start to
-						finish.
+						Grumble takes a weekly copy of the Consumer Financial Protection Bureau's complaint database and
+						pulls the newest complaints from its API every day. It checks both, models them into a warehouse
+						and publishes what changed. Every tool it uses is open source.
 					</p>
 					<div className="rise mt-8 flex flex-wrap gap-3" style={stagger(3, 110, 160)}>
 						<a

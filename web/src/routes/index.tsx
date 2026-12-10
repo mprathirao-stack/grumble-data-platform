@@ -13,7 +13,7 @@ import { useSiteData } from "#/lib/site-data";
 export const Route = createFileRoute("/")({
 	head: () => ({
 		meta: [
-			{ title: "Grumble · every public consumer-finance complaint, rebuilt daily" },
+			{ title: "Grumble: an open data platform for CFPB consumer complaints" },
 			{
 				name: "description",
 				content:
@@ -49,11 +49,11 @@ function Home() {
 			<Section id="history">
 				<SectionHeader
 					eyebrow="Fifteen years"
-					title="Credit reports dominate, so Grumble splits them out"
+					title="Complaints per month since 2011"
 					lead={
 						data
-							? `The three credit bureaus account for ${fmt.pct(data.summary.credit_bureau_share)} of all complaints. Shown on one scale, every other company would be a flat line.`
-							: "The three credit bureaus account for most complaints, so they get their own chart."
+							? `The three credit bureaus account for ${fmt.pct(data.summary.credit_bureau_share)} of all complaints, so they have a chart of their own. On one scale with them, every other company would be a flat line.`
+							: "The three credit bureaus account for most complaints, so they have a chart of their own."
 					}
 				/>
 				<div className="mt-12">{data ? <Monthly data={data} /> : <Placeholder />}</div>
@@ -71,17 +71,17 @@ function Home() {
 			<Section id="feed">
 				<SectionHeader
 					eyebrow="Daily pull"
-					title="Two downloads, one answer"
-					lead="Each day Grumble also pulls the last 30 days from the CFPB's search API. Both come from the same database, so they're checked against each other complaint by complaint, and the API adds what the file leaves out: the time of day."
+					title="How the daily API pull compares with the file"
+					lead="Each day Grumble also pulls the last 30 days from the CFPB's search API. Both come from the same database, so Grumble checks them against each other, complaint by complaint. The API also adds what the file leaves out: the time each complaint arrived."
 				/>
 				<div className="mt-12">{data ? <LiveFeed feed={data.api} /> : <Placeholder />}</div>
 			</Section>
 
 			<Section id="pipeline" tone="muted">
 				<SectionHeader
-					eyebrow="Pipeline control room"
+					eyebrow="Pipeline"
 					title="How today's numbers were made"
-					lead="Each run downloads the CFPB file only if it changed, lands it in the lake, rebuilds the warehouse with dbt and refuses to publish if a data test fails."
+					lead="Each daily run pulls the API, and once a week takes a new copy of the CFPB file if it changed. It lands new data in the lake, rebuilds the warehouse with dbt and publishes nothing if a data test fails."
 				/>
 				<div className="mt-12">{data ? <Pipeline data={data} /> : <Placeholder />}</div>
 			</Section>
