@@ -86,6 +86,14 @@ def pipeline_run(dbt_target: Path) -> dict[str, Any]:
     if not path.exists():
         return {}
     results = json.loads(path.read_text())
+    # Every dbt command rewrites this file; `docs generate` marks every test "success", not
+    # "pass", which the site would show as none passing. Only a build's results are published.
+    which = results.get("args", {}).get("which")
+    if which != "build":
+        raise RuntimeError(
+            f"{path} was written by `dbt {which}`, not `dbt build`: run dbt build last, and"
+            " generate the docs with --target-path target/docs"
+        )
     steps = [
         {
             "name": r["unique_id"].split(".")[-1],
@@ -188,12 +196,15 @@ def api_feed(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
 
 
 def publish_docs(dbt_target: Path, out_dir: Path) -> Path | None:
-    """Copy dbt's single-file docs site (`dbt docs generate --static`) to out_dir/dbt/index.html.
+    """Copy dbt's single-file docs site to out_dir/dbt/index.html.
+
+    The docs are generated into their own folder (`dbt docs generate --static --target-path
+    target/docs`), so they never overwrite the build's run_results.json.
 
     dbt's tracking ID for the machine is blanked first; nothing else in the file identifies it
     (dbt stores project paths relative to the project).
     """
-    source = dbt_target / "static_index.html"
+    source = dbt_target / "docs" / "static_index.html"
     if not source.exists():
         return None
     html = re.sub(r'"user_id": "[^"]*"', '"user_id": null', source.read_text())
