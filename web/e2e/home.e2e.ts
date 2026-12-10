@@ -19,6 +19,19 @@ test("the home page shows the headline and the complaint count", async ({ page }
 	await expect(page.getByText("Data tests")).toBeVisible(); // the pipeline panel rendered from site.json
 });
 
+test("link previews get a title, a description and an image that loads", async ({ page, request }) => {
+	await page.goto("/");
+	const meta = (property: string) => page.locator(`meta[property="${property}"]`).getAttribute("content");
+	expect(await meta("og:title")).toBe("Grumble");
+	expect(await meta("og:description")).toContain("CFPB");
+	const image = await meta("og:image");
+	expect(image).toBe("https://grumble.mprathi.com/social-preview.png");
+	// the same file, served by this build
+	const res = await request.get(new URL(image ?? "").pathname);
+	expect(res.ok()).toBe(true);
+	expect(res.headers()["content-type"]).toContain("image/png");
+});
+
 test("every chart has a table view", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByText("Show the numbers").first()).toBeVisible();

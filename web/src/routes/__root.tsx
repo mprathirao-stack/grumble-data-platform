@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts } from "@tans
 import type { ReactNode } from "react";
 import { NotFound } from "#/components/site/not-found";
 import { SiteHeader } from "#/components/site-header";
+import { SITE_DESCRIPTION, SITE_IMAGE_ALT, SITE_NAME, SITE_URL } from "#/lib/site";
 import { themeScript } from "#/lib/theme";
 import appCss from "../styles.css?url";
 
@@ -12,6 +13,16 @@ export const Route = createRootRoute({
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{ title: "Grumble" },
 			{ name: "theme-color", content: "#fefbf7" },
+			{ property: "og:type", content: "website" },
+			{ property: "og:site_name", content: SITE_NAME },
+			{ property: "og:title", content: SITE_NAME },
+			{ property: "og:description", content: SITE_DESCRIPTION },
+			{ property: "og:url", content: SITE_URL },
+			{ property: "og:image", content: `${SITE_URL}/social-preview.png` },
+			{ property: "og:image:width", content: "1280" },
+			{ property: "og:image:height", content: "640" },
+			{ property: "og:image:alt", content: SITE_IMAGE_ALT },
+			{ name: "twitter:card", content: "summary_large_image" },
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },
