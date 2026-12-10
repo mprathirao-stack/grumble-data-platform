@@ -6,8 +6,10 @@ import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from grumble import drive, lake, ops, paths, publish, report
-from grumble.ingest import api, archive, bronze, bulk, check
+import duckdb
+
+from grumble import drive, lake, match, ops, paths, publish, report
+from grumble.ingest import api, archive, bronze, bulk, check, enforcement
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -30,6 +32,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub.add_parser("lake", help="register bronze files in the Iceberg table and list its commits")
     sub.add_parser("api", help="pull the last 30 days of complaints from the CFPB API (dlt)")
+    enf = sub.add_parser(
+        "enforcement", help="fetch the CFPB's enforcement actions (when due) and load them"
+    )
+    enf.add_argument(
+        "--every-days", type=int, default=0, help="skip the fetch unless the last copy is this old"
+    )
+    enf.add_argument(
+        "--reparse", action="store_true", help="parse the newest copy's saved pages again; no fetch"
+    )
+    sub.add_parser(
+        "match", help="propose enforcement-to-complaint company matches for review (not scheduled)"
+    )
     sub.add_parser("check", help="keep a same-day copy of the bulk file to check the API against")
     sub.add_parser("build", help="dbt build (all models and tests), then the dbt docs")
     rep = sub.add_parser("report", help="run the findings notebook and export it for the site")
@@ -119,6 +133,41 @@ def run(args: argparse.Namespace) -> int:
     elif args.step == "api":
         info = api.run(paths.WAREHOUSE, paths.DLT_STATE)
         print(info)
+    elif args.step == "enforcement" and args.reparse:
+        newest = enforcement.copies(paths.ENFORCEMENT)[-1]
+        print(f"enforcement: parsed {enforcement.reparse(newest)} saved pages of {newest.name}")
+        rows = enforcement.load(paths.ENFORCEMENT, paths.WAREHOUSE)
+        print(f"enforcement: {rows} actions loaded into the warehouse")
+    elif args.step == "enforcement":
+        with enforcement.client() as http:
+            got = enforcement.fetch(paths.ENFORCEMENT, http, every_days=args.every_days)
+        if got is None:
+            print("enforcement: the last copy is recent enough; not fetching")
+        else:
+            print(
+                f"enforcement: {got.parsed} of {got.listed} actions parsed"
+                + (f"; {len(got.missing)} unreadable (see missing.txt)" if got.missing else "")
+            )
+        rows = enforcement.load(paths.ENFORCEMENT, paths.WAREHOUSE)
+        print(f"enforcement: {rows} actions loaded into the warehouse")
+    elif args.step == "match":
+        with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
+            actions = dict(
+                con.execute(
+                    "select action_id, action_title from silver.stg_enforcement_actions"
+                ).fetchall()
+            )
+            companies = [
+                r[0] for r in con.execute("select company_name from gold.dim_company").fetchall()
+            ]
+        rows = match.update(match.read_rows(paths.MATCHES), match.propose(actions, companies))
+        match.write_rows(paths.MATCHES, rows)
+        todo = sum(r.decision == "" for r in rows)
+        print(
+            f"match: {sum(r.decision == 'accept' for r in rows)} accepted, "
+            f"{sum(r.decision == 'reject' for r in rows)} rejected, {todo} to review"
+            + (f" (fill in decision and note in {paths.MATCHES.name})" if todo else "")
+        )
     elif args.step == "check":
         copy = check.refresh(paths.RAW_BULK, paths.BRONZE, paths.CHECK)
         print(f"check: copy of {copy.snapshot_date} ({copy.how})")
