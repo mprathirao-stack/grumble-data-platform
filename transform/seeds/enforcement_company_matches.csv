@@ -1,0 +1,293 @@
+action_id,party,company_name,method,decision,note
+1st-alliance-lending,1st Alliance Lending,"1ST ALLIANCE LENDING, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+1st-alliance-lending-llc-et-al,"1st Alliance Lending, LLC","1ST ALLIANCE LENDING, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+3rd-generation-inc-dba-california-auto-finance,"3rd Generation, Inc.","3rd Generation, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+accelerate-mortgage-llc,"Accelerate Mortgage, LLC","Accelerate Mortgage, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+access-funding-llc-access-holding-llc-reliance-funding-llc-lee-jundanian-raffi-boghosian-michael-borkowski-charles-smith,"Access Holding, LLC","AccessOne  Holdings, Inc.",candidate,reject,a different company with a similar name
+aci-worldwide-corp-and-aci-payments-inc,ACI Worldwide Corp.,"ACI Worldwide, Corp.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+afni-inc,"Afni, Inc.",AFNI INC.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+all-american-check-cashing-inc-mid-state-finance-inc-db-thrifty-check-advance-and-michael-gray,"All American Check Cashing, Inc.","All American Check Cashing, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+all-american-check-cashing-inc-mid-state-finance-inc-db-thrifty-check-advance-and-michael-gray,Mid-State Finance,"Midstate Finance Company, Inc.",candidate,accept,"the same company, written differently"
+all-financial-services,"All Financial Services, LLC","Alliance Financial Services, LLC",candidate,reject,a different company with a similar name
+all-financial-services,"All Financial Services, LLC",Allied Financial Services Inc,candidate,reject,a different company with a similar name
+ally-financial-ally-bank,Ally Financial Inc.,ALLY FINANCIAL INC.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+american-advisors-group,American Advisors Group,AMERICAN ADVISORS GROUP,exact,accept,"same name after removing case, punctuation and legal suffixes"
+american-advisors-group-2,American Advisors Group,AMERICAN ADVISORS GROUP,exact,accept,"same name after removing case, punctuation and legal suffixes"
+american-express-bank-fsb,"American Express Bank, FSB",AMERICAN EXPRESS COMPANY,candidate,accept,the parent or brand company that the complaints name
+american-express-bank-fsb-2,"American Express Bank, FSB",AMERICAN EXPRESS COMPANY,candidate,accept,the parent or brand company that the complaints name
+american-express-centurion-bank,American Express Centurion Bank,AMERICAN EXPRESS COMPANY,candidate,accept,the parent or brand company that the complaints name
+american-express-centurion-bank-2,American Express Centurion Bank,AMERICAN EXPRESS COMPANY,candidate,accept,the parent or brand company that the complaints name
+american-express-centurion-bank-and-american-express-bank-fsb,"American Express Bank, FSB",AMERICAN EXPRESS COMPANY,candidate,accept,the parent or brand company that the complaints name
+american-express-centurion-bank-and-american-express-bank-fsb,American Express Centurion Bank,AMERICAN EXPRESS COMPANY,candidate,accept,the parent or brand company that the complaints name
+american-express-travel-related-services,American Express Travel Related Services,AMERICAN EXPRESS COMPANY,candidate,accept,the parent or brand company that the complaints name
+american-express-travel-related-services-company,"American Express Travel Related Services Company, Inc.",AMERICAN EXPRESS COMPANY,candidate,accept,the parent or brand company that the complaints name
+american-honda-finance-corporation,American Honda Finance Corporation,AMERICAN HONDA FINANCE CORP,exact,accept,"same name after removing case, punctuation and legal suffixes"
+american-honda-finance-corporation-2025,American Honda Finance Corporation,AMERICAN HONDA FINANCE CORP,exact,accept,"same name after removing case, punctuation and legal suffixes"
+american-preferred,"American Preferred Lending, Inc.",American Preferred Lending,exact,accept,"same name after removing case, punctuation and legal suffixes"
+amerisave-mortgage-novo-appraisal-patrick-markert,Amerisave Mortgage Corp.,AMERISAVE MORTGAGE CORPORATION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+asset-recovery-associates-inc,"Asset Recovery Associates, Inc.",Asset Recovery Inc,candidate,reject,not enough to tell they are the same company
+atlantic-union-bank,Atlantic Union Bank,"Atlantic Union Bankshares, Inc.",candidate,accept,the parent or brand company that the complaints name
+bank-america-fia-card-services,"Bank of America, N.A.","BANK OF AMERICA, NATIONAL ASSOCIATION",exact,accept,"same name after removing case, punctuation and legal suffixes"
+bank-of-america-n-a-fees,"Bank of America, N.A.","BANK OF AMERICA, NATIONAL ASSOCIATION",exact,accept,"same name after removing case, punctuation and legal suffixes"
+bank-of-america-n-a-sales-practices-credit-card-rewards,"Bank of America, N.A.","BANK OF AMERICA, NATIONAL ASSOCIATION",exact,accept,"same name after removing case, punctuation and legal suffixes"
+bank-of-america-na,"Bank of America, N.A.","BANK OF AMERICA, NATIONAL ASSOCIATION",exact,accept,"same name after removing case, punctuation and legal suffixes"
+bank-of-america-na-2,"Bank of America, N.A.","BANK OF AMERICA, NATIONAL ASSOCIATION",exact,accept,"same name after removing case, punctuation and legal suffixes"
+bank-of-america-na-hmda-data-2023,"Bank of America, N.A.","BANK OF AMERICA, NATIONAL ASSOCIATION",exact,accept,"same name after removing case, punctuation and legal suffixes"
+bill-me-later-paypal,"PayPal, Inc.","Paypal Holdings, Inc",candidate,accept,the parent or brand company that the complaints name
+block-inc,"Block, Inc.","Block, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+capital-one-national-association-and-capital-one-financial-corporation,Capital One,CAPITAL ONE FINANCIAL CORPORATION,candidate,accept,the parent or brand company that the complaints name
+capital-one-national-association-and-capital-one-financial-corporation,Capital One Financial Corporation,CAPITAL ONE FINANCIAL CORPORATION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+carrington-mortgage-services-llc,"Carrington Mortgage Services, LLC","CARRINGTON MORTGAGE SERVICES, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+cash-america-international,"Cash America International, Inc.","CASH AMERICA INTERNATIONAL, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+cash-express-llc,"Cash Express, LLC","Cash Express, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+cashcall-inc-ws-funding-and-delbert-services,"CashCall, Inc.","CASHCALL, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+cashcall-inc-ws-funding-and-delbert-services,Delbert Services Corporation,Delbert Services,exact,accept,"same name after removing case, punctuation and legal suffixes"
+castle-cooke-mortgage,"Castle & Cooke Mortgage, LLC","Castle Rock Mortgage, LLC",candidate,reject,a different company with a similar name
+castle-cooke-mortgage,"Castle & Cooke Mortgage, LLC",Castle and Cookie Mortgage LLC,candidate,accept,the same company; the complaint data spells it Cookie
+chime-financial-inc,"Chime Financial, Inc.",Chime Financial Inc,exact,accept,"same name after removing case, punctuation and legal suffixes"
+chime-inc-dba-sendwave,"Chime, Inc.",Chime Inc.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+choice-money-transfer,"Choice Money Transfer, Inc.","Choice Money Transfer, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+citi-credit-card-add-ons,"Citibank, N.A.","CITIBANK, N.A.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+citibank,"Citibank, N.A.","CITIBANK, N.A.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+citibank-department-stores-national-bank-citifinancial-servicing,"Citibank, N.A.","CITIBANK, N.A.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+citibank-n-a,"Citibank, N.A.","CITIBANK, N.A.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+citibank-na-2018,"Citibank, N.A.","CITIBANK, N.A.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+citibank-na-student-loan-servicing,"Citibank, N.A.","CITIBANK, N.A.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+citimortgage-inc,"CitiMortgage, Inc.",Citizen Mortgage LLC,candidate,reject,a different company with a similar name
+clarity-services,"Clarity Services, Inc.",Clarity Services,exact,accept,"same name after removing case, punctuation and legal suffixes"
+clearpath-lending-inc,"ClearPath Lending, Inc.",ClearPath Lending,exact,accept,"same name after removing case, punctuation and legal suffixes"
+climb-credit-inc-et-al,"Climb Credit, Inc.",Climb Credit Inc.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+collecto,"Collecto, Inc.","COLLECTRON, INC.",candidate,reject,a different company with a similar name
+college-education-services-marcia-elena-vargas-and-frank-liz,College Education Services,"Collection Services, Inc.",candidate,reject,a different company with a similar name
+colony-ridge,"Colony Ridge BV, LLC",Colony Ridge Inc.,candidate,accept,the parent or brand company that the complaints name
+colony-ridge,"Colony Ridge Development, LLC",Colony Ridge Inc.,candidate,accept,the parent or brand company that the complaints name
+colony-ridge,"Colony Ridge Land, LLC",Colony Ridge Inc.,candidate,accept,the parent or brand company that the complaints name
+comerica-bank,Comerica Bank,Comerica,candidate,accept,the parent or brand company that the complaints name
+commonwealth-financial-systems-inc,"Commonwealth Financial Systems, Inc.","Commonwealth Financial Systems, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+conduent-business-services-llc,"Conduent Business Services, LLC",Conduent Incorporated,candidate,accept,the parent or brand company that the complaints name
+conduent-education-services-llc,"Conduent Education Services, LLC",Conduent Incorporated,candidate,accept,the parent or brand company that the complaints name
+conduent-education-services-llc,"Conduent Education Services, LLC","Consumer Education Services, Inc.",candidate,reject,a different company with a similar name
+continental-finance-company,"Continental Finance Company, LLC","Continental Finance Company, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+cottonwood-financial-ltd,"Cottonwood Financial, Ltd.",Cottonwood Financial Ltd.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+craig-manseth-jacob-adamo-darren-turco-united-debt-holding-llc-jtm-capital-management-llc-and-united-holdings-group-llc,"JTM Capital Management, LLC","JTM Capital Management, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+craig-manseth-jacob-adamo-darren-turco-united-debt-holding-llc-jtm-capital-management-llc-and-united-holdings-group-llc,United Debt Holding LLC,"United Debt Holdings, LLC",candidate,accept,"the same company, written differently"
+credit-acceptance-corporation,Credit Acceptance Corporation,CREDIT ACCEPTANCE CORPORATION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+daniel-a-rosen-inc-dba-credit-repair-cloud-and-daniel-rosen,Credit Repair Cloud,"Creditrepair.com, Inc.",candidate,reject,a different company with a similar name
+dealers-financial-services,U.S. Bank National Association,U.S. BANK NATIONAL ASSOCIATION - SAN FRANCISCO MAIN BRANCH,candidate,accept,"the same company, listed by branch in the complaint data"
+discover-bank,Discover Bank,DISCOVER BANK,exact,accept,"same name after removing case, punctuation and legal suffixes"
+discover-bank-student-loan-corporation-discover-products,Discover Bank,DISCOVER BANK,exact,accept,"same name after removing case, punctuation and legal suffixes"
+discover-bank-student-loan-corporation-discover-products,the Student Loan Corporation,"Student Loan Care, LLC",candidate,reject,a different company with a similar name
+discover-bank-student-loan-corporation-discover-products,the Student Loan Corporation,Student Loan Direct,candidate,reject,a different company with a similar name
+discover-bank-student-loan-corporation-discover-products,the Student Loan Corporation,"The Student Loan Project, Inc.",candidate,reject,a different company with a similar name
+discover-bank-the-student-loan-corporation-and-discover-products-inc,Discover Bank,DISCOVER BANK,exact,accept,"same name after removing case, punctuation and legal suffixes"
+discover-bank-the-student-loan-corporation-and-discover-products-inc,The Student Loan Corporation,"Student Loan Care, LLC",candidate,reject,a different company with a similar name
+discover-bank-the-student-loan-corporation-and-discover-products-inc,The Student Loan Corporation,Student Loan Direct,candidate,reject,a different company with a similar name
+discover-bank-the-student-loan-corporation-and-discover-products-inc,The Student Loan Corporation,"The Student Loan Project, Inc.",candidate,reject,a different company with a similar name
+dmb-financial-llc,"DMB Financial, LLC","DMB Financial, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+draper-kramer-mortgage-corporation,Draper & Kramer Mortgage Corporation,Draper and Kramer Mortgage Corp.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+drivetime,"DriveTime Automotive Group, Inc.",DriveTime,candidate,accept,the parent or brand company that the complaints name
+early-warning-services-llc-bank-of-america-na-jpmorgan-chase-bank-na-wells-fargo-bank-na,"Bank of America, N.A.","BANK OF AMERICA, NATIONAL ASSOCIATION",exact,accept,"same name after removing case, punctuation and legal suffixes"
+early-warning-services-llc-bank-of-america-na-jpmorgan-chase-bank-na-wells-fargo-bank-na,"Early Warning Services, LLC","Early Warning Services, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+early-warning-services-llc-bank-of-america-na-jpmorgan-chase-bank-na-wells-fargo-bank-na,"JPMorgan Chase Bank, N.A.",JPMORGAN CHASE & CO.,candidate,accept,the parent or brand company that the complaints name
+early-warning-services-llc-bank-of-america-na-jpmorgan-chase-bank-na-wells-fargo-bank-na,"Wells Fargo Bank, N.A",WELLS FARGO & COMPANY,candidate,accept,the parent or brand company that the complaints name
+edfinancial-services,Edfinancial Services,EdFinancial Services,exact,accept,"same name after removing case, punctuation and legal suffixes"
+encore,"Encore Capital Group, Inc.",ENCORE CAPITAL GROUP INC.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+encore-capital-group-et-al,Encore Capital Group,ENCORE CAPITAL GROUP INC.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+enova-international-inc,"Enova International, Inc.","ENOVA INTERNATIONAL, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+enova-international-inc-2023,"Enova International, Inc.","ENOVA INTERNATIONAL, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+envios-de-valores-la-nacional-corp,Envios de Valores La Nacional Corp.,Envios de Valores La Nacional Corp.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+equifax-inc,"Equifax, Inc.","EQUIFAX, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+equifax-inc-and-equifax-consumer-services-llc,Equifax Consumer Services LLC,"EQUIFAX, INC.",candidate,accept,the parent or brand company that the complaints name
+equifax-inc-and-equifax-consumer-services-llc,Equifax Inc.,"EQUIFAX, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+equifax-inc-and-equifax-information-services-llc,Equifax Information Services LLC,"EQUIFAX, INC.",candidate,accept,the parent or brand company that the complaints name
+equifax-inc-and-equifax-information-services-llc,"Equifax, Inc.","EQUIFAX, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+experian-holdings-inc-experian-information-solutions-inc-and-consumerinfocom-inc-dba-experian-consumer-services,"Experian Information Solutions, Inc.",Experian Information Solutions Inc.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+experian-information-solutions-inc,"Experian Information Solutions, Inc.",Experian Information Solutions Inc.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+ezcorp,"EZCORP, Inc.","EZCORP, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+fairway-independent-mortgage-corporation,Fairway Independent Mortgage Corporation,Fairway Independent Mortgage Corporation,exact,accept,"same name after removing case, punctuation and legal suffixes"
+faloni-associates,"Faloni & Associates, LLC","FALONI & ASSOCIATES, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+fay-servicing-llc,"Fay Servicing, LLC","Fay Servicing, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+fay-servicing-llc-2024,"Fay Servicing, LLC","Fay Servicing, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+fco-and-sobota,"Fair Collections & Outsourcing of New England, Inc.","FAIR COLLECTIONS & OUTSOURCING, INC.",candidate,accept,the parent or brand company that the complaints name
+fco-and-sobota,"Fair Collections & Outsourcing, Inc.","FAIR COLLECTIONS & OUTSOURCING, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+federal-debt-assistance-association-llc-financial-document-assistance-administration-inc-clear-solutions-inc-robert-pantoulis-david-piccione-and-vincent-piccione,"Clear Solutions, Inc.","Clear Debt Solutions, LLC",candidate,reject,a different company with a similar name
+first-national-bank-omaha,First National Bank of Omaha,FIRST NATIONAL BANK OF OMAHA,exact,accept,"same name after removing case, punctuation and legal suffixes"
+firstcash-inc-and-cash-america-west-inc,First Cash Subsidiaries,"FirstCash, Inc.",candidate,accept,the parent or brand company that the complaints name
+firstcash-inc-and-cash-america-west-inc,"FirstCash, Inc.","FirstCash, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+flagship-financial,"Flagship Financial Group, LLC",FLAGSHIP FINANCIAL GROUP LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+flagship-financial,"Flagship Financial Group, LLC",Flagship Financial Group,exact,accept,"same name after removing case, punctuation and legal suffixes"
+flagstar,Flagstar Bank,"Flagstar Bank, N.A.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+flagstar,Flagstar Bank,"Flagstar Bank, National Association",exact,accept,"same name after removing case, punctuation and legal suffixes"
+flurish-inc-db-lendup,LendUp,LendUp Loans LLC,candidate,accept,"the same company, written differently"
+forster-garbus-llp,"Forster & Garbus, LLP",Forster & Garbus LLP,exact,accept,"same name after removing case, punctuation and legal suffixes"
+franklin-loan-corporation,Franklin Loan Corporation,FRANKLIN LOAN CORPORATION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+frederick-hanna-associates,"Frederick J. Hanna & Associates, P.C.","Frederick J. Hanna & Associates, P.C. (closed)",candidate,accept,"the same firm, marked closed in the complaint data"
+freedom-mortgage-corporation,Freedom Mortgage Corporation,Freedom Mortgage Company,exact,accept,"same name after removing case, punctuation and legal suffixes"
+freedom-mortgage-corporation-2023-respa,Freedom Mortgage Corporation,Freedom Mortgage Company,exact,accept,"same name after removing case, punctuation and legal suffixes"
+freedom-mortgage-corporation-hmda-2023,Freedom Mortgage Corporation,Freedom Mortgage Company,exact,accept,"same name after removing case, punctuation and legal suffixes"
+ge-capital-retail-bank-carecredit,CareCredit LLC,Car Credit Inc,candidate,reject,a different company with a similar name
+general-information-services,"General Information Services, Inc.","General Information Services, Inc",exact,accept,"same name after removing case, punctuation and legal suffixes"
+genuine-title,"JPMorgan Chase Bank, N.A.",JPMORGAN CHASE & CO.,candidate,accept,the parent or brand company that the complaints name
+genuine-title,"Wells Fargo Bank, N.A.",WELLS FARGO & COMPANY,candidate,accept,the parent or brand company that the complaints name
+genuine-title-jp-morgan,"JPMorgan Chase Bank, N.A.",JPMORGAN CHASE & CO.,candidate,accept,the parent or brand company that the complaints name
+genuine-title-wells-fargo,"Wells Fargo Bank, N.A.",WELLS FARGO & COMPANY,candidate,accept,the parent or brand company that the complaints name
+global-client-solutions,"Global Client Solutions, LLC","GLOBAL CLIENT SOLUTIONS, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+global-tel-link-corp-et-al,Global Tel Link Corporation,Global Tel*Link Corporation,exact,accept,"same name after removing case, punctuation and legal suffixes"
+golden-valley-lending-inc-silver-cloud-financial-inc-mountain-summit-financial-inc-and-majestic-lake-financial-inc,"Mountain Summit Financial, Inc.","Mountain West Financial, LLC",candidate,reject,a different company with a similar name
+golden-valley-lending-inc-silver-cloud-financial-inc-mountain-summit-financial-inc-and-majestic-lake-financial-inc,"Silver Cloud Financial, Inc.","Silver Cloud Financial, Inc",exact,accept,"same name after removing case, punctuation and legal suffixes"
+goldman-sachs-bank-usa,Goldman Sachs Bank USA,GOLDMAN SACHS BANK USA,exact,accept,"same name after removing case, punctuation and legal suffixes"
+greensky-llc,"GreenSky, LLC","GreenSky, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+guarantee-mortgage,Guarantee Mortgage Corporation,GUARANTEED HOME MORTGAGE COMPANY,candidate,reject,a different company with a similar name
+guarantee-mortgage,Guarantee Mortgage Corporation,GUARANTY HOME MORTGAGE CORPORATION,candidate,reject,a different company with a similar name
+harbour-portfolio-advisors-llc-et-al,"Harbour Portfolio Advisors, LLC","Harbour Portfolio Advisors, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+harbour-portfolio-advisors-llc-et-al,"National Asset Advisors, LLC","National Asset Advisors, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+harbour-portfolio-advisors-llc-et-al,"National Asset Mortgage, LLC","NATIONAL ASSET MORTGAGE, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+heights-finance-holding-co-fka-southern-management-corporation-et-al,Heights Finance Holding Co.,Heights Finance LLC,candidate,accept,"the same company, written differently"
+heights-finance-holding-co-fka-southern-management-corporation-et-al,Southern Management Corporation,Southern Management Systems Inc.,candidate,reject,not enough to tell they are the same company
+hello-digit-llc,"Hello Digit, LLC","Hello Digit, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+hypotec-inc,"Hypotec, Inc.",Hypotec Inc.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+hyundai-capital-america,Hyundai Capital America,HYUNDAI CAPITAL AMERICA,exact,accept,"same name after removing case, punctuation and legal suffixes"
+interstate-auto-group-carhop-universal-acceptance-corporation,Universal Acceptance Corporation,UNIVERSAL ACCEPTANCE CORPORATION (NE),candidate,reject,not enough to tell they are the same company
+jpl-recovery-solutions-llc-et-al,Check Security Associates,"Check Security Associates, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+jpl-recovery-solutions-llc-et-al,"JPL Recovery Solutions, LLC",JPL Recovery Solutions,exact,accept,"same name after removing case, punctuation and legal suffixes"
+jpl-recovery-solutions-llc-et-al,ROC Asset Solutions LLC (,"ROC Asset Solutions, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+jpmorgan-chase-bank-na,"JPMorgan Chase Bank, N.A.",JPMORGAN CHASE & CO.,candidate,accept,the parent or brand company that the complaints name
+jpmorgan-chase-bank-usa,JPMorgan Chase Bank,JPMORGAN CHASE & CO.,candidate,accept,the parent or brand company that the complaints name
+lendup-loans-llc,"LendUp Loans, LLC",LendUp Loans LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+lendup-loans-llc-2,"LendUp Loans, LLC",LendUp Loans LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+loancare-servicing,LoanCare Servicing,"LoanCare, LLC",candidate,accept,"the same company, written differently"
+lobel-financial-corporation,Lobel Financial Corporation,LOBEL FINANCIAL CORPORATION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+main-street-et-al,"Main Street Personal Finance, Inc.",Main Street Personal Finance,exact,accept,"same name after removing case, punctuation and legal suffixes"
+maxitransfers-corporation,Maxitransfers Corporation,Maxitransfers LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+meridian-title-corporation,Meridian Title Corporation,Meridian Title  Corporation,exact,accept,"same name after removing case, punctuation and legal suffixes"
+moneygram-international-inc-and-moneygram-payment-systems-inc,"MoneyGram Payment Systems, Inc.",MONEYGRAM PAYMENT SYSTEMS WORLDWIDE INC,candidate,accept,"the same company, written differently"
+moneylion-technologies-inc-ml-plus-llc-and-other-subsidiaries,MoneyLion Technologies Inc.,MoneyLion Inc.,candidate,accept,"the same company, written differently"
+moneytree-inc,"Moneytree, Inc.",Moneytree Inc,exact,accept,"same name after removing case, punctuation and legal suffixes"
+mortgage-master-inc,"Mortgage Master, Inc.",MORTGAGE MASTER SERVICE CORPORATION,candidate,reject,a different company with a similar name
+mt-bank,Manufacturers,Manufacturers Acceptance Corp.,candidate,reject,a fragment of a longer name that the matcher split off
+national-credit-adjusters-llc-and-bradley-hochstein,"National Credit Adjusters, LLC","National Credit Adjusters, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+nationstar-mortgage-llc,Nationstar Mortgage LLC,NATIONSTAR MORTGAGE LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+nationstar-mortgage-llc-dba-mr-cooper,Mr. Cooper,Mr. Cooper Group Inc.,candidate,accept,the parent or brand company that the complaints name
+nationstar-mortgage-llc-dba-mr-cooper,"Nationstar Mortgage, LLC",NATIONSTAR MORTGAGE LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+nationwide-biweekly-administration,"Nationwide Biweekly Administration, Inc.","Nationwide Biweekly Administration, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+nationwide-equities-corporation,Nationwide Equities Corporation,NATIONWIDE EQUITIES CORP,exact,accept,"same name after removing case, punctuation and legal suffixes"
+navient-corporation-navient-solutions-inc-and-pioneer-credit-recovery-inc,Navient Corporation,"Navient Solutions, LLC.",candidate,accept,the parent or brand company that the complaints name
+navient-corporation-navient-solutions-inc-and-pioneer-credit-recovery-inc,"Navient Solutions, Inc.","Navient Solutions, LLC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+navient-corporation-navient-solutions-inc-and-pioneer-credit-recovery-inc,"Pioneer Credit Recovery, Inc.","PIONEER CREDIT RECOVERY, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+navy-federal-credit-union,Navy Federal Credit Union,NAVY FEDERAL CREDIT UNION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+navy-federal-credit-union-overdraft-2024,Navy Federal Credit Union,NAVY FEDERAL CREDIT UNION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+new-century-financial-services-inc,"New Century Financial Services, Inc.","New Century Financial Services, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+nissan-motor-acceptance-corporation,Nissan Motor Acceptance Corporation,NISSAN MOTOR ACCEPTANCE COMPANY LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+northern-resolution-group-llc-douglas-mackinnon-mark-gray-enhanced-acquisitions-llc-and-delray-capital-llc,"Delray Capital, LLC","Delray Capital, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+northern-resolution-group-llc-douglas-mackinnon-mark-gray-enhanced-acquisitions-llc-and-delray-capital-llc,"Enhanced Acquisitions, LLC","Enhanced Acquisitions, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+northway-financial-corporation-aka-ndg-enterprise,"Northway Broker, Ltd.",NORTHWAY BROKER LTD.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+novad-management-consulting-llc,"NOVAD Management Consulting, LLC","NOVAD Management Consulting, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+ocwen-financial-corp-and-ocwen-loan-servicing-llc,Ocwen Financial Corp.,Ocwen Financial Corporation,exact,accept,"same name after removing case, punctuation and legal suffixes"
+ocwen-financial-corporation-ocwen-mortgage-servicing-inc-and-ocwen-loan-servicing-llc,Ocwen Financial Corporation,Ocwen Financial Corporation,exact,accept,"same name after removing case, punctuation and legal suffixes"
+onemain-financial-holdings-llc-et-al,"OneMain Financial (HI), Inc.","ONEMAIN FINANCIAL HOLDINGS, LLC.",candidate,accept,the parent or brand company that the complaints name
+onemain-financial-holdings-llc-et-al,"OneMain Financial Holdings, LLC","ONEMAIN FINANCIAL HOLDINGS, LLC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+onemain-financial-holdings-llc-et-al,"OneMain Financial, Inc.",ONEMAIN FINANCE CORPORATION,candidate,accept,the parent or brand company that the complaints name
+onemain-financial-holdings-llc-et-al,"OneMain Financial, Inc.","ONEMAIN FINANCIAL HOLDINGS, LLC.",candidate,accept,the parent or brand company that the complaints name
+onemain-financial-holdings-llc-et-al,"OneMain Financial, Inc.",OneMain Finance Corporation,candidate,accept,the parent or brand company that the complaints name
+performance-slc-llc-performance-settlement-llc-daniel-crenshaw,"Performance SLC, LLC",Performance SLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+performance-slc-llc-performance-settlement-llc-daniel-crenshaw,"Performance Settlement, LLC","Performance Settlement, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+performant-recovery-inc,"Performant Recovery, Inc.","Performant Recovery, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+pgx-holdings-inc,"CreditRepair.com, Inc.","Creditrepair.com, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+phh-corporation,PHH Mortgage Corporation,PHH Mortgage Services Corporation,candidate,accept,"the same company, written differently"
+phoenix-financial-services-llc,"Phoenix Financial Services, LLC",Phoenix Financial Services LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+planet-home-lending-llc,"Planet Home Lending, LLC","PLANET HOME LENDING, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+populus-financial-group-inc-d-b-a-ace-cash-express-inc,"Populus Financial Group, Inc.","Populus Financial Group, Inc. (F/K/A Ace Cash Express)",candidate,accept,"the same company, with its former name in the complaint data"
+portfolio-recovery-associates,"Portfolio Recovery Associates, LLC","Portfolio Recovery Associates, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+portfolio-recovery-associates-llc,"Portfolio Recovery Associates, LLC","Portfolio Recovery Associates, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+premier-consulting-group-llc-and-law-office-michael-lupolover,Law Office of Michael Lupolover,Law Offices of Michael Lupolover,candidate,accept,"the same company, written differently"
+premier-student-loan-center-et-al,Premier Student Loan Center,Premier Student Loan Center,exact,accept,"same name after removing case, punctuation and legal suffixes"
+pressler-pressler-llp-sheldon-h-pressler-and-gerard-j-felt,"Pressler & Pressler, LLP","Pressler & Pressler, LLP",exact,accept,"same name after removing case, punctuation and legal suffixes"
+presto-auto-loans-inc,"Presto Auto Loans, Inc.","Presto Auto Loans, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+prime-choice-funding-inc,"Prime Choice Funding, Inc.",Prime Choice Funding Inc.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+prime-credit-llc-imc-capital-llc-commercial-credit-consultants-blake-johnson-eric-schlegel-park-view-law-and-arthur-barens,Commercial Credit Consultants,"Commercial Credit, Inc.",candidate,reject,a different company with a similar name
+prime-credit-llc-imc-capital-llc-commercial-credit-consultants-blake-johnson-eric-schlegel-park-view-law-and-arthur-barens,"IMC Capital, L.L.C.","IMC Capital, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+prime-credit-llc-imc-capital-llc-commercial-credit-consultants-blake-johnson-eric-schlegel-park-view-law-and-arthur-barens,"Prime Credit, L.L.C.",Prime Credit Corporation,exact,reject,a different company: the names differ only in legal form
+prospect-mortgage-llc,Prospect Mortgage LLC,"Prospect Mortgage, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+provident-funding-associates-lp,"Provident Funding Associates, L.P.",PROVIDENT FUNDING ASSOCIATES,exact,accept,"same name after removing case, punctuation and legal suffixes"
+rab-performance-recoveries-llc,"RAB Performance Recoveries, LLC","RAB PERFORMANCE RECOVERIES, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+ram-payment-llc-et-al,Reliant,"Reliant Capital Solutions, LLC",candidate,reject,not enough to tell they are the same company
+ram-payment-llc-et-al,Reliant,Reliant Financial Corporation,candidate,reject,not enough to tell they are the same company
+ram-payment-llc-et-al,Reliant,"Reliant Home Funding, Inc",candidate,reject,not enough to tell they are the same company
+residential-credit-solutions,"Residential Credit Solutions, Inc.","Residential Credit Solutions, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+reverse-mortgage-solutions-inc-db-security-1-lending,"Reverse Mortgage Solutions, Inc.","Reverse Mortgage Solutions, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+rmk-financial-corp-majestic-home-loan-mhl,RMK Financial Corp.,RMK Financial Corp,exact,accept,"same name after removing case, punctuation and legal suffixes"
+rmk-financial-corporation,R M K Financial Corporation,RMK Financial Corp,candidate,accept,"the same company, written differently"
+santander-bank-n,"Santander Bank, N.A.","SANTANDER BANK, NATIONAL ASSOCIATION",exact,accept,"same name after removing case, punctuation and legal suffixes"
+santander-consumer-usa-inc,"Santander Consumer USA, Inc.",Santander Consumer USA Holdings Inc.,candidate,accept,the parent or brand company that the complaints name
+santander-consumer-usa-inc-2020,Santander Consumer USA Inc.,Santander Consumer USA Holdings Inc.,candidate,accept,the parent or brand company that the complaints name
+security-group-inc,Professional Financial Services Corp.,"PROFICIO FINANCIAL SERVICES, LLC",candidate,reject,a different company with a similar name
+security-group-inc,Security Finance Corporation of Spartanburg,SECURITY FINANCE CORP,candidate,accept,"the same company, written differently"
+security-national-automotive-acceptance-company,"Security National Automotive Acceptance Company, LLC.",Security National Automotive Acceptance,exact,accept,"same name after removing case, punctuation and legal suffixes"
+security-national-automotive-acceptance-company-llc,"Security National Automotive Acceptance Company, LLC",Security National Automotive Acceptance,exact,accept,"same name after removing case, punctuation and legal suffixes"
+service-1st-mortgage-inc,"Service 1st Mortgage, Inc.","SERVICE 1ST MORTGAGE, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+servis-one-inc-db-bsi-financial-services,"Servis One, Inc.","Servion, Inc.",candidate,reject,a different company with a similar name
+servis-one-inc-db-bsi-financial-services,"Servis One, Inc.","Servis One, Inc., Titusville, PA Branch",candidate,accept,"the same company, listed by branch in the complaint data"
+seterus-inc,"Seterus, Inc.",SETERUS INC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+seterus-inc,"Seterus, Inc.","Seterus, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+settleit-inc,"SettleIt, Inc.",Settle It Inc.,candidate,accept,"the same company, written differently"
+sigue-corporation-sgs-corporation-groupex-corporation,Sigue Corporation,Sigue Corp.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+smart-payment-plan-llc,"SMART Payment Plan, LLC","SMARTPAY, LLC",candidate,reject,a different company with a similar name
+snap-finance-llc-snap-rto-llc-snap-second-look-llc-snap-us-holdings-llc-snap-finance-holdings-llc,Snap Finance Holdings LLC,"snapfi, inc.",candidate,reject,not enough to tell they are the same company
+snap-finance-llc-snap-rto-llc-snap-second-look-llc-snap-us-holdings-llc-snap-finance-holdings-llc,Snap Finance LLC,"snapfi, inc.",candidate,reject,not enough to tell they are the same company
+snap-finance-llc-snap-rto-llc-snap-second-look-llc-snap-us-holdings-llc-snap-finance-holdings-llc,Snap U.S. Holdings LLC,"Snap US Holdings, LLC",candidate,accept,"the same company, written differently"
+solo-funds,"SoLo Funds, Inc.",SoLo Funds Inc.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+solomon-and-solomon,"Solomon & Solomon, P.C.","Solomon and Solomon, P.C.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+sovereign-lending-group-inc,"Sovereign Lending Group, Inc.","Sovereign Lending Group, Incorporated",exact,accept,"same name after removing case, punctuation and legal suffixes"
+specialized-loan-servicing-llc,"Specialized Loan Servicing, LLC",Specialized Loan Servicing Holdings LLC,candidate,accept,the parent or brand company that the complaints name
+state-farm-bank-fsb,"State Farm Bank, FSB","STATE FARM BANK, FSB",exact,accept,"same name after removing case, punctuation and legal suffixes"
+sterling-infosystems-inc,"Sterling Infosystems, Inc.",Sterling Infosystems Inc.,exact,accept,"same name after removing case, punctuation and legal suffixes"
+sterling-jewelers-inc,"Sterling Jewelers, Inc.","STERLING JEWELERS, INC.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+stratfs-llc-fka-strategic-financial-solutions-llc-et-al,"Strategic Financial Solutions, LLC","Strategic Financial Solutions, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+student-loan-pro-judith-noh-syed-faisal-gilani-and-fnza-marketing-llc,Student Loan Pro,"Student Loan Processing Direct, INC",candidate,reject,a different company with a similar name
+student-loan-pro-judith-noh-syed-faisal-gilani-and-fnza-marketing-llc,Student Loan Pro,"The Student Loan Project, Inc.",candidate,reject,a different company with a similar name
+tcf-national-bank,TCF National Bank,TCF NATIONAL BANK,exact,accept,"same name after removing case, punctuation and legal suffixes"
+td-bank-na,"TD Bank, N.A.",TD BANK US HOLDING COMPANY,candidate,accept,the parent or brand company that the complaints name
+td-bank-na-furnishing-2024,"TD Bank, N.A.",TD BANK US HOLDING COMPANY,candidate,accept,the parent or brand company that the complaints name
+the-mortgage-law-group-llp-et-al,Consumer First Legal Group LLC,"Consumer Legal Group, P.C.",candidate,reject,a different company with a similar name
+timemark-et-al,"Timemark, Inc.","TimeMark Solutions, Inc",candidate,reject,not enough to tell they are the same company
+tmx-finance-llc,TMX Finance LLC,TMX Finance LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+tmx-finance-llc-2023,TMX Finance LLC,TMX Finance LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+townstone-financial-inc-and-barry-sturner,"Townstone Financial, Inc.",Townstone Financial Inc,exact,accept,"same name after removing case, punctuation and legal suffixes"
+toyota-motor-credit-corporation,Toyota Motor Credit Corporation,TOYOTA MOTOR CREDIT CORPORATION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+toyota-motor-credit-corporation-2023,Toyota Motor Credit Corporation,TOYOTA MOTOR CREDIT CORPORATION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+trans-fast-remittance-llc,Trans-Fast Remittance LLC,Trans-Fast Remittance LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+transunion-et-al,"Trans Union, LLC","TRANSUNION INTERMEDIATE HOLDINGS, INC.",candidate,accept,the parent or brand company that the complaints name
+transunion-et-al,TransUnion,"TRANSUNION INTERMEDIATE HOLDINGS, INC.",candidate,accept,the parent or brand company that the complaints name
+transunion-interactive-inc-transunion-llc-and-transunion,TransUnion,"TRANSUNION INTERMEDIATE HOLDINGS, INC.",candidate,accept,the parent or brand company that the complaints name
+transunion-interactive-inc-transunion-llc-and-transunion,"TransUnion, LLC","TRANSUNION INTERMEDIATE HOLDINGS, INC.",candidate,accept,the parent or brand company that the complaints name
+transunion-rental-screening-solutions-inc-and-trans-union-llc,Trans Union LLC,"TRANSUNION INTERMEDIATE HOLDINGS, INC.",candidate,accept,the parent or brand company that the complaints name
+transunion-trans-union-llc-and-transunion-interactive-inc,Trans Union LLC,"TRANSUNION INTERMEDIATE HOLDINGS, INC.",candidate,accept,the parent or brand company that the complaints name
+transunion-trans-union-llc-and-transunion-interactive-inc,TransUnion,"TRANSUNION INTERMEDIATE HOLDINGS, INC.",candidate,accept,the parent or brand company that the complaints name
+transworld-systems-inc,"Transworld Systems, Inc.",TRANSWORLD SYSTEMS INC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+trident-mortgage-company-lp,"Trident Mortgage Company, LP","TRIDENT MORTGAGE COMPANY, LP",exact,accept,"same name after removing case, punctuation and legal suffixes"
+triton-management-group-inc,"Triton Management Group, Inc.","Triton Management Group, Inc",exact,accept,"same name after removing case, punctuation and legal suffixes"
+trustmark-national-bank,Trustmark National Bank,TRUSTMARK CORPORATION,candidate,accept,the parent or brand company that the complaints name
+united-guaranty-corporation,United Guaranty Corporation,UNITED GUARANTY CORPORATION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+us-bank,U.S. Bank National Association,U.S. BANK NATIONAL ASSOCIATION - SAN FRANCISCO MAIN BRANCH,candidate,accept,"the same company, listed by branch in the complaint data"
+us-bank-national-association,U.S. Bank National Association,U.S. BANK NATIONAL ASSOCIATION - SAN FRANCISCO MAIN BRANCH,candidate,accept,"the same company, listed by branch in the complaint data"
+us-bank-national-association-prepaid-cards-2023,U.S. Bank National Association,U.S. BANK NATIONAL ASSOCIATION - SAN FRANCISCO MAIN BRANCH,candidate,accept,"the same company, listed by branch in the complaint data"
+us-equity-advantage-inc-and-robert-m-steenbergh,"U.S. Equity Advantage, Inc.","U.S. Equity Advantage Holdings, Inc.",candidate,accept,the parent or brand company that the complaints name
+usa-discounters-ltd,"USA Discounters, Ltd.",USA DISCOUNTERS LTD,exact,accept,"same name after removing case, punctuation and legal suffixes"
+usa-service-finance-llc,"USA Service Finance, LLC",USA Service Finance LLC,exact,accept,"same name after removing case, punctuation and legal suffixes"
+vanderbilt-mortgage-finance-inc,"Vanderbilt Mortgage & Finance, Inc.","VANDERBILT MORTGAGE & FINANCE, INC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+village-capital-and-investment-llc,"Investment, LLC",Investment Evolution Corporation,candidate,reject,a fragment of a longer name that the matcher split off
+village-capital-and-investment-llc,"Investment, LLC","Investment Management Company, LLC",candidate,reject,a fragment of a longer name that the matcher split off
+village-capital-and-investment-llc,"Investment, LLC","Investment Retrievers, Inc.",candidate,reject,a fragment of a longer name that the matcher split off
+village-capital-and-investment-llc,Village Capital,Village Capital & Investment LLC,candidate,accept,"the same company, written differently"
+vystar-credit-union,VyStar Credit Union,VYSTAR CREDIT UNION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+walmart-inc-and-branch-messenger-inc,"Branch Messenger, Inc.","Branch Messenger, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+wells-fargo-bank-2016,"Wells Fargo Bank, N.A.",WELLS FARGO & COMPANY,candidate,accept,the parent or brand company that the complaints name
+wells-fargo-bank-na-2016,"Wells Fargo Bank, N.A.",WELLS FARGO & COMPANY,candidate,accept,the parent or brand company that the complaints name
+wells-fargo-bank-na-2018,"Wells Fargo Bank, N.A.",WELLS FARGO & COMPANY,candidate,accept,the parent or brand company that the complaints name
+wells-fargo-bank-na-2022,"Wells Fargo Bank, N.A.",WELLS FARGO & COMPANY,candidate,accept,the parent or brand company that the complaints name
+weltman-weinberg-reis-co-lpa,Weltman,"Weltman, Weinberg & Reis Co., L.P.A.",candidate,accept,"the same company, written differently"
+western-benefits-group-llc,"Western Benefits Group, LLC","Western Benefits Group, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+westlake-services-llc-dba-westlake-financial-services-llc,"Westlake Services, LLC","Westlake Services, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
+works-lentz-inc,"Works & Lentz of Tulsa, Inc.","Works & Lentz of Tulsa, Inc.",exact,accept,"same name after removing case, punctuation and legal suffixes"
+works-lentz-inc,"Works & Lentz, Inc.","Works & Lentz, Inc",exact,accept,"same name after removing case, punctuation and legal suffixes"
+zero-parallel-llc,"Zero Parallel, LLC","Zero Parallel, LLC",exact,accept,"same name after removing case, punctuation and legal suffixes"
