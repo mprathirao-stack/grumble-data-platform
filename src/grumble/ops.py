@@ -20,7 +20,18 @@ from typing import Any
 
 # The steps of a daily run, in order. The status page lists them all, so a step that never ran
 # (because an earlier one failed) shows as "not run" instead of disappearing.
-STEPS = ["preflight", "fetch", "bronze", "api", "check", "build", "publish", "report", "promote"]
+STEPS = [
+    "preflight",
+    "fetch",
+    "bronze",
+    "api",
+    "check",
+    "enforcement",
+    "build",
+    "publish",
+    "report",
+    "promote",
+]
 
 # Service-level objectives (docs/operations.md explains each).
 FRESHNESS_HOURS = 30  # the site's data comes from a run that finished at most this long ago
