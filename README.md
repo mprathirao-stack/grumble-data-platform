@@ -13,6 +13,8 @@ build data platforms and want to see one done in the open.
 **[Findings report](https://grumble.mprathi.com/data/findings/)**: what the data shows, every number computed ·
 **[Status](https://grumble.mprathi.com/status)**: the daily run, its objectives and every recent run.
 
+New here? The [guide](docs/guide.md) links every page and shows where each data concept appears in the project.
+
 ## Why I built this
 
 Teams that run on data need three things they rarely get together: data that lands reliably every
@@ -118,6 +120,46 @@ any of them with `uv run dbt build --project-dir transform --profiles-dir transf
 
 ## How it works
 
+```mermaid
+flowchart LR
+  subgraph Sources
+    A[Bulk file<br/>complaints.csv.zip]
+    B[Complaint search API]
+    C[Enforcement action pages]
+    D[Internet Archive<br/>past copies]
+  end
+  subgraph Lake["Lake (bronze)"]
+    E[Raw files + manifests<br/>ingest/bulk.py]
+    F[Iceberg table<br/>bronze.complaints<br/>lake.py]
+    G[API rows<br/>ingest/api.py, dlt]
+    H[Nested action records<br/>ingest/enforcement.py]
+  end
+  subgraph Warehouse["Warehouse (dbt + DuckDB)"]
+    I[Silver: staging models<br/>typed, cleaned]
+    J[Gold: star schema,<br/>history, aggregates]
+    K[75 data tests]
+  end
+  subgraph Out["Published"]
+    L[site.json + Parquet<br/>publish.py]
+    M[Findings report<br/>notebooks/findings.py]
+    N[dbt docs]
+    O[Website<br/>Cloudflare Workers]
+  end
+  A --> E --> F --> I
+  D --> E
+  B --> G --> I
+  C --> H --> I
+  I --> J --> K --> L --> O
+  J --> M --> O
+  J --> N --> O
+  P[Airflow, daily 11:30 UTC] -.runs every step.-> E
+  P -.-> L
+  P -.writes.-> Q[status.json] --> O
+```
+
+The [guide](docs/guide.md) has the warehouse's table diagram, a link to every page, and where each
+data concept (built or planned) shows up in the project.
+
 1. **Fetch** asks the CFPB server whether the file changed (`Last-Modified`). If it did, it streams
    the zip to disk, checks its length and records a manifest with its SHA-256.
 2. **Bronze** unzips it and writes one Parquet file per snapshot, every column as text, so nothing
@@ -145,6 +187,8 @@ any of them with `uv run dbt build --project-dir transform --profiles-dir transf
 
 ## Project docs
 
+- [Guide](docs/guide.md): every page in one place, how the pieces fit together, and each data
+  concept with where it appears in Grumble, built or planned. Start here.
 - [One-pager](docs/one-pager.md): the problem, the users, success metrics and scope.
 - [Progress board](https://github.com/users/mprathirao-stack/projects/1): every issue as Next, Later or
   Done, filterable by role or milestone.
