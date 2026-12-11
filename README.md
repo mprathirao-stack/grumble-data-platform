@@ -210,9 +210,20 @@ data concept (built or planned) shows up in the project.
 
 ## About the data
 
-Source: the [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/),
-public domain. Grumble is not affiliated with the CFPB. Complaints are not a statistical sample and
-are not proof that a company did anything wrong.
+Source: the CFPB's [Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/),
+which the CFPB says is "freely available for anyone to use, analyze, and build on." Grumble is not
+affiliated with the CFPB.
+
+- 19.7 million complaints about 8,259 companies, received from December 2011 to December 2026,
+  updated daily. 83% are about credit reporting.
+- A complaint is published after the company responds or after 15 days, whichever comes first.
+  Complaints the CFPB refers to other regulators (such as those about banks under $10 billion in
+  assets) are never published.
+- It is not a statistical sample, and a complaint is not proof that a company did anything wrong.
+- The CFPB removed consumer narratives in 2026; Grumble never stores them.
+
+[About the data](docs/about-the-data.md) explains every field, how a complaint gets into the
+database, what it leaves out, how it has changed since 2011, and how Grumble handles each limit.
 
 ## License
 
