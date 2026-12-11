@@ -11,6 +11,7 @@ export const STEP_NAMES = [
 	"bronze",
 	"api",
 	"check",
+	"enforcement",
 	"build",
 	"publish",
 	"report",

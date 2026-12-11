@@ -1,6 +1,7 @@
 """The daily run's bookkeeping: step log, run summary, objectives, promote and pruning."""
 
 import json
+import re
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -130,3 +131,10 @@ def test_prune_keeps_the_newest_and_anything_not_yet_in_bronze(tmp_path: Path):
     assert [p.parent.name for p in removed] == ["2026-11-01"]
     assert (raw / "2026-11-01" / "manifest.json").exists()  # the record of the download stays
     assert (raw / "2026-11-08" / "complaints.csv.zip").exists()
+
+
+def test_the_status_page_lists_every_step_of_the_daily_run_in_order():
+    dag = (Path(__file__).parents[1] / "orchestration" / "dags" / "grumble_daily.py").read_text()
+    in_dag = re.findall(r"""grumble\(f?["']([a-z]+)""", dag)
+    housekeeping = {"drive", "prune", "status"}  # after promote; they never change the site's data
+    assert [s for s in in_dag if s not in housekeeping] == ops.STEPS
