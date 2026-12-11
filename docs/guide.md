@@ -45,6 +45,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 |---|---|
 | [README](../README.md) | What Grumble is, the results, how to run it |
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
+| [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble shows for each data role, the plans for each, milestones M1 to M8 |
 | [Decision log](decisions.md) | Sixteen decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
