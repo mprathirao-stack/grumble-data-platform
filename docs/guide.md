@@ -2,8 +2,8 @@
 
 This page links every part of Grumble in one place. It explains how the pieces work together and
 where each data concept appears in the project, for both built and planned work. It is written for
-two readers: someone checking whether the project covers a skill, and someone learning these
-concepts who wants a real example of each one.
+anyone learning these concepts who wants a real example of each one, or who wants to see how one
+part of the project works.
 
 How to read it: start with [Every page](#every-page) to know where things are, then
 [How it fits together](#how-it-fits-together) for the whole picture, then look up any concept in
@@ -32,7 +32,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 
 | Page | What it shows |
 |---|---|
-| [Progress board](https://github.com/users/mprathirao-stack/projects/1) | Every issue as Next, Later or Done. Filter by role with `label:"role: data science"` |
+| [Progress board](https://github.com/users/mprathirao-stack/projects/1) | Every issue as Next, Later or Done. Filter by area with `label:"area: data science"` |
 | [Milestones](https://github.com/mprathirao-stack/grumble-data-platform/milestones) | M1 to M8, with how many issues are done and open in each |
 | [Issues](https://github.com/mprathirao-stack/grumble-data-platform/issues) | Each piece of work with a "done when" line |
 | [Releases](https://github.com/mprathirao-stack/grumble-data-platform/releases) | Every change in order, with notes and test counts |
@@ -46,14 +46,13 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [README](../README.md) | What Grumble is, the results, how to run it |
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
-| [Roadmap](roadmap.md) | What Grumble shows for each data role, the plans for each, milestones M1 to M8 |
+| [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
 | [Decision log](decisions.md) | Sixteen decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
 | [Enforcement actions](enforcement.md) | How enforcement pages are read and matched to complaint companies |
 | [Column definitions](../transform/models/columns.md) | Each column defined once, reused by the dbt docs |
-| [Résumé and LinkedIn text](resume-and-linkedin.md) | A résumé bullet and a LinkedIn blurb with true numbers |
 | This guide | Where everything is and how each concept appears |
 
 ## How it fits together
@@ -163,12 +162,12 @@ tables for the site and the report.
 ## Data concepts, one by one
 
 **Built** means it runs today, with the release that added it. **Planned** links the issue that
-tracks it. The role column names the jobs that use the concept most; the
-[roadmap](roadmap.md#what-grumble-shows-for-each-data-role) has the same view by role.
+tracks it. The area column names the kind of data work the concept belongs to;
+the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by area.
 
 ### Getting data in
 
-| Concept | In plain words | Where to see it in Grumble | Status | Roles |
+| Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
 | Batch ingestion | Copying a whole dataset on a schedule | `fetch` downloads the bulk file ([ingest/bulk.py](../src/grumble/ingest/bulk.py)) | Built, v0.1 | Data engineering |
 | Change detection | Skipping work when nothing changed | `fetch` asks the server for `Last-Modified` before downloading | Built, v0.1 | Data engineering |
@@ -181,7 +180,7 @@ tracks it. The role column names the jobs that use the concept most; the
 
 ### Storing it
 
-| Concept | In plain words | Where to see it in Grumble | Status | Roles |
+| Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
 | Data lake | Files kept as they arrived, cheaply, for any later use | `data/bronze/`, one Parquet file per copy, every column as text | Built, v0.1 | Data engineering |
 | Medallion layers | Bronze (raw), silver (cleaned), gold (ready to use) | Bronze in the lake, silver = dbt `staging`, gold = dbt `marts` ([D1](decisions.md)) | Built, v0.1 | Data engineering |
@@ -195,7 +194,7 @@ tracks it. The role column names the jobs that use the concept most; the
 
 ### Shaping it
 
-| Concept | In plain words | Where to see it in Grumble | Status | Roles |
+| Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
 | Transformation as code (dbt) | SQL models that build tables, versioned and tested | [transform/models/](../transform/models/) | Built, v0.1 | Analytics engineering |
 | Star schema | One fact table of events, joined to dimension tables that describe them | `fct_complaints` with company, product and date ([diagram](#the-warehouses-tables-and-how-they-join)) | Built, v0.1 | Analytics engineering |
@@ -210,7 +209,7 @@ tracks it. The role column names the jobs that use the concept most; the
 
 ### Trusting it
 
-| Concept | In plain words | Where to see it in Grumble | Status | Roles |
+| Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
 | Data tests | Checks on the data itself (no blanks, no duplicates, valid values) | 75 dbt tests, plus [transform/tests/](../transform/tests/) | Built, v0.1 | Analytics engineering |
 | Tests gate publishing | A failed check stops bad data from going live | `build` must pass before `publish` ([D3](decisions.md)) | Built, v0.1 | Data governance |
@@ -227,7 +226,7 @@ tracks it. The role column names the jobs that use the concept most; the
 
 ### Running it
 
-| Concept | In plain words | Where to see it in Grumble | Status | Roles |
+| Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
 | Orchestration | Running steps in order, on a schedule, with retries | Airflow DAG ([grumble_daily.py](../orchestration/dags/grumble_daily.py), [D13](decisions.md)) | Built, v0.6 | Data engineering, platform |
 | Releases only in production | The scheduled run uses tagged code, never work in progress | The run's checkout moves to each new release | Built, v0.6 | Platform |
@@ -244,7 +243,7 @@ tracks it. The role column names the jobs that use the concept most; the
 
 ### Showing it
 
-| Concept | In plain words | Where to see it in Grumble | Status | Roles |
+| Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
 | Serving small files | Precomputing results so the site needs no database | `publish` writes `site.json` and Parquet ([publish.py](../src/grumble/publish.py), [D6](decisions.md)) | Built, v0.1 | Data engineering, BI |
 | Dashboard | Charts that answer known questions | The [home page](https://grumble.mprathi.com) | Built, v0.1 | BI |
@@ -256,7 +255,7 @@ tracks it. The role column names the jobs that use the concept most; the
 
 ### Understanding it
 
-| Concept | In plain words | Where to see it in Grumble | Status | Roles |
+| Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
 | Descriptive analysis | What happened, counted carefully | Six findings in the [report](https://grumble.mprathi.com/data/findings/) ([findings.py](../notebooks/findings.py), [D12](decisions.md)) | Built, v0.5 | Data analysis |
 | Normalising | Comparing shares, not raw counts | Growth measured against each company's own history (finding 1) | Built, v0.5 | Data analysis |
@@ -269,7 +268,7 @@ tracks it. The role column names the jobs that use the concept most; the
 
 ### Models and AI
 
-| Concept | In plain words | Where to see it in Grumble | Status | Roles |
+| Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
 | Classification with a rare outcome | Predicting yes/no when "yes" is uncommon, judged fairly | Which complaints get a late response | Planned, [#40](https://github.com/mprathirao-stack/grumble-data-platform/issues/40) | Data science |
 | Experiment tracking and model cards | A record of every training run, and a plain sheet on what a model is for | MLflow and a model card | Planned, [#59](https://github.com/mprathirao-stack/grumble-data-platform/issues/59) | ML engineering |
@@ -280,11 +279,11 @@ tracks it. The role column names the jobs that use the concept most; the
 
 ### Running it as a program
 
-| Concept | In plain words | Where to see it in Grumble | Status | Roles |
+| Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
 | Problem statement and success metrics | Why the work exists and how to tell it worked | [One-pager](one-pager.md) | Built, v0.8 | Product |
 | Decision records | Each choice written down with its alternatives | [Decision log](decisions.md) | Built, v0.2 | Product |
-| Roadmap and milestones | What comes next and in what order | [Roadmap](roadmap.md), [milestones](https://github.com/mprathirao-stack/grumble-data-platform/milestones), [board](https://github.com/users/mprathirao-stack/projects/1) | Built, v0.2 (by role in v0.11) | Product |
+| Roadmap and milestones | What comes next and in what order | [Roadmap](roadmap.md), [milestones](https://github.com/mprathirao-stack/grumble-data-platform/milestones), [board](https://github.com/users/mprathirao-stack/projects/1) | Built, v0.2 (by area in v0.11) | Product |
 | Scope and non-goals | What the project will not do, and why | [Roadmap, out of scope](roadmap.md#out-of-scope) | Built, v0.2 | Product |
 | Release notes | What changed in each release | [Releases](https://github.com/mprathirao-stack/grumble-data-platform/releases) | Built, v0.1 | Product |
 | Results against goals | Did each milestone do what it set out to do? | A results note per milestone | Planned, [#69](https://github.com/mprathirao-stack/grumble-data-platform/issues/69) | Product |

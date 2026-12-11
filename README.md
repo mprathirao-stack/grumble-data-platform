@@ -191,8 +191,8 @@ data concept (built or planned) shows up in the project.
   concept with where it appears in Grumble, built or planned. Start here.
 - [One-pager](docs/one-pager.md): the problem, the users, success metrics and scope.
 - [Progress board](https://github.com/users/mprathirao-stack/projects/1): every issue as Next, Later or
-  Done, filterable by role or milestone.
-- [Roadmap](docs/roadmap.md): what Grumble shows for each data role (engineering, analytics, BI,
+  Done, filterable by area or milestone.
+- [Roadmap](docs/roadmap.md): what Grumble covers in each area of data work (engineering, analytics, BI,
   data science, ML, AI, governance, platform, streaming, product), the ideas for each, and
   milestones M1 to M8.
 - [Decision log](docs/decisions.md): what was decided, what else was considered, and why.
@@ -206,7 +206,6 @@ data concept (built or planned) shows up in the project.
   (code hidden) to `/data/findings/`. It runs in CI on the synthetic sample.
 - Warehouse docs (dbt): every table and column, its tests, its SQL and the lineage graph, published with
   the site at `/data/dbt/`. Column definitions live once in [`transform/models/columns.md`](transform/models/columns.md).
-- [Résumé and LinkedIn text](docs/resume-and-linkedin.md): a résumé bullet and a LinkedIn blurb, with numbers from this repository only.
 
 ## About the data
 

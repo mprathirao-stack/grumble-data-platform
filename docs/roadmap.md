@@ -4,11 +4,11 @@ Grumble ingests every public CFPB consumer complaint (about 19.7 million rows, u
 the history the CFPB doesn't, models it into a tested warehouse and publishes a fast, free website.
 The question it works toward: **do complaints against a company rise before the CFPB takes action?**
 
-The project is meant to show the whole range of data work on one dataset, from the pipeline to the
-dashboard, the analysis, the models and the AI on top. This page shows what Grumble covers for each
-data role today, the ideas planned for each, and the milestones they ship in. Every idea is a
+The project covers the whole range of data work on one dataset, from the pipeline to the dashboard,
+the analysis, the models and the AI on top. This page shows what Grumble covers in each area of data
+work today, the ideas planned for each, and the milestones they ship in. Every idea is a
 [GitHub issue](https://github.com/mprathirao-stack/grumble-data-platform/issues) with a "done when"
-line, labelled by the role it speaks to.
+line, labelled by its area.
 The [progress board](https://github.com/users/mprathirao-stack/projects/1) shows every issue as
 Next, Later or Done. Decisions and their reasons are in the [decision log](decisions.md).
 
@@ -35,9 +35,9 @@ Next, Later or Done. Decisions and their reasons are in the [decision log](decis
 The CFPB removed narratives, "consumer disputed" and consent fields in 2026, and there is no
 per-record "last updated" field, so changes are found by comparing snapshots.
 
-## What Grumble shows for each data role
+## What Grumble covers in each area
 
-| Role | Shows today | Planned |
+| Area | Shows today | Planned |
 |---|---|---|
 | Data engineering | Three sources, incremental loads, a versioned Iceberg lake, a dbt warehouse, a daily Airflow run | Diagrams, a rerun test, Spark, S3-style storage, change-only storage |
 | Analytics engineering | A star schema, 75 data tests, a type 2 history, table specs, published dbt docs | Metrics defined once in a semantic layer |
