@@ -17,7 +17,8 @@
 		"lint": "biome check --error-on-warnings .",
 		"format": "biome check --write .",
 		"check": "biome check --error-on-warnings . && bun run typecheck && bun test && cf deploy --dry-run",
-		"contract": "bun scripts/write-contract.ts"
+		"contract": "bun scripts/write-contract.ts",
+		"recreate-drill": "bun scripts/recreate-drill.ts"
 	},
 	"dependencies": {
 		"@fontsource-variable/instrument-sans": "^5.3.1",
