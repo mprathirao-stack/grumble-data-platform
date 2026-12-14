@@ -229,3 +229,75 @@ def test_a_smaller_copy_let_through_by_hand_shows_as_a_warning(tmp_path: Path):
     land(data, cut, "2026-12-10", max_drop_share=0.6)
     output = dbt_build(data, target, tmp_path / "logs")
     assert "WARN 1 bulk_copy_not_shrunk" in output
+
+
+# What a rerun is allowed to change: when things ran, not what the data says.
+RUN_COLUMNS = {"pulled_at"}  # silver.stg_api_complaints: when the API was pulled
+RUN_FIELDS = ["generated_at", "pipeline"]  # site.json: this build's time, steps and timings
+
+
+def warehouse_rows(warehouse: Path) -> dict[str, list[tuple]]:
+    """Every row of every silver, gold and reference table, in a stable order."""
+    with duckdb.connect(str(warehouse), read_only=True) as con:
+        tables = con.sql(
+            "select table_schema || '.' || table_name from information_schema.tables"
+            " where table_schema in ('silver', 'gold', 'reference') order by 1"
+        ).fetchall()
+        rows = {}
+        for (table,) in tables:
+            columns = [c[0] for c in con.sql(f"describe {table}").fetchall()]
+            keep = ", ".join(f'"{c}"' for c in columns if c not in RUN_COLUMNS)
+            rows[table] = con.sql(f"select {keep} from {table} order by all").fetchall()
+    return rows
+
+
+def site_files(site: Path) -> dict[str, object]:
+    files: dict[str, object] = {}
+    for path in sorted(p for p in site.rglob("*") if p.is_file()):
+        name = str(path.relative_to(site))
+        if name == "site.json":
+            data = json.loads(path.read_text())
+            for field in RUN_FIELDS:
+                data.pop(field)
+            data["api"].pop("pulled_at")
+            files[name] = data
+        else:
+            files[name] = path.read_bytes()
+    return files
+
+
+def test_running_the_same_day_twice_gives_the_same_result(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """A rerun (a retried task, or a day run again by hand) changes no data (#50).
+
+    The second pass runs every step again on the same inputs: bronze and the lake skip files they
+    already hold, the API pull merges the same complaints on their ids, and the incremental history
+    model adds nothing. Only the times of the run itself may differ.
+    """
+    from grumble import cli, lake, paths
+
+    data, target = tmp_path / "data", tmp_path / "dbt-target"
+    monkeypatch.setattr(paths, "DATA_DIR", data)
+    monkeypatch.setattr(paths, "RAW_BULK", data / "raw" / "bulk")
+    monkeypatch.setattr(paths, "BRONZE", data / "bronze")
+    land(data, EARLIER, "2026-11-25")
+    land(data, FIXTURE, "2026-12-09")
+    hits, today = fixture_api_hits(FIXTURE), datetime(2026, 12, 9, 20, tzinfo=UTC)
+
+    def run(site: Path) -> tuple[dict[str, list[tuple]], dict[str, object]]:
+        assert cli.main(["bronze", "--all"]) == 0  # the real step: lands new copies, then the lake
+        pull_api(data, hits, today)
+        dbt_build(data, target, tmp_path / "logs")
+        publish.publish(data / "warehouse.duckdb", target, data / "raw" / "bulk", site)
+        return warehouse_rows(data / "warehouse.duckdb"), site_files(site)
+
+    first_tables, first_site = run(tmp_path / "first")
+    second_tables, second_site = run(tmp_path / "second")
+
+    assert second_tables.keys() == first_tables.keys()
+    for table in first_tables:
+        assert second_tables[table] == first_tables[table], f"{table} changed on a rerun"
+    assert second_site == first_site
+    history = lake.history(data)
+    assert history is not None and len(history["commits"]) == 2  # no new commit for the same files
