@@ -8,7 +8,13 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 READERS = [
     ROOT / "src" / "grumble" / name
-    for name in ("publish.py", "companies.py", "before_enforcement.py", "fair.py")
+    for name in (
+        "publish.py",
+        "companies.py",
+        "before_enforcement.py",
+        "fair.py",
+        "early_warning.py",
+    )
 ] + [ROOT / "notebooks" / "findings.py"]
 MODEL_FILES = sorted((ROOT / "transform" / "models").glob("*/_*.yml"))
 FIELDS = ("grain", "owner", "freshness", "used_by", "breaking_changes")
