@@ -39,7 +39,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 
 | Area | Shows today | Planned |
 |---|---|---|
-| Data engineering | Three sources, incremental loads, a versioned Iceberg lake, a dbt warehouse, a daily Airflow run | Diagrams, a rerun test, Spark, S3-style storage, change-only storage |
+| Data engineering | Three sources, incremental loads, a versioned Iceberg lake, a dbt warehouse, a daily Airflow run, safe reruns | Spark, S3-style storage, change-only storage |
 | Analytics engineering | A star schema, 76 data tests, a type 2 history, table specs, published dbt docs | Metrics defined once in a semantic layer |
 | Data analysis | Six findings with caveats, a reconciliation of two sources | Complaints before enforcement, statistics, fair comparisons |
 | BI | A public site with charts and a status page | Company pages, a BI dashboard, downloads, in-browser SQL |
@@ -59,13 +59,11 @@ Shows today:
 - A lake that keeps every file as published, as an Iceberg table with time travel.
 - Reconciliation between sources.
 - A daily Airflow run.
+- Architecture and data-model diagrams in the [guide](guide.md).
+- Safe reruns: a test runs the same day twice and gets the same warehouse and site data.
 
 Ideas:
 
-- Architecture and data-model diagrams
-  ([#46](https://github.com/mprathirao-stack/grumble-data-platform/issues/46)).
-- A rerun test that proves the same day twice gives the same result
-  ([#50](https://github.com/mprathirao-stack/grumble-data-platform/issues/50)).
 - One PySpark job run on Spark and on Sail
   ([#65](https://github.com/mprathirao-stack/grumble-data-platform/issues/65)).
 - The lake on S3-style storage with a catalog service
@@ -247,8 +245,8 @@ Sizes are rough estimates in working days.
   history with hosted dbt docs; a daily API pull with dlt, reconciled against the bulk file; bronze
   as an Iceberg table with time travel; a first findings report.
 - **M3, operations (v0.6 to v0.10; next about 3 days).** Done: a daily Airflow run from released
-  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check. Next:
-  milestone results notes, alerts, a restore drill, a rerun test, dev and production data, cost per run,
+  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check, a rerun test. Next:
+  milestone results notes, alerts, a restore drill, dev and production data, cost per run,
   the Cloudflare side as code.
 - **M7, first slice: reading and searching the orders (next, about 3 days).** Reading the orders
   with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).
