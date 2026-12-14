@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { NotYet } from "#/components/grumble/coming-soon";
 import { Eyebrow } from "#/components/site/eyebrow";
 import { Section } from "#/components/site/section";
 import { fmt } from "#/lib/format";
@@ -35,9 +36,7 @@ function TablesPage() {
 			</div>
 			<div className="mt-10">
 				{state.status === "loading" && <p className="text-muted-foreground">Loading…</p>}
-				{state.status === "missing" && (
-					<p className="text-muted-foreground">The tables are not in this copy of the data yet.</p>
-				)}
+				{state.status === "missing" && <NotYet>The tables arrive with the next daily run.</NotYet>}
 				{state.status === "error" && (
 					<p role="alert" className="text-destructive">
 						Couldn't load the list of tables: {state.message}

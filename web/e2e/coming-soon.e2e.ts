@@ -1,0 +1,57 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+
+// Data that isn't published yet is badged "Coming soon" in the header, the On this page row and the
+// empty sections. Each test decides what is missing by answering the data requests itself.
+
+async function withoutNewData(page: Page) {
+	await page.route(/\/data\/(companies|tables)\/index\.json$/, (route) => route.fulfill({ status: 404 }));
+	await page.route(/\/data\/site\.json$/, async (route) => {
+		const response = await route.fetch();
+		const site = await response.json();
+		await route.fulfill({ response, json: { ...site, fair: null, before_enforcement: null } });
+	});
+}
+
+test("pages and sections without their data yet are badged Coming soon", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await withoutNewData(page);
+	await page.setViewportSize({ width: 900, height: 800 });
+	await page.goto("/");
+	const header = page.getByRole("navigation", { name: "Pages" });
+	await expect(header.getByRole("link", { name: "Companies Coming soon" })).toBeVisible();
+	await expect(header.getByRole("link", { name: "Data Coming soon" })).toBeVisible();
+	await expect(header.getByRole("link", { name: "Status", exact: true })).toBeVisible();
+	const row = page.getByRole("navigation", { name: "On this page" });
+	await expect(row.getByText("Coming soon")).toHaveCount(2);
+	await expect(row.getByRole("link", { name: "Compare Coming soon" })).toBeVisible();
+	await expect(row.getByRole("link", { name: "Enforcement Coming soon" })).toBeVisible();
+	await expect(page.locator("#fair").getByRole("status")).toContainText("arrive with the next daily run");
+	await expect(page.locator("#enforcement").getByRole("status")).toContainText("Coming soon");
+	// the badges still fit at the narrowest width that shows the header links
+	for (const width of [640, 900]) {
+		await page.setViewportSize({ width, height: 800 });
+		const [scroll, client] = await header.evaluate((n) => [n.scrollWidth, n.clientWidth]);
+		expect(scroll, `header at ${width}px`).toBeLessThanOrEqual(client);
+	}
+	const scan = await new AxeBuilder({ page }).analyze();
+	expect(scan.violations).toEqual([]);
+});
+
+test("a page whose data isn't published says when it arrives", async ({ page }) => {
+	await withoutNewData(page);
+	await page.goto("/tables");
+	await expect(page.getByRole("status")).toContainText("Coming soon");
+	await expect(page.getByRole("status")).toContainText("The tables arrive with the next daily run.");
+});
+
+test("once the data is published no badge is shown", async ({ page }) => {
+	await page.route(/\/data\/(companies|tables)\/index\.json$/, (route) =>
+		route.fulfill({ json: { companies: [], tables: [], not_published: [] } }),
+	);
+	await page.goto("/");
+	await page.locator("html.hydrated").waitFor();
+	await expect(page.locator("#fair h2")).toBeVisible();
+	await page.waitForTimeout(500);
+	await expect(page.getByText("Coming soon")).toHaveCount(0);
+});
