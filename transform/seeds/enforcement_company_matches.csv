@@ -268,8 +268,11 @@ trident-mortgage-company-lp,"Trident Mortgage Company, LP","TRIDENT MORTGAGE COM
 triton-management-group-inc,"Triton Management Group, Inc.","Triton Management Group, Inc",exact,accept,"same name after removing case, punctuation and legal suffixes"
 trustmark-national-bank,Trustmark National Bank,TRUSTMARK CORPORATION,candidate,accept,the parent or brand company that the complaints name
 united-guaranty-corporation,United Guaranty Corporation,UNITED GUARANTY CORPORATION,exact,accept,"same name after removing case, punctuation and legal suffixes"
+us-bank,U.S. Bank National Association,U.S. BANCORP,candidate,accept,the bank's parent; the complaint data lists the bank under it (added by hand: its key is too far from the bank's to be proposed)
 us-bank,U.S. Bank National Association,U.S. BANK NATIONAL ASSOCIATION - SAN FRANCISCO MAIN BRANCH,candidate,accept,"the same company, listed by branch in the complaint data"
+us-bank-national-association,U.S. Bank National Association,U.S. BANCORP,candidate,accept,the bank's parent; the complaint data lists the bank under it (added by hand: its key is too far from the bank's to be proposed)
 us-bank-national-association,U.S. Bank National Association,U.S. BANK NATIONAL ASSOCIATION - SAN FRANCISCO MAIN BRANCH,candidate,accept,"the same company, listed by branch in the complaint data"
+us-bank-national-association-prepaid-cards-2023,U.S. Bank National Association,U.S. BANCORP,candidate,accept,the bank's parent; the complaint data lists the bank under it (added by hand: its key is too far from the bank's to be proposed)
 us-bank-national-association-prepaid-cards-2023,U.S. Bank National Association,U.S. BANK NATIONAL ASSOCIATION - SAN FRANCISCO MAIN BRANCH,candidate,accept,"the same company, listed by branch in the complaint data"
 us-equity-advantage-inc-and-robert-m-steenbergh,"U.S. Equity Advantage, Inc.","U.S. Equity Advantage Holdings, Inc.",candidate,accept,the parent or brand company that the complaints name
 usa-discounters-ltd,"USA Discounters, Ltd.",USA DISCOUNTERS LTD,exact,accept,"same name after removing case, punctuation and legal suffixes"

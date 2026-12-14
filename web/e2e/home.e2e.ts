@@ -32,10 +32,17 @@ test("link previews get a title, a description and an image that loads", async (
 	expect(res.headers()["content-type"]).toContain("image/png");
 });
 
+test("the enforcement section shows the year before and after, and lists the misses", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.getByRole("heading", { name: "Do complaints rise before the CFPB acts?" })).toBeVisible();
+	await expect(page.getByText("The year before the action")).toBeVisible();
+	await expect(page.getByText("1 of 2 had no rise in the year before.", { exact: false })).toBeVisible();
+});
+
 test("every chart has a table view", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByText("Show the numbers").first()).toBeVisible();
-	expect(await page.getByText("Show the numbers").count()).toBe(5);
+	expect(await page.getByText("Show the numbers").count()).toBe(6);
 });
 
 test("charts fade in once scrolled to, even though they render after the data loads", async ({ page }) => {

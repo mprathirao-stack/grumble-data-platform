@@ -215,3 +215,15 @@ An order never changes once published; the CFPB adds a new document instead, and
 action since August 2025. So reading is a backfill plus an occasional catch-up, run by hand, not a
 daily step. A reading is stored under the order and named by the document's SHA-256, the prompt's
 fingerprint and the model, so a rerun reads only a new order, a replaced PDF or a new prompt.
+
+## D20. Complaints before enforcement: actions against size-matched peers (2026-12-14, accepted)
+
+Whether complaints rise before an action is measured as a difference in differences: each action's
+company against companies never named in an action, of about the same size, over the same months.
+The action is the unit, with complaints summed over every name matched to it, after a per-name
+version turned a renamed bank into a false collapse. The average is reported with a bootstrap
+interval over actions, as the issue asked, and the median beside it, because a few companies whose
+complaints collapsed pull the average down. Peers matched on product as well as size were
+considered and left for later: with fewer peers, more actions would drop out. Actions with fewer
+than 50 complaints in the baseline year are left out, so the result covers larger companies only
+([write-up](before-enforcement.md)).

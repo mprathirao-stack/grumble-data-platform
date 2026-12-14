@@ -569,6 +569,70 @@ def _(busiest, checks, mo):
 
 
 @app.cell
+def _(con):
+    from grumble import before_enforcement
+
+    enforcement = before_enforcement.run(con)
+    return (enforcement,)
+
+
+@app.cell
+def _(enforcement, mo):
+    def signed(x: float) -> str:
+        return f"{100 * x:+.1f}%"
+
+    _e = enforcement
+    if not _e["before"]:
+        _body = "No enforcement action has enough complaint history in this warehouse to study."
+    else:
+        _b, _a = _e["before"], _e["after"]
+        _left = _e["left_out"]
+        _falls = [x for x in _e["by_event"] if x["before"] <= -0.5]
+        # the same rule as the site: say "no sign of a rise" only when the median is near zero
+        _verdict = "No sign of a rise. " if abs(_b["median"]) < 0.1 else ""
+        _body = f"""
+        For each enforcement action matched to complaint companies, the company's complaints in
+        the year before the filing are compared with its own baseline year (24 to 13 months
+        before), against the same change for peer companies: never named in an action, of about
+        the same size, over the same months (a difference in differences).
+
+        **{_verdict}In the year before an action, the typical company's complaints moved
+        with its peers' (median {signed(_b["median"])}); {_b["rose"]} of {_e["events"]} rose.** The
+        average is {signed(_b["mean"])} (95% interval {signed(_b["low"])} to
+        {signed(_b["high"])}, resampling actions), pulled down by {len(_falls)} companies whose
+        complaints fell by more than half; the data does not say why. In the year after, the
+        median is {signed(_a["median"])} and the average {signed(_a["mean"])}
+        ({signed(_a["low"])} to {signed(_a["high"])}).
+
+        The study covers {_e["actions"]} of {_e["matched_actions"]} matched actions. Left out:
+        {_left["small"]} with fewer than 50 complaints in the baseline year, {_left["few_peers"]}
+        with fewer than 5 peers of their size, {_left["window"]} whose months fall outside the
+        data. A rise before an action, had there been one, would still be a correlation, not proof
+        that complaints led to it.
+        """
+    mo.md(prose(f"## 7. Complaints before enforcement actions\n\n{_body}"))
+
+
+@app.cell
+def _(alt, enforcement, mo, quiet):
+    import polars as pl
+
+    def curve_chart(curve: pl.DataFrame) -> alt.LayerChart:
+        x = alt.X("month:Q", title="Months from the filing", scale=alt.Scale(domain=[-24, 12]))
+        y = alt.Y("low:Q", axis=alt.Axis(format="+%"), title="Against peers")
+        band = alt.Chart(curve).mark_area(opacity=0.2).encode(x, y, y2="high")
+        line = alt.Chart(curve).mark_line().encode(x, alt.Y("change:Q"))
+        return (band + line).properties(
+            width="container",
+            height=240,
+            title="Complaints around the filing, against peers (band: 95% interval)",
+        )
+
+    (quiet(curve_chart(pl.DataFrame(enforcement["curve"]))) if enforcement["curve"] else mo.md(""))
+    return
+
+
+@app.cell
 def _(mo):
     mo.md(
         prose("""
@@ -583,6 +647,8 @@ def _(mo):
         - **The latest year is partial**, and the most recent two weeks of any copy are still
           filling in.
         - **Removals are unexplained** in the public data.
+        - **Enforcement matches are by name.** An action counts only the complaint names matched
+          to it; complaints filed under a name the match misses are not counted.
 
         ## How this was made
 

@@ -100,7 +100,7 @@ Shows today:
 Ideas:
 
 - Complaints before enforcement, as an event study against peer companies with a confidence interval
-  and the misses shown ([#36](https://github.com/mprathirao-stack/grumble-data-platform/issues/36)).
+  and the misses shown (done; [results](before-enforcement.md), [#36](https://github.com/mprathirao-stack/grumble-data-platform/issues/36)).
 - Effect sizes and intervals for every comparison in the report
   ([#54](https://github.com/mprathirao-stack/grumble-data-platform/issues/54)).
 - Complaints per dollar of deposits and per person by state, with a map
