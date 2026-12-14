@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { NotYet } from "#/components/grumble/coming-soon";
 import { Eyebrow } from "#/components/site/eyebrow";
 import { Section } from "#/components/site/section";
 import { Input } from "#/components/ui/input";
@@ -51,9 +52,7 @@ function CompaniesPage() {
 			</div>
 			<div className="mt-8">
 				{state.status === "loading" && <p className="text-muted-foreground">Loading…</p>}
-				{state.status === "missing" && (
-					<p className="text-muted-foreground">Company pages are not in this copy of the data yet.</p>
-				)}
+				{state.status === "missing" && <NotYet>Company pages arrive with the next daily run.</NotYet>}
 				{state.status === "error" && (
 					<p role="alert" className="text-destructive">
 						Couldn't load the companies: {state.message}

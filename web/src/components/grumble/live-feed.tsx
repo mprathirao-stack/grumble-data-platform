@@ -1,5 +1,6 @@
 import { CheckCircle2, CircleAlert } from "lucide-react";
 import type { ReactNode } from "react";
+import { NotYet } from "#/components/grumble/coming-soon";
 import { fmt } from "#/lib/format";
 import type { SiteData } from "#/lib/site-data";
 import { ChartCard, NumbersTable } from "./chart-bits";
@@ -23,11 +24,7 @@ function hourLabel(h: number, short = false): string {
  */
 export function LiveFeed({ feed }: { feed: Feed | null }) {
 	if (!feed) {
-		return (
-			<p className="reveal rounded-3xl border bg-card p-7 text-muted-foreground">
-				No API pull has been published yet. The next daily run adds one.
-			</p>
-		);
+		return <NotYet>The daily API pull arrives with the next daily run.</NotYet>;
 	}
 	return (
 		<div className="space-y-5">

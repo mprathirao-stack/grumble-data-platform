@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { PAGES, SECTIONS } from "../src/lib/nav";
 
+// a link may also carry a "Coming soon" badge while its data isn't published (coming-soon.e2e.ts)
+const labels = PAGES.map((p) => new RegExp(`^${p.label}`));
+
 // The header lists the pages; the home page's "On this page" row lists its sections.
 
 test("the header lists the pages, marks the current one, and fits a tablet-width window", async ({
@@ -9,8 +12,8 @@ test("the header lists the pages, marks the current one, and fits a tablet-width
 	await page.setViewportSize({ width: 900, height: 800 });
 	await page.goto("/companies");
 	const nav = page.getByRole("navigation", { name: "Pages" });
-	await expect(nav.getByRole("link")).toHaveText(PAGES.map((p) => p.label));
-	await expect(nav.getByRole("link", { name: "Companies" })).toHaveAttribute("aria-current", "page");
+	await expect(nav.getByRole("link")).toHaveText(labels);
+	await expect(nav.getByRole("link", { name: /^Companies/ })).toHaveAttribute("aria-current", "page");
 	await expect(nav.getByRole("link", { name: "Overview" })).not.toHaveAttribute("aria-current", "page");
 	// nothing wraps, overflows or sits under the logo
 	const [scroll, client] = await nav.evaluate((n) => [n.scrollWidth, n.clientWidth]);
@@ -31,7 +34,7 @@ test("on a phone the menu button opens the pages and closes after choosing one",
 	await expect(button).toHaveAttribute("aria-expanded", "false");
 	await button.click();
 	const menu = page.locator("#phone-menu");
-	await expect(menu.getByRole("link")).toHaveText(PAGES.map((p) => p.label));
+	await expect(menu.getByRole("link")).toHaveText(labels);
 	await page.keyboard.press("Escape");
 	await expect(menu).toBeHidden();
 	await page.getByRole("button", { name: "Open the menu" }).click();

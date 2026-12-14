@@ -10,6 +10,7 @@ import {
 	YAxis,
 } from "recharts";
 import { ChartCard, NumbersTable, Tip } from "#/components/grumble/chart-bits";
+import { NotYet } from "#/components/grumble/coming-soon";
 import { Button } from "#/components/ui/button";
 import { fmt } from "#/lib/format";
 import { shortName, tidyName } from "#/lib/names";
@@ -216,7 +217,7 @@ export function FairComparisons({ fair }: { fair: Fair }) {
 			{fair.states ? (
 				<StateMap data={fair.states} />
 			) : (
-				<p className="text-muted-foreground">State populations are not in this copy of the data yet.</p>
+				<NotYet>State populations arrive with the next daily run.</NotYet>
 			)}
 			{fair.banks ? (
 				<>
@@ -230,7 +231,7 @@ export function FairComparisons({ fair }: { fair: Fair }) {
 					</p>
 				</>
 			) : (
-				<p className="text-muted-foreground">Bank deposits are not in this copy of the data yet.</p>
+				<NotYet>Bank deposits arrive with the next daily run.</NotYet>
 			)}
 		</div>
 	);

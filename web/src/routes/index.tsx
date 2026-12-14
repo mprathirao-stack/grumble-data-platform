@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { BeforeEnforcement } from "#/components/grumble/before-enforcement";
+import { NotYet } from "#/components/grumble/coming-soon";
 import { FairComparisons } from "#/components/grumble/fair-comparisons";
 import { Hero } from "#/components/grumble/hero";
 import { HistorySection } from "#/components/grumble/history";
@@ -36,7 +37,17 @@ function Home() {
 	return (
 		<>
 			<Hero data={data} />
-			<SectionNav />
+			<SectionNav
+				notYet={
+					new Set(
+						data
+							? [!data.fair && "fair", !data.before_enforcement && "enforcement", !data.api && "feed"].filter(
+									(id): id is string => typeof id === "string",
+								)
+							: [],
+					)
+				}
+			/>
 			{site.status === "error" && (
 				<p role="alert" className="mx-auto max-w-6xl px-6 pb-12 text-destructive">
 					Couldn't load the published data: {site.message}
@@ -76,7 +87,7 @@ function Home() {
 						data.fair ? (
 							<FairComparisons fair={data.fair} />
 						) : (
-							<p className="text-muted-foreground">Not in this copy of the data yet.</p>
+							<NotYet>State and bank comparisons arrive with the next daily run.</NotYet>
 						)
 					) : (
 						<Placeholder />
@@ -95,7 +106,7 @@ function Home() {
 						data.before_enforcement ? (
 							<BeforeEnforcement study={data.before_enforcement} />
 						) : (
-							<p className="text-muted-foreground">Not in this copy of the data yet.</p>
+							<NotYet>The enforcement study arrives with the next daily run.</NotYet>
 						)
 					) : (
 						<Placeholder />

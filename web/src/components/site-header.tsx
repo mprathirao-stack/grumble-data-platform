@@ -1,14 +1,17 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ComingSoonBadge } from "#/components/grumble/coming-soon";
 import { ThemeToggle } from "#/components/theme-toggle";
 import { Button } from "#/components/ui/button";
 import { isCurrent, PAGES } from "#/lib/nav";
+import { usePublished } from "#/lib/published";
 import { cn } from "#/lib/utils";
 
 export function SiteHeader() {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
 	const [open, setOpen] = useState(false);
+	const published = usePublished();
 	// close the phone menu after moving to another page, and on Escape
 	// biome-ignore lint/correctness/useExhaustiveDependencies: runs on each page change by design
 	useEffect(() => setOpen(false), [pathname]);
@@ -23,17 +26,24 @@ export function SiteHeader() {
 		PAGES.map((p) => {
 			const target = "to" in p ? p.to : p.href;
 			const current = isCurrent(target, pathname);
+			const soon = "needs" in p && published[p.needs] === false;
+			const label = (
+				<>
+					{p.label}
+					{soon && <ComingSoonBadge className="ml-1.5" />}
+				</>
+			);
 			const props = {
 				"aria-current": current ? ("page" as const) : undefined,
 				className: cn(className, current ? "text-foreground" : "text-muted-foreground hover:text-foreground"),
 			};
 			return "to" in p ? (
 				<Link key={target} to={p.to} {...props}>
-					{p.label}
+					{label}
 				</Link>
 			) : (
 				<a key={target} href={p.href} {...props}>
-					{p.label}
+					{label}
 				</a>
 			);
 		});
