@@ -1,0 +1,286 @@
+{
+  "note": "Written by a model (Claude) from the orders' text; relevance checked by searching the corpus with grep, not by a person.",
+  "queries": [
+    {
+      "id": "q01",
+      "query": "debt settlement firm charged upfront fees and enrolled people owing only a few hundred dollars",
+      "relevant": [
+        "american-debt-settlement-solutions-inc-michael-depanni"
+      ],
+      "style": "paraphrase",
+      "why": "The company collected most of its 15% enrollment fee in the first months, before settling any debt, and enrolled consumers with debts under $700 and incomes too low to finish the program."
+    },
+    {
+      "id": "q02",
+      "query": "car loan program for military members misstated what service contracts and gap coverage cost",
+      "relevant": [
+        "dealers-financial-services-llc",
+        "dealers-financial-services"
+      ],
+      "style": "paraphrase",
+      "why": "Both orders cover the same military car-loan program: the marketer misrepresented the prices of add-on service contracts and GAP coverage, and the lender's order (filed under the folder dealers-financial-services) covers the same service-contract pricing claims."
+    },
+    {
+      "id": "q03",
+      "query": "mortgage insurer fined only $100,000 over captive reinsurance kickbacks to lenders",
+      "relevant": [
+        "republic-mortgage-insurance-company"
+      ],
+      "style": "uses_order_terms",
+      "why": "The judgment settles RESPA Section 8 kickback claims over captive mortgage reinsurance with lenders and sets a $100,000 civil penalty, far below the other 2013 mortgage insurer judgments ($2.65M to $4.5M)."
+    },
+    {
+      "id": "q04",
+      "query": "bank billed about 420,000 people for identity theft protection whose credit monitoring never started",
+      "relevant": [
+        "us-bank"
+      ],
+      "style": "paraphrase",
+      "why": "The bank's identity protection products, sold and billed through an outside vendor, charged about 420,115 consumers full fees while credit monitoring was not provided for lack of authorization."
+    },
+    {
+      "id": "q05",
+      "query": "Michigan title company used marketing services agreements to pay for real estate referrals",
+      "relevant": [
+        "lighthouse-title"
+      ],
+      "style": "uses_order_terms",
+      "why": "A Michigan title company entered marketing services agreements as a quid pro quo for referrals, with fees set by how much business the other party referred."
+    },
+    {
+      "id": "q06",
+      "query": "Florida outfit charged borrowers upfront fees promising to shrink or cancel their student loans",
+      "relevant": [
+        "college-education-services-marcia-elena-vargas-and-frank-liz",
+        "timemark-et-al"
+      ],
+      "style": "paraphrase",
+      "why": "Both are student-loan debt-relief sellers sued in federal court in Florida for taking fees before altering any debt: College Education Services (with the Florida Attorney General) and Timemark."
+    },
+    {
+      "id": "q07",
+      "query": "company processing troops' automatic paycheck deductions kept leftover money as hidden fees",
+      "relevant": [
+        "military-assistance-company"
+      ],
+      "style": "paraphrase",
+      "why": "The company processed servicemembers' payroll allotments and charged undisclosed residual-balance fees against money left in their accounts."
+    },
+    {
+      "id": "q08",
+      "query": "dental financing pitched as a no interest loan that was really deferred interest",
+      "relevant": [
+        "springstone-financial",
+        "ge-capital-retail-bank-carecredit"
+      ],
+      "style": "uses_order_terms",
+      "why": "Springstone's dental financing was described as a no-interest loan when it was a deferred-interest loan; in the CareCredit order, dental and other providers told consumers the card was 'interest free for 12 months' when it was a deferred-interest promotion."
+    },
+    {
+      "id": "q09",
+      "query": "paid help applying for college financial aid with fake deadlines and implied government ties",
+      "relevant": [
+        "student-financial-resource-center-college-financial-advisory"
+      ],
+      "style": "paraphrase",
+      "why": "The order bans misrepresenting that consumers will lose aid if they miss a deadline and that the company is affiliated with the federal government, for a fee-based student financial aid service."
+    },
+    {
+      "id": "q10",
+      "query": "carmaker's lending arm let dealers charge Black and Asian borrowers higher loan rates",
+      "relevant": [
+        "toyota-motor-credit-corporation",
+        "american-honda-finance-corporation"
+      ],
+      "style": "paraphrase",
+      "why": "Both are carmakers' captive auto finance companies found to let dealer markups raise rates for African-American and Asian/Pacific Islander borrowers (Honda's order adds Hispanic borrowers)."
+    },
+    {
+      "id": "q11",
+      "query": "title lender ad: lower rate for borrowing under half the cash offer, no APR",
+      "relevant": [
+        "phoenix-title-loans-llc"
+      ],
+      "style": "uses_order_terms",
+      "why": "The lender's website promised to lower the interest rate to 5% for taking less than half the cash offer, and advertised monthly rates without the annual percentage rate."
+    },
+    {
+      "id": "q12",
+      "query": "credit bureau's one dollar credit score trial turned into a monthly subscription",
+      "relevant": [
+        "transunion-interactive-inc-transunion-llc-and-transunion"
+      ],
+      "style": "paraphrase",
+      "why": "Scores were marketed as 'free' or '$1' while consumers were automatically enrolled in a recurring monthly subscription, and the scores sold were not those lenders typically use."
+    },
+    {
+      "id": "q13",
+      "query": "auto lender to service members never paid the refunds an earlier settlement required",
+      "relevant": [
+        "security-national-automotive-acceptance-company-llc"
+      ],
+      "style": "paraphrase",
+      "why": "The order finds the lender violated its 2015 consent order (about collection tactics against servicemembers) by not paying the required redress or submitting a proper redress plan."
+    },
+    {
+      "id": "q14",
+      "query": "debt settlement firm charged its fee even when customers worked out deals with creditors themselves",
+      "relevant": [
+        "freedom-debt-relief-llc-and-andrew-housser"
+      ],
+      "style": "paraphrase",
+      "why": "The order refunds 'Consumer-Settlement Fees' charged for settlements consumers negotiated directly with creditors and bans misrepresenting whether creditors will negotiate with the company."
+    },
+    {
+      "id": "q15",
+      "query": "bank forced unneeded car insurance on auto borrowers and charged mortgage rate lock extension fees",
+      "relevant": [
+        "wells-fargo-bank-na-2018"
+      ],
+      "style": "uses_order_terms",
+      "why": "The bank force-placed duplicative or unnecessary collateral protection insurance on auto borrowers and charged mortgage rate-lock-extension fees it should have absorbed."
+    },
+    {
+      "id": "q16",
+      "query": "Mississippi car title pawn shops told borrowers the loan cost less than it did",
+      "relevant": [
+        "triton-management-group-inc",
+        "main-street-et-al"
+      ],
+      "style": "paraphrase",
+      "why": "Both orders find that on Mississippi auto title pledges the lender disclosed a 30-day single-payment finance charge while consumers actually paid on a longer amortization schedule, misrepresenting the finance charge."
+    },
+    {
+      "id": "q17",
+      "query": "check cashing store secretly kept part of customers' checks to pay off old loans",
+      "relevant": [
+        "cash-express-llc"
+      ],
+      "style": "paraphrase",
+      "why": "Employees were told not to disclose set-off, the practice of keeping check-cashing proceeds to pay debts from prior loans; the order also covers threats over time-barred debt."
+    },
+    {
+      "id": "q18",
+      "query": "online payday lender pulled money from accounts borrowers never approved and ignored extensions it granted",
+      "relevant": [
+        "enova-international-inc",
+        "enova-international-inc-2023"
+      ],
+      "style": "paraphrase",
+      "why": "The online lender debited consumers' bank accounts without authorization and failed to honor loan extensions it had approved; the 2023 order finds the same lender kept doing both, in violation of the 2019 order."
+    },
+    {
+      "id": "q19",
+      "query": "brokers arranging lump sum cash for veterans in exchange for their monthly pension payments",
+      "relevant": [
+        "snyder-et-al",
+        "andrew-gamber-voyager-financial-group-llc-baic-inc-sobell-corp",
+        "candy-kern-fuller-howard-sutter-iii-and-upstate-law-group-llc",
+        "mark-corbett"
+      ],
+      "style": "paraphrase",
+      "why": "All four orders cover brokering void high-interest contracts on veterans' pension income sold as a purchase of payments; Kern-Fuller's defendants are the lawyers who assisted the brokering."
+    },
+    {
+      "id": "q20",
+      "query": "law firm collecting veterans' pension advance payments threatened them with criminal charges",
+      "relevant": [
+        "candy-kern-fuller-howard-sutter-iii-and-upstate-law-group-llc"
+      ],
+      "style": "paraphrase",
+      "why": "The law firm assisted the pension-advance scheme and told consumers they could face criminal prosecution if they breached the void contracts."
+    },
+    {
+      "id": "q21",
+      "query": "lender to military members required repayment through automatic paycheck deductions",
+      "relevant": [
+        "omni-financial-of-nevada-inc"
+      ],
+      "style": "paraphrase",
+      "why": "The military lender told covered borrowers they must repay by allotment to get a loan, which the Military Lending Act prohibits."
+    },
+    {
+      "id": "q22",
+      "query": "debt collector moved his house to his wife and daughter to dodge a court judgment",
+      "relevant": [
+        "douglas-mackinnon-amy-mackinnon-mary-kate-mackinnon-and-matthew-mackinnon"
+      ],
+      "style": "paraphrase",
+      "why": "The court found the debt-collection owner fraudulently conveyed a million-dollar house to his wife and daughter while under investigation, before an unpaid $60 million judgment."
+    },
+    {
+      "id": "q23",
+      "query": "auto lender charged interest on late loss damage waiver fees without telling borrowers",
+      "relevant": [
+        "3rd-generation-inc-dba-california-auto-finance"
+      ],
+      "style": "uses_order_terms",
+      "why": "The lender charged interest on late payments of Loss Damage Waiver fees without disclosing it or getting consent."
+    },
+    {
+      "id": "q24",
+      "query": "remittance company showed the wrong date available and kept fees after error notices",
+      "relevant": [
+        "servicio-uniteller-inc",
+        "sigue-corporation-sgs-corporation-groupex-corporation",
+        "trans-fast-remittance-llc"
+      ],
+      "style": "uses_order_terms",
+      "why": "All three remittance providers failed to refund fees when funds were not available by the disclosed date of availability after senders reported the error; UniTeller also disclosed inaccurate 'date available' information."
+    },
+    {
+      "id": "q25",
+      "query": "mortgage lender broke an earlier order with millions of misleading VA and FHA refinance ads",
+      "relevant": [
+        "rmk-financial-corp-majestic-home-loan-mhl"
+      ],
+      "style": "uses_order_terms",
+      "why": "The lender violated its 2015 consent order by sending over seven million mortgage ads implying VA or FHA affiliation and time-limited benefits."
+    },
+    {
+      "id": "q26",
+      "query": "debt buyer broke an earlier order, failing to send promised documents and mishandling credit disputes",
+      "relevant": [
+        "portfolio-recovery-associates-llc"
+      ],
+      "style": "uses_order_terms",
+      "why": "The judgment covers violations of the debt buyer's 2015 order, misrepresenting that it would provide documents within 30 days when starting legal collections, and FCRA failures in handling direct and indirect disputes."
+    },
+    {
+      "id": "q27",
+      "query": "app-based bank was slow to mail back leftover balances after closing customers' accounts",
+      "relevant": [
+        "chime-financial-inc"
+      ],
+      "style": "paraphrase",
+      "why": "The company failed to refund balances remaining in closed checking and savings accounts within a reasonable time, taking longer than 14 days to send refund checks."
+    },
+    {
+      "id": "q28",
+      "query": "lender for job training programs overstated graduates' salaries and job placement rates",
+      "relevant": [
+        "climb-credit-inc-et-al"
+      ],
+      "style": "paraphrase",
+      "why": "The order bans representing outcomes of graduates of partner schools, such as salaries and employment rates, in marketing loans for those programs."
+    },
+    {
+      "id": "q29",
+      "query": "car finance company reported pandemic payment pauses as late payments to credit bureaus",
+      "relevant": [
+        "american-honda-finance-corporation-2025"
+      ],
+      "style": "paraphrase",
+      "why": "The auto finance company agreed to defer payments for nearly 85,000 accounts during COVID-19 but reported them as delinquent to credit reporting agencies."
+    },
+    {
+      "id": "q30",
+      "query": "mortgage lender redlining Black and Hispanic neighborhoods in Chicago and Boston",
+      "relevant": [
+        "draper-kramer-mortgage-corporation"
+      ],
+      "style": "uses_order_terms",
+      "why": "The Bureau alleges the lender redlined majority-Black and Hispanic census tracts in the Chicago and Boston areas."
+    }
+  ]
+}

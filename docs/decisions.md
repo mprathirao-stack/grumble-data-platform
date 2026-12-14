@@ -227,3 +227,14 @@ complaints collapsed pull the average down. Peers matched on product as well as 
 considered and left for later: with fewer peers, more actions would drop out. Actions with fewer
 than 50 complaints in the baseline year are left out, so the result covers larger companies only
 ([write-up](before-enforcement.md)).
+
+## D21. Order search in DuckDB, with keyword and meaning search combined (2026-12-14, accepted)
+
+The orders are searched from one DuckDB file: BM25 from its full-text extension, and passage
+vectors from a small open embedding model (bge-small-en-v1.5) run on the CPU. A vector database or
+search service was rejected: at about 19,000 passages an exact scan takes milliseconds, and one
+file needs nothing running. Keyword and meaning rankings are merged by reciprocal rank fusion,
+because on 30 test searches each failed where the other succeeded: combined found 85% of right
+answers in the top five, against 78% for keywords and 72% for meaning alone. The search covers all
+307 readable orders, not only the 30 sample orders the test searches are about, because a search
+among 30 documents would be too easy to measure anything ([results](order-search.md)).

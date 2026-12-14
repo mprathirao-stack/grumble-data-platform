@@ -157,7 +157,7 @@ Ideas:
   model and scored against a model-made answer key, with each prompt version kept with its score
   ([results](order-reading.md), [#62](https://github.com/mprathirao-stack/grumble-data-platform/issues/62)).
 - Search the orders by meaning: paragraph embeddings stored in DuckDB, combined with keyword
-  search, scored on 30 test searches ([#75](https://github.com/mprathirao-stack/grumble-data-platform/issues/75)).
+  search, scored on 30 test searches (done; [results](order-search.md), [#75](https://github.com/mprathirao-stack/grumble-data-platform/issues/75)).
 - Questions about the orders answered from the paragraphs the search returns, with citations,
   scored on whether answers are supported and on saying "not in the orders" when they aren't
   ([#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76)).
