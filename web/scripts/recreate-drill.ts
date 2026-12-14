@@ -8,9 +8,9 @@ import { DRILL_NAME } from "../cloudflare.config";
 
 const PAGES = ["/", "/status", "/data/site.json", "/data/status.json"];
 
-function run(cmd: string[]): string {
+function run(cmd: string[], env: Record<string, string> = {}): string {
 	const [bin = "", ...args] = cmd;
-	const res = spawnSync(bin, args, { encoding: "utf8" });
+	const res = spawnSync(bin, args, { encoding: "utf8", env: { ...process.env, ...env } });
 	const out = `${res.stdout}\n${res.stderr}`;
 	if (res.status !== 0) throw new Error(`${cmd.join(" ")} exited with ${res.status}\n${out}`);
 	return out;
@@ -29,7 +29,7 @@ const seconds = (t0: number) => ((performance.now() - t0) / 1000).toFixed(0);
 const t0 = performance.now();
 let deployed = false;
 try {
-	const output = run(["bunx", "cf", "deploy", "--mode", "drill"]);
+	const output = run(["bunx", "cf", "deploy"], { GRUMBLE_DRILL: "1" });
 	deployed = true;
 	const url = output.match(new RegExp(`https://${DRILL_NAME}\\.[a-z0-9-]+\\.workers\\.dev`))?.[0];
 	if (!url) throw new Error(`no workers.dev address in the deploy output:\n${output}`);

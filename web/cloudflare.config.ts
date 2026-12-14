@@ -5,13 +5,13 @@ import { defineConfig } from "cf/config";
 // domain and its DNS record, so the hosting can be recreated from the repository (docs/operations.md,
 // "Recreate the hosting"). `bun run cf-types` regenerates the TypeScript types after a change here.
 //
-// Modes: production (the default for builds) is the live site. The "drill" mode is the same Worker
-// under another name, on workers.dev only, used by `bun run recreate-drill` to prove a rebuild works
-// without touching the live site.
+// With GRUMBLE_DRILL=1 the config describes the same Worker under another name, on workers.dev only:
+// `bun run recreate-drill` uses it to prove a rebuild works without touching the live site. (cf's
+// --mode flag would be the usual way, but cf doesn't pass it to this project's Vite build.)
 export const DRILL_NAME = "grumble-drill";
 
-export default defineConfig(({ mode }) => {
-	const drill = mode === "drill";
+export default defineConfig(() => {
+	const drill = process.env.GRUMBLE_DRILL === "1";
 	return {
 		worker: {
 			name: drill ? DRILL_NAME : "grumble",

@@ -47,7 +47,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | ML engineering | Not yet | Experiment tracking, a model card, scoring in the daily run, drift checks |
 | AI engineering | Not yet | Language-model extraction with an evaluation, semantic search, cited answers, incident drafts, themes, plain-English questions |
 | Data governance | Contracts, specs, reviewed corrections and matches, freshness, reconciliation and volume tests | Lineage, a metadata catalog |
-| Platform | Runs from releases only, dev and production data, objectives, a status page, postmortems, an archive and a restore drill, cost per run | Alerts, infrastructure as code |
+| Platform | Runs from releases only, dev and production data, objectives, a status page, postmortems, an archive and a restore drill, cost per run, the hosting as code | Alerts |
 | Streaming | Not yet | Daily changes replayed as events through Kafka |
 | Product and program | One-pager, roadmap, decision log, milestones and issues, release notes | Each milestone's results written up against its goal |
 
@@ -196,6 +196,7 @@ Shows today:
 - Two service-level objectives on a public status page.
 - Separate dev and production data, with a safe copy from production into dev.
 - Time and disk use per run on the status page, and a measured speed-up of the build.
+- The hosting as code, with a drill that recreates it.
 - Postmortems.
 - A cold archive on Google Drive with least-privilege access, and a restore drill that proves a
   copy comes back intact.
@@ -205,8 +206,6 @@ Ideas:
 
 - An alert when a run fails
   ([#47](https://github.com/mprathirao-stack/grumble-data-platform/issues/47)).
-- The Cloudflare side as code
-  ([#39](https://github.com/mprathirao-stack/grumble-data-platform/issues/39)).
 
 ### Streaming
 
@@ -242,8 +241,8 @@ Sizes are rough estimates in working days.
   history with hosted dbt docs; a daily API pull with dlt, reconciled against the bulk file; bronze
   as an Iceberg table with time travel; a first findings report.
 - **M3, operations (v0.6 to v0.10; next about 3 days).** Done: a daily Airflow run from released
-  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check, a rerun test, dev and production data, a restore drill, headline numbers from each day's file, cost per run. Next:
-  the Cloudflare side as code, milestone results notes; alerts are on hold.
+  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check, a rerun test, dev and production data, a restore drill, headline numbers from each day's file, cost per run, the hosting as code. Next:
+  milestone results notes; alerts are on hold.
 - **M7, first slice: reading and searching the orders (next, about 3 days).** Reading the orders
   with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).
   The incident draft (#77) follows the alert in M3.
@@ -299,7 +298,7 @@ platform already answers every question here.
 | Hosted LLM APIs | A local open-weights model with an OSI licence (M7) |
 | Pinecone / hosted vector databases | DuckDB's `vss` extension (MIT) (M7) |
 | Confluent Cloud | Redpanda or Apache Kafka (M8) |
-| Terraform Cloud | OpenTofu (MPL 2.0) (M3) |
+| Terraform Cloud | cf's typed config file, with a recreate drill (M3); OpenTofu (MPL 2.0) if resources outgrow it |
 
 GitHub (code, issues, CI) and Cloudflare's free tier (hosting) are the two services used that are
 not open source.
