@@ -22,13 +22,23 @@ import httpx
 from pydantic import ValidationError
 
 from grumble import paths
-from grumble.orders import documents, evidence, extract, library, score, search, verify
+from grumble.orders import (
+    answer,
+    documents,
+    evidence,
+    extract,
+    library,
+    score,
+    search,
+    verify,
+)
 from grumble.orders.schema import OrderRecord
 
 EVALS = paths.PROJECT_ROOT / "evals" / "orders"
 ORDERS = paths.PROJECT_ROOT / "data" / "raw" / "enforcement-orders"
 SEARCH_DB = paths.PROJECT_ROOT / "data" / "enforcement-orders-search.duckdb"
 SEARCH_EVALS = paths.PROJECT_ROOT / "evals" / "search"
+ANSWER_EVALS = paths.PROJECT_ROOT / "evals" / "answers"
 
 
 def newest_enforcement_copy() -> Path:
@@ -240,6 +250,90 @@ def cmd_score_search() -> int:
     return 0
 
 
+def answer_one(
+    con: duckdb.DuckDBPyConnection,
+    client: httpx.Client,
+    model: str,
+    system: str,
+    question: str,
+    embed_queries: search.Embed,
+    passages: int = 8,
+) -> answer.Answer:
+    found = search.top_passages(con, question, embed_queries([question])[0], k=passages)
+    return answer.ask(client, model, system, question, found)
+
+
+def cmd_ask(question: str, version: str, endpoint: str) -> int:
+    system = (ANSWER_EVALS / "prompts" / f"{version}.md").read_text()
+    _, embed_queries = embedder()
+    with (
+        duckdb.connect(str(SEARCH_DB), read_only=True) as con,
+        httpx.Client(base_url=endpoint, timeout=900) as client,
+    ):
+        a = answer_one(con, client, extract.model_name(client), system, question, embed_queries)
+    print("Not in the orders." if a.reply.not_in_orders else a.reply.answer)
+    for p in a.cited:
+        print(f"  [{p.passage_id}] {p.slug}, page {p.page}: {p.text[:120]}...")
+    return 0
+
+
+def cmd_answer_eval(version: str, endpoint: str, passages: int) -> int:
+    """Answer the 40 test questions; save every answer with its citations, score them, and append
+    the scores to results.jsonl."""
+    prompt_path = ANSWER_EVALS / "prompts" / f"{version}.md"
+    system = prompt_path.read_text()
+    spec = json.loads((ANSWER_EVALS / "questions.json").read_text())["questions"]
+    _, embed_queries = embedder()
+    urls: dict[str, str] = {}
+    saved, marks = [], []
+    with (
+        duckdb.connect(str(SEARCH_DB), read_only=True) as con,
+        httpx.Client(base_url=endpoint, timeout=900) as client,
+    ):
+        urls = dict(con.execute("select slug, url from orders").fetchall())
+        model = extract.model_name(client)
+        for q in spec:
+            a = answer_one(con, client, model, system, q["question"], embed_queries, passages)
+            m = answer.mark(a, q)
+            marks.append((q, m))
+            saved.append(
+                {
+                    "id": q["id"],
+                    "question": q["question"],
+                    "answer": a.reply.answer,
+                    "not_in_orders": a.reply.not_in_orders,
+                    "cited": [
+                        {
+                            "order": p.slug,
+                            "page": p.page,
+                            "url": f"{urls.get(p.slug, '')}#page={p.page}",
+                        }
+                        for p in a.cited
+                    ],
+                    "right": m.right,
+                    "supported": m.supported,
+                    "seconds": round(a.seconds, 1),
+                }
+            )
+            print(f"{q['id']}: {'right' if m.right else 'wrong'} ({a.seconds:.0f} s)")
+    out = ANSWER_EVALS / "runs" / f"{version}-top{passages}"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "answers.json").write_text(json.dumps(saved, indent=2) + "\n")
+    result = {
+        "scored_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "prompt": version,
+        "prompt_sha256": hashlib.sha256(system.encode()).hexdigest()[:12],
+        "model": model,
+        "passages": passages,
+        "retrieval": f"top {passages} passages, keyword and {search.MODEL} fused",
+        **answer.summary(marks),
+    }
+    with (ANSWER_EVALS / "results.jsonl").open("a") as f:
+        f.write(json.dumps(result) + "\n")
+    print(json.dumps(result, indent=2))
+    return 0
+
+
 def cmd_read(version: str, endpoint: str, limit: int | None) -> int:
     """Read every readable order once. Orders do not change, so a stored reading for the same
     document, prompt and model is reused, and a rerun only reads what is new."""
@@ -373,6 +467,15 @@ def main(argv: list[str] | None = None) -> int:
     srch = sub.add_parser("search", help="search the orders by words and meaning")
     srch.add_argument("query")
     sub.add_parser("score-search", help="score the 30 test searches; appended to results.jsonl")
+    endpoint = os.environ.get("GRUMBLE_LLM_ENDPOINT", extract.DEFAULT_ENDPOINT)
+    ask_p = sub.add_parser("ask", help="answer a question from the orders, citing passages")
+    ask_p.add_argument("question")
+    ask_p.add_argument("--prompt", default="v1")
+    ask_p.add_argument("--endpoint", default=endpoint)
+    ev = sub.add_parser("answer-eval", help="answer and score the 40 test questions")
+    ev.add_argument("version", help="a prompt in evals/answers/prompts/")
+    ev.add_argument("--endpoint", default=endpoint)
+    ev.add_argument("--passages", type=int, default=8, help="passages given to the model")
     rd = sub.add_parser("read", help="read every order once; a rerun reads only what is new")
     rd.add_argument("version", help="a prompt in evals/orders/prompts/")
     rd.add_argument("--limit", type=int, help="read at most this many new orders")
@@ -396,6 +499,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_search(args.query)
     if args.command == "score-search":
         return cmd_score_search()
+    if args.command == "ask":
+        return cmd_ask(args.question, args.prompt, args.endpoint)
+    if args.command == "answer-eval":
+        return cmd_answer_eval(args.version, args.endpoint, args.passages)
     if args.command == "read":
         return cmd_read(args.version, args.endpoint, args.limit)
     if args.command == "verify":
