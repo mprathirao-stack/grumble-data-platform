@@ -105,6 +105,27 @@ back for real (to rebuild bronze after losing it), download it from the archive 
 `data/raw/bulk/<snapshot date>/` next to its manifest and run `grumble bronze --all`. Run the drill
 again after any change to the archive or bronze code, and add a row here.
 
+### Recreate the hosting
+
+The hosting is code too. [web/cloudflare.config.ts](../web/cloudflare.config.ts) declares the
+Worker (its name, runtime settings and logging) and its address; a deploy with `cf` creates or
+updates all of it, including the custom domain and its DNS record. Nothing about the site was set
+up by hand in Cloudflare's dashboard. To rebuild it in an empty account that holds the domain's
+zone: sign in with `cf`, then `cd web && bun install && bun run deploy`. The site's data comes
+from the pipeline (`grumble publish` writes it into `web/public/data/` before a deploy).
+
+`bun run recreate-drill` proves this without touching the live site. With `GRUMBLE_DRILL=1` the
+same config describes a copy named `grumble-drill` on a workers.dev address instead of the
+domain; the drill deploys it, checks that the pages and both data files answer, and deletes it.
+
+| Drill | Deploy | Pages and data answering | In all | Result |
+|---|---|---|---|---|
+| 14 Dec 2026 | 14 s | 15 s later (`/`, `/status`, `site.json`, `status.json`) | 29 s | Served the site's data (19,739,532 complaints); deleted after |
+
+This replaces OpenTofu, which the roadmap first planned. The config file already describes
+everything the site uses, and a second tool managing the same Worker and domain would drift from
+it. OpenTofu becomes worth adding if the project needs resources `cf` does not manage.
+
 ## What a run costs
 
 Every step logs its seconds, the bytes it read from and wrote to disk (counted by the operating
