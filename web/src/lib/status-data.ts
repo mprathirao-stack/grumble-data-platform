@@ -24,9 +24,10 @@ const RunStep = z.object({
 	seconds: z.number().nonnegative().nullable(),
 	error: z.string().nullable(),
 	// bytes the step read from and wrote to disk (reads served from memory are not counted);
-	// null for runs logged before these were recorded
-	read_bytes: z.number().int().nonnegative().nullable(),
-	written_bytes: z.number().int().nonnegative().nullable(),
+	// null for runs logged before these were recorded (missing in a status file written by an older
+	// release counts as null, so a new site never fails on yesterday's data)
+	read_bytes: z.number().int().nonnegative().nullable().default(null),
+	written_bytes: z.number().int().nonnegative().nullable().default(null),
 });
 
 const Run = z.object({
@@ -37,7 +38,7 @@ const Run = z.object({
 	failed_step: z.enum(STEP_NAMES).nullable(),
 	steps: z.array(RunStep),
 	// the data folder's size after the run (raw files, lake, warehouse, logs); null before recorded
-	data_bytes: z.number().int().nonnegative().nullable(),
+	data_bytes: z.number().int().nonnegative().nullable().default(null),
 });
 export type Run = z.infer<typeof Run>;
 
