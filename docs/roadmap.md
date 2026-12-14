@@ -153,8 +153,9 @@ Ideas:
 
 Ideas:
 
-- A local open model reading the enforcement orders into validated fields, scored against a hand-
-  checked sample, with each prompt version kept with its score ([#62](https://github.com/mprathirao-stack/grumble-data-platform/issues/62)).
+- A local open model reading the enforcement orders into validated fields, checked by a second
+  model and scored against a model-made answer key, with each prompt version kept with its score
+  ([results](order-reading.md), [#62](https://github.com/mprathirao-stack/grumble-data-platform/issues/62)).
 - Search the orders by meaning: paragraph embeddings stored in DuckDB, combined with keyword
   search, scored on 30 test searches ([#75](https://github.com/mprathirao-stack/grumble-data-platform/issues/75)).
 - Questions about the orders answered from the paragraphs the search returns, with citations,

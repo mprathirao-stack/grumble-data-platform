@@ -1,0 +1,19 @@
+{
+  "laws": [
+    {"value": "CFPA", "quote": "This conduct was unfair, deceptive, and abusive in violation of sections 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536.", "page": 1}
+  ],
+  "conduct": [
+    {"value": "unlawful_fees", "quote": "Respondents charged tens of thousands of Servicemembers Residual-Balance Fees totaling millions of dollars without adequately disclosing such fees before", "page": 5},
+    {"value": "missing_disclosures", "quote": "When Respondents charged Residual-Balance Fees against Servicemember accounts, they did not notify the Servicemembers of those charges.", "page": 6},
+    {"value": "deceptive_marketing", "quote": "they incurred Residual-Balance Fees resulted in materially incomplete and therefore misleading statements. These materially misleading statements were likely to mislead Servicemembers acting reasonably", "page": 7},
+    {"value": "servicemembers", "quote": "Until March 2014, Respondents processed payroll deductions – called allotments – for Servicemembers", "page": 1}
+  ],
+  "changes": [
+    {"value": "stop_conduct", "quote": "are restrained and enjoined from: i. Misrepresenting, or assisting others in misrepresenting, expressly or impliedly, the types or amounts of any fees or costs associated with any such services", "page": 9},
+    {"value": "reporting_to_cfpb", "quote": "Respondents must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order", "page": 11}
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {"value": 3065149, "quote": "A judgment for equitable monetary relief is entered in favor of the Bureau and against the Respondents in the amount of $3,065,149.55.", "page": 10},
+  "disgorgement_usd": null,
+  "term_years": {"value": 5, "quote": "This Consent Order will terminate 5 years from the Effective Date", "page": 15}
+}

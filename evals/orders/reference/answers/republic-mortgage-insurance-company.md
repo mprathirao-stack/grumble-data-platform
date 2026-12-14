@@ -1,0 +1,5 @@
+- RESPA only as alleged in the complaint → Keep, because the guide now counts laws a settlement without findings says the complaint alleged.
+- Captive-reinsurance kickbacks as 'mortgage_origination' → Keep, because the guide puts kickbacks under mortgage_origination and the order prohibits giving things of value for referrals of mortgage insurance business in violation of RESPA Section 8.
+- 10-year ban on captive arrangements as 'industry_ban' → Keep, because it bars RMIC from an activity (participating in any Captive Mortgage Reinsurance Arrangement).
+- Term empty → Keep null, because parts run 4, 6 and 10 years but the order states no term for itself.
+- No other changes.

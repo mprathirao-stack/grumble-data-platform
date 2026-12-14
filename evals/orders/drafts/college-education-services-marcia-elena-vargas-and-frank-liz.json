@@ -1,0 +1,20 @@
+{
+  "laws": [
+    {"value": "TSR", "quote": "The Complaint alleges violations of the Telemarketing Sales Rule (TSR), 16 C.F.R. pt. 310", "page": 1},
+    {"value": "CFPA", "quote": "deceptive and abusive acts in violation of sections 1031(a) and 1036(a)(1) of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1)", "page": 1},
+    {"value": "other", "quote": "violations of the Florida Deceptive and Unfair Trade Practices Act (FDUTPA), Chapter 501, Part II, Florida Statutes (2013)", "page": 1}
+  ],
+  "conduct": [
+    {"value": "deceptive_marketing", "quote": "deceptive and abusive acts in violation of sections 1031(a) and 1036(a)(1) of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1), and violations of the Florida Deceptive and Unfair Trade Practices Act (FDUTPA), Chapter 501, Part II, Florida Statutes (2013), in connection with Defendants’ marketing and sale of student-loan debt-relief services.", "page": 1}
+  ],
+  "changes": [
+    {"value": "industry_ban", "quote": "Defendants are permanently restrained and enjoined from (1) offering, marketing, selling, or providing any Debt-Relief Service", "page": 5},
+    {"value": "stop_conduct", "quote": "restrained from misrepresenting any material aspect of the product or service, including, but not limited to:", "page": 6},
+    {"value": "reporting_to_cfpb", "quote": "Defendants must submit to the Enforcement Director an accurate written compliance progress report (Compliance Report)", "page": 11},
+    {"value": "other", "quote": "may not disclose, use, or benefit from consumer information, including the name, address, telephone number, email address, social security number", "page": 9}
+  ],
+  "civil_penalty_usd": {"value": 25000, "quote": "Defendants, jointly and severally, must pay a civil money penalty of $25,000 to the Bureau.", "page": 6},
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

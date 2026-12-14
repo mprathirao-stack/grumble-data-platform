@@ -1,0 +1,5 @@
+- Laws only alleged; CFPA plus South Carolina's code as 'other'? → Keep both, because the guide now counts laws a settlement says the complaint alleged (CFPA on page 1, the SC Consumer Protection Code on page 2).
+- Two $500 penalties; record $500 or $1,000? → $500, because the second $500 is payable to the South Carolina Department on state claims, and the guide leaves out amounts owed to a state.
+- 'servicemembers' left out? → Keep it out, because the order cites the law protecting veterans' pensions only to explain why the contracts are void; it never says veterans were targeted, and the guide says not to infer.
+- Term empty? → Keep null, because the 5-year periods cover order delivery and recordkeeping only; the order states no term for itself.
+- No other changes.

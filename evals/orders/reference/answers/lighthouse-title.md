@@ -1,0 +1,3 @@
+- "Must not enter into Marketing Services Agreements" as 'industry_ban' → Keep, because it permanently bars Lighthouse from an activity (any MSA), beyond the general prohibition on violating RESPA Section 8, which is recorded as stop_conduct.
+- Penalty $200,000 with the OCR spelling '$2oo,ooo' in the quote → Keep, because the quote must match the order text exactly and the amount is unambiguous.
+- No other changes.

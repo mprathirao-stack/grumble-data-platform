@@ -1,0 +1,19 @@
+{
+  "laws": [
+    {"value": "ECOA", "quote": "The Complaint alleges violations of the Equal Credit Opportunity Act (ECOA), 15 U.S.C. §§ 1691-1691f; Regulation B, 12 C.F.R. part 1002", "page": 1},
+    {"value": "CFPA", "quote": "and the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. § 5536(a)(1)(A), in connection with DKMC’s mortgage lending", "page": 1}
+  ],
+  "conduct": [
+    {"value": "discrimination", "quote": "The Bureau alleges that DKMC unlawfully discriminated by redlining Majority-Black and Hispanic Census Tracts in the Chicago and Boston MSAs in its residential mortgage lending.", "page": 1}
+  ],
+  "changes": [
+    {"value": "stop_conduct", "quote": "are permanently restrained and enjoined from engaging in any act or practice that discriminates on the basis of race, color, or national origin", "page": 4},
+    {"value": "industry_ban", "quote": "DKMC, whether acting directly or indirectly, shall not engage or Assist Others in any residential mortgage lending activities", "page": 4},
+    {"value": "compliance_program", "quote": "DKMC’s Board has the ultimate responsibility for ensuring that DKMC complies with this Order.", "page": 7},
+    {"value": "reporting_to_cfpb", "quote": "DKMC must notify the Bureau of any development that may affect compliance obligations arising under this Order", "page": 7}
+  ],
+  "civil_penalty_usd": {"value": 1500000, "quote": "DKMC must pay a civil money penalty of $1,500,000 to the Bureau.", "page": 5},
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {"value": 5, "quote": "all other provisions of this Order will terminate on the later of 5 years from the", "page": 10}
+}

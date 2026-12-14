@@ -1,0 +1,3 @@
+- Requiring repayment by preauthorized electronic fund transfer as conduct 'other' rather than 'payments_and_transfers'? → payments_and_transfers, because the conduct is about electronic fund transfers (the EFTA violation), which that category covers; 'other' is only for conduct no listed kind fits.
+- Training as 'compliance_program'; new statements each billing cycle as 'other'? → Agree with both, because training is named in compliance_program and periodic statements fit no other change kind.
+- Changed conduct 'other' to 'payments_and_transfers' (same quote, page 1), as decided above.

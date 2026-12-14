@@ -1,0 +1,4 @@
+- Redress $47,900,000 vs the $25.5M Payment Floor → Keep 47900000, because that is the redress amount the order directs the Bank to set aside for Affected Customers; the $25.5M floor only sets what the Bank pays the Bureau if redress falls short.
+- Term empty → Keep null, because the order stays in force until amended or terminated by the Bureau (para 74) and states no number of years.
+- Internal-audit assessments under 'other', not 'independent_review' → Keep, because the assessments are by the Bank's own Internal Audit department, not an independent consultant or auditor.
+- Changed the consumer_remediation quote from "for the purpose of providing redress to Affected Customers as required by this Section." (p. 14) to "For any open account, the Bank must provide a credit posted to the account, ..." (p. 15), because the old quote did not show the Bank itself crediting accounts, which the guide now requires for consumer_remediation. Value unchanged.

@@ -1,0 +1,74 @@
+{
+  "laws": [
+    {
+      "quote": "Defendant violated sections 1031(a) and 1036(a)(1) of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1)",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "sections 623(a)(8)(E)-(F) and 623(b)(1) of the FairCredit Reporting Act (FCRA), 15 U.S.C. §§ i68is-2(a)(8)(E)-(F), (b)",
+      "page": 1,
+      "value": "FCRA"
+    },
+    {
+      "quote": "sections 807 and 814 of the Fair Debt Collection Practices Act (FDCPA), 15 U.S.C. §§ 16920,1692/.",
+      "page": 1,
+      "value": "FDCPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Any Consumer against whom Defendant initiated a Debt Collection Lawsuit between December 8,2015 and September 9,2020 on a Time-Barred Debt.",
+      "page": 26,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "the CFPA, FCRA, and Regulation V in connection with its practices for resolving Direct Disputes and Indirect Disputes between September 9,2015 and the Effective Date",
+      "page": 8,
+      "value": "credit_reporting"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are permanently restrained and enjoined from: a. Violating §§ 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531, 5536",
+      "page": 10,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Defendant must submit to the Enforcement Director for review and determination of non-objection a comprehensive compliance plan",
+      "page": 18,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Defendant will refund the amount paid on the Debt since the receipt of said dispute to each Seller 1 OALD Consumer.",
+      "page": 23,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "The Redress Plan must include: (1) the form of the letter (Redress Notification Letter) to be sent notifying Redress Consumers of the redress",
+      "page": 27,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Defendant must submit to the Regional Director an accurate written compliance progress report sworn to under penalty of perjury by the Board (Compliance Report)",
+      "page": 32,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Defendant must pay a civil money penalty of $12 million to the Bureau.",
+    "page": 29,
+    "value": 12000000
+  },
+  "redress_usd": {
+    "quote": "Defendant must reserve or deposit into a segregated deposit account an amount not less than $12.18 million (Payment Floor) for the purpose of providing the following redress",
+    "page": 23,
+    "value": 12180000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "whether acting directly or indirectly, are restrained and enjoined for 7 years after the Effective Date from",
+    "page": 10,
+    "value": 7
+  }
+}

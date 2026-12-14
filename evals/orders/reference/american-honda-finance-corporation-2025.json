@@ -1,0 +1,64 @@
+{
+  "laws": [
+    {
+      "value": "FCRA",
+      "quote": "has identified the following violations of the Fair Credit Reporting Act (FCRA), 15 U.S.C. §§ 1681 et seq., and its implementing Regulation V, 12 C.F.R. pt. 1022",
+      "page": 1
+    },
+    {
+      "value": "CFPA",
+      "quote": "Respondent’s violations of FCRA and Regulation V constitute violations of the CFPA, 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 2
+    }
+  ],
+  "conduct": [
+    {
+      "value": "credit_reporting",
+      "quote": "From 2019 through 2024, Respondent furnished inaccurate or incomplete information to CRAs on over 300,000 occasions.",
+      "page": 6
+    }
+  ],
+  "changes": [
+    {
+      "value": "stop_conduct",
+      "quote": "may not violate the CFPA, 12 U.S.C. §§ 5531 and 5536; FCRA, 15 U.S.C. § 1681s-2; and Regulation V, 12 C.F.R. §§ 1022.42 and 1022.43, and Appendix E",
+      "page": 16
+    },
+    {
+      "value": "compliance_program",
+      "quote": "Establish, implement, and maintain reasonable written policies and procedures regarding the accuracy and integrity of the information relating to consumers that Respondent furnishes to a CRA",
+      "page": 17
+    },
+    {
+      "value": "reporting_to_cfpb",
+      "quote": "Respondent must submit to the Supervision Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 20
+    },
+    {
+      "value": "consumer_remediation",
+      "quote": "Respondent must reserve or deposit into a segregated deposit account $10,300,000, for the purpose of providing redress to Affected Consumers",
+      "page": 22
+    },
+    {
+      "value": "consumer_notices",
+      "quote": "Include the form of the letter (Redress Notice) and envelope to be sent with the redress payment notifying Redress Consumers who are entitled to redress of their right to redress",
+      "page": 23
+    }
+  ],
+  "civil_penalty_usd": {
+    "value": 2500000,
+    "quote": "Respondent must pay a civil money penalty of $2,500,000 to the Bureau.",
+    "page": 27
+  },
+  "redress_usd": {
+    "value": 10300000,
+    "quote": "Respondent must reserve or deposit into a segregated deposit account $10,300,000, for the purpose of providing redress to Affected Consumers",
+    "page": 22
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "value": 5,
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date",
+    "page": 37
+  }
+}

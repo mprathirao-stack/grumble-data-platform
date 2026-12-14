@@ -1,0 +1,45 @@
+{
+  "laws": [
+    {
+      "quote": "has identified violations of Section 8(a) of the Real Estate Settlement Procedures Act, 12 U.S.C. § 2607, and its implementing regulation, Regulation X",
+      "page": 1,
+      "value": "RESPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent entered the marketing services agreements as quid pro quos for the referral of business",
+      "page": 1,
+      "value": "mortgage_origination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent and its officers, agents, servants, and employees, who have actual notice of this Consent Order, whether acting directly or indirectly, must not violate Section 8 of RESPA.",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must document all exchanges of things of value worth more than $s.oo v.rith persons in a position to refer business",
+      "page": 7,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $2oo,ooo to the Bureau.",
+    "page": 8,
+    "value": 200000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five (5) years from the Effective Date or five (5) years from the most recent date that the Bureau initiates an action",
+    "page": 15,
+    "value": 5
+  }
+}

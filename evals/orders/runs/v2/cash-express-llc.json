@@ -1,0 +1,69 @@
+{
+  "laws": [
+    {
+      "quote": "has identified violations of the Consumer Financial Protection Act of2010 (​“CFPA”), 12 U.S.C. §§ 5531, 5536(a)(l)(B)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Until April 2016, Cash Express employees mailed over 19,000 collection letters to 11,315 consumers who owed Time-Barred Debt.",
+      "page": 5,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "Until at least September 2015, in consumer loan applications, privacy policy disclosures, collection letters, and loan agreements, Respondent represented that Respondent may furnish information about borrowers to CRAs.",
+      "page": 7,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondent took unreasonable advantage of the consumers' lack of understanding that Respondent would withhold a portion, or the entire amount, of the checks the consumers intended to cash.",
+      "page": 10,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "That Respondent intends or is likely to take legal action or file a lawsuit to collect debt from a consumer when that debt is past the applicable statute of limitations.",
+      "page": 11,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director for review and determination of non-objection, a comprehensive compliance plan designed to ensure that Respondent's offering of loans, debt collection, and check-cashing complies with all applicable laws",
+      "page": 11,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must reserve or deposit into a segregated deposit account $32,012.33, for the purpose of providing redress to Affected Consumers as required by this Section.",
+      "page": 13,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Include the forms of the letters (​“Notification Letters”) to be sent notifying consumers of the redress described in Paragraph 48",
+      "page": 14,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director an accurate written compliance progress report (​“Compliance Report”) that has been approved by the Managers",
+      "page": 18,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $200,000 to the Bureau.",
+    "page": 16,
+    "value": 200000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account $32,012.33, for the purpose of providing redress to Affected Consumers as required by this Section.",
+    "page": 13,
+    "value": 32012
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "Duration of the Order: This Consent Order will terminate 5 years from the Effective Date.",
+    "page": 23,
+    "value": 5
+  }
+}

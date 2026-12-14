@@ -1,0 +1,36 @@
+{
+  "laws": [
+    {
+      "quote": "Therefore, the Bureau is entitled to summary judgment on the constructive-fraud FDCPA claim.",
+      "page": 9,
+      "value": "FDCPA"
+    },
+    {
+      "quote": "The same conclusion is reached on the State's Article 10 claim.",
+      "page": 9,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "he was engaging in unlawful debt-collection activities",
+      "page": 8,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "adding unwarranted charges to consumers' accounts and collectors collecting amounts over the balance due",
+      "page": 8,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Douglas had fraudulently conveyed a million-dollar property located in East Amherst, New York, to Amy and Mary-Kate",
+      "page": 2,
+      "value": "other"
+    }
+  ],
+  "changes": [],
+  "civil_penalty_usd": null,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

@@ -185,3 +185,33 @@ not clear. Actions often name a bank and complaints its parent or brand ("JPMorg
 N.A." and "JPMORGAN CHASE & CO."); those are accepted, because the brand is what consumers
 complain about. The alternative, a probabilistic matcher (Splink), is planned for M6, where the
 reviewed table becomes its test set.
+
+## D17. Orders read by a local model into closed fields, each with its evidence (2026-12-14, accepted)
+
+The enforcement orders state much more than the action pages: the laws behind the case, the
+conduct, and the changes required. A local open-weights model (Qwen4-35B-A3B, Apache 2.0) reads
+each order into a record whose fields are choices from fixed lists (laws, kinds of conduct, kinds
+of required change) or numbers (penalty, redress, disgorgement, term), each with a quote and a
+page. Fixed lists make an answer checkable without judging free text, and one
+[field guide](../evals/orders/field-guide.md) defines them for the model, the answer key and any
+reader. Free-text summaries were rejected for the first version: they cannot be scored fairly. A
+hosted model was rejected: a fixed local model can be rerun for nothing, and its scores stay
+comparable between prompt versions.
+
+## D18. A model-made answer key, and a second model as the check (2026-12-14, accepted)
+
+No person checks the readings. The answer key for 30 sample orders was drafted by a stronger
+model (Claude) and checked by a second, independent pass of it against the final field guide; it
+is labelled model-made, not hand-checked. Two passes of one model can share a blind spot, which
+is the weakness of this choice; a person checking a sample later would measure it. In use, a model
+from another family (Gemma 4 26B, Apache 2.0) checks every value the reading model records
+against the cited pages, and only values that pass both that check and the quote check are
+published; the rest are kept as unverified. The two models do not fit in memory together on the
+machine used, so the verifier is started for the check and stopped after.
+
+## D19. Each order is read once, outside the daily run (2026-12-14, accepted)
+
+An order never changes once published; the CFPB adds a new document instead, and has filed no new
+action since August 2025. So reading is a backfill plus an occasional catch-up, run by hand, not a
+daily step. A reading is stored under the order and named by the document's SHA-256, the prompt's
+fingerprint and the model, so a rerun reads only a new order, a replaced PDF or a new prompt.

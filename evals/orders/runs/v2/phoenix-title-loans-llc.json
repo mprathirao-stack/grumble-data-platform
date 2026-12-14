@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent failed to disclose a corresponding annual percentage rate when advertising a periodic interest rate in violation of section 144(c) of the Truth in Lending Act (TILA), 15 U.S.C. § 1664(c)",
+      "page": 1,
+      "value": "TILA"
+    },
+    {
+      "quote": "Respondent's failure to comply with the advertising requirements of TILA and Regulation Z constitutes a violation of section 1036(a)(1)(A) of the CFPA, 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 6,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent's Internet advertisement failed to disclose a corresponding annual percentage rate for the advertised monthly rates of finance.",
+      "page": 5,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "shall permanently cease and desist from advertising a rate of a finance charge other than an annual percentage rate unless it is a simple annual rate or periodic rate",
+      "page": 6,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must submit to the Enforcement Director for review and determination of non-objection a comprehensive compliance plan designed to ensure that Respondent's title lending practices comply",
+      "page": 7,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 14 days of receipt of a written request from the Bureau, Respondent must submit additional Compliance Reports or other requested information",
+      "page": 12,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $40,000 to the Bureau.",
+    "page": 8,
+    "value": 40000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 14,
+    "value": 5
+  }
+}

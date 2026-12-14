@@ -1,0 +1,4 @@
+- Laws: CFPA only → Keep, because the order's violation finding against DFS (para 22) is under the CFPA; the TILA violations (paras 9, 21) are said to be "committed by another entity" and redressed in a separate order, so they are not what this case against DFS was about.
+- Disclosure-form requirement under 'other' → Keep, because the form goes to future servicemembers buying add-ons, not notices to the affected consumers.
+- Disgorgement empty → Keep null, because the order only sends an unstated shortfall of the $3,300,000 to the Treasury as disgorgement; it states no disgorgement amount.
+- No other changes.

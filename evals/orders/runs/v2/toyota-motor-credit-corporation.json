@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent violated the ECOA and Regulation B by permitting dealers to charge higher interest rates to consumer auto loan borrowers on the basis of race and national origin.",
+      "page": 1,
+      "value": "ECOA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "constitutes discrimination against applicants with respect to credit transactions on the basis of race and national origin in violation of the ECOA",
+      "page": 9,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate section 701 of the ECOA, 15 U.S.C. § 1691(a)(1), and Regulation B, 12 C.F.R. pt. 1002, by engaging in any act or practice that discriminates on the basis of race or national origin",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent will maintain general compliance management systems reasonably designed to assure compliance with all relevant federal consumer financial laws, including the ECOA.",
+      "page": 10,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must submit to the Fair Lending Director and the DOJ an accurate written Compliance Progress Report, which has been approved by the Board or the Compliance Oversight Committee.",
+      "page": 23,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must create, or if already created, must retain until the termination of this Consent Order the following business records",
+      "page": 24,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "quote": "Respondent shall deposit into an interest­bearing escrow account nineteen million, nine hundred thousand dollars ($19,90o,ooo.oo), for the purpose of providing redress to Affected Consumers",
+    "page": 16,
+    "value": 19900000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate three (3) years from the Effective Date",
+    "page": 27,
+    "value": 3
+  }
+}

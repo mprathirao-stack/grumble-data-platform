@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "value": "ECOA",
+      "quote": "constitutes discrimination against applicants with respect to credit transactions on the basis of race and national origin in violation of the ECOA, 15 U.S.C. § 1691(a)(1), and Regulation B",
+      "page": 9
+    }
+  ],
+  "conduct": [
+    {
+      "value": "discrimination",
+      "quote": "Respondent violated the ECOA and Regulation B by permitting dealers to charge higher interest rates to consumer auto loan borrowers on the basis of race and national origin.",
+      "page": 1
+    }
+  ],
+  "changes": [
+    {
+      "value": "stop_conduct",
+      "quote": "may not violate section 701 of the ECOA, 15 U.S.C. § 1691(a)(1), and Regulation B, 12 C.F.R. pt. 1002, by engaging in any act or practice that discriminates on the basis of race or national origin",
+      "page": 9
+    },
+    {
+      "value": "other",
+      "quote": "Respondent shall implement a dealer compensation policy conforming with one (1) of the three (3) options detailed below.",
+      "page": 9
+    },
+    {
+      "value": "compliance_program",
+      "quote": "Respondent will maintain general compliance management systems reasonably designed to assure compliance with all relevant federal consumer financial laws,",
+      "page": 10
+    },
+    {
+      "value": "consumer_remediation",
+      "quote": "in the event that funds remain after the Respondent provides redress to Confirmed Borrowers as set forth in paragraph 41",
+      "page": 20
+    },
+    {
+      "value": "reporting_to_cfpb",
+      "quote": "Respondent must submit to the Fair Lending Director and the DOJ an accurate written Compliance Progress Report",
+      "page": 23
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "value": 19900000,
+    "quote": "Respondent shall deposit into an interest­ bearing escrow account nineteen million, nine hundred thousand dollars",
+    "page": 16
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "value": 3,
+    "quote": "This Consent Order will terminate three (3) years from the Effective Date",
+    "page": 27
+  }
+}

@@ -1,0 +1,2379 @@
+{
+  "verifier": "gemma-26b-batch",
+  "field_guide_sha256": "28b6d4a9f16b",
+  "finished_at": "2026-12-14T19:49:09+00:00",
+  "orders": {
+    "3rd-generation-inc-dba-california-auto-finance": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly identifies violations of the Consumer Financial Protection Act of 2010 (CFPA) as required by the field guide.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "unlawful_fees",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes charging interest on fees without consumer consent, which aligns with the definition of unlawful fees as charges that were unauthorized.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote explicitly states the company failed to disclose that interest accrues on late payments, which matches the definition of missing_disclosures.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly prohibits the company from repeating the conduct by stating they are 'permanently restrained and enjoined' from the specific practice.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to issue account credits and checks to consumers to address illegal interest charges, which fits the definition of consumer remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a requirement to submit a compliance progress report to the Enforcement Director, which matches the definition of reporting_to_cfpb.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The requirement to create and retain specific business records is a mandate for the company to do something beyond paying, which falls under the 'other' category for changes.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 50000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the respondent must pay a $50,000 civil money penalty on page 11.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 168162,
+        "quote_found": true,
+        "supported": false,
+        "reason": "The total redress amount is not 168162, as the order specifies separate redress amounts for different groups of consumers totaling more than that figure.",
+        "verified": false
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Consent Order will terminate 5 years from the Effective Date.",
+        "verified": true
+      }
+    ],
+    "american-debt-settlement-solutions-inc-michael-depanni": [
+      {
+        "field": "laws",
+        "value": "TSR",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that ADSS's acts or practices violate the TSR.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote identifies a law the order finds was violated, which matches the definition for the CFPA field.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes the company making representations about its services that were not being fulfilled, which constitutes misleading advertising/sales claims.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "unlawful_fees",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states that ADSS charged fees in advance of settling debts, which constitutes fees that were not allowed under the TSR.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote explicitly states the company enrolled consumers without disclosing a specific limitation, which aligns with the definition of missing required disclosures.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a specific type of misconduct that does not fit the other predefined conduct categories, making 'other' the correct classification.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "industry_ban",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order permanently restrains the defendants from advertising, marketing, or selling debt-relief products or services, which constitutes a ban from an industry or product.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the defendants to submit compliance notices to the Bureau for a period of two years, which matches the definition of reporting_to_cfpb.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 15000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states a civil penalty of $15,000.00 on page 10, which matches the field definition and the rule to drop cents.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 0,
+        "quote_found": true,
+        "supported": false,
+        "reason": "The order specifies a judgment for equitable monetary relief of $499,247.96, and the field guide requires recording the amount the order says must actually be paid rather than 0 when a judgment is suspended.",
+        "verified": false
+      }
+    ],
+    "american-honda-finance-corporation-2025": [
+      {
+        "field": "laws",
+        "value": "FCRA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly identifies violations of the Fair Credit Reporting Act (FCRA) and its implementing Regulation V, which matches the field guide's definition for the FCRA law value.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the Respondent's violations of FCRA and Regulation V constitute violations of the CFPA.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "credit_reporting",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes furnishing inaccurate or incomplete information to CRAs, which matches the definition for credit_reporting.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly prohibits the respondent from violating the CFPA, FCRA, and Regulation V, which matches the definition of stop_conduct (prohibitions, 'shall not').",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly requires the Respondent to create and implement a comprehensive compliance plan, which matches the definition for compliance_program.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the respondent to compensate affected consumers, which matches the definition of consumer remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to send a Redress Notification Letter to affected consumers, which falls under the 'consumer_notices' requirement.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a compliance progress report to the Supervision Director, which matches the definition of reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 2500000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote accurately identifies the civil money penalty amount as specified in the order on page 27.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 10300000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the amount of $10,300,000 that the Respondent must reserve for the purpose of providing redress to consumers.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the term will be 5 years from the Effective Date, which matches the field guide's requirement to record the number of years the order stays in force.",
+        "verified": true
+      }
+    ],
+    "candy-kern-fuller-howard-sutter-iii-and-upstate-law-group-llc": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states that the Complaint alleges violations of the CFPA, which matches the field guide's definition for a settlement without findings.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The South Carolina Consumer Protection Code is a law alleged to have been violated that does not fall under the specific CFPA, TILA, or other listed categories.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes misrepresenting the validity of contracts to consumers, which falls under the field guide's definition of misleading sales claims or representations.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a failure to provide required information regarding interest rates, which aligns with the definition of missing disclosures.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "debt_collection",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order alleges violations of the SCCPC for 'unconscionable debt collection', which matches the conduct definition of unlawful collection.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order uses the phrase 'permanently restrained from engaging in' to prohibit the defendants from repeating the conduct, which matches the definition of stop_conduct.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "industry_ban",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order prohibits the defendants from engaging in any financial-services business in South Carolina, which constitutes an industry ban.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote refers to submitting reports to 'Plaintiffs' rather than the CFPB (the Bureau).",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "other",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "redress_usd",
+        "value": 725000,
+        "quote_found": true,
+        "supported": false,
+        "reason": "The $725,000 is a judgment for equitable monetary relief to be administered by the Bureau for consumer redress, rather than a specific amount the company is ordered to refund or correct directly to consumers.",
+        "verified": false
+      }
+    ],
+    "cash-express-llc": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly identifies violations of the Consumer Financial Protection Act of 2010 (CFPA) as required by the field guide.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "debt_collection",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order describes the company mailing collection letters to consumers with time-barred debt, which constitutes unlawful collection under the debt_collection conduct definition.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes misleading representations made in loan applications and disclosures, which falls under the definition of deceptive marketing.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "other",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes abusive conduct that is already captured by the 'unlawful_fees' or 'deceptive_marketing' categories, and 'other' should only be used for conduct not covered by the specific values provided.",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes prohibited conduct rather than a requirement or prohibition (e.g., 'may not') that the company must follow to stop the conduct.",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly requires the Respondent to submit a 'comprehensive compliance plan' to ensure compliance with applicable laws.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the respondent to deposit funds for the purpose of providing redress to affected consumers, which matches the definition of consumer_remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to include forms of notification letters to be sent to consumers, which falls under the 'consumer_notices' requirement.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of compliance progress reports to the Regional Director, which falls under the definition of reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 200000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote directly states the civil money penalty amount as required by the field guide.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 32012,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The value correctly follows the 'Hard cases' rule to drop the cents from the $32,012.33 redress amount stated on page 13.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Consent Order will terminate 5 years from the Effective Date on page 23.",
+        "verified": true
+      }
+    ],
+    "chime-financial-inc": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote identifies the CFPA as a law the order finds was violated, matching the field guide's definition.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a specific harmful behavior (failure to return funds in a reasonable time) that does not fit into the other specific conduct categories provided.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly prohibits the company from repeating the conduct by stating they 'may not violate' the CFPA and are 'prohibited from unfairly failing to provide refund checks'.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the creation and implementation of a comprehensive compliance plan, which matches the definition for compliance_program.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a compliance progress report to the Enforcement Director, which fits the definition of reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to send redress checks to affected consumers, which falls under the definition of consumer remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to include the form of communications (Redress Notices) to be sent to affected consumers, which matches the definition of consumer_notices.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 3250000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The value correctly converts the stated $3.25 million into the whole US dollar format required by the field guide.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 1300000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order specifies a redress amount of 'not less than $1.3 million' on page 10, which matches the field guide's rule to record the amount X in 'not less than $X' cases.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Consent Order will terminate on the later of 5 years from the Effective Date, which matches the field definition for the duration the order stays in force.",
+        "verified": true
+      }
+    ],
+    "climb-credit-inc-et-al": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote identifies the CFPA as a law the Complaint alleges was violated, which matches the field guide's definition for the laws field.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "TILA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the Complaint alleges violations of the Truth in Lending Act (TILA) and Regulation Z, which matches the field guide's definition for this law.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes misleading representations in marketing, which matches the definition of deceptive_marketing.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly prohibits the defendants from violating specific sections of the CFPA, which constitutes a 'shall not' prohibition on repeating the conduct.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a 'comprehensive compliance plan' to ensure activities comply with applicable laws, which matches the definition of a compliance program.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to reform loan agreements and recalculate interest for affected consumers, which constitutes account corrections.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the defendants to notify affected consumers of the loan reformation and recalculation, which matches the definition of consumer_notices.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a compliance progress report to the Enforcement Director, which matches the definition of reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 950000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote correctly identifies the civil money penalty amount as specified in the order on page 12.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 6618000,
+        "quote_found": true,
+        "supported": false,
+        "reason": "The field guide states to record 0 for an amount that is fully suspended, and the order notes the $6,618,000 judgment will be suspended.",
+        "verified": false
+      }
+    ],
+    "college-education-services-marcia-elena-vargas-and-frank-liz": [
+      {
+        "field": "laws",
+        "value": "TSR",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the complaint alleges violations of the Telemarketing Sales Rule (TSR), which matches the field guide's definition for the laws field.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the complaint alleged violations of the CFPA, which matches the field guide's definition for laws in a settlement without findings.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The FDUTPA is a law alleged to have been violated that is not listed in the specific law categories provided in the field guide.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "industry_ban",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order imposes a permanent restraint and injunction against offering or providing debt-relief services, which constitutes an industry ban.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the defendants to be restrained from misrepresenting material aspects of their products, which constitutes a prohibition against repeating the conduct.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of compliance progress reports to the Enforcement Director, which matches the definition of reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 25000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the civil money penalty amount of $25,000 on page 6.",
+        "verified": true
+      }
+    ],
+    "dealers-financial-services-llc": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote identifies a violation of the CFPA's prohibition on deceptive acts and practices, which matches the field guide's definition for that law.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "TILA",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The order states these TILA violations were committed by another entity and for which redress is provided in a separate Bureau order, rather than being violations the order finds against the subject company.",
+        "verified": false
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote explicitly describes deceptive marketing of product prices and coverage, which matches the field guide's definition of misleading advertising or sales claims.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "conduct",
+        "value": "servicemembers",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote explicitly states the company must cease and desist from further violations, which matches the definition for stop_conduct.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires DFS to develop a comprehensive written compliance plan, which matches the definition of a compliance program.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "independent_review",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to hire an independent consultant to assist in the development and implementation of its compliance plan, which matches the definition of an independent review.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires DFS to provide restitution to Affected Consumers, which matches the definition of consumer_remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires DFS to ensure dealers provide specific disclosure forms to consumers, which falls under the requirement for consumer notices.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a requirement for DFS to submit compliance progress reports to the Regional Director, which matches the definition of reporting_to_cfpb.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 3300000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that DFS shall provide restitution to Affected Consumers totaling $3,300,000, which matches the definition of redress_usd.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the order shall remain effective and enforceable for five years on page 16.",
+        "verified": true
+      }
+    ],
+    "douglas-mackinnon-amy-mackinnon-mary-kate-mackinnon-and-matthew-mackinnon": [
+      {
+        "field": "laws",
+        "value": "FDCPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Bureau is entitled to summary judgment on the FDCPA claim, which meets the definition of a law the order finds was violated.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order identifies an Article 10 claim as a basis for judgment, which falls under the 'any other law said to be violated' category for the 'other' value.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "debt_collection",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The document explicitly states the defendant was 'engaging in unlawful debt-collection activities' on page 8, which matches the conduct definition.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "unlawful_fees",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes adding unwarranted charges and collecting amounts over the balance due, which matches the definition of unlawful fees.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes fraudulent conveyance of property, which is not covered by the specific conduct categories and thus falls under 'other'.",
+        "verified": true
+      }
+    ],
+    "draper-kramer-mortgage-corporation": [
+      {
+        "field": "laws",
+        "value": "ECOA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the Complaint alleges violations of the Equal Credit Opportunity Act (ECOA), which matches the field guide's definition for the laws field.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the Complaint alleges violations of the CFPA, which matches the field guide's definition for this law.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "discrimination",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the Bureau alleges DKMC unlawfully discriminated by redlining, which matches the definition of discrimination in the field guide.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a permanent restraint and injunction against repeating the discriminatory conduct, which matches the 'stop_conduct' definition.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "industry_ban",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly bans the company from engaging in residential mortgage lending activities, including advertising, marketing, and originating, for a period of 5 years.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes board responsibility rather than the requirement for a specific compliance plan, policies, training, or oversight program.",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires DKMC to notify the Bureau of developments affecting compliance obligations, which falls under compliance reports or notices submitted to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 1500000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote directly states the civil money penalty amount of $1,500,000 as required by the field guide.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that all provisions (except Paragraph 6) will terminate on the later of 5 years from the Effective Date or a subsequent action.",
+        "verified": true
+      }
+    ],
+    "enova-international-inc": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that Enova engaged in unfair acts or practices in violation of the CFPA, which matches the field guide's definition for that law.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "payments_and_transfers",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes unauthorized debiting of bank accounts, which falls under the 'remittances, transfers or payment processing errors' definition for payments_and_transfers.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly prohibits the company from repeating the conduct by stating they are 'permanently restrained and enjoined' from specific actions.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes the Board's responsibility for oversight rather than requiring the implementation of a specific compliance plan, policies, training, or board oversight program as defined by the field guide.",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a compliance progress report to the Regional Director, which matches the definition of reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 3200000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The value correctly converts the quoted '$3.2 million' into the whole US dollar format required by the field guide.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Consent Order will terminate five years from the Effective Date, which matches the definition for term_years.",
+        "verified": true
+      }
+    ],
+    "freedom-debt-relief-llc-and-andrew-housser": [
+      {
+        "field": "laws",
+        "value": "TSR",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the First Amended Complaint alleges violations of the Telemarketing Sales Rule (TSR), which matches the definition for the TSR law field.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote identifies the CFPA as a law the Bureau's complaint alleged were violated, which matches the field guide's definition for the CFPA value.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order prohibits misrepresenting facts in connection with the advertising and marketing of debt-relief services, which aligns with the definition of deceptive marketing.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "unlawful_fees",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order prohibits the company from requesting or receiving fees in connection with certain outcomes, which aligns with the definition of unlawful fees.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The order describes required future disclosures (changes) rather than stating that the company failed to provide required disclosures (conduct).",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly prohibits the company from requesting or receiving certain fees, which matches the 'stop_conduct' definition of a prohibition or 'shall not' requirement.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a written Redress and Compliance Plan, which falls under the definition of a compliance plan, policies, or training.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a requirement for the company to submit compliance progress reports to the Enforcement Director, which matches the definition of reporting_to_cfpb.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 5000000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the civil money penalty is $5,000,000, and the field guide instructs to record the amount imposed even if a penalty is credited for one paid to another regulator.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 20000000,
+        "quote_found": true,
+        "supported": false,
+        "reason": "The field guide states that redress_usd should only be recorded when the company itself must refund consumers, not when it pays a fund that the CFPB distributes.",
+        "verified": false
+      }
+    ],
+    "lighthouse-title": [
+      {
+        "field": "laws",
+        "value": "RESPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly identifies violations of the Real Estate Settlement Procedures Act (RESPA) and its implementing regulation, Regulation X, as required by the field guide.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "mortgage_origination",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes illegal kickbacks for referrals, which falls under mortgage_origination, but the order does not explicitly state that the conduct was mortgage origination.",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote explicitly mandates that the respondent must not violate Section 8 of RESPA, which constitutes a prohibition against repeating the conduct.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the respondent to notify the Bureau of developments affecting compliance obligations, which falls under compliance reports or notices submitted to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The requirement to document and maintain records of exchanges is a mandate for the company to take action beyond paying, which falls under the 'other' category for changes.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 200000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the respondent must pay a civil money penalty of $200,000 on page 8.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Consent Order will terminate five years from the Effective Date.",
+        "verified": true
+      }
+    ],
+    "military-assistance-company": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the conduct was in violation of the Consumer Financial Protection Act of 2010 (CFPA).",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "unlawful_fees",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states that the company charged fees without adequately disclosing them, which matches the definition of unlawful fees.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that printed information and terms did not adequately disclose the fees, which matches the definition of missing_disclosures.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order describes the failure to disclose and notify consumers of fees as resulting in 'materially incomplete and therefore misleading statements,' which aligns with the definition of deceptive marketing as misleading representations.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "servicemembers",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes the company's service to servicemembers, but the 'servicemembers' conduct value requires the order to state that the harm was specifically aimed at them.",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order uses the phrase 'restrained and enjoined from' to prohibit the respondents from engaging in the specified conduct, which matches the 'stop_conduct' definition.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a requirement for the company to provide notices to the CFPB regarding developments affecting compliance obligations, which fits the definition of reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 3065149,
+        "quote_found": true,
+        "supported": false,
+        "reason": "The amount is described as a judgment for equitable monetary relief to be administered by the Bureau, which according to the field guide's 'consumer_remediation' rule, only counts as redress if the company itself must refund or correct consumers rather than paying a fund the Bureau distributes.",
+        "verified": false
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the term will be 5 years from the Effective Date or 5 years from the most recent action initiated by the Bureau.",
+        "verified": true
+      }
+    ],
+    "omni-financial-of-nevada-inc": [
+      {
+        "field": "laws",
+        "value": "MLA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly identifies the Military Lending Act (MLA) as a law violation.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "EFTA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order identifies the Electronic Fund Transfers Act (EFTA) as a law violated by the company's conduct.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that Omni violated the CFPA, which matches the field guide's definition for the laws field.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "servicemembers",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes conduct specifically aimed at servicemembers (Covered Members) regarding their loan repayment requirements.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "other",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes the mechanism of the violation rather than identifying a specific category of misconduct as defined by the conduct field guide.",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly prohibits the company from violating specific laws, which meets the definition of 'must not repeat the conduct'.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires Omni to submit a comprehensive compliance plan to ensure practices comply with federal consumer financial laws and the MLA.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires Omni to contact borrowers in writing to inform them of the Consent Order and the Bureau's findings, which constitutes consumer notices.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a requirement for Omni to submit a compliance progress report to the Enforcement Director, which matches the definition of reporting_to_cfpb.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to create and retain specific business records, which falls under the 'other' category for requirements beyond paying.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 2175000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The value matches the civil money penalty amount stated in the order on page 14.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the term is five years from the Effective Date or five years from the most recent action alleging a violation.",
+        "verified": true
+      }
+    ],
+    "phoenix-title-loans-llc": [
+      {
+        "field": "laws",
+        "value": "TILA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the respondent violated the Truth in Lending Act (TILA) as required by the field guide's definition for the laws field.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote explicitly states that the respondent's failure to comply with advertising requirements constitutes a violation of the CFPA.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the advertisement failed to disclose the annual percentage rate, which aligns with the definition of missing_disclosures.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a prohibition ('shall permanently cease and desist') which matches the field guide's definition for stop_conduct.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a comprehensive compliance plan to ensure practices comply with federal consumer financial laws, which matches the definition of a compliance program.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of compliance reports to the Bureau, which matches the definition for reporting_to_cfpb.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 40000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote accurately identifies the civil money penalty amount of $40,000 as ordered on page 8.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the term will be 5 years from the Effective Date or 5 years from a specific triggering event.",
+        "verified": true
+      }
+    ],
+    "portfolio-recovery-associates-llc": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the Complaint alleges violations of the CFPA, which meets the field guide's criteria for laws in a settlement without findings.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "FCRA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states that the Complaint alleges violations of the Fair Credit Reporting Act (FCRA), which matches the field guide's definition for this law.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "FDCPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the Complaint alleged violations of the Fair Debt Collection Practices Act (FDCPA), which matches the field guide's definition for this law.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "debt_collection",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes misrepresentations made when initiating 'Legal Collections,' which falls under the 'debt_collection' conduct definition of unlawful collection efforts.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "credit_reporting",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes practices involving the FCRA and Regulation V regarding dispute resolution, which aligns with the definition of credit reporting (inaccurate information or mishandled disputes).",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly restrains and enjoins the defendant from violating specific laws, which constitutes a prohibition against repeating the conduct.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the defendant to submit a comprehensive compliance plan to ensure practices comply with federal consumer financial laws, which matches the definition of a compliance_program.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the defendant to refund amounts paid on debts to specific groups of consumers, which meets the definition of consumer remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the defendant to provide a Redress Notification Letter to notify consumers of the redress, which matches the definition of consumer_notices.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a requirement to submit compliance progress reports to the Regional Director, which falls under the definition of reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 12000000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The value correctly converts the quoted '$12 million' into the whole US dollar format required by the field guide.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 12180000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The value correctly converts the 'not less than $12.18 million' amount into a whole number as required by the field guide.",
+        "verified": true
+      },
+      {
+        "field": "disgorgement_usd",
+        "value": 0,
+        "quote_found": true,
+        "supported": false,
+        "reason": "The order describes a potential future scenario for disgorgement rather than stating a specific dollar amount ordered to be paid.",
+        "verified": false
+      },
+      {
+        "field": "term_years",
+        "value": 7,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states a 7-year period for certain restraints and injunctions.",
+        "verified": true
+      }
+    ],
+    "republic-mortgage-insurance-company": [
+      {
+        "field": "laws",
+        "value": "RESPA",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The order states the Complaint 'alleges' a violation of RESPA, but because this is a settlement without findings, the field guide requires recording laws the order finds were violated or laws the complaint 'alleged were violated' in a settlement.",
+        "verified": false
+      },
+      {
+        "field": "conduct",
+        "value": "mortgage_origination",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes illegal kickbacks for mortgage insurance referrals, which falls under the 'mortgage origination: kickbacks, loan officer pay, licensing' definition for mortgage_origination.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly restrains and enjoins the company from participating in certain arrangements, which constitutes a prohibition on repeating the conduct.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a requirement for the company to submit compliance reports to the CFPB, which matches the definition of reporting_to_cfpb.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to relinquish rights to specific funds, which falls under the 'other' category for requirements beyond the standard options provided.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 100000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the civil money penalty amount of $100,000 on page 6.",
+        "verified": true
+      }
+    ],
+    "rmk-financial-corp-majestic-home-loan-mhl": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly finds that the Respondent engaged in deceptive acts and practices in violation of the CFPA.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "TILA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the advertisements violated Regulation Z, which the field guide defines as the Truth in Lending Act (TILA).",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "MAP",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states a violation of Regulation N, which the field guide defines as MAP.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes false or misleading representations in mortgage advertisements, which matches the definition of deceptive_marketing.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the company disseminated advertisements that failed to include required disclosures about interest rates and payments, which matches the definition for missing_disclosures.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote explicitly states the respondent 'may not violate' specific regulations and laws, which constitutes a prohibition on repeating the conduct.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "industry_ban",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the Respondent is permanently restrained from engaging in mortgage lending activities, which matches the definition of an industry ban.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires a compliance progress report to be submitted to the Enforcement Director, which falls under reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 1000000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The value matches the amount ordered in the text and follows the rule to drop cents.",
+        "verified": true
+      }
+    ],
+    "security-national-automotive-acceptance-company-llc": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that SNAAC violated the Consumer Financial Protection Act of 2010 (CFPA), which matches the field guide's definition for this law.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "debt_collection",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes unlawful collection practices (threatening and contacting commanding officers regarding debts) which matches the definition of debt_collection.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "servicemembers",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the company leveraged consumers' military status in its debt collection, which matches the definition for the servicemembers conduct value.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "other",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes a violation of a previous order rather than a specific type of prohibited conduct like deceptive marketing or debt collection as defined in the conduct table.",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires SNAAC to issue account credits directly to consumers, which meets the definition of consumer remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires SNAAC to submit a comprehensive written plan to the Enforcement Director for review, which falls under compliance plans or notices submitted to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "independent_review",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires a report to be prepared by an internal auditor or third party to document the completion of redress, which matches the definition of an independent review.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly requires the Redress Plan to contain 'notices to be sent to Affected Consumers informing them of the credit or refund resulting from the Order' on page 28.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 1250000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote accurately identifies the civil money penalty amount as required by the field guide and the order text.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 1166057,
+        "quote_found": true,
+        "supported": false,
+        "reason": "The $1,166,057 amount is a total judgment for equitable monetary relief that includes administration costs, whereas redress_usd should only include the amount the company must refund or credit to consumers.",
+        "verified": false
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Consent Order will terminate 5 years from the Effective Date, which matches the definition for term_years.",
+        "verified": true
+      }
+    ],
+    "servicio-uniteller-inc": [
+      {
+        "field": "laws",
+        "value": "EFTA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly identifies violations of the Electronic Fund Transfer Act (EFTA) and its implementing Regulation E, which matches the field guide's definition for EFTA.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the Respondent violated the CFPA, which matches the field guide's definition for the laws field.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "payments_and_transfers",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a failure to refund fees and handle error notices regarding remittance transfers, which falls under the 'payments_and_transfers' conduct definition of remittance or payment processing errors.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the respondent violated the Remittance Rule by using incorrect terminology in disclosures and failing to use the required minimum font size for disclosures.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly prohibits the respondent from engaging in the specified conduct, which matches the definition of stop_conduct.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the respondent to implement written policies and procedures to ensure compliance, which matches the definition of a compliance program.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a requirement to submit a compliance plan to the Regional Director for review, which matches the definition of reporting_to_cfpb.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the respondent to deposit funds for the purpose of providing redress to affected consumers, which matches the definition of consumer remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 700000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The value matches the civil money penalty amount stated in the order and follows the rule to drop cents (though none were present).",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 29664,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The value follows the 'Hard cases' rule to drop cents from an amount stated in the order.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the term will be 5 years from the Effective Date (or longer depending on enforcement actions), which satisfies the requirement to record the number of years the order stays in force.",
+        "verified": true
+      }
+    ],
+    "snyder-et-al": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order states the Complaint alleges violations of the CFPA, which matches the field guide's definition for this value.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The South Carolina Consumer Protection Code is a law alleged to have been violated that is not listed in the specific law categories provided in the field guide.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes misrepresenting the validity of contracts to consumers, which falls under the field guide's definition of misleading sales claims or representations.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a failure to provide required information regarding an interest rate, which aligns with the definition of missing disclosures.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "debt_collection",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order alleges 'unconscionable debt collection' which matches the field guide's definition of unlawful collection behavior.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes conduct alleged in the complaint that does not fit the specific categories provided in the conduct table, making 'other' the correct value.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order uses the prohibitory 'may not' to command that the defendants stop misrepresenting material facts to consumers.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "industry_ban",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order imposes a permanent restraint on the defendants from extending credit and servicing loans, which meets the definition of an industry ban.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires Defendants to submit compliance progress reports to the Enforcement Director and the Department, which falls under reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The requirement to create and maintain specific business records to demonstrate compliance is a requirement that does not fall under the other specific categories provided.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 500,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The value correctly identifies the civil money penalty payable to the Bureau as specified in the order.",
+        "verified": true
+      }
+    ],
+    "springstone-financial": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly identifies violations of the Consumer Financial Protection Act of 2010 (CFPA) as required by the field guide.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes material misrepresentations and misleading statements regarding loan terms, which aligns with the definition of deceptive marketing.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The requirement to secure a determination of non-objection before selling similar products is a requirement that does not fit into the other specific categories provided in the 'changes' field.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a Compliance Plan to ensure sales and marketing comply with federal consumer financial laws, which matches the definition of a compliance program.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the respondent to issue statement credits or reimbursement checks to affected consumers, which constitutes consumer remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes a consumer remediation plan (consumer_remediation) rather than a compliance plan or progress report (reporting_to_cfpb) as defined by the field guide.",
+        "verified": false
+      },
+      {
+        "field": "redress_usd",
+        "value": 700000,
+        "quote_found": true,
+        "supported": false,
+        "reason": "The $700,000 is a judgment for equitable monetary relief to be used for consumer redress, but the field guide specifies that redress_usd should only be recorded when the order states a specific dollar amount for redress/restitution, whereas this amount is a ceiling for a plan that may result in a di",
+        "verified": false
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the term is 5 years from the Effective Date.",
+        "verified": true
+      }
+    ],
+    "student-financial-resource-center-college-financial-advisory": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote identifies the CFPA as the law under which the Bureau commenced the civil action for violations.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "GLBA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order cites a violation of Regulation P, which the field guide defines as the Gramm-Leach-Bliley Act (GLBA) privacy rules.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order prohibits misrepresenting facts in connection with advertising, marketing, and the sale of consumer financial products, which matches the definition of deceptive marketing.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order describes a failure to provide a required privacy notice, which matches the definition of missing_disclosures.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote identifies the parties subject to the order rather than the specific conduct they are prohibited from repeating.",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "industry_ban",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order imposes a permanent restraint on the defendants from providing or assisting in the sale of Financial Advisory Services, which constitutes an industry ban.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes a requirement for defendants to submit compliance progress reports to the Enforcement Director, which matches the definition of reporting_to_cfpb.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 10000000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the civil money penalty is ten million dollars on page 9.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 4738028,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states a judgment amount of $4,738,028 for the purpose of providing redress to consumers.",
+        "verified": true
+      }
+    ],
+    "toyota-motor-credit-corporation": [
+      {
+        "field": "laws",
+        "value": "ECOA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the Respondent violated the ECOA, which is a valid entry under the laws field.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "discrimination",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the company's policy and practice 'constitutes discrimination against applicants with respect to credit transactions on the basis of race and national origin'.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote explicitly states a prohibition ('may not violate') against the discriminatory conduct described in the order.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a Compliance Progress Report to the Fair Lending Director, which falls under compliance reports or progress reports submitted to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "other",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The requirement to create and retain specific business records is a mandate for the company to do something beyond paying, which falls under the 'other' category for changes.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 19900000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly mandates a deposit of $19,900,000 for the purpose of providing redress to consumers.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 3,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Consent Order will terminate three years from the Effective Date, which matches the field definition for term_years.",
+        "verified": true
+      }
+    ],
+    "transunion-interactive-inc-transunion-llc-and-transunion": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote identifies a law the order finds was violated, which matches the definition for the CFPA value in the laws field.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes advertisements that misrepresented products to consumers, which matches the definition of deceptive marketing (misleading advertising, sales claims or representations).",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "unlawful_fees",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order describes consumers being automatically enrolled in a recurring monthly subscription fee after a trial period, which constitutes unauthorized or hidden charges.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a 'comprehensive compliance plan' to ensure advertising practices comply with federal consumer financial laws.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to reserve funds specifically for providing redress to affected consumers, which matches the definition of consumer_remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to send Notification Letters to consumers to notify them of redress payments, which matches the definition of consumer_notices.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the submission of a compliance progress report to the Assistant Deputy for Consumer Reporting, which matches the definition of reporting to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "other",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes recordkeeping requirements, which are not listed as a valid 'other' requirement under the changes field in the field guide.",
+        "verified": false
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 3000000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote correctly identifies the civil money penalty amount as specified in the order on page 20.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 13930000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly mandates a specific dollar amount for providing redress to consumers on page 18.",
+        "verified": true
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Consent Order will terminate five years from the Effective Date, which matches the definition for term_years.",
+        "verified": true
+      }
+    ],
+    "triton-management-group-inc": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly identifies violations of the Consumer Financial Protection Act of 2010 (CFPA) on page 1.",
+        "verified": true
+      },
+      {
+        "field": "laws",
+        "value": "TILA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the advertisements violated TILA, which matches the field guide's definition for that value.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "deceptive_marketing",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes misrepresenting the cost of a loan, which aligns with the field guide's definition of deceptive marketing as misleading sales claims or representations.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "missing_disclosures",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the respondents failed to disclose the annual percentage rate in advertisements as required by law.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": false,
+        "reason": "The quote describes the Board's ultimate responsibility for oversight rather than a specific requirement to implement a compliance plan, policies, or training.",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires a compliance progress report to be submitted to the Regional Director, which falls under compliance reports or plans submitted to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 1,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the civil money penalty amount is one dollar on page 15.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 500000,
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "term_years",
+        "value": 5,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the term is five years from the Effective Date, which matches the field definition.",
+        "verified": true
+      }
+    ],
+    "us-bank": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Bank violated Sections 1031 and 1036 of the CFPA, which matches the field guide's definition for the CFPA value.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "unlawful_fees",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes customers being billed for services they did not receive, which matches the definition of fees that were unauthorized or not allowed.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote explicitly states a prohibition ('may not violate') against repeating the unlawful conduct described in the order.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the Bank to send a Redress Notification Letter to Affected Customers, which constitutes consumer notices.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": false,
+        "supported": false,
+        "reason": "quote not found in the order",
+        "verified": false
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 5000000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote accurately identifies the civil money penalty amount as specified in the order on page 20.",
+        "verified": true
+      },
+      {
+        "field": "redress_usd",
+        "value": 47900000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states the Bank must reserve or deposit $47,900,000 for the purpose of providing redress to Affected Customers.",
+        "verified": true
+      }
+    ],
+    "wells-fargo-bank-na-2018": [
+      {
+        "field": "laws",
+        "value": "CFPA",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states that the respondent violated the CFPA, which matches the field guide's definition for this value.",
+        "verified": true
+      },
+      {
+        "field": "conduct",
+        "value": "unlawful_fees",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote describes the company charging fees that it should have absorbed under its own policy, which aligns with the definition of fees that were unauthorized or not allowed.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "stop_conduct",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The quote explicitly prohibits the respondent from engaging in specified acts and practices, which matches the 'stop_conduct' definition of a prohibition or 'shall not' requirement.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "compliance_program",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The requirement to submit an enterprise-wide Compliance Risk Management Plan falls under the definition of a compliance plan, policies, or training.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "independent_review",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires an independent unit, third party, or Internal Audit to prepare a validation report on the implementation of the remediation plan.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_remediation",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires a remediation plan to provide redress to consumers who paid rate-lock-extension fees, which matches the definition of consumer remediation.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "consumer_notices",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the respondent to describe procedures for notifying affected consumers, which falls under the 'consumer_notices' requirement.",
+        "verified": true
+      },
+      {
+        "field": "changes",
+        "value": "reporting_to_cfpb",
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order requires the company to submit a Compliance Report to the Regional Director, which falls under compliance reports or plans submitted to the CFPB.",
+        "verified": true
+      },
+      {
+        "field": "civil_penalty_usd",
+        "value": 1000000000,
+        "quote_found": true,
+        "supported": true,
+        "reason": "The order explicitly states a $1 billion civil money penalty and the value follows the rule to record the amount the order imposes without subtracting credits.",
+        "verified": true
+      }
+    ]
+  }
+}

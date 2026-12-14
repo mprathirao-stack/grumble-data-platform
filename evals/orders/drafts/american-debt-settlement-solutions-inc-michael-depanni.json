@@ -1,0 +1,21 @@
+{
+  "laws": [
+    {"value": "TSR", "quote": "ADSS'S acts or practices violate the TSR, 16 C.F.R.j 310.4(a)(5)(i), because, from October 27, 2010 to February 28, 2013, ADSS charged fees in consideration for debt-relief services in advance of settling consumers' debts.", "page": 7},
+    {"value": "CFPA", "quote": "ADSS'S acts or practices are abusive acts or practices that violate the CFPA, 12 U.S.C. j 5536(a)(1)(B)", "page": 8}
+  ],
+  "conduct": [
+    {"value": "unlawful_fees", "quote": "ADSS charged fees in consideration for debt-relief services in advance of settling consumers' debts.", "page": 7},
+    {"value": "deceptive_marketing", "quote": "ADSS routinely represented, directly or indirectly, expressly or by implication, that it will likely renegotiate, settle, reduce, or otherwise alter the terms of consumers' debts within the srst three to six months", "page": 8},
+    {"value": "missing_disclosures", "quote": "ADSS routinely failed to disclose the material restriction, limitation, or condition that it is nearly", "page": 7},
+    {"value": "other", "quote": "ADSS has knowingly enrolled in its debt-relief programs consumers whose financial conditions make it highly unlikely that they can complete the programs", "page": 8}
+  ],
+  "changes": [
+    {"value": "industry_ban", "quote": "other person, are permanently restrained and enjoined from: a. Advertising, marketing, promoting, offering for sale, or selling any debt-relief product or service; and", "page": 9},
+    {"value": "reporting_to_cfpb", "quote": "for a period of two (2) years from the date of entry of this Order, the Defendants must submit a compliance notice, sworn under penalty of perjury,", "page": 14},
+    {"value": "other", "quote": "for a period of two (2) years from the date of entry of this Order, ADSS must maintain the following Records:", "page": 16}
+  ],
+  "civil_penalty_usd": {"value": 15000, "quote": "against Defendants and in favor of the Bureau in the amount of tmeen thousand dollars ($15,000.00), which Defendants shall pay to the Bureau by wire transfer", "page": 10},
+  "redress_usd": {"value": 0, "quote": "in the amount of four htmdred andninety-nine thousand two hundred and forty-seven dollars and ninety-six cents ($499,247.96); provided, however, that full payment of this judgment shall be suspended upon satisfaction of the obligations set forth in Section llI of this Order", "page": 9},
+  "disgorgement_usd": null,
+  "term_years": null
+}

@@ -1,0 +1,64 @@
+{
+  "laws": [
+    {
+      "quote": "has identified violations of the Consumer Financial Protection Act of 2010 (“CFPA”), 12 U.S.C. §§ 5531, 5536(a)(1)(B)",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "the Truth in Lending Act, 15 U.S.C. §§ 1601–1667f (“TILA”), and TILA’s implementing regulation, Regulation Z, 12 C.F.R. pt. 1026",
+      "page": 1,
+      "value": "TILA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "when originating auto title pledges in Mississippi, Respondents misrepresented the finance charge consumers would incur for the loan",
+      "page": 7,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "failed to disclose a finance charge that reflected the terms of the legal obligation between the parties to a credit transaction in violation of TILA and Regulation Z",
+      "page": 9,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Using or disclosing payment schedules for title pledges or loans that contradict or obscure the actual finance charge or other terms of the obligation between the parties",
+      "page": 11,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "the Board will have the ultimate responsibility for proper and sound management of Respondents and for ensuring that Respondents comply with Federal consumer financial law and this Consent Order",
+      "page": 11,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, Respondents must submit to the Regional Director an accurate written compliance progress report (“Compliance Report”)",
+      "page": 17,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "$500,000, as required by this Section, for the purpose of providing redress to the Affected Consumers",
+      "page": 13,
+      "value": "consumer_remediation"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondents must pay a civil money penalty of one dollar to the Bureau",
+    "page": 15,
+    "value": 1
+  },
+  "redress_usd": {
+    "quote": "Within ninety (90) days of the Effective Date, Respondents shall pay to the Bureau, in the form of a wire transfer to the Bureau",
+    "page": 13,
+    "value": 500000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five years from the Effective Date.",
+    "page": 21,
+    "value": 5
+  }
+}

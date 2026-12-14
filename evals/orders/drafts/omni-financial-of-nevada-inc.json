@@ -1,0 +1,70 @@
+{
+  "laws": [
+    {
+      "value": "MLA",
+      "quote": "Therefore, Omni violated the MLA. 10 U.S.C. § 987(e)(6).",
+      "page": 6
+    },
+    {
+      "value": "EFTA",
+      "quote": "Therefore, Omni violated EFTA. 15 U.S.C. § 1693k(1).",
+      "page": 8
+    },
+    {
+      "value": "CFPA",
+      "quote": "Therefore, Omni violated the CFPA. 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 8
+    }
+  ],
+  "conduct": [
+    {
+      "value": "servicemembers",
+      "quote": "Omni employees tell the Covered Members that in order to get the loan they must repay by allotment.",
+      "page": 6
+    },
+    {
+      "value": "other",
+      "quote": "conditioning loans on repayment by preauthorized electronic fund transfers",
+      "page": 1
+    }
+  ],
+  "changes": [
+    {
+      "value": "stop_conduct",
+      "quote": "may not violate: 10 U.S.C. § 987(e), including by conditioning a loan to a borrower who is a Covered Member under the MLA on that Covered Member’s agreement to repay by allotment",
+      "page": 8
+    },
+    {
+      "value": "consumer_notices",
+      "quote": "Omni must contact in writing, which may be electronic, each borrower who has a loan with an outstanding balance and who, as of the Effective Date, is repaying his or her loan by allotment",
+      "page": 9
+    },
+    {
+      "value": "compliance_program",
+      "quote": "must provide a training to each employee involved in loan origination.",
+      "page": 11
+    },
+    {
+      "value": "other",
+      "quote": "Omni must provide each consumer with a written statement, which may be electronic, for each billing cycle",
+      "page": 11
+    },
+    {
+      "value": "reporting_to_cfpb",
+      "quote": "Omni must submit to the Enforcement Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 18
+    }
+  ],
+  "civil_penalty_usd": {
+    "value": 2175000,
+    "quote": "Omni must pay a civil money penalty of $2,175,000 to the Bureau.",
+    "page": 14
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "value": 5,
+    "quote": "This Consent Order will terminate five years from the Effective Date",
+    "page": 24
+  }
+}

@@ -1,0 +1,3 @@
+- Redress $168,162 (the cash deposit), with the $117,582 in account credits not added? → Keep 168162, because it is the redress amount the order states and backstops; a $285,744 total is never stated and would be inferred. The credits are covered by consumer_remediation.
+- 'credit_reporting' left out of conduct? → Keep it out, because the violations the order identifies are the undisclosed interest charges; inaccurate furnishing is mentioned only as a remedy to correct.
+- No other changes.

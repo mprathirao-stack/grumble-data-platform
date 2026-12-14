@@ -1,0 +1,69 @@
+{
+  "laws": [
+    {
+      "quote": "has identified violations of the Electronic Fund Transfer Act (EFTA), 15 U.S.C. § 1693 et seq., and its implementing Regulation E, 12 C.F.R. Part 1005, Subpart B (known as the Remittance Rule)",
+      "page": 1,
+      "value": "EFTA"
+    },
+    {
+      "quote": "Respondent therefore violated § 1036(a)(1)(A) of the CFPA. 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 17,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "From 2018 through at least 2020, Respondent did not refund fees or taxes in at least 3,154 instances where a sender properly submitted an error notice alleging a date of availability error",
+      "page": 17,
+      "value": "payments_and_transfers"
+    },
+    {
+      "quote": "Until at least June 2021, some of Respondent’s prepayment disclosures and receipts, including disclosures and receipts from its agents, used the term “net amount” to indicate the amount to be transferred to the designated recipient.",
+      "page": 12,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are prohibited from offering or providing remittance transfers without complying with the error-resolution requirements of EFTA, 15 U.S.C. § 1693o-1, and the Remittance Rule, 12 C.F.R. § 1005.33",
+      "page": 18,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "implement and maintain written policies and procedures designed to ensure compliance with EFTA and the Remittance Rule, including but not limited to written policies and procedures detailing the roles and responsibilities",
+      "page": 21,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent must submit to the Regional Director for review and determination of non-objection a comprehensive compliance plan",
+      "page": 22,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $29,664.37, for the purpose of providing redress to Affected Consumers as required by this Section.",
+      "page": 25,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "(ii) plan for locating Affected Consumers and notifying them that they are entitled to refunds; (iii) method by which Respondent will refund Affected Consumers",
+      "page": 26,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $700,000 to the Bureau.",
+    "page": 27,
+    "value": 700000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $29,664.37, for the purpose of providing redress to Affected Consumers as required by this Section.",
+    "page": 25,
+    "value": 29664
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 37,
+    "value": 5
+  }
+}

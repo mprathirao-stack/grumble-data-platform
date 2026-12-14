@@ -1,0 +1,60 @@
+{
+  "laws": [
+    {
+      "quote": "ADSS'S acts or practices violate the TSR, 16 C.F.R.j 310.4(a)(5)(i), because, from October 27, 2010 to February 28, 2013, ADSS charged fees in consideration for debt-relief services in advance of settling consumers' debts.",
+      "page": 7,
+      "value": "TSR"
+    },
+    {
+      "quote": "ADSS'S acts or practices are abusive acts or practices that violate the CFPA, 12 U.S.C. j 5536(a)(1)(B)",
+      "page": 8,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Since its inception, ADSS has represented to all consumers that it will renegotiate, settle, reduce, or otherwise alter the terms of debts that consumers enroll in its program",
+      "page": 4,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "ADSS'S acts or practices violate the TSR, 16 C.F.R.j 310.4(a)(5)(i), because, from October 27, 2010 to February 28, 2013, ADSS charged fees in consideration for debt-relief services in advance of settling consumers' debts.",
+      "page": 7,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Nonetheless, it has been ADSS'S practice to enroll consllmers with debts tmder $700 in its progrsm without disclosing this limitation.",
+      "page": 5,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "ADSS has knowingly enrolled in its debt-relief programs consumers whose financial conditions make it highly unlikely that they can complete the programs",
+      "page": 8,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are permanently restrained and enjoined from: a. Advertising, marketing, promoting, offering for sale, or selling any debt-relief product or service; and",
+      "page": 9,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "for a period of two (2) years from the date of entry of this Order, the Defendants must submit a compliance notice, sworn under penalty of perjury, within fourteen (14) days of:",
+      "page": 14,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "against Defendants and in favor of the Bureau in the amount of tmeen thousand dollars ($15,000.00), which Defendants shall pay to the Bureau by wire transfer",
+    "page": 10,
+    "value": 15000
+  },
+  "redress_usd": {
+    "quote": "provided, however, that full payment of this judgment shall be suspended upon satisfaction of the obligations set forth in Section llI of this Order, and subject to Section IV of this Order.",
+    "page": 9,
+    "value": 0
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

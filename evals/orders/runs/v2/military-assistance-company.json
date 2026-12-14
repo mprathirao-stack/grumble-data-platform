@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "This conduct was unfair, deceptive, and abusive in violation of sections 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondents charged tens of thousands of Servicemembers Residual-Balance Fees totaling millions of dollars without adequately disclosing such fees before",
+      "page": 5,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Until April 2014, printed information about Respondents’ allotment-processing services did not adequately disclose the Residual-Balance Fees.",
+      "page": 6,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "failure to notify Servicemembers when they incurred Residual-Balance Fees resulted in materially incomplete and therefore misleading statements",
+      "page": 7,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "During the Relevant Period, Respondents processed payroll deductions – called allotments – for Servicemembers: Respondents paid creditors on behalf of Servicemembers",
+      "page": 5,
+      "value": "servicemembers"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "in connection with the advertising, marketing, promotion, offering, or performance of allotment-processing, payment-processing, or bill-payment services to consumers are restrained and enjoined from",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondents must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order",
+      "page": 11,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "quote": "A judgment for equitable monetary relief is entered in favor of the Bureau and against the Respondents in the amount of $3,065,149.55.",
+    "page": 10,
+    "value": 3065149
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 15,
+    "value": 5
+  }
+}
