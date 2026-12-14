@@ -1,0 +1,117 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { Eyebrow } from "#/components/site/eyebrow";
+import { Section } from "#/components/site/section";
+import { Input } from "#/components/ui/input";
+import { useCompanies } from "#/lib/company-data";
+import { fmt } from "#/lib/format";
+
+export const Route = createFileRoute("/companies/")({
+	head: () => ({
+		meta: [
+			{ title: "Companies · Grumble" },
+			{
+				name: "description",
+				content:
+					"Every company named in a CFPB enforcement action, with its complaints, timely responses and actions on one timeline.",
+			},
+		],
+	}),
+	component: CompaniesPage,
+});
+
+function CompaniesPage() {
+	const state = useCompanies();
+	const [query, setQuery] = useState("");
+	const needle = query.trim().toLowerCase();
+	return (
+		<Section>
+			<div className="max-w-3xl">
+				<Eyebrow>Companies</Eyebrow>
+				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
+					Companies named in enforcement actions
+				</h1>
+				<p className="mt-5 text-lg text-muted-foreground leading-relaxed">
+					Each company the CFPB acted against that also appears in the complaint data, matched by name. A
+					company's page puts its complaints, its share of all complaints, its timely responses and its
+					actions on one timeline.
+				</p>
+			</div>
+			<div className="mt-10 max-w-md">
+				<label htmlFor="company-filter" className="text-[13px] font-medium text-muted-foreground">
+					Find a company
+				</label>
+				<Input
+					id="company-filter"
+					className="mt-2"
+					placeholder="Bank, lender, servicer…"
+					value={query}
+					onChange={(e) => setQuery(e.target.value)}
+				/>
+			</div>
+			<div className="mt-8">
+				{state.status === "loading" && <p className="text-muted-foreground">Loading…</p>}
+				{state.status === "missing" && (
+					<p className="text-muted-foreground">Company pages are not in this copy of the data yet.</p>
+				)}
+				{state.status === "error" && (
+					<p role="alert" className="text-destructive">
+						Couldn't load the companies: {state.message}
+					</p>
+				)}
+				{state.status === "ready" && (
+					<CompanyTable
+						rows={state.data.companies.filter((c) => !needle || c.name.toLowerCase().includes(needle))}
+						total={state.data.companies.length}
+					/>
+				)}
+			</div>
+		</Section>
+	);
+}
+
+function CompanyTable({
+	rows,
+	total,
+}: {
+	rows: { slug: string; name: string; complaints: number; actions: number; last_action: string | null }[];
+	total: number;
+}) {
+	return (
+		<div className="overflow-x-auto rounded-3xl border bg-card shadow-sm">
+			<table className="w-full text-left text-sm tabular-nums">
+				<caption className="px-5 pt-4 text-left text-[13px] text-muted-foreground">
+					{rows.length === total ? `${total} companies` : `${rows.length} of ${total} companies`}, most
+					complaints first
+				</caption>
+				<thead>
+					<tr className="border-b">
+						<th className="px-5 py-3 font-semibold">Company</th>
+						<th className="px-5 py-3 text-right font-semibold">Complaints</th>
+						<th className="px-5 py-3 text-right font-semibold">Actions</th>
+						<th className="px-5 py-3 font-semibold">Latest action</th>
+					</tr>
+				</thead>
+				<tbody>
+					{rows.map((c) => (
+						<tr key={c.slug} className="border-t">
+							<td className="px-5 py-2.5">
+								<Link
+									to="/companies/$slug"
+									params={{ slug: c.slug }}
+									className="underline-offset-4 hover:underline"
+								>
+									{c.name}
+								</Link>
+							</td>
+							<td className="px-5 py-2.5 text-right">{fmt.full(c.complaints)}</td>
+							<td className="px-5 py-2.5 text-right">{c.actions}</td>
+							<td className="px-5 py-2.5">{c.last_action ? fmt.date(c.last_action) : "–"}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+			{rows.length === 0 && <p className="px-5 pb-5 text-muted-foreground">No company matches that name.</p>}
+		</div>
+	);
+}

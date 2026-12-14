@@ -1,0 +1,44 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"companies": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"slug": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"complaints": {
+						"type": "number"
+					},
+					"actions": {
+						"type": "number"
+					},
+					"last_action": {
+						"type": [
+							"string",
+							"null"
+						]
+					}
+				},
+				"required": [
+					"slug",
+					"name",
+					"complaints",
+					"actions",
+					"last_action"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"companies"
+	],
+	"additionalProperties": false
+}
