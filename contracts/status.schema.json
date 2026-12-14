@@ -189,6 +189,7 @@
 									]
 								},
 								"read_bytes": {
+									"default": null,
 									"anyOf": [
 										{
 											"type": "integer",
@@ -201,6 +202,7 @@
 									]
 								},
 								"written_bytes": {
+									"default": null,
 									"anyOf": [
 										{
 											"type": "integer",
@@ -225,6 +227,7 @@
 						}
 					},
 					"data_bytes": {
+						"default": null,
 						"anyOf": [
 							{
 								"type": "integer",
