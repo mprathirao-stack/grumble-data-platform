@@ -281,3 +281,12 @@ abbreviations spelled out. A reviewed seed of aliases covers the few large banks
 and a name shared by several banks goes to the biggest only when it is ten times the next, so the
 match never guesses between similar banks. Banks under $10 billion of deposits are left out: the
 CFPB handles few of their complaints ([fair comparisons](fair-comparisons.md)).
+
+## D26. The early-warning signal is reported as a failed test, with no list of companies (2026-12-14, accepted)
+
+The signal (a company's complaint share doubling against its own year before) was backtested with a
+base rate, because precision alone would flatter it: big companies get actions more often anyway.
+It failed at all three thresholds tried, below the base rate each time. The write-up says so plainly
+and keeps the threshold sweep, so the result can't be read as a tuning problem. The current list of
+companies whose signal is on was dropped: publishing named companies as an "early warning" would
+imply a forecast the backtest refutes ([results](early-warning.md)).
