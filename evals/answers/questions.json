@@ -1,0 +1,493 @@
+{
+ "note": "Written by a model (Claude) from the orders' text; answers checked against the text with grep, not by a person.",
+ "questions": [
+  {
+   "id": "a01",
+   "question": "What civil money penalty did American Debt Settlement Solutions have to pay the CFPB?",
+   "answerable": true,
+   "slug": "american-debt-settlement-solutions-inc-michael-depanni",
+   "page": 10,
+   "must_include": [
+    "$15,000"
+   ],
+   "answer": "The defendants had to pay the Bureau a civil money penalty of $15,000.00."
+  },
+  {
+   "id": "a02",
+   "question": "How much restitution did Dealers' Financial Services have to provide to servicemembers who used its MILES car-loan program?",
+   "answerable": true,
+   "slug": "dealers-financial-services-llc",
+   "page": 11,
+   "must_include": [
+    "$3,300,000"
+   ],
+   "also_accept": {
+    "$3,300,000": [
+     "$3.3 million"
+    ]
+   },
+   "answer": "Dealers' Financial Services had to provide restitution to affected consumers totaling $3,300,000."
+  },
+  {
+   "id": "a03",
+   "question": "For how long is Republic Mortgage Insurance Company barred from captive mortgage reinsurance arrangements?",
+   "answerable": true,
+   "slug": "republic-mortgage-insurance-company",
+   "page": 4,
+   "must_include": [
+    "ten years"
+   ],
+   "also_accept": {
+    "ten years": [
+     "10 years"
+    ]
+   },
+   "answer": "It may not participate in any captive mortgage reinsurance arrangement for ten years from the date the order was entered."
+  },
+  {
+   "id": "a04",
+   "question": "About how many consumers were hurt by U.S. Bank's identity protection products, according to its 2014 CFPB consent order?",
+   "answerable": true,
+   "slug": "us-bank",
+   "page": 6,
+   "must_include": [
+    "420,115"
+   ],
+   "answer": "The order says the practices caused substantial injury to approximately 420,115 consumers."
+  },
+  {
+   "id": "a05",
+   "question": "What kind of agreements did the CFPB order Lighthouse Title to end immediately?",
+   "answerable": true,
+   "slug": "lighthouse-title",
+   "page": 8,
+   "must_include": [
+    "Marketing Services Agreements"
+   ],
+   "answer": "Lighthouse Title had to terminate immediately all of its Marketing Services Agreements and not enter new ones."
+  },
+  {
+   "id": "a06",
+   "question": "What kind of business is College Education Services permanently banned from under its CFPB order?",
+   "answerable": true,
+   "slug": "college-education-services-marcia-elena-vargas-and-frank-liz",
+   "page": 5,
+   "must_include": [
+    "Debt-Relief"
+   ],
+   "also_accept": {
+    "Debt-Relief": [
+     "debt relief"
+    ]
+   },
+   "answer": "The defendants are permanently banned from offering, marketing, selling or providing any Debt-Relief Service."
+  },
+  {
+   "id": "a07",
+   "question": "How much equitable monetary relief was ordered against Fort Knox National Company and Military Assistance Company?",
+   "answerable": true,
+   "slug": "military-assistance-company",
+   "page": 10,
+   "must_include": [
+    "$3,065,149.55"
+   ],
+   "also_accept": {
+    "$3,065,149.55": [
+     "$3.07 million",
+     "$3,065,149"
+    ]
+   },
+   "answer": "A judgment for equitable monetary relief of $3,065,149.55 was entered against the respondents."
+  },
+  {
+   "id": "a08",
+   "question": "Until when did Springstone Financial let dental providers enroll patients in its deferred-interest loans?",
+   "answerable": true,
+   "slug": "springstone-financial",
+   "page": 1,
+   "must_include": [
+    "December 2014"
+   ],
+   "answer": "Springstone permitted dental-service providers to enroll consumers in its deferred-interest product until December 2014."
+  },
+  {
+   "id": "a09",
+   "question": "What civil money penalty was ordered against Student Financial Resource Center (Global Financial Support)?",
+   "answerable": true,
+   "slug": "student-financial-resource-center-college-financial-advisory",
+   "page": 9,
+   "must_include": [
+    "$10,000,000"
+   ],
+   "also_accept": {
+    "$10,000,000": [
+     "ten million dollars",
+     "$10 million"
+    ]
+   },
+   "answer": "The defendants must pay a civil money penalty of ten million dollars ($10,000,000) to the Bureau."
+  },
+  {
+   "id": "a10",
+   "question": "Under its 2016 CFPB order, what is the most dealer markup Toyota Motor Credit can allow on car loans of 60 months or less?",
+   "answerable": true,
+   "slug": "toyota-motor-credit-corporation",
+   "page": 10,
+   "must_include": [
+    "125"
+   ],
+   "also_accept": {
+    "125": [
+     "1.25%",
+     "1.25 percent"
+    ]
+   },
+   "answer": "Toyota must limit dealer discretion to 125 basis points for retail installment contracts of 60 months or less (100 basis points for longer terms)."
+  },
+  {
+   "id": "a11",
+   "question": "Which federal lending law did Phoenix Title Loans violate in how it advertised its rates?",
+   "answerable": true,
+   "slug": "phoenix-title-loans-llc",
+   "page": 1,
+   "must_include": [
+    "Truth in Lending Act"
+   ],
+   "also_accept": {
+    "Truth in Lending Act": [
+     "TILA"
+    ]
+   },
+   "answer": "Phoenix Title Loans violated the Truth in Lending Act (TILA) by advertising a periodic rate without the annual percentage rate."
+  },
+  {
+   "id": "a12",
+   "question": "How much did TransUnion have to set aside to give back to consumers under its 2017 CFPB order?",
+   "answerable": true,
+   "slug": "transunion-interactive-inc-transunion-llc-and-transunion",
+   "page": 18,
+   "must_include": [
+    "$13,930,000"
+   ],
+   "also_accept": {
+    "$13,930,000": [
+     "$13.93 million",
+     "$13.9 million"
+    ]
+   },
+   "answer": "TransUnion had to reserve or deposit $13,930,000 to provide redress to affected consumers."
+  },
+  {
+   "id": "a13",
+   "question": "How many years does Security National Automotive Acceptance Company's (SNAAC) consent order last?",
+   "answerable": true,
+   "slug": "security-national-automotive-acceptance-company-llc",
+   "page": 21,
+   "must_include": [
+    "5 years"
+   ],
+   "also_accept": {
+    "5 years": [
+     "five years"
+    ]
+   },
+   "answer": "The consent order terminates 5 years from the effective date (or 5 years after the Bureau's most recent action alleging a violation of it)."
+  },
+  {
+   "id": "a14",
+   "question": "How much did Freedom Debt Relief have to pay for restitution to consumers?",
+   "answerable": true,
+   "slug": "freedom-debt-relief-llc-and-andrew-housser",
+   "page": 8,
+   "must_include": [
+    "$20,000,000"
+   ],
+   "also_accept": {
+    "$20,000,000": [
+     "$20 million"
+    ]
+   },
+   "answer": "Freedom Debt Relief had to pay $20,000,000 to the Bureau to provide restitution to affected consumers."
+  },
+  {
+   "id": "a15",
+   "question": "How large was the civil money penalty in Wells Fargo's April 2018 CFPB consent order?",
+   "answerable": true,
+   "slug": "wells-fargo-bank-na-2018",
+   "page": 24,
+   "must_include": [
+    "$1 billion"
+   ],
+   "also_accept": {
+    "$1 billion": [
+     "$1,000,000,000",
+     "one billion"
+    ]
+   },
+   "answer": "Wells Fargo had to pay a $1 billion civil money penalty, reduced by $500 million once it paid that amount to the OCC."
+  },
+  {
+   "id": "a16",
+   "question": "What civil money penalty did Triton Management Group have to pay?",
+   "answerable": true,
+   "slug": "triton-management-group-inc",
+   "page": 15,
+   "must_include": [
+    "one dollar"
+   ],
+   "also_accept": {
+    "one dollar": [
+     "$1"
+    ]
+   },
+   "answer": "Because of the respondents' lack of financial resources, the civil money penalty was one dollar."
+  },
+  {
+   "id": "a17",
+   "question": "How many consumers did Cash Express send collection letters to about time-barred debt?",
+   "answerable": true,
+   "slug": "cash-express-llc",
+   "page": 5,
+   "must_include": [
+    "11,315"
+   ],
+   "answer": "Cash Express employees mailed over 19,000 collection letters to 11,315 consumers who owed time-barred debt."
+  },
+  {
+   "id": "a18",
+   "question": "What did the CFPB order Enova International to stop doing with consumers' bank accounts?",
+   "answerable": true,
+   "slug": "enova-international-inc",
+   "page": 8,
+   "must_include": [
+    "debit",
+    "consent"
+   ],
+   "also_accept": {
+    "consent": [
+     "authorization",
+     "permission"
+    ]
+   },
+   "answer": "Enova is permanently barred from debiting, or attempting to debit, a consumer's bank account without the consumer's express informed consent."
+  },
+  {
+   "id": "a19",
+   "question": "What civil money penalty did Katharine Snyder have to pay the CFPB?",
+   "answerable": true,
+   "slug": "snyder-et-al",
+   "page": 9,
+   "must_include": [
+    "$500"
+   ],
+   "answer": "Katharine Snyder, the individual defendant, had to pay a $500 civil money penalty to the Bureau."
+  },
+  {
+   "id": "a20",
+   "question": "How much did Upstate Law Group and its owners have to pay in redress for their pension-advance contracts?",
+   "answerable": true,
+   "slug": "candy-kern-fuller-howard-sutter-iii-and-upstate-law-group-llc",
+   "page": 7,
+   "must_include": [
+    "$725,000"
+   ],
+   "answer": "A $725,000 judgment for equitable monetary relief was entered against the defendants, jointly and severally."
+  },
+  {
+   "id": "a21",
+   "question": "Which law protecting servicemembers did Omni Financial of Nevada violate?",
+   "answerable": true,
+   "slug": "omni-financial-of-nevada-inc",
+   "page": 1,
+   "must_include": [
+    "Military Lending Act"
+   ],
+   "also_accept": {
+    "Military Lending Act": [
+     "MLA"
+    ]
+   },
+   "answer": "Omni violated the Military Lending Act (MLA) by requiring servicemembers to repay by military allotment."
+  },
+  {
+   "id": "a22",
+   "question": "In the MacKinnon fraudulent-transfer case, how much of the escrowed house-sale money did the court order paid to the CFPB and New York?",
+   "answerable": true,
+   "slug": "douglas-mackinnon-amy-mackinnon-mary-kate-mackinnon-and-matthew-mackinnon",
+   "page": 12,
+   "must_include": [
+    "$666,113.15"
+   ],
+   "answer": "The court ordered $666,113.15 (Mary-Kate MacKinnon's share of the escrowed proceeds) disbursed to the Bureau and the State in equal shares."
+  },
+  {
+   "id": "a23",
+   "question": "How much did California Auto Finance have to set aside for consumer redress?",
+   "answerable": true,
+   "slug": "3rd-generation-inc-dba-california-auto-finance",
+   "page": 8,
+   "must_include": [
+    "$168,162"
+   ],
+   "answer": "California Auto Finance had to reserve or deposit $168,162 into a segregated account to provide redress to affected consumers."
+  },
+  {
+   "id": "a24",
+   "question": "Which federal law did UniTeller violate in handling remittance transfers?",
+   "answerable": true,
+   "slug": "servicio-uniteller-inc",
+   "page": 1,
+   "must_include": [
+    "Electronic Fund Transfer Act"
+   ],
+   "also_accept": {
+    "Electronic Fund Transfer Act": [
+     "EFTA"
+    ]
+   },
+   "answer": "UniTeller violated the Electronic Fund Transfer Act (EFTA) and its Remittance Rule, as well as the CFPA."
+  },
+  {
+   "id": "a25",
+   "question": "How soon did Majestic Home Loan (RMK Financial) have to sell all the mortgage loans it held?",
+   "answerable": true,
+   "slug": "rmk-financial-corp-majestic-home-loan-mhl",
+   "page": 45,
+   "must_include": [
+    "120 days"
+   ],
+   "answer": "Within 120 days of the effective date, RMK Financial had to sell all mortgage loans it held."
+  },
+  {
+   "id": "a26",
+   "question": "What civil money penalty did Portfolio Recovery Associates have to pay in 2023?",
+   "answerable": true,
+   "slug": "portfolio-recovery-associates-llc",
+   "page": 29,
+   "must_include": [
+    "$12 million"
+   ],
+   "also_accept": {
+    "$12 million": [
+     "$12,000,000"
+    ]
+   },
+   "answer": "Portfolio Recovery Associates had to pay a civil money penalty of $12 million to the Bureau."
+  },
+  {
+   "id": "a27",
+   "question": "At least how much did Chime have to set aside for redress to consumers?",
+   "answerable": true,
+   "slug": "chime-financial-inc",
+   "page": 10,
+   "must_include": [
+    "$1.3 million"
+   ],
+   "also_accept": {
+    "$1.3 million": [
+     "$1,300,000"
+    ]
+   },
+   "answer": "Chime had to reserve or deposit not less than $1.3 million to provide redress to affected consumers."
+  },
+  {
+   "id": "a28",
+   "question": "What civil money penalty did Climb Credit have to pay?",
+   "answerable": true,
+   "slug": "climb-credit-inc-et-al",
+   "page": 12,
+   "must_include": [
+    "$950,000"
+   ],
+   "answer": "The Climb Credit defendants had to pay a civil money penalty of $950,000 to the Bureau."
+  },
+  {
+   "id": "a29",
+   "question": "Which federal law did American Honda Finance violate in what it reported to credit bureaus about its customers?",
+   "answerable": true,
+   "slug": "american-honda-finance-corporation-2025",
+   "page": 1,
+   "must_include": [
+    "Fair Credit Reporting Act"
+   ],
+   "also_accept": {
+    "Fair Credit Reporting Act": [
+     "FCRA"
+    ]
+   },
+   "answer": "The CFPB found violations of the Fair Credit Reporting Act (FCRA) and its Regulation V, as well as the CFPA."
+  },
+  {
+   "id": "a30",
+   "question": "In which metro areas did the CFPB say Draper & Kramer Mortgage redlined Black and Hispanic neighborhoods?",
+   "answerable": true,
+   "slug": "draper-kramer-mortgage-corporation",
+   "page": 1,
+   "must_include": [
+    "Chicago",
+    "Boston"
+   ],
+   "answer": "The CFPB alleged Draper & Kramer redlined majority-Black and Hispanic census tracts in the Chicago and Boston metro areas."
+  },
+  {
+   "id": "n01",
+   "question": "How much did the CFPB fine Robinhood?",
+   "answerable": false,
+   "why_not": "No order in the collection is about Robinhood; the name appears in none of the 343 orders."
+  },
+  {
+   "id": "n02",
+   "question": "What did the CFPB order Klarna to pay?",
+   "answerable": false,
+   "why_not": "No order in the collection is about Klarna; the name appears in none of the 343 orders."
+  },
+  {
+   "id": "n03",
+   "question": "What was Chime's share price on the day its CFPB consent order was announced?",
+   "answerable": false,
+   "why_not": "Chime's order says nothing about its stock, shares or market price."
+  },
+  {
+   "id": "n04",
+   "question": "Did consumers file a class action against Portfolio Recovery Associates after its 2023 CFPB order?",
+   "answerable": false,
+   "why_not": "The PRA order defines a 'Related Consumer Action' in the abstract but says nothing about any suit filed afterwards; later events are not in the order."
+  },
+  {
+   "id": "n05",
+   "question": "What did Wells Fargo's CEO say publicly about the $1 billion penalty in 2018?",
+   "answerable": false,
+   "why_not": "The order contains no statement by any Wells Fargo executive; it names no CEO."
+  },
+  {
+   "id": "n06",
+   "question": "How many Toyota Motor Credit borrowers actually cashed a settlement check from the 2016 order?",
+   "answerable": false,
+   "why_not": "The order sets up a settlement fund and how it is to be paid out, but not how many borrowers were later paid."
+  },
+  {
+   "id": "n07",
+   "question": "Did the CFPB end American Honda Finance's 2025 consent order early?",
+   "answerable": false,
+   "why_not": "The order only states its own term (5 years); anything that happened to it later is outside the order."
+  },
+  {
+   "id": "n08",
+   "question": "What was Freedom Debt Relief's revenue in 2023?",
+   "answerable": false,
+   "why_not": "The Freedom Debt Relief order gives no revenue figures and predates 2023."
+  },
+  {
+   "id": "n09",
+   "question": "What was Enova International's net income in 2019?",
+   "answerable": false,
+   "why_not": "The Enova order gives no income or profit figures."
+  },
+  {
+   "id": "n10",
+   "question": "Which law firm represented TransUnion in its 2017 CFPB case?",
+   "answerable": false,
+   "why_not": "The TransUnion order names no outside counsel or law firm."
+  }
+ ]
+}

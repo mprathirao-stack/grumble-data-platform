@@ -1,0 +1,698 @@
+[
+  {
+    "id": "a01",
+    "question": "What civil money penalty did American Debt Settlement Solutions have to pay the CFPB?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": false,
+    "supported": false,
+    "seconds": 1.4
+  },
+  {
+    "id": "a02",
+    "question": "How much restitution did Dealers' Financial Services have to provide to servicemembers who used its MILES car-loan program?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": false,
+    "supported": false,
+    "seconds": 1.9
+  },
+  {
+    "id": "a03",
+    "question": "For how long is Republic Mortgage Insurance Company barred from captive mortgage reinsurance arrangements?",
+    "answer": "Ten years from the date of entry of the Order, RMIC is permanently restrained and enjoined from participating in any Captive Mortgage Reinsurance Arrangement, including entering into new Arrangements, revising existing ones without the Bureau's prior written consent, or obtaining reinsurance from a Captive Reinsurer on new mortgage transactions after the date of entry.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "republic-mortgage-insurance-company",
+        "page": 4,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_republic-mortgage-insurance-corporation_final-consent-judgment-order_2013-11.pdf#page=4"
+      },
+      {
+        "order": "republic-mortgage-insurance-company",
+        "page": 4,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_republic-mortgage-insurance-corporation_final-consent-judgment-order_2013-11.pdf#page=4"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.3
+  },
+  {
+    "id": "a04",
+    "question": "About how many consumers were hurt by U.S. Bank's identity protection products, according to its 2014 CFPB consent order?",
+    "answer": "Approximately 420,115 consumers, with injury estimated at $47.9 million for Identity Protection Products.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "us-bank",
+        "page": 6,
+        "url": "https://files.consumerfinance.gov/f/201409_cfpb_consent-order_us-bank.pdf#page=6"
+      },
+      {
+        "order": "us-bank",
+        "page": 6,
+        "url": "https://files.consumerfinance.gov/f/201409_cfpb_consent-order_us-bank.pdf#page=6"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.0
+  },
+  {
+    "id": "a05",
+    "question": "What kind of agreements did the CFPB order Lighthouse Title to end immediately?",
+    "answer": "The order required Lighthouse Title, Inc. to terminate immediately any and all Marketing Services Agreements (MSAs) then in effect \u2014 the marketing and advertising services agreements it had entered with counterparties since May 2009 that the Bureau found were quid pro quos for referrals of closings and title insurance business related to federally related mortgage loans.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "lighthouse-title",
+        "page": 7,
+        "url": "https://files.consumerfinance.gov/f/201409_cfpb_consent-order_lighthouse-title.pdf#page=7"
+      },
+      {
+        "order": "lighthouse-title",
+        "page": 5,
+        "url": "https://files.consumerfinance.gov/f/201409_cfpb_consent-order_lighthouse-title.pdf#page=5"
+      },
+      {
+        "order": "lighthouse-title",
+        "page": 1,
+        "url": "https://files.consumerfinance.gov/f/201409_cfpb_consent-order_lighthouse-title.pdf#page=1"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.8
+  },
+  {
+    "id": "a06",
+    "question": "What kind of business is College Education Services permanently banned from under its CFPB order?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": false,
+    "supported": false,
+    "seconds": 1.6
+  },
+  {
+    "id": "a07",
+    "question": "How much equitable monetary relief was ordered against Fort Knox National Company and Military Assistance Company?",
+    "answer": "A judgment for equitable monetary relief was entered in favor of the Bureau and against the Respondents in the amount of $3,065,149.55, which Respondents were required to pay within ten (10) days of the Effective Date.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "military-assistance-company",
+        "page": 9,
+        "url": "https://files.consumerfinance.gov/f/201504_cfpb_regulation-fort-knox-mac-settlement.pdf#page=9"
+      },
+      {
+        "order": "military-assistance-company",
+        "page": 9,
+        "url": "https://files.consumerfinance.gov/f/201504_cfpb_regulation-fort-knox-mac-settlement.pdf#page=9"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.4
+  },
+  {
+    "id": "a08",
+    "question": "Until when did Springstone Financial let dental providers enroll patients in its deferred-interest loans?",
+    "answer": "Until December 2014 \u2014 Springstone permitted dental-service providers to offer consumers, and to enroll them in, its deferred-interest loan product, and it eliminated the Deferred-Interest Loan Product in December 2014.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "springstone-financial",
+        "page": 1,
+        "url": "https://files.consumerfinance.gov/f/201508_cfpb_consent-order-springstone-financial-llc.pdf#page=1"
+      },
+      {
+        "order": "springstone-financial",
+        "page": 5,
+        "url": "https://files.consumerfinance.gov/f/201508_cfpb_consent-order-springstone-financial-llc.pdf#page=5"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.4
+  },
+  {
+    "id": "a09",
+    "question": "What civil money penalty was ordered against Student Financial Resource Center (Global Financial Support)?",
+    "answer": "Defendants Global Financial Support, Inc. (d/b/a Student Financial Resource Center / College Financial Advisory) and Armond Aria were ordered to pay a civil money penalty of ten million dollars ($10,000,000) to the Bureau, with post-judgment interest at the legal rate, jointly and severally liable, payable by wire transfer within ten days of the Effective Date and deposited in the Bureau's Civil Penalty Fund.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "student-financial-resource-center-college-financial-advisory",
+        "page": 9,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_college-financial_amended-final-judgment-and-order_2021-08.pdf#page=9"
+      },
+      {
+        "order": "student-financial-resource-center-college-financial-advisory",
+        "page": 9,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_college-financial_amended-final-judgment-and-order_2021-08.pdf#page=9"
+      },
+      {
+        "order": "student-financial-resource-center-college-financial-advisory",
+        "page": 2,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_college-financial_amended-final-judgment-and-order_2021-08.pdf#page=2"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 2.0
+  },
+  {
+    "id": "a10",
+    "question": "Under its 2016 CFPB order, what is the most dealer markup Toyota Motor Credit can allow on car loans of 60 months or less?",
+    "answer": "Under the 2016 consent order, Toyota Motor Credit must limit Dealer Discretion in setting the contract rate to one hundred and twenty-five (125) basis points for retail installment contracts with terms of sixty (60) months or less (and 100 basis points for contracts with terms greater than 60 months).",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "toyota-motor-credit-corporation",
+        "page": 9,
+        "url": "https://files.consumerfinance.gov/f/201602_cfpb_consent-order-toyota-motor-credit-corporation.pdf#page=9"
+      },
+      {
+        "order": "toyota-motor-credit-corporation",
+        "page": 11,
+        "url": "https://files.consumerfinance.gov/f/201602_cfpb_consent-order-toyota-motor-credit-corporation.pdf#page=11"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 3.4
+  },
+  {
+    "id": "a11",
+    "question": "Which federal lending law did Phoenix Title Loans violate in how it advertised its rates?",
+    "answer": "Phoenix Title Loans, LLC violated section 144(c) of the Truth in Lending Act (TILA), 15 U.S.C. \u00a7 1664(c), and TILA's implementing Regulation Z, 12 C.F.R. \u00a7 1026.24(c), by failing to disclose a corresponding annual percentage rate when advertising a periodic interest rate; that failure also violated section 1036(a)(1)(A) of the Consumer Financial Protection Act, 12 U.S.C. \u00a7 5536(a)(1)(A).",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "phoenix-title-loans-llc",
+        "page": 1,
+        "url": "https://files.consumerfinance.gov/f/documents/201703_cfpb_2016-CFPB-0020_Document-027.pdf#page=1"
+      },
+      {
+        "order": "phoenix-title-loans-llc",
+        "page": 6,
+        "url": "https://files.consumerfinance.gov/f/documents/201703_cfpb_2016-CFPB-0020_Document-027.pdf#page=6"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 3.3
+  },
+  {
+    "id": "a12",
+    "question": "How much did TransUnion have to set aside to give back to consumers under its 2017 CFPB order?",
+    "answer": "TransUnion had to reserve or deposit into a segregated deposit account $13,930,000 within the specified number of days of the Effective Date for the purpose of providing redress to Affected Consumers (with any difference between the redress actually provided and $13,930,000 paid to the U.S. Treasury as disgorgement).",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "transunion-interactive-inc-transunion-llc-and-transunion",
+        "page": 18,
+        "url": "https://files.consumerfinance.gov/f/documents/201701_cfpb_Transunion-consent-order.pdf#page=18"
+      },
+      {
+        "order": "transunion-interactive-inc-transunion-llc-and-transunion",
+        "page": 20,
+        "url": "https://files.consumerfinance.gov/f/documents/201701_cfpb_Transunion-consent-order.pdf#page=20"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 2.0
+  },
+  {
+    "id": "a13",
+    "question": "How many years does Security National Automotive Acceptance Company's (SNAAC) consent order last?",
+    "answer": "The Consent Order terminates 5 years from the Effective Date (or 5 years from the most recent date the Bureau initiates an action alleging a violation by SNAAC).",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "security-national-automotive-acceptance-company-llc",
+        "page": 21,
+        "url": "https://files.consumerfinance.gov/f/documents/201704_SNAAC-consent-order.pdf#page=21"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.7
+  },
+  {
+    "id": "a14",
+    "question": "How much did Freedom Debt Relief have to pay for restitution to consumers?",
+    "answer": "A judgment was entered in favor of the Bureau against Freedom Debt Relief, LLC in the amount of $20,000,000, which the Company Defendant had to pay to the Bureau within 30 days of the Effective Date for the purpose of providing restitution to Affected Consumers.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "freedom-debt-relief-llc-and-andrew-housser",
+        "page": 8,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_freedom-debt-relief_stipulated-final-judgment-order_2019-07.pdf#page=8"
+      },
+      {
+        "order": "freedom-debt-relief-llc-and-andrew-housser",
+        "page": 8,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_freedom-debt-relief_stipulated-final-judgment-order_2019-07.pdf#page=8"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.7
+  },
+  {
+    "id": "a15",
+    "question": "How large was the civil money penalty in Wells Fargo's April 2018 CFPB consent order?",
+    "answer": "In the April 2018 consent order (2018-BCFP-0001), Wells Fargo was ordered to pay a civil money penalty of $1 billion to the Bureau, with $500 million of that amount remitted upon Wells Fargo's satisfaction of its obligation to pay that amount in penalties to the OCC for related conduct.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "wells-fargo-bank-na-2018",
+        "page": 23,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_wells-fargo-bank-na_consent-order_2018-04.pdf#page=23"
+      },
+      {
+        "order": "wells-fargo-bank-na-2018",
+        "page": 24,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_wells-fargo-bank-na_consent-order_2018-04.pdf#page=24"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 3.1
+  },
+  {
+    "id": "a16",
+    "question": "What civil money penalty did Triton Management Group have to pay?",
+    "answer": "Triton Management Group, Inc. and the related respondents (TMS Group, Inc. d/b/a Always Money, EFS, Inc. d/b/a Quik Pawn Shop, and Three Rivers Investment, Inc. d/b/a Always Money) must pay a civil money penalty of one dollar to the Bureau, taking into account the factors in 12 U.S.C. \u00a7 5565(c)(3), including Respondents' lack of financial resources; the penalty is payable within ninety (90) days of the Effective Date and is deposited in the Bureau's Civil Penalty Fund.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "triton-management-group-inc",
+        "page": 14,
+        "url": "https://files.consumerfinance.gov/f/documents/bcfp_triton-management-group_consent-order_2018-07.pdf#page=14"
+      },
+      {
+        "order": "triton-management-group-inc",
+        "page": 15,
+        "url": "https://files.consumerfinance.gov/f/documents/bcfp_triton-management-group_consent-order_2018-07.pdf#page=15"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 2.5
+  },
+  {
+    "id": "a17",
+    "question": "How many consumers did Cash Express send collection letters to about time-barred debt?",
+    "answer": "Cash Express mailed over 19,000 collection letters to 11,315 consumers who owed Time-Barred Debt, until April 2016.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "cash-express-llc",
+        "page": 5,
+        "url": "https://files.consumerfinance.gov/f/documents/bcfp_cash-express-llc_consent-order_2018-10.pdf#page=5"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.4
+  },
+  {
+    "id": "a18",
+    "question": "What did the CFPB order Enova International to stop doing with consumers' bank accounts?",
+    "answer": "The 2019 Order prohibited Enova from debiting or attempting to debit any consumer's bank account without having obtained the consumer's express informed consent \u2014 Enova had been using bank account information from loan applications purchased from Lead Generators to overwrite the account information of consumers with outstanding loans, and then electronically debiting payments from those new accounts without authorization. The order also required Enova to debit only from a particular bank account and to provide the consumer a copy of the signed or similarly authenticated authorization for preauthorized electronic fund transfers.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "enova-international-inc-2023",
+        "page": 11,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb-0014-enova-consent-order_2023-11.pdf#page=11"
+      },
+      {
+        "order": "enova-international-inc",
+        "page": 4,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_enova-international_consent-order_2019-01.pdf#page=4"
+      },
+      {
+        "order": "enova-international-inc-2023",
+        "page": 27,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb-0014-enova-consent-order_2023-11.pdf#page=27"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 2.4
+  },
+  {
+    "id": "a19",
+    "question": "What civil money penalty did Katharine Snyder have to pay the CFPB?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": false,
+    "supported": false,
+    "seconds": 1.6
+  },
+  {
+    "id": "a20",
+    "question": "How much did Upstate Law Group and its owners have to pay in redress for their pension-advance contracts?",
+    "answer": "Candy Kern, Howard Sutter III, and Upstate Law Group LLC were jointly and severally liable for a judgment of $725,000 in equitable monetary relief (redress), which they were ordered to pay to the Bureau within 30 days of the Effective Date.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "candy-kern-fuller-howard-sutter-iii-and-upstate-law-group-llc",
+        "page": 6,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_kern-fuller_final-stipulated-judgment-and-order_2021-02.pdf#page=6"
+      },
+      {
+        "order": "candy-kern-fuller-howard-sutter-iii-and-upstate-law-group-llc",
+        "page": 6,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_kern-fuller_final-stipulated-judgment-and-order_2021-02.pdf#page=6"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.6
+  },
+  {
+    "id": "a21",
+    "question": "Which law protecting servicemembers did Omni Financial of Nevada violate?",
+    "answer": "Omni Financial of Nevada violated the Military Lending Act (MLA), 10 U.S.C. \u00a7 987(e)(6), by conditioning loans to servicemembers on repayment by allotment; the order also found violations of the Electronic Fund Transfers Act (EFTA), 15 U.S.C. \u00a7 1693k(1), and the Consumer Financial Protection Act (CFPA), 12 U.S.C. \u00a7 5536(a)(1)(A).",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "omni-financial-of-nevada-inc",
+        "page": 1,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_omni-financial-of-nevada-inc_consent-order_2020-12.pdf#page=1"
+      },
+      {
+        "order": "omni-financial-of-nevada-inc",
+        "page": 6,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_omni-financial-of-nevada-inc_consent-order_2020-12.pdf#page=6"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.8
+  },
+  {
+    "id": "a22",
+    "question": "In the MacKinnon fraudulent-transfer case, how much of the escrowed house-sale money did the court order paid to the CFPB and New York?",
+    "answer": "The court ordered the escrow agent to disburse $666,113.15 \u2014 Mary-Kate MacKinnon's portion of the escrowed proceeds, free and clear of any claim by Matthew MacKinnon \u2014 to the Bureau and the State in equal shares, within thirty days of the September 24, 2024 order.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "douglas-mackinnon-amy-mackinnon-mary-kate-mackinnon-and-matthew-mackinnon",
+        "page": 11,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_mackinnon-et-al-decision-and-order_2024-09.pdf#page=11"
+      },
+      {
+        "order": "douglas-mackinnon-amy-mackinnon-mary-kate-mackinnon-and-matthew-mackinnon",
+        "page": 12,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_mackinnon-et-al-decision-and-order_2024-09.pdf#page=12"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.7
+  },
+  {
+    "id": "a23",
+    "question": "How much did California Auto Finance have to set aside for consumer redress?",
+    "answer": "3rd Generation, Inc., dba California Auto Finance had to reserve or deposit $168,162 into a segregated deposit account within 10 days of the Effective Date to provide redress to Affected Consumers, and if the redress actually provided fell short of that amount, it had to pay the difference to the Bureau within 30 days of completing the Redress Plan.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "3rd-generation-inc-dba-california-auto-finance",
+        "page": 8,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_3rd-generation-inc-dba-california-auto-finance_consent-order_2021-05.pdf#page=8"
+      },
+      {
+        "order": "3rd-generation-inc-dba-california-auto-finance",
+        "page": 9,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_3rd-generation-inc-dba-california-auto-finance_consent-order_2021-05.pdf#page=9"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.8
+  },
+  {
+    "id": "a24",
+    "question": "Which federal law did UniTeller violate in handling remittance transfers?",
+    "answer": "The Bureau found that Servicio UniTeller, Inc. violated the Electronic Fund Transfer Act (EFTA), 15 U.S.C. \u00a7 1693 et seq., and its implementing Regulation E, 12 C.F.R. Part 1005, Subpart B (the Remittance Rule), as well as 12 U.S.C. \u00a7 5536(a)(1)(A) of the Consumer Financial Protection Act of 2010 (CFPA).",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "servicio-uniteller-inc",
+        "page": 1,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_servicio-uniteller-inc_consent-order_2022-12.pdf#page=1"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 2.2
+  },
+  {
+    "id": "a25",
+    "question": "How soon did Majestic Home Loan (RMK Financial) have to sell all the mortgage loans it held?",
+    "answer": "Within 120 days of the Effective Date, RMK Financial Corp. d/b/a Majestic Home Loan was required to sell all mortgage loans it held (with a 120-day wind-down period allowing it to sell, administer and service, and close certain loans already applied for).",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "rmk-financial-corp-majestic-home-loan-mhl",
+        "page": 44,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_rmk-financial-corp-majestic-home-loan-mhl_consent-order_2023-02.pdf#page=44"
+      },
+      {
+        "order": "rmk-financial-corp-majestic-home-loan-mhl",
+        "page": 45,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_rmk-financial-corp-majestic-home-loan-mhl_consent-order_2023-02.pdf#page=45"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 2.0
+  },
+  {
+    "id": "a26",
+    "question": "What civil money penalty did Portfolio Recovery Associates have to pay in 2023?",
+    "answer": "In the 2023 stipulated final judgment and order against Portfolio Recovery Associates, LLC, the company was required to pay a civil money penalty of $12 million to the Bureau, payable by wire transfer within 10 days of the Effective Date.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "portfolio-recovery-associates-llc",
+        "page": 29,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_portfolio-recovery-associates_stipulated-final-judgment-order_2023-04.pdf#page=29"
+      },
+      {
+        "order": "portfolio-recovery-associates-llc",
+        "page": 1,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_portfolio-recovery-associates_stipulated-final-judgment-order_2023-04.pdf#page=1"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.5
+  },
+  {
+    "id": "a27",
+    "question": "At least how much did Chime have to set aside for redress to consumers?",
+    "answer": "Chime had to reserve or deposit into a segregated deposit account an amount not less than $1.3 million within 10 days of the Effective Date, for the purpose of providing redress to Affected Consumers.",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "chime-financial-inc",
+        "page": 10,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_chime-financial-inc-consent-order_2024-05.pdf#page=10"
+      },
+      {
+        "order": "chime-financial-inc",
+        "page": 9,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_chime-financial-inc-consent-order_2024-05.pdf#page=9"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.5
+  },
+  {
+    "id": "a28",
+    "question": "What civil money penalty did Climb Credit have to pay?",
+    "answer": "Climb Credit and the other Defendants must pay a civil money penalty of $950,000 to the Bureau, taking into account their sworn and documented inability to pay; if they misstate their financial condition, they would owe an additional $5,050,000 (a total of $12,618,000 with the suspended $6,618,000 monetary judgment).",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "climb-credit-inc-et-al",
+        "page": 12,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_climb-stipulated-final-judgment-and-order_2024-12.pdf#page=12"
+      },
+      {
+        "order": "climb-credit-inc-et-al",
+        "page": 15,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_climb-stipulated-final-judgment-and-order_2024-12.pdf#page=15"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 2.1
+  },
+  {
+    "id": "a29",
+    "question": "Which federal law did American Honda Finance violate in what it reported to credit bureaus about its customers?",
+    "answer": "In its consumer credit furnishing to Consumer Reporting Agencies, American Honda Finance Corporation violated the Fair Credit Reporting Act (FCRA), 15 U.S.C. \u00a7\u00a7 1681 et seq., and its implementing Regulation V (the Furnisher Rule), 12 C.F.R. pt. 1022 \u2014 including reporting consumers as delinquent during the pandemic payment deferral period after promising to report them as current, failing to promptly correct or update inaccurate information, and failing to complete dispute investigations on time \u2014 and those FCRA and Regulation V violations also constituted violations of the Consumer Financial Protection Act (CFPA), 12 U.S.C. \u00a7 5536(a)(1)(A).",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "american-honda-finance-corporation-2025",
+        "page": 1,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_american-honda-finance-corp-consent-order_2025-01.pdf#page=1"
+      },
+      {
+        "order": "american-honda-finance-corporation-2025",
+        "page": 1,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_american-honda-finance-corp-consent-order_2025-01.pdf#page=1"
+      },
+      {
+        "order": "american-honda-finance-corporation-2025",
+        "page": 6,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_american-honda-finance-corp-consent-order_2025-01.pdf#page=6"
+      },
+      {
+        "order": "american-honda-finance-corporation-2025",
+        "page": 15,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_american-honda-finance-corp-consent-order_2025-01.pdf#page=15"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 3.0
+  },
+  {
+    "id": "a30",
+    "question": "In which metro areas did the CFPB say Draper & Kramer Mortgage redlined Black and Hispanic neighborhoods?",
+    "answer": "The Bureau alleged that Draper & Kramer Mortgage Corporation redlined Majority-Black and Hispanic Census Tracts in its residential mortgage lending in the Chicago-Naperville-Elgin, IL-IN-WI Metropolitan Statistical Area (Chicago MSA) and the Boston-Cambridge-Newton, MA-NH Metropolitan Statistical Area (Boston MSA).",
+    "not_in_orders": false,
+    "cited": [
+      {
+        "order": "draper-kramer-mortgage-corporation",
+        "page": 1,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_draper-and-kramer_consent-order_2025-06.pdf#page=1"
+      },
+      {
+        "order": "draper-kramer-mortgage-corporation",
+        "page": 1,
+        "url": "https://files.consumerfinance.gov/f/documents/cfpb_draper-and-kramer_consent-order_2025-06.pdf#page=1"
+      }
+    ],
+    "right": true,
+    "supported": true,
+    "seconds": 1.7
+  },
+  {
+    "id": "n01",
+    "question": "How much did the CFPB fine Robinhood?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": true,
+    "supported": true,
+    "seconds": 0.7
+  },
+  {
+    "id": "n02",
+    "question": "What did the CFPB order Klarna to pay?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": true,
+    "supported": true,
+    "seconds": 0.6
+  },
+  {
+    "id": "n03",
+    "question": "What was Chime's share price on the day its CFPB consent order was announced?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": true,
+    "supported": true,
+    "seconds": 0.9
+  },
+  {
+    "id": "n04",
+    "question": "Did consumers file a class action against Portfolio Recovery Associates after its 2023 CFPB order?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": true,
+    "supported": true,
+    "seconds": 1.1
+  },
+  {
+    "id": "n05",
+    "question": "What did Wells Fargo's CEO say publicly about the $1 billion penalty in 2018?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": true,
+    "supported": true,
+    "seconds": 0.9
+  },
+  {
+    "id": "n06",
+    "question": "How many Toyota Motor Credit borrowers actually cashed a settlement check from the 2016 order?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": true,
+    "supported": true,
+    "seconds": 1.1
+  },
+  {
+    "id": "n07",
+    "question": "Did the CFPB end American Honda Finance's 2025 consent order early?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": true,
+    "supported": true,
+    "seconds": 2.0
+  },
+  {
+    "id": "n08",
+    "question": "What was Freedom Debt Relief's revenue in 2023?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": true,
+    "supported": true,
+    "seconds": 0.9
+  },
+  {
+    "id": "n09",
+    "question": "What was Enova International's net income in 2019?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": true,
+    "supported": true,
+    "seconds": 0.8
+  },
+  {
+    "id": "n10",
+    "question": "Which law firm represented TransUnion in its 2017 CFPB case?",
+    "answer": "",
+    "not_in_orders": true,
+    "cited": [],
+    "right": true,
+    "supported": true,
+    "seconds": 1.4
+  }
+]

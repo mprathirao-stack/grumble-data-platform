@@ -238,3 +238,14 @@ because on 30 test searches each failed where the other succeeded: combined foun
 answers in the top five, against 78% for keywords and 72% for meaning alone. The search covers all
 307 readable orders, not only the 30 sample orders the test searches are about, because a search
 among 30 documents would be too easy to measure anything ([results](order-search.md)).
+
+## D22. Cited answers scored by required facts, not by a judge model (2026-12-14, accepted)
+
+Answers to questions about the orders come from the local reading model, given only the passages
+the search returns, and must cite them. Each test question lists the facts a right answer must
+contain, and an answer is supported when its cited passages contain them too. A judge model was
+rejected for scoring: it would need the second model loaded on the shared machine for every run,
+and its verdicts would need checking themselves. The cost is that a right fact in a muddled
+sentence still scores as right, which the write-up shows with an example. Each passage is indexed
+with its company's name, because most pages never name the company and questions usually do
+([results](order-answers.md)).
