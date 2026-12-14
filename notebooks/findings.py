@@ -614,27 +614,21 @@ def _(enforcement, mo):
 
 
 @app.cell
-def _(alt, enforcement, quiet):
+def _(alt, enforcement, mo, quiet):
     import polars as pl
 
-    _curve = pl.DataFrame(enforcement["curve"]) if enforcement["curve"] else None
-    _chart = None
-    if _curve is not None:
-        _x = alt.X("month:Q", title="Months from the filing", scale=alt.Scale(domain=[-24, 12]))
-        _band = (
-            alt.Chart(_curve)
-            .mark_area(opacity=0.2)
-            .encode(_x, alt.Y("low:Q", axis=alt.Axis(format="+%"), title="Against peers"), y2="high")
+    def curve_chart(curve: pl.DataFrame) -> alt.LayerChart:
+        x = alt.X("month:Q", title="Months from the filing", scale=alt.Scale(domain=[-24, 12]))
+        y = alt.Y("low:Q", axis=alt.Axis(format="+%"), title="Against peers")
+        band = alt.Chart(curve).mark_area(opacity=0.2).encode(x, y, y2="high")
+        line = alt.Chart(curve).mark_line().encode(x, alt.Y("change:Q"))
+        return (band + line).properties(
+            width="container",
+            height=240,
+            title="Complaints around the filing, against peers (band: 95% interval)",
         )
-        _line = alt.Chart(_curve).mark_line().encode(_x, alt.Y("change:Q"))
-        _chart = quiet(
-            (_band + _line).properties(
-                width="container",
-                height=240,
-                title="Complaints around the filing, against peers (band: 95% interval)",
-            )
-        )
-    _chart
+
+    (quiet(curve_chart(pl.DataFrame(enforcement["curve"]))) if enforcement["curve"] else mo.md(""))
     return
 
 
