@@ -13,18 +13,22 @@ import hashlib
 import json
 import os
 import sys
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+import duckdb
 import httpx
 from pydantic import ValidationError
 
 from grumble import paths
-from grumble.orders import documents, evidence, extract, library, score, verify
+from grumble.orders import documents, evidence, extract, library, score, search, verify
 from grumble.orders.schema import OrderRecord
 
 EVALS = paths.PROJECT_ROOT / "evals" / "orders"
 ORDERS = paths.PROJECT_ROOT / "data" / "raw" / "enforcement-orders"
+SEARCH_DB = paths.PROJECT_ROOT / "data" / "enforcement-orders-search.duckdb"
+SEARCH_EVALS = paths.PROJECT_ROOT / "evals" / "search"
 
 
 def newest_enforcement_copy() -> Path:
@@ -111,6 +115,129 @@ def cmd_extract(version: str, endpoint: str) -> int:
     }
     (out / "run.json").write_text(json.dumps(run, indent=2) + "\n")
     return 1 if failed else 0
+
+
+def cmd_fetch() -> int:
+    """Download every order not stored yet (one request every 1.5 seconds)."""
+    copy = newest_enforcement_copy()
+    orders = [o for a in documents.read_actions(copy) if (o := documents.choose_order(a))]
+    documents.fetch(orders, ORDERS)
+    stored = [o for o in orders if (ORDERS / o.slug / "pages.json").exists()]
+    readable = [o for o in stored if documents.is_readable(documents.load_pages(ORDERS, o.slug))]
+    print(f"fetch: {len(orders)} orders, {len(stored)} stored, {len(readable)} readable")
+    return 0
+
+
+def embedder() -> tuple[search.Embed, search.Embed]:
+    """The embedding model, for passages and for questions (bge adds an instruction to these)."""
+    from fastembed import TextEmbedding
+
+    model = TextEmbedding(search.MODEL)
+
+    def embed_passages(texts: list[str]) -> list[list[float]]:
+        return [v.tolist() for v in model.passage_embed(texts)]
+
+    def embed_queries(texts: list[str]) -> list[list[float]]:
+        return [v.tolist() for v in model.query_embed(texts)]
+
+    return embed_passages, embed_queries
+
+
+def readable_orders() -> list[dict]:
+    copy = newest_enforcement_copy()
+    orders = [o for a in documents.read_actions(copy) if (o := documents.choose_order(a))]
+    return [
+        {
+            "slug": o.slug,
+            "company": o.company,
+            "filed_on": o.filed_on,
+            "title": o.title,
+            "url": o.url,
+        }
+        for o in orders
+        if documents.is_readable(documents.load_pages(ORDERS, o.slug))
+    ]
+
+
+def cmd_index() -> int:
+    """Split every readable order into passages, embed them, and write the search database."""
+    started = time.monotonic()
+    orders = readable_orders()
+    embed_passages, _ = embedder()
+    n = search.build(
+        SEARCH_DB, orders, lambda slug: documents.load_pages(ORDERS, slug), embed_passages
+    )
+    print(f"index: {len(orders)} orders, {n} passages in {time.monotonic() - started:.0f} s")
+    return 0
+
+
+def run_searches(
+    con: duckdb.DuckDBPyConnection, queries: list[str], embed_queries: search.Embed
+) -> dict[str, list[list[search.Hit]]]:
+    vectors = embed_queries(queries)
+    out: dict[str, list[list[search.Hit]]] = {"keyword": [], "meaning": [], "combined": []}
+    for q, v in zip(queries, vectors, strict=True):
+        by_words, by_meaning = search.keyword(con, q), search.meaning(con, v)
+        out["keyword"].append(by_words)
+        out["meaning"].append(by_meaning)
+        out["combined"].append(search.combined(by_words, by_meaning))
+    return out
+
+
+def cmd_search(query: str) -> int:
+    _, embed_queries = embedder()
+    with duckdb.connect(str(SEARCH_DB), read_only=True) as con:
+        hits = run_searches(con, [query], embed_queries)["combined"][0][:5]
+        for h in hits:
+            slug, page, text = con.execute(
+                "select slug, page, text from passages where id = ?", [h.passage_id]
+            ).fetchone() or ("", 0, "")
+            print(f"{slug} (page {page}): {text[:160]}...")
+    return 0
+
+
+def cmd_score_search() -> int:
+    """Recall in the top 5 for keyword, meaning and combined search, appended to results.jsonl."""
+    spec = json.loads((SEARCH_EVALS / "queries.json").read_text())["queries"]
+    _, embed_queries = embedder()
+    with duckdb.connect(str(SEARCH_DB), read_only=True) as con:
+        orders = con.execute("select count(*) from orders").fetchone()
+        passages = con.execute("select count(*) from passages").fetchone()
+        results = run_searches(con, [q["query"] for q in spec], embed_queries)
+    relevant = [set(q["relevant"]) for q in spec]
+    styles = sorted({q["style"] for q in spec})
+    line = {
+        "scored_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "model": search.MODEL,
+        "passage_words": search.PASSAGE_WORDS,
+        "orders": orders[0] if orders else 0,
+        "passages": passages[0] if passages else 0,
+        "queries": len(spec),
+        "recall_at_5": {m: search.recall_at(r, relevant) for m, r in results.items()},
+        "recall_at_5_by_style": {
+            style: {
+                m: search.recall_at(
+                    [r[i] for i, q in enumerate(spec) if q["style"] == style],
+                    [relevant[i] for i, q in enumerate(spec) if q["style"] == style],
+                )
+                for m, r in results.items()
+            }
+            for style in styles
+        },
+        "top_5": {
+            q["id"]: {m: [h.slug for h in r[i][:5]] for m, r in results.items()}
+            for i, q in enumerate(spec)
+        },
+    }
+    with (SEARCH_EVALS / "results.jsonl").open("a") as f:
+        f.write(json.dumps(line) + "\n")
+    print(
+        json.dumps(
+            {k: line[k] for k in ("orders", "passages", "recall_at_5", "recall_at_5_by_style")},
+            indent=2,
+        )
+    )
+    return 0
 
 
 def cmd_read(version: str, endpoint: str, limit: int | None) -> int:
@@ -241,6 +368,11 @@ def main(argv: list[str] | None = None) -> int:
         default=os.environ.get("GRUMBLE_LLM_ENDPOINT", extract.DEFAULT_ENDPOINT),
         help="an OpenAI-compatible endpoint (default: GRUMBLE_LLM_ENDPOINT, else a local vLLM)",
     )
+    sub.add_parser("fetch", help="download every order not stored yet")
+    sub.add_parser("index", help="build the search database over every readable order")
+    srch = sub.add_parser("search", help="search the orders by words and meaning")
+    srch.add_argument("query")
+    sub.add_parser("score-search", help="score the 30 test searches; appended to results.jsonl")
     rd = sub.add_parser("read", help="read every order once; a rerun reads only what is new")
     rd.add_argument("version", help="a prompt in evals/orders/prompts/")
     rd.add_argument("--limit", type=int, help="read at most this many new orders")
@@ -256,6 +388,14 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_sample()
     if args.command == "extract":
         return cmd_extract(args.version, args.endpoint)
+    if args.command == "fetch":
+        return cmd_fetch()
+    if args.command == "index":
+        return cmd_index()
+    if args.command == "search":
+        return cmd_search(args.query)
+    if args.command == "score-search":
+        return cmd_score_search()
     if args.command == "read":
         return cmd_read(args.version, args.endpoint, args.limit)
     if args.command == "verify":
