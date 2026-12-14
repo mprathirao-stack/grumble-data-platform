@@ -1,16 +1,18 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 // Data that isn't published yet is badged "Coming soon" in the header, the On this page row and the
-// empty sections. Each test decides what is missing by answering the data requests itself.
+// empty sections. Each test answers the data requests itself, from the fixtures, so the result
+// doesn't depend on which data files another test has put in place.
+
+const site = JSON.parse(readFileSync(new URL("./fixtures/site.json", import.meta.url), "utf8"));
 
 async function withoutNewData(page: Page) {
 	await page.route(/\/data\/(companies|tables)\/index\.json$/, (route) => route.fulfill({ status: 404 }));
-	await page.route(/\/data\/site\.json$/, async (route) => {
-		const response = await route.fetch();
-		const site = await response.json();
-		await route.fulfill({ response, json: { ...site, fair: null, before_enforcement: null } });
-	});
+	await page.route(/\/data\/site\.json$/, (route) =>
+		route.fulfill({ json: { ...site, fair: null, before_enforcement: null } }),
+	);
 }
 
 test("pages and sections without their data yet are badged Coming soon", async ({ page }) => {
@@ -46,6 +48,7 @@ test("a page whose data isn't published says when it arrives", async ({ page }) 
 });
 
 test("once the data is published no badge is shown", async ({ page }) => {
+	await page.route(/\/data\/site\.json$/, (route) => route.fulfill({ json: site }));
 	await page.route(/\/data\/(companies|tables)\/index\.json$/, (route) =>
 		route.fulfill({ json: { companies: [], tables: [], not_published: [] } }),
 	);
