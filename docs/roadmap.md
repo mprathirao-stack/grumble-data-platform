@@ -40,13 +40,13 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Area | Shows today | Planned |
 |---|---|---|
 | Data engineering | Three sources, incremental loads, a versioned Iceberg lake, a dbt warehouse, a daily Airflow run | Diagrams, a rerun test, Spark, S3-style storage, change-only storage |
-| Analytics engineering | A star schema, 75 data tests, a type 2 history, table specs, published dbt docs | Metrics defined once in a semantic layer |
+| Analytics engineering | A star schema, 76 data tests, a type 2 history, table specs, published dbt docs | Metrics defined once in a semantic layer |
 | Data analysis | Six findings with caveats, a reconciliation of two sources | Complaints before enforcement, statistics, fair comparisons |
 | BI | A public site with charts and a status page | Company pages, a BI dashboard, downloads, in-browser SQL |
 | Data science | Not yet | A late-response classifier, a forecast, an early-warning backtest, segmentation |
 | ML engineering | Not yet | Experiment tracking, a model card, scoring in the daily run, drift checks |
 | AI engineering | Not yet | Language-model extraction with an evaluation, semantic search, cited answers, incident drafts, themes, plain-English questions |
-| Data governance | Contracts, specs, reviewed corrections and matches, freshness and reconciliation tests | Volume checks, lineage, a metadata catalog |
+| Data governance | Contracts, specs, reviewed corrections and matches, freshness, reconciliation and volume tests | Lineage, a metadata catalog |
 | Platform | Runs from releases only, objectives, a status page, postmortems, an archive | Alerts, environments, a restore drill, cost per run, infrastructure as code |
 | Streaming | Not yet | Daily changes replayed as events through Kafka |
 | Product and program | One-pager, roadmap, decision log, milestones and issues, release notes | Each milestone's results written up against its goal |
@@ -80,7 +80,7 @@ Shows today:
 
 - A star schema with conformed company, product and date dimensions.
 - Product names mapped across four taxonomy eras.
-- 75 data tests.
+- 76 data tests.
 - A type 2 history.
 - A spec for every table the site reads.
 - Column definitions written once and published as dbt docs.
@@ -180,13 +180,13 @@ Shows today:
 - A data contract between pipeline and site.
 - Table specs with owners and breaking-change rules.
 - Freshness and reconciliation tests.
+- A volume check: a new copy of the bulk file with more than 1% fewer complaints than the last is
+  refused before it is loaded.
 - Reviewed corrections and company matches, each with a reason.
 - Consumer narratives dropped on load.
 
 Ideas:
 
-- A check that fails when a new copy has far fewer rows than the last
-  ([#48](https://github.com/mprathirao-stack/grumble-data-platform/issues/48)).
 - Lineage from Airflow and dbt into a metadata catalog
   ([#67](https://github.com/mprathirao-stack/grumble-data-platform/issues/67)).
 
@@ -247,12 +247,12 @@ Sizes are rough estimates in working days.
   history with hosted dbt docs; a daily API pull with dlt, reconciled against the bulk file; bronze
   as an Iceberg table with time travel; a first findings report.
 - **M3, operations (v0.6 to v0.10; next about 3 days).** Done: a daily Airflow run from released
-  code, objectives and a status page, postmortems, a cold archive, table specs. Next: diagrams,
-  milestone results notes, alerts, a row-count check, a restore drill, a rerun test, dev and production data, cost per run,
+  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check. Next:
+  milestone results notes, alerts, a restore drill, a rerun test, dev and production data, cost per run,
   the Cloudflare side as code.
 - **M7, first slice: reading and searching the orders (next, about 3 days).** Reading the orders
   with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).
-  The incident draft (#77) follows the alert and row-count check in M3.
+  The incident draft (#77) follows the alert in M3.
 - **M4, enforcement and analysis (v0.11; then about 6 days).** Done: the 386 enforcement actions
   read into records and matched to complaint companies ([enforcement actions](enforcement.md)).
   Next: complaints before enforcement, company pages, statistics in the report, fair comparisons, an

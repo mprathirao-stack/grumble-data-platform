@@ -101,6 +101,23 @@ All in the Airflow service's environment file on the machine, never in the repo:
    the steps by hand in the checkout with `GRUMBLE_RUN_ID` set to the same run, then `grumble status`.
 4. If it affected the public site or took more than a day to fix, write a postmortem below.
 
+### When the row-count check fails
+
+The bronze step refuses a new copy of the bulk file that has more than 1% fewer complaints than
+the copy before it, and the run fails at that step with the two counts. Until now the count has only
+grown between copies; the most removed between two copies was 90,028 of 12.3 million (0.7%), with
+far more added. A bigger drop most likely means a cut-off or partial file. Nothing reaches bronze,
+the lake or the site, which keeps the last good data.
+
+1. Look at the downloaded zip in `data/raw/bulk/<date>/`: its size against the last one, and
+   whether it opens.
+2. If the file is broken, delete that folder. The next run downloads the file again if the CFPB has
+   published a new one.
+3. If the CFPB really removed that many complaints (check its site for a notice), land it by hand
+   with `grumble bronze --max-drop <share>`, then rerun the rest of the day's steps, and write down
+   why in a postmortem. The data test `bulk_copy_not_shrunk` then warns on the status page, so the
+   drop stays visible.
+
 ## Postmortems
 
 Blameless, short: what happened, the impact, the cause, what fixed it, what changes.
