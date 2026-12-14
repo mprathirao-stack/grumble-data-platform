@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { BeforeEnforcement } from "#/components/grumble/before-enforcement";
 import { FairComparisons } from "#/components/grumble/fair-comparisons";
 import { Hero } from "#/components/grumble/hero";
@@ -7,6 +8,7 @@ import { LatestDays } from "#/components/grumble/latest-days";
 import { LiveFeed } from "#/components/grumble/live-feed";
 import { Monthly } from "#/components/grumble/monthly";
 import { Pipeline } from "#/components/grumble/pipeline";
+import { SectionNav } from "#/components/grumble/section-nav";
 import { Section, SectionHeader } from "#/components/site/section";
 import { fmt } from "#/lib/format";
 import { useReveal } from "#/lib/motion";
@@ -30,9 +32,11 @@ function Home() {
 	useReveal();
 	const site = useSiteData();
 	const data = site.status === "ready" ? site.data : null;
+	useScrollToHashWhenDrawn(data !== null);
 	return (
 		<>
 			<Hero data={data} />
+			<SectionNav />
 			{site.status === "error" && (
 				<p role="alert" className="mx-auto max-w-6xl px-6 pb-12 text-destructive">
 					Couldn't load the published data: {site.message}
@@ -157,4 +161,19 @@ function Placeholder() {
 			Loading the latest numbers…
 		</div>
 	);
+}
+
+/** A link to a section (/#fair) from another page or a bookmark jumps before the charts above it are
+ * drawn, so it lands in the wrong place once they push the section down. Scroll again once the data
+ * is in and the page has laid out. */
+function useScrollToHashWhenDrawn(ready: boolean) {
+	useEffect(() => {
+		if (!ready) return;
+		const id = decodeURIComponent(window.location.hash.slice(1));
+		if (!id) return;
+		let frame = requestAnimationFrame(() => {
+			frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+		});
+		return () => cancelAnimationFrame(frame);
+	}, [ready]);
 }

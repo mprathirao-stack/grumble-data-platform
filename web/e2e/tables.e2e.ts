@@ -37,6 +37,10 @@ test("each table has its row count, spec, columns and working downloads", async 
 
 test("the header links to the downloads", async ({ page }) => {
 	await page.goto("/");
-	await page.getByRole("link", { name: "Download", exact: true }).first().click();
+	await page
+		.getByRole("navigation", { name: "Pages" })
+		.getByRole("link", { name: "Data", exact: true })
+		.first()
+		.click();
 	await expect(page).toHaveURL(/\/tables$/);
 });
