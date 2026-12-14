@@ -113,11 +113,12 @@ Shows today:
 - A public site with the latest days, fifteen years of trends, how complaints change after
   publication, and a status page.
 - Every chart has a table view.
+- A page per company with its complaints, share, timely responses and enforcement actions on one
+  timeline (done; [company pages](company-pages.md),
+  [#53](https://github.com/mprathirao-stack/grumble-data-platform/issues/53)).
 
 Ideas:
 
-- A page per company with its complaints, responses and enforcement actions on one timeline
-  ([#53](https://github.com/mprathirao-stack/grumble-data-platform/issues/53)).
 - A dashboard with filters on the semantic layer, built with Evidence
   ([#58](https://github.com/mprathirao-stack/grumble-data-platform/issues/58)).
 - Downloads in open formats

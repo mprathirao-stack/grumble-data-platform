@@ -1,0 +1,104 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"slug": {
+			"type": "string"
+		},
+		"name": {
+			"type": "string"
+		},
+		"other_names": {
+			"type": "array",
+			"items": {
+				"type": "string"
+			}
+		},
+		"complaints": {
+			"type": "number"
+		},
+		"months": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"month": {
+						"type": "string"
+					},
+					"complaints": {
+						"type": "number"
+					},
+					"share": {
+						"type": "number"
+					},
+					"timely": {
+						"type": [
+							"number",
+							"null"
+						]
+					}
+				},
+				"required": [
+					"month",
+					"complaints",
+					"share",
+					"timely"
+				],
+				"additionalProperties": false
+			}
+		},
+		"actions": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"filed_on": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"url": {
+						"type": "string"
+					},
+					"civil_penalty_usd": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"redress_usd": {
+						"type": [
+							"number",
+							"null"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"title",
+					"filed_on",
+					"url",
+					"civil_penalty_usd",
+					"redress_usd"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"slug",
+		"name",
+		"other_names",
+		"complaints",
+		"months",
+		"actions"
+	],
+	"additionalProperties": false
+}

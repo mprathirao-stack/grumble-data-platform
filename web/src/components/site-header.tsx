@@ -21,6 +21,9 @@ export function SiteHeader() {
 					<a href="/#enforcement" className="hover:text-foreground">
 						Enforcement
 					</a>
+					<a href="/companies" className="hover:text-foreground">
+						Companies
+					</a>
 					<a href="/#changes" className="hover:text-foreground">
 						Changes
 					</a>
