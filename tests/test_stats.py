@@ -18,7 +18,7 @@ def test_wilson_edges():
     low, high = stats.wilson(0, 10)
     assert low == 0 and 0 < high < 0.35  # never below zero, unlike the simple +/- formula
     low, high = stats.wilson(10, 10)
-    assert high == pytest.approx(1) and 0.65 < low < 1
+    assert high == 1 and 0.65 < low < 1
     with pytest.raises(ValueError):
         stats.wilson(1, 0)
     with pytest.raises(ValueError):

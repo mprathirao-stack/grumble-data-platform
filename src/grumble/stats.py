@@ -38,7 +38,10 @@ def wilson(k: int, n: int) -> tuple[float, float]:
     p = k / n
     centre = (p + Z**2 / (2 * n)) / (1 + Z**2 / n)
     half = Z / (1 + Z**2 / n) * math.sqrt(p * (1 - p) / n + Z**2 / (4 * n**2))
-    return max(0.0, centre - half), min(1.0, centre + half)
+    # with no successes (or no failures) the bound is exactly 0 (or 1); rounding can miss it
+    low = 0.0 if k == 0 else max(0.0, centre - half)
+    high = 1.0 if k == n else min(1.0, centre + half)
+    return low, high
 
 
 def difference(k1: int, n1: int, k2: int, n2: int) -> Effect:
