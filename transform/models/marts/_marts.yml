@@ -538,6 +538,18 @@ models:
               - state
               - year
     columns:
+      - name: state
+        description: Two-letter postal code (us_states.state).
+      - name: state_name
+        description: The state's name.
+      - name: year
+        description: Calendar year of the complaints and the population estimate.
+      - name: population
+        description: The Census Bureau's estimate of the state's population on July 1 of that year.
+      - name: complaints
+        description: Complaints from residents of the state that year.
+      - name: complaints_not_bureaus
+        description: The same, leaving out complaints about the three credit bureaus.
       - name: per_100k
         description: Complaints per 100,000 residents that year.
       - name: per_100k_not_bureaus
