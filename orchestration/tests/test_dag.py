@@ -28,6 +28,8 @@ def test_the_steps_run_in_pipeline_order(dag):
         "api",
         "check",
         "enforcement",
+        "fdic",
+        "census",
         "build",
         "publish",
         "report",

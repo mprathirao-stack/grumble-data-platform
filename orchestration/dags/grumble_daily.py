@@ -99,6 +99,18 @@ with DAG(
         bash_command=grumble("enforcement --every-days ${GRUMBLE_ENFORCEMENT_EVERY_DAYS:-7}"),
         retries=2,
     )
+    fdic = BashOperator(
+        task_id="fdic",
+        doc_md="Fetch every active bank's deposits from the FDIC once a week and load them.",
+        bash_command=grumble("fdic --every-days ${GRUMBLE_FDIC_EVERY_DAYS:-7}"),
+        retries=2,
+    )
+    census = BashOperator(
+        task_id="census",
+        doc_md="Fetch the Census Bureau's state population estimates when a new year is out.",
+        bash_command=grumble("census"),
+        retries=2,
+    )
     build = BashOperator(
         task_id="build",
         doc_md="dbt build: every model and every data test. One failed test stops the run here.",
@@ -159,6 +171,8 @@ with DAG(
         >> api
         >> check
         >> enforcement
+        >> fdic
+        >> census
         >> build
         >> publish
         >> report

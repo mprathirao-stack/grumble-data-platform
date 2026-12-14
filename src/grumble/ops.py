@@ -28,6 +28,8 @@ STEPS = [
     "api",
     "check",
     "enforcement",
+    "fdic",
+    "census",
     "build",
     "publish",
     "report",
