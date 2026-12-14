@@ -93,16 +93,16 @@ Ideas:
 
 Shows today:
 
-- A findings report with six findings, each number computed from the warehouse and each caveat
+- A findings report with seven findings, each number computed from the warehouse and each caveat
   stated.
 - Late-arriving data shaded rather than hidden.
+- Every comparison in the report with an effect size, a 95% interval and its method named
+  (done; [D24](decisions.md), [#54](https://github.com/mprathirao-stack/grumble-data-platform/issues/54)).
 
 Ideas:
 
 - Complaints before enforcement, as an event study against peer companies with a confidence interval
   and the misses shown (done; [results](before-enforcement.md), [#36](https://github.com/mprathirao-stack/grumble-data-platform/issues/36)).
-- Effect sizes and intervals for every comparison in the report
-  ([#54](https://github.com/mprathirao-stack/grumble-data-platform/issues/54)).
 - Complaints per dollar of deposits and per person by state, with a map
   ([#55](https://github.com/mprathirao-stack/grumble-data-platform/issues/55)).
 
