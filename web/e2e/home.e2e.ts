@@ -140,7 +140,10 @@ test("the header stays on screen and a section link lands below it", async ({ pa
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await page.goto("/");
 	await page.locator("html.hydrated").waitFor();
-	await page.getByRole("link", { name: "Pipeline", exact: true }).click();
+	await page
+		.getByRole("navigation", { name: "On this page" })
+		.getByRole("link", { name: "Pipeline" })
+		.click();
 	await expect(page).toHaveURL(/#pipeline$/);
 	const header = page.locator("header#top");
 	await expect(header).toBeInViewport();
@@ -183,3 +186,15 @@ for (const [path, ready, colorScheme] of [
 		);
 	});
 }
+
+test("the home page renders without React errors", async ({ page }) => {
+	const errors: string[] = [];
+	page.on("console", (m) => {
+		if (m.type() === "error") errors.push(m.text());
+	});
+	await page.goto("/");
+	await page.locator("html.hydrated").waitFor();
+	await expect(page.locator("#pipeline h2")).toBeVisible();
+	await page.waitForTimeout(500);
+	expect(errors.filter((e) => /same key|unique "key"/i.test(e))).toEqual([]);
+});
