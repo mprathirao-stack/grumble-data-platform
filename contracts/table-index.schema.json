@@ -1,0 +1,134 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"tables": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"schema": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					},
+					"grain": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"owner": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"freshness": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"rows": {
+						"type": "number"
+					},
+					"columns": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"name": {
+									"type": "string"
+								},
+								"type": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"name",
+								"type",
+								"description"
+							],
+							"additionalProperties": false
+						}
+					},
+					"files": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"format": {
+									"type": "string",
+									"enum": [
+										"parquet",
+										"csv"
+									]
+								},
+								"path": {
+									"type": "string"
+								},
+								"bytes": {
+									"type": "number"
+								}
+							},
+							"required": [
+								"format",
+								"path",
+								"bytes"
+							],
+							"additionalProperties": false
+						}
+					}
+				},
+				"required": [
+					"name",
+					"schema",
+					"description",
+					"grain",
+					"owner",
+					"freshness",
+					"rows",
+					"columns",
+					"files"
+				],
+				"additionalProperties": false
+			}
+		},
+		"not_published": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"rows": {
+						"type": "number"
+					},
+					"reason": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name",
+					"rows",
+					"reason"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"tables",
+		"not_published"
+	],
+	"additionalProperties": false
+}
