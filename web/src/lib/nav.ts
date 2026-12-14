@@ -3,12 +3,12 @@
 
 // `to` is a page of this app (moved to without a reload); `href` is the findings report, a separate
 // static page. `needs` names the published file a page shows (src/lib/published.ts): until it
-// exists, the link carries a "Coming soon" badge.
+// exists, the link carries a "Coming soon" badge. `also` is another page the link counts as current on.
 export const PAGES = [
 	{ label: "Overview", to: "/" },
 	{ label: "Companies", to: "/companies", needs: "companies" },
 	{ label: "Findings", href: "/data/findings/" },
-	{ label: "Data", to: "/tables", needs: "tables" },
+	{ label: "Data", to: "/tables", needs: "tables", also: "/sql" },
 	{ label: "Status", to: "/status" },
 ] as const;
 

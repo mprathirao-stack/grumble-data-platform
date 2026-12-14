@@ -25,7 +25,7 @@ export function SiteHeader() {
 	const links = (className: string) =>
 		PAGES.map((p) => {
 			const target = "to" in p ? p.to : p.href;
-			const current = isCurrent(target, pathname);
+			const current = isCurrent(target, pathname) || ("also" in p && isCurrent(p.also, pathname));
 			const soon = "needs" in p && published[p.needs] === false;
 			const label = (
 				<>
