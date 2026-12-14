@@ -20,6 +20,7 @@ dependencies = [
     "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "pyiceberg[pyarrow,sql-sqlite]>=0.12",
+    "pypdf>=7.4.0",
 ]
 
 [project.scripts]

@@ -1,0 +1,302 @@
+{
+  "source_copy": "2026-12-10",
+  "seed": 62,
+  "orders": [
+    {
+      "slug": "american-debt-settlement-solutions-inc-michael-depanni",
+      "company": "American Debt Settlement Solutions, Inc.,and Michael DiPanni",
+      "filed_on": "2013-05-30",
+      "title": "Stipulated\u00a0Final Judgement and Order",
+      "url": "https://files.consumerfinance.gov/f/201306_cfpb_finalorder_adss_signed-judgment.pdf",
+      "sha256": "481d664225fdb8aae3449b7f405b18e36d45317315f8e461027d7cc22881f10f",
+      "pages": 17
+    },
+    {
+      "slug": "dealers-financial-services-llc",
+      "company": "Dealers\u2019 Financial Services, LLC",
+      "filed_on": "2013-06-26",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/201306_cfpb_consent-order-004.pdf",
+      "sha256": "80910f1fbd0f743353a5130028a10ce6026b1f8f1f8c118c71659cd916315d55",
+      "pages": 17
+    },
+    {
+      "slug": "republic-mortgage-insurance-company",
+      "company": "Republic Mortgage Insurance Company",
+      "filed_on": "2013-11-15",
+      "title": "Final consent judgment and order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_republic-mortgage-insurance-corporation_final-consent-judgment-order_2013-11.pdf",
+      "sha256": "1b4c69e563cd4ae1e31926ef4ec047a1a2a47f9c4f6a3ac8755138533642bf86",
+      "pages": 13
+    },
+    {
+      "slug": "us-bank",
+      "company": "U.S. Bank National Association",
+      "filed_on": "2014-09-25",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/201409_cfpb_consent-order_us-bank.pdf",
+      "sha256": "5437fee76574a33a7f2ebc94b6eeee8ba7b18470823c6218cd1cfeb538e8e459",
+      "pages": 30
+    },
+    {
+      "slug": "lighthouse-title",
+      "company": "Lighthouse Title, Inc.",
+      "filed_on": "2014-09-30",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/201409_cfpb_consent-order_lighthouse-title.pdf",
+      "sha256": "c7cfbf851e0e7eeb02eeaa3f033f56019fd38545a67db6955e76a97348585f42",
+      "pages": 17
+    },
+    {
+      "slug": "college-education-services-marcia-elena-vargas-and-frank-liz",
+      "company": "College Education Services; Marcia Elena Vargas; and Frank Liz",
+      "filed_on": "2014-12-11",
+      "title": "Order",
+      "url": "https://files.consumerfinance.gov/f/201510_cfpb_consent-order_the-college-education-services.pdf",
+      "sha256": "cc3c455153ff1c55d44bff714bf18fdb58a713238d3ed81ac773276d28724e33",
+      "pages": 15
+    },
+    {
+      "slug": "military-assistance-company",
+      "company": "Fort Knox National Company and Military Assistance Company, LLC.",
+      "filed_on": "2015-04-20",
+      "title": "Consent Order",
+      "url": "https://files.consumerfinance.gov/f/201504_cfpb_regulation-fort-knox-mac-settlement.pdf",
+      "sha256": "6c9e013654d406179d6b13565a7c8fa74f2b56fdcc5da5606bfe74b443921336",
+      "pages": 17
+    },
+    {
+      "slug": "springstone-financial",
+      "company": "Springstone Financial, LLC",
+      "filed_on": "2015-08-19",
+      "title": "Consent Order",
+      "url": "https://files.consumerfinance.gov/f/201508_cfpb_consent-order-springstone-financial-llc.pdf",
+      "sha256": "681254dae4d144d4cebc648fdf666b3d16c69df6c1a20f1e2af721092c809750",
+      "pages": 16
+    },
+    {
+      "slug": "student-financial-resource-center-college-financial-advisory",
+      "company": "Global Financial Support, Inc. d/b/a Student Financial Resource Center, d/b/a College Financial Advisory; and Armond Aria a/k/a Armond Amir Aria",
+      "filed_on": "2015-10-29",
+      "title": "Final Judgement and Order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_college-financial_amended-final-judgment-and-order_2021-08.pdf",
+      "sha256": "f535b37f52f19a7fbc5bef1d34f9fcd4eeb9916df5c8a678fe8e9aaff25ae4c5",
+      "pages": 17
+    },
+    {
+      "slug": "toyota-motor-credit-corporation",
+      "company": "Toyota Motor Credit Corporation",
+      "filed_on": "2016-02-02",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/201602_cfpb_consent-order-toyota-motor-credit-corporation.pdf",
+      "sha256": "5005a7a627fd78f539fbfd025982f2d6db5eb4afa03e0077eb91db536a64f34b",
+      "pages": 30
+    },
+    {
+      "slug": "phoenix-title-loans-llc",
+      "company": "Phoenix Title Loans, LLC",
+      "filed_on": "2016-09-20",
+      "title": "Consent Order",
+      "url": "https://files.consumerfinance.gov/f/documents/201703_cfpb_2016-CFPB-0020_Document-027.pdf",
+      "sha256": "c5c2815d7f07e9b3967e0da613e712a631a6a14fc72f3c349341bc844c68db3c",
+      "pages": 16
+    },
+    {
+      "slug": "transunion-interactive-inc-transunion-llc-and-transunion",
+      "company": "TransUnion Interactive, Inc., TransUnion, LLC, and TransUnion",
+      "filed_on": "2017-01-03",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/documents/201701_cfpb_Transunion-consent-order.pdf",
+      "sha256": "b614fbc9b17ad1b9c4eb1e960567f72250e2f4d0cdf904210e4148c3b6005f2e",
+      "pages": 31
+    },
+    {
+      "slug": "security-national-automotive-acceptance-company-llc",
+      "company": "Security National Automotive Acceptance Company, LLC",
+      "filed_on": "2017-04-26",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/documents/201704_SNAAC-consent-order.pdf",
+      "sha256": "3a848230f65591c90b508783d1e4b727c8a70e4e8569d3bd1444beb3b20d0366",
+      "pages": 47
+    },
+    {
+      "slug": "freedom-debt-relief-llc-and-andrew-housser",
+      "company": "Freedom Debt Relief, LLC and Andrew Housser",
+      "filed_on": "2017-11-08",
+      "title": "Stipulated Final Judgment and Order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_freedom-debt-relief_stipulated-final-judgment-order_2019-07.pdf",
+      "sha256": "bdcfd33a088221c5788b021e0ab488904d8f7349a6e036baf5e5c8f5e18b1ccb",
+      "pages": 21
+    },
+    {
+      "slug": "wells-fargo-bank-na-2018",
+      "company": "Wells Fargo Bank, N.A.",
+      "filed_on": "2018-04-20",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_wells-fargo-bank-na_consent-order_2018-04.pdf",
+      "sha256": "51dd69582254d19400574aa580716a2ffd7f42e558a6cad8efdb776151aaf2d2",
+      "pages": 35
+    },
+    {
+      "slug": "triton-management-group-inc",
+      "company": "Triton Management Group, Inc.",
+      "filed_on": "2018-07-19",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/documents/bcfp_triton-management-group_consent-order_2018-07.pdf",
+      "sha256": "ea3e7802c6462c0e66985b6b0902167f1ba68a3a9db6e5d92d72a858c6df3c3a",
+      "pages": 22
+    },
+    {
+      "slug": "cash-express-llc",
+      "company": "Cash Express, LLC",
+      "filed_on": "2018-10-24",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/documents/bcfp_cash-express-llc_consent-order_2018-10.pdf",
+      "sha256": "f66a4ea26ef9049d67518fcd21655b4769c84e2cd0abe0ecf31ca3185f2a0010",
+      "pages": 24
+    },
+    {
+      "slug": "enova-international-inc",
+      "company": "Enova International, Inc.",
+      "filed_on": "2019-01-25",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_enova-international_consent-order_2019-01.pdf",
+      "sha256": "4da196f829ad21de7ad6926098d83534ac66764ad5ad5799f36690a5e74a6b9e",
+      "pages": 19
+    },
+    {
+      "slug": "snyder-et-al",
+      "company": "Katharine Snyder, Performance Arbitrage Company, Inc., and Life Funding Options, Inc.",
+      "filed_on": "2019-10-01",
+      "title": "Stipulated final judgment and order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_snyder-et-al_stipulated-final-judgment-and-order_2020-11.pdf",
+      "sha256": "bf2691080b743cbe86c834144d1beb46e88b0aae4cb7731519c88ba3bb012107",
+      "pages": 20
+    },
+    {
+      "slug": "candy-kern-fuller-howard-sutter-iii-and-upstate-law-group-llc",
+      "company": "Candy Kern-Fuller, Howard Sutter III, and Upstate Law Group LLC",
+      "filed_on": "2020-02-20",
+      "title": "Final stipulated judgment and order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_kern-fuller_final-stipulated-judgment-and-order_2021-02.pdf",
+      "sha256": "da35cfa8b9d6be1371ea2f20595923a279c485ba7dbecd4c1b92f2c1e3a6588e",
+      "pages": 15
+    },
+    {
+      "slug": "omni-financial-of-nevada-inc",
+      "company": "Omni Financial of Nevada, Inc.",
+      "filed_on": "2020-12-30",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_omni-financial-of-nevada-inc_consent-order_2020-12.pdf",
+      "sha256": "1093577dcba5406380936377eb5905a62088b7777cd2d3af0848b12d78b4b66c",
+      "pages": 26
+    },
+    {
+      "slug": "douglas-mackinnon-amy-mackinnon-mary-kate-mackinnon-and-matthew-mackinnon",
+      "company": "Douglas MacKinnon, Amy MacKinnon, Mary-Kate MacKinnon, and Matthew MacKinnon",
+      "filed_on": "2021-04-22",
+      "title": "Decision and Order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_mackinnon-et-al-decision-and-order_2024-09.pdf",
+      "sha256": "ca8850c4b33e934a055f3e98a94973ea872c0c2c4a88e91e49a480d6fe056932",
+      "pages": 12
+    },
+    {
+      "slug": "3rd-generation-inc-dba-california-auto-finance",
+      "company": "3rd Generation, Inc. d/b/a California Auto Finance",
+      "filed_on": "2021-05-21",
+      "title": "Consent Order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_3rd-generation-inc-dba-california-auto-finance_consent-order_2021-05.pdf",
+      "sha256": "095c004ede1625c3d4ab1da4b0e69e7f71a8f373cf3ca380b3a8390224688769",
+      "pages": 25
+    },
+    {
+      "slug": "servicio-uniteller-inc",
+      "company": "Servicio UniTeller, Inc.",
+      "filed_on": "2022-12-22",
+      "title": "Consent order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_servicio-uniteller-inc_consent-order_2022-12.pdf",
+      "sha256": "2fb00d649fe59beda3fd12bc849640250d5d76c68b9a3404a28119fbcee70ee6",
+      "pages": 39
+    },
+    {
+      "slug": "rmk-financial-corp-majestic-home-loan-mhl",
+      "company": "RMK Financial Corp. d/b/a Majestic Home Loan or MHL",
+      "filed_on": "2023-02-27",
+      "title": "Consent Order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_rmk-financial-corp-majestic-home-loan-mhl_consent-order_2023-02.pdf",
+      "sha256": "c139af71c68008d3795469ca7f965b010f5ba5d8f9a8adfa3b3daf9ed1b6c3e9",
+      "pages": 59
+    },
+    {
+      "slug": "portfolio-recovery-associates-llc",
+      "company": "Portfolio Recovery Associates, LLC",
+      "filed_on": "2023-03-23",
+      "title": "Stipulated final judgment and order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_portfolio-recovery-associates_stipulated-final-judgment-order_2023-04.pdf",
+      "sha256": "e3bbd0c1a0ba582cb917215ad6b3a8efcf428423e325b3ef07798422173b2628",
+      "pages": 39
+    },
+    {
+      "slug": "chime-financial-inc",
+      "company": "Chime Financial, Inc.",
+      "filed_on": "2024-05-07",
+      "title": "Consent Order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_chime-financial-inc-consent-order_2024-05.pdf",
+      "sha256": "14c1e6c26ace37fbd6125fcd9fc583627eefa6cf01fcf2814af5b577ce1cab11",
+      "pages": 28
+    },
+    {
+      "slug": "climb-credit-inc-et-al",
+      "company": "Climb Credit, Inc.; Climb Investco, LLC; Climb GS Loan Fund 2018-1, LLC; 1/0 Holdco LLC; and 1/0 Capital LLC",
+      "filed_on": "2024-10-17",
+      "title": "Stipulated Final Judgment and Order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_climb-stipulated-final-judgment-and-order_2024-12.pdf",
+      "sha256": "d4018bef6531d244588868a6382ebd2a1b35694e63e585b7206b5512f725a76f",
+      "pages": 22
+    },
+    {
+      "slug": "american-honda-finance-corporation-2025",
+      "company": "American Honda Finance Corporation",
+      "filed_on": "2025-01-17",
+      "title": "Consent Order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_american-honda-finance-corp-consent-order_2025-01.pdf",
+      "sha256": "5e52c9aac099ecc200092a4a02a128412d8573ad10e6d528643cb51ebee0dd3f",
+      "pages": 40
+    },
+    {
+      "slug": "draper-kramer-mortgage-corporation",
+      "company": "Draper & Kramer Mortgage Corporation",
+      "filed_on": "2025-01-17",
+      "title": "Consent Order",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_draper-and-kramer_consent-order_2025-06.pdf",
+      "sha256": "e2d17e119cb1fc6f10ed5d0545e77a79a2f7e9a09a4b56c00417d0322cda08d3",
+      "pages": 13
+    }
+  ],
+  "passed_over": [
+    {
+      "slug": "american-express-bank-fsb",
+      "url": "https://files.consumerfinance.gov/f/2012-CFPB-0003-American-Express-Bank-FSB-Stipulation-with-e-signatures.pdf"
+    },
+    {
+      "slug": "fco-and-sobota",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_fco_stipulated-final-jdmt-and-order_2021-12.pdf"
+    },
+    {
+      "slug": "capital-one-bank",
+      "url": "https://files.consumerfinance.gov/f/201207_cfpb_consent_order_0001.pdf"
+    },
+    {
+      "slug": "trident-mortgage-company-lp",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_trident-consent-order_2022-09.pdf"
+    },
+    {
+      "slug": "chance-edward-gordon-dba-gordon-associates",
+      "url": "https://files.consumerfinance.gov/f/documents/201302_cfpb_Pessar-stipulated-final-judgment.pdf"
+    },
+    {
+      "slug": "pawn-usa-inc",
+      "url": "https://files.consumerfinance.gov/f/documents/201702_cfpb_Pawn-U.S.A.-Stipulated-Final-Judgment-and-Order.pdf"
+    }
+  ]
+}
