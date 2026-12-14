@@ -65,6 +65,13 @@ would count as a difference. So `check` turns today's file into one Parquet file
 on a weekly-copy day it reuses the copy just landed. The reconciliation compares it with what the
 newest API pull returned, over the days that pull covers in full.
 
+**The site's headline numbers are daily, the history weekly.** The current state of every complaint
+(`stg_complaints`, and from it the headline numbers, the per-day chart, the monthly totals and the
+company table) is built from the same-day copy whenever it is newer than the lake's newest copy, so
+the site names that day's file. The history and change tables stay on the weekly copies. The data
+test `same_day_copy_not_shrunk` fails the build if the same-day copy has more than 1% fewer
+complaints than the newest weekly copy, the same rule as the bronze step.
+
 **Downloaded zips are deleted** once they are in bronze, keeping the newest two
 (`GRUMBLE_PRUNE_KEEP=2`): bronze keeps every row and column of the file, as text, and the manifest
 of each download (its size and SHA-256) stays.

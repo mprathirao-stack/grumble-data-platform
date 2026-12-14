@@ -41,7 +41,7 @@ function Home() {
 				<SectionHeader
 					eyebrow="Latest days"
 					title="What came in recently"
-					lead="Daily counts from the newest weekly copy of the CFPB bulk file. Complaints from the last two weeks are still being published, so those days look low at first and the chart shades them."
+					lead="Daily counts from today's copy of the CFPB bulk file, read every morning. Complaints from the last two weeks are still being published, so those days look low at first and the chart shades them."
 				/>
 				<div className="mt-12">{data ? <LatestDays data={data} /> : <Placeholder />}</div>
 			</Section>

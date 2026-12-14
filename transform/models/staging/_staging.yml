@@ -5,9 +5,9 @@ models:
     config:
       meta:
         spec:
-          grain: "One row per complaint in the newest snapshot."
+          grain: "One row per complaint in the newest copy of the bulk file."
           owner: Grumble maintainers
-          freshness: "Changes when a new weekly copy of the bulk file arrives; rebuilt by every daily run."
+          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest weekly copy when the run has none."
           used_by:
             - "site: the snapshot date in the hero"
             - "findings report: which complaints disappear"

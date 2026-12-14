@@ -20,10 +20,13 @@ with checks as (
 select * from checks where current_rows <> 1 or backwards_rows > 0
 {% endtest %}
 
-{#- Every complaint in the newest snapshot has one version row for that snapshot, and no more. -#}
+{#- Every complaint in the newest snapshot has one version row for that snapshot, and no more.
+    Compared only when compare_model comes from that same snapshot: on most days it is built from
+    the newer same-day copy, which the weekly history does not hold. -#}
 {% test latest_snapshot_matches(model, compare_model) %}
+with newest as (select max(snapshot_date) as day from {{ model }})
 select 1
-where (select count(*) from {{ model }}
-       where snapshot_date = (select max(snapshot_date) from {{ model }}))
+where (select max(snapshot_date) from {{ compare_model }}) = (select day from newest)
+  and (select count(*) from {{ model }} where snapshot_date = (select day from newest))
    != (select count(*) from {{ compare_model }})
 {% endtest %}

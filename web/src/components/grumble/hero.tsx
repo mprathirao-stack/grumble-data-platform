@@ -26,10 +26,10 @@ export function Hero({ data }: { data: SiteData | null }) {
 						className="rise mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed md:text-xl"
 						style={stagger(2, 110, 160)}
 					>
-						Grumble takes a weekly copy of the Consumer Financial Protection Bureau's complaint database and
-						pulls the newest complaints from its API every day. It checks one against the other, models them
-						into a warehouse and publishes what changed, with open-source tools: dlt, Apache Iceberg, DuckDB,
-						dbt, marimo and Airflow.
+						Grumble reads the Consumer Financial Protection Bureau's complaint database every day, keeps a
+						full copy each week to track what changes, and pulls the newest complaints from its API. It checks
+						one against the other, models them into a warehouse and publishes what changed, with open-source
+						tools: dlt, Apache Iceberg, DuckDB, dbt, marimo and Airflow.
 					</p>
 					<div className="rise mt-8 flex flex-wrap gap-3" style={stagger(3, 110, 160)}>
 						<a
@@ -67,8 +67,8 @@ export function Hero({ data }: { data: SiteData | null }) {
 						<p className="mt-6 text-[13px] text-muted-foreground">
 							{s ? (
 								<>
-									CFPB file of <time dateTime={s.snapshot_date}>{fmt.date(s.snapshot_date)}</time>, since{" "}
-									{fmt.year(s.first_complaint)}.
+									CFPB file of <time dateTime={s.snapshot_date}>{fmt.date(s.snapshot_date)}</time>, read
+									daily; complaints since {fmt.year(s.first_complaint)}.
 								</>
 							) : (
 								"Loading the latest snapshot…"
