@@ -9,6 +9,7 @@ web/public/data/status.json, the public status page's data, with two service-lev
 import json
 import os
 import re
+import resource
 import shutil
 import subprocess
 import sys
@@ -57,6 +58,35 @@ def public_error(error: BaseException | str, folders: list[Path]) -> str:
     return text[:200]
 
 
+DISK_BLOCK = 512  # getrusage counts disk reads and writes in 512-byte blocks
+
+
+def disk_blocks() -> tuple[int, int]:
+    """Blocks read from and written to disk so far by this process and the children it waited for
+    (dbt runs as one). Reads served from memory are not counted: this is real disk work."""
+    own, children = (
+        resource.getrusage(resource.RUSAGE_SELF),
+        resource.getrusage(resource.RUSAGE_CHILDREN),
+    )
+    return own.ru_inblock + children.ru_inblock, own.ru_oublock + children.ru_oublock
+
+
+def folder_bytes(folder: Path) -> int:
+    """Bytes on disk under folder (a file linked twice counts once)."""
+    seen: set[tuple[int, int]] = set()
+    total = 0
+    for root, _, files in os.walk(folder):
+        for name in files:
+            try:
+                st = os.lstat(os.path.join(root, name))
+            except FileNotFoundError:  # removed while we walked
+                continue
+            if (st.st_dev, st.st_ino) not in seen:
+                seen.add((st.st_dev, st.st_ino))
+                total += st.st_size
+    return total
+
+
 def record_step(
     data_dir: Path,
     run_id: str,
@@ -64,8 +94,10 @@ def record_step(
     started: datetime,
     seconds: float,
     error: str | None,
+    disk: tuple[int, int] | None = None,
 ) -> None:
-    """Append one step's outcome to the run's log."""
+    """Append one step's outcome to the run's log, with the bytes it read from and wrote to disk
+    (disk, from disk_blocks) and the data folder's size afterwards."""
     path = _run_file(data_dir, run_id)
     path.parent.mkdir(parents=True, exist_ok=True)
     line = {
@@ -74,7 +106,11 @@ def record_step(
         "seconds": round(seconds, 1),
         "ok": error is None,
         "error": error,
+        "read_bytes": None if disk is None else disk[0] * DISK_BLOCK,
+        "written_bytes": None if disk is None else disk[1] * DISK_BLOCK,
+        "data_bytes": None,
     }
+    line["data_bytes"] = folder_bytes(data_dir) + len(json.dumps(line)) + 1
     with path.open("a") as f:
         f.write(json.dumps(line) + "\n")
 
@@ -85,29 +121,47 @@ def timed_step(
     """Run one CLI step; inside a run, log how it went (an exception is logged, then raised)."""
     if not run_id:
         return fn()
-    started, t0 = datetime.now(UTC), time.monotonic()
+    started, t0, before = datetime.now(UTC), time.monotonic(), disk_blocks()
+
+    def used() -> tuple[int, int]:
+        after = disk_blocks()
+        return after[0] - before[0], after[1] - before[1]
+
     try:
         code = fn()
     except BaseException as error:
-        record_step(
-            data_dir, run_id, step, started, time.monotonic() - t0, public_error(error, folders)
-        )
+        error_text = public_error(error, folders)
+        record_step(data_dir, run_id, step, started, time.monotonic() - t0, error_text, used())
         raise
     failed = None if code == 0 else f"exited with code {code}"
-    record_step(data_dir, run_id, step, started, time.monotonic() - t0, failed)
+    record_step(data_dir, run_id, step, started, time.monotonic() - t0, failed, used())
     return code
+
+
+def read_run(data_dir: Path, run_id: str) -> list[dict[str, Any]]:
+    """Every line of a run's log, oldest first (a retried step appears more than once)."""
+    path = _run_file(data_dir, run_id)
+    return [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
 
 
 def summarize(data_dir: Path, run_id: str, finished: datetime) -> dict[str, Any]:
     """One run, from its log: every step's outcome and whether the run as a whole succeeded."""
-    path = _run_file(data_dir, run_id)
-    lines = [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
+    lines = read_run(data_dir, run_id)
     latest = {line["step"]: line for line in lines}  # a retried step: its last attempt counts
     steps = []
     for name in STEPS:
         line = latest.get(name)
         if line is None:
-            steps.append({"step": name, "status": "not run", "seconds": None, "error": None})
+            steps.append(
+                {
+                    "step": name,
+                    "status": "not run",
+                    "seconds": None,
+                    "error": None,
+                    "read_bytes": None,
+                    "written_bytes": None,
+                }
+            )
         else:
             steps.append(
                 {
@@ -115,6 +169,8 @@ def summarize(data_dir: Path, run_id: str, finished: datetime) -> dict[str, Any]
                     "status": "ok" if line["ok"] else "failed",
                     "seconds": line["seconds"],
                     "error": line["error"],
+                    "read_bytes": line.get("read_bytes"),
+                    "written_bytes": line.get("written_bytes"),
                 }
             )
     failed = next((s["step"] for s in steps if s["status"] != "ok"), None)
@@ -126,6 +182,10 @@ def summarize(data_dir: Path, run_id: str, finished: datetime) -> dict[str, Any]
         "status": "succeeded" if failed is None else "failed",
         "failed_step": failed,
         "steps": steps,
+        # the data folder's size after the last step that measured it
+        "data_bytes": next(
+            (x["data_bytes"] for x in reversed(lines) if x.get("data_bytes") is not None), None
+        ),
     }
 
 
@@ -158,6 +218,16 @@ def objectives(history: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
     }
 
 
+def _with_disk_fields(run: dict[str, Any]) -> dict[str, Any]:
+    """Runs logged before disk use was recorded (#52) get explicit nulls, so every run in the
+    status data has the same shape."""
+    run.setdefault("data_bytes", None)
+    for step in run["steps"]:
+        step.setdefault("read_bytes", None)
+        step.setdefault("written_bytes", None)
+    return run
+
+
 def write_status(data_dir: Path, out_dir: Path, run_id: str, now: datetime) -> dict[str, Any]:
     """Close a run: add it to the history (once) and write status.json for the site."""
     run = summarize(data_dir, run_id, now)
@@ -167,7 +237,7 @@ def write_status(data_dir: Path, out_dir: Path, run_id: str, now: datetime) -> d
         if history_file.exists()
         else []
     )
-    history = [r for r in history if r["run_id"] != run_id] + [run]
+    history = [_with_disk_fields(r) for r in history if r["run_id"] != run_id] + [run]
     history_file.parent.mkdir(parents=True, exist_ok=True)
     history_file.write_text("".join(json.dumps(r) + "\n" for r in history))
     status = {
