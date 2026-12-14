@@ -85,6 +85,11 @@ In the copy of 10 December 2026, 215 of the 386 actions match at least one compl
 companies in all). Most of the others were brought against small firms, people, or companies that
 consumers rarely complain to the CFPB about.
 
+## Complaints before each action
+
+Whether complaints rise before an action is studied in
+[Complaints before enforcement actions](before-enforcement.md).
+
 ## Limits
 
 - The money figures come from the page text. An amount stated only in the PDF order is missed.
