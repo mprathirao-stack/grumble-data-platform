@@ -10,7 +10,7 @@ sources:
           --vars '{lake_snapshot_id: <id>}' to build from an earlier commit (`grumble lake` lists them).
         meta:
           external_location: >-
-            iceberg_scan('{{ env_var('CFPB_DATA_DIR', 'data') }}/bronze/complaints',
+            iceberg_scan('{{ env_var('CFPB_DATA_DIR', 'data-dev') }}/bronze/complaints',
             version_name_format = '%s%s.metadata.json'
             {%- if var('lake_snapshot_id', none) %}, snapshot_from_id = {{ var('lake_snapshot_id') }}{% endif %})
         loaded_at_field: _snapshot_date::timestamp

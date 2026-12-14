@@ -47,7 +47,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | ML engineering | Not yet | Experiment tracking, a model card, scoring in the daily run, drift checks |
 | AI engineering | Not yet | Language-model extraction with an evaluation, semantic search, cited answers, incident drafts, themes, plain-English questions |
 | Data governance | Contracts, specs, reviewed corrections and matches, freshness, reconciliation and volume tests | Lineage, a metadata catalog |
-| Platform | Runs from releases only, objectives, a status page, postmortems, an archive | Alerts, environments, a restore drill, cost per run, infrastructure as code |
+| Platform | Runs from releases only, dev and production data, objectives, a status page, postmortems, an archive | Alerts, a restore drill, cost per run, infrastructure as code |
 | Streaming | Not yet | Daily changes replayed as events through Kafka |
 | Product and program | One-pager, roadmap, decision log, milestones and issues, release notes | Each milestone's results written up against its goal |
 
@@ -194,6 +194,7 @@ Shows today:
 
 - Runs only from released code.
 - Two service-level objectives on a public status page.
+- Separate dev and production data, with a safe copy from production into dev.
 - Postmortems.
 - A cold archive on Google Drive with least-privilege access.
 - Free hosting.
@@ -202,8 +203,6 @@ Ideas:
 
 - An alert when a run fails
   ([#47](https://github.com/mprathirao-stack/grumble-data-platform/issues/47)).
-- Separate dev and production data
-  ([#51](https://github.com/mprathirao-stack/grumble-data-platform/issues/51)).
 - A restore drill for the archive
   ([#49](https://github.com/mprathirao-stack/grumble-data-platform/issues/49)).
 - Time and cost per run
@@ -245,8 +244,8 @@ Sizes are rough estimates in working days.
   history with hosted dbt docs; a daily API pull with dlt, reconciled against the bulk file; bronze
   as an Iceberg table with time travel; a first findings report.
 - **M3, operations (v0.6 to v0.10; next about 3 days).** Done: a daily Airflow run from released
-  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check, a rerun test. Next:
-  milestone results notes, alerts, a restore drill, dev and production data, cost per run,
+  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check, a rerun test, dev and production data. Next:
+  milestone results notes, alerts, a restore drill, cost per run,
   the Cloudflare side as code.
 - **M7, first slice: reading and searching the orders (next, about 3 days).** Reading the orders
   with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).

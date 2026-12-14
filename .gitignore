@@ -6,8 +6,10 @@
 
 # data: raw downloads, lake, warehouse and caches never go in git
 /data/
+/data-dev/
 # published site data is rebuilt by `grumble publish` (locally or in CI), not committed
 web/public/data/
+/data-dev/
 # the daily run builds new site data here, then swaps it in whole
 web/.data-next/
 *.duckdb

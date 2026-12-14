@@ -29,7 +29,7 @@ copy as (
            cast(date_received as date)         as date_received,
            company_response_to_consumer        as company_response,
            _snapshot_date                      as snapshot_date
-    from read_parquet('{{ env_var('CFPB_DATA_DIR', 'data') }}/check/complaints/*/complaints.parquet')
+    from read_parquet('{{ env_var('CFPB_DATA_DIR', 'data-dev') }}/check/complaints/*/complaints.parquet')
     {% else %}
     select complaint_id, date_received, company_response, snapshot_date
     from {{ ref('stg_complaints') }}

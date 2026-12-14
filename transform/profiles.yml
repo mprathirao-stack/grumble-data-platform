@@ -3,7 +3,7 @@ grumble:
   outputs:
     local:
       type: duckdb
-      path: "{{ env_var('CFPB_DATA_DIR', 'data') }}/warehouse.duckdb"
+      path: "{{ env_var('CFPB_DATA_DIR', 'data-dev') }}/warehouse.duckdb"
       threads: 8
       extensions:
         - iceberg  # bronze is an Iceberg table
