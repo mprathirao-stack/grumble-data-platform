@@ -221,7 +221,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Plausibility checks and corrections | Catching values that cannot be right and fixing them with a source | Penalties over $3 billion fail a test; fixes go in a reviewed seed | Built, v0.11 | Data governance |
 | Privacy by design | Not keeping what you should not | Consumer narratives dropped on load, never stored | Built, v0.2 | Data governance |
 | Volume checks | Catching a file with far fewer rows than usual | The bronze step refuses a copy with more than 1% fewer complaints than the last ([bronze.py](../src/grumble/ingest/bronze.py)); a data test warns if one is let through by hand | Built, v0.12.0 | Data governance |
-| Idempotency | Running twice gives the same result | A rerun test on the sample | Planned, [#50](https://github.com/mprathirao-stack/grumble-data-platform/issues/50) | Data engineering |
+| Idempotency | Running twice gives the same result | A test runs the same day twice on the sample and checks every warehouse table and published file come out the same ([test_end_to_end.py](../tests/test_end_to_end.py)) | Built, v0.12.1 | Data engineering |
 | Lineage and a metadata catalog | Where each column came from, and a searchable list of tables | dbt's lineage graph today ([warehouse docs](https://grumble.mprathi.com/data/dbt/)); OpenLineage and OpenMetadata next | Built in part, [#67](https://github.com/mprathirao-stack/grumble-data-platform/issues/67) | Data governance |
 
 ### Running it

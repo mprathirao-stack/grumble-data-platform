@@ -99,6 +99,9 @@ All in the Airflow service's environment file on the machine, never in the repo:
    or the code is wrong, and change one of them through a pull request.
 3. Rerun: clear the failed task in Airflow (it reruns that step and everything after it), or run
    the steps by hand in the checkout with `GRUMBLE_RUN_ID` set to the same run, then `grumble status`.
+   Running a step or a whole day again is safe: a test runs the same day twice on the sample data and
+   checks that every warehouse table and published file comes out the same; only the run's own times
+   differ.
 4. If it affected the public site or took more than a day to fix, write a postmortem below.
 
 ### When the row-count check fails
