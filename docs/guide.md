@@ -48,7 +48,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Twenty-one decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Twenty-two decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -56,6 +56,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [Complaints before enforcement](before-enforcement.md) | The event study: method, result, what is left out |
 | [Reading the orders](order-reading.md) | The local model that reads the orders, and its evaluation |
 | [Searching the orders](order-search.md) | Keyword, meaning and combined search, and their scores |
+| [Asking the orders](order-answers.md) | Cited answers from a local model, and their scores |
 | [Column definitions](../transform/models/columns.md) | Each column defined once, reused by the dbt docs |
 | This guide | Where everything is and how each concept appears |
 
@@ -281,8 +282,8 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Embeddings | Turning text into numbers so similar texts sit close together | Themes in enforcement actions | Planned, [#63](https://github.com/mprathirao-stack/grumble-data-platform/issues/63) | AI engineering |
 | Text-to-SQL on governed metrics | Answering plain-English questions through defined metrics | "Ask Grumble", scored on 50 questions | Planned, [#64](https://github.com/mprathirao-stack/grumble-data-platform/issues/64) | AI engineering |
 | Semantic search and vector storage | Finding text by meaning rather than exact words, with the vectors kept in the database | Searching the enforcement orders, scored on 30 test searches ([results](order-search.md)) | Done, [#75](https://github.com/mprathirao-stack/grumble-data-platform/issues/75) | AI engineering |
-| Retrieval-augmented generation (RAG) | A model answering only from passages it retrieved, and citing them | Cited answers about the enforcement orders | Planned, [#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76) | AI engineering |
-| Hallucination checks | Testing whether a model's answer is supported by its sources, and whether it admits when it doesn't know | Unanswerable questions in the RAG evaluation; number checks on company summaries | Planned, [#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76), [#78](https://github.com/mprathirao-stack/grumble-data-platform/issues/78) | AI engineering |
+| Retrieval-augmented generation (RAG) | A model answering only from passages it retrieved, and citing them | Cited answers about the enforcement orders ([results](order-answers.md)) | Done, [#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76) | AI engineering |
+| Hallucination checks | Testing whether a model's answer is supported by its sources, and whether it admits when it doesn't know | Unanswerable questions in the RAG evaluation ([results](order-answers.md)); number checks on company summaries (planned, #78) | Built, [#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76), [#78](https://github.com/mprathirao-stack/grumble-data-platform/issues/78) | AI engineering |
 | Agents with tools | A model that calls tools (read logs, run a query) to work something out | Draft incident summaries when a check fires | Planned, [#77](https://github.com/mprathirao-stack/grumble-data-platform/issues/77) | AI engineering, platform |
 | Fine-tuning (LoRA) | Training a small set of extra weights so a model gets better at one task | A small model against prompting alone on reading the orders | Planned, [#79](https://github.com/mprathirao-stack/grumble-data-platform/issues/79) | AI engineering, ML engineering |
 

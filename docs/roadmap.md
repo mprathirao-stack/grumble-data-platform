@@ -160,7 +160,7 @@ Ideas:
   search, scored on 30 test searches (done; [results](order-search.md), [#75](https://github.com/mprathirao-stack/grumble-data-platform/issues/75)).
 - Questions about the orders answered from the paragraphs the search returns, with citations,
   scored on whether answers are supported and on saying "not in the orders" when they aren't
-  ([#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76)).
+  (done; [results](order-answers.md), [#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76)).
 - A draft incident summary when a check fires, from an agent with read-only tools, tested on faults
   injected on purpose ([#77](https://github.com/mprathirao-stack/grumble-data-platform/issues/77)).
 - A written summary on each company page, with a check that every number in it matches the

@@ -17,7 +17,8 @@ uv run python -m grumble.orders score-search   # the 30 test searches; appended 
 1. **The orders.** 343 actions link an order. 307 have a text layer; the other 36 are scanned
    images, which are not searched until there is OCR.
 2. **Passages.** Each order is split into windows of 150 words that overlap by 50, so a sentence is
-   never only cut in two. Each passage keeps the page it starts on, for citations. The PDFs' text
+   never only cut in two. Each passage keeps the page it starts on, for citations, and is indexed
+   with the company's name in front. The PDFs' text
    has no paragraph breaks to split on. That gives 18,652 passages.
 3. **Keyword search.** BM25 over the passages, with DuckDB's full-text search extension and an
    English stemmer ("charges" also finds "charged").
@@ -71,6 +72,10 @@ orders returned, averaged over the searches.
 
 Every run is a line in [results.jsonl](../evals/search/results.jsonl), with each search's top five
 for each way of searching.
+
+Since [#76](order-answers.md), each passage is indexed with its company's name in front, because
+questions usually name the company and most pages don't. The test searches name no company, so
+this changed their scores only by about one search: keyword 75%, meaning 73%, combined 83%.
 
 ## Limits
 
