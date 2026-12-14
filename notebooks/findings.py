@@ -10,9 +10,9 @@ def _():
     import duckdb
     import marimo as mo
 
-    from grumble import paths
+    from grumble import paths, stats
 
-    return alt, duckdb, mo, paths
+    return alt, duckdb, mo, paths, stats
 
 
 @app.function
@@ -27,6 +27,37 @@ def pct(part: float | int | None, whole: float | int | None, digits: int = 1) ->
     if not whole or part is None:
         return "\u2013"
     return f"{100 * part / whole:.{digits}f}%"
+
+
+@app.function
+def points(x: float) -> str:
+    """A difference of two shares in percentage points: +3.2 points."""
+    return f"{100 * x:+.1f} points"
+
+
+@app.function
+def span(low: float, high: float, unit: str = "%") -> str:
+    """A 95% interval for a share, as "10.80% to 10.87%": the fewest decimals (1 to 3) at which the
+    two ends differ. With unit="points", a signed change in percentage points."""
+    for digits in (1, 2, 3):
+        a, b = f"{100 * low:.{digits}f}", f"{100 * high:.{digits}f}"
+        if a != b:
+            break
+    if unit == "points":
+        return f"{float(a):+.{digits}f} to {float(b):+.{digits}f} points"
+    return f"{a}% to {b}%"
+
+
+@app.function
+def times(x: float) -> str:
+    """A ratio: 1.98, or 0.004 when it is small."""
+    return f"{x:.2f}" if x >= 0.1 else f"{x:.3f}"
+
+
+@app.function
+def method(text: str) -> str:
+    """The line under a finding that names how its interval was computed."""
+    return f"<small>Method: {text}</small>"
 
 
 @app.function
@@ -103,6 +134,11 @@ def _(first, latest, mo, snapshots, total):
         [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/)
         (public domain). Complaints are not a statistical sample, and a complaint is not proof that
         a company did anything wrong: these findings describe the database, not the companies in it.
+
+        Each comparison gives its size with a 95% interval, and a line under it names the method.
+        The intervals treat each complaint as an independent draw from the process that produced
+        it, so they show how much a number could move by chance alone. They cannot correct for who
+        chooses to complain.
         """)
     )
 
@@ -125,7 +161,7 @@ def _(con):
 
 
 @app.cell
-def _(by_year, latest, mo):
+def _(by_year, latest, mo, stats):
     _rows = {y: (n, b) for y, n, b in by_year}
     _y = latest.year
     _now, _prev, _old = _rows.get(_y), _rows.get(_y - 1), _rows.get(_y - 2)
@@ -134,14 +170,19 @@ def _(by_year, latest, mo):
     else:
         _growth = _now[0] - _old[0]
         _bureau_growth = _now[1] - _old[1]
+        _shift = stats.difference(_now[1], _now[0], _old[1], _old[0])
         _body = f"""
         **{num(_old[0])} complaints were received in {_y - 2}, {num(_prev[0])} in {_y - 1} and
         {num(_now[0])} in {_y}** (a partial year, to {day(latest)}).
 
         The three credit bureaus, Equifax, Experian and TransUnion, account for
         {pct(_bureau_growth, _growth)} of that growth, and for {pct(_now[1], _now[0])} of {_y}'s
-        complaints against {pct(_old[1], _old[0])} in {_y - 2}. Any company comparison has to take
-        them out first, or every other company looks flat; the site charts them separately.
+        complaints against {pct(_old[1], _old[0])} in {_y - 2}, a change of
+        {points(_shift.estimate)} (95% interval {span(_shift.low, _shift.high, "points")}). Any
+        company comparison has to take them out first, or every other company looks flat; the site
+        charts them separately.
+
+        {method("difference of two proportions, with Newcombe's hybrid score interval.")}
         """
     mo.md(prose(f"## 1. Complaint growth, by company\n\n{_body}"))
 
@@ -209,12 +250,13 @@ def _(con, snapshots):
 
 
 @app.cell
-def _(fate, mo, snapshots):
+def _(fate, mo, snapshots, stats):
     if fate is None:
         _body = "Only one copy of the file is stored, so nothing can be compared yet."
     else:
         _start, _removed, _open, _closed = fate
         assert _removed + _open + _closed == _start, "the parts must add up to the whole"
+        _gone_low, _gone_high = stats.wilson(_removed, _start)
         _body = f"""
         The CFPB publishes a complaint while the company is still answering it, marked
         "In progress", and later replaces the record. The CFPB does not keep the old version;
@@ -222,12 +264,15 @@ def _(fate, mo, snapshots):
         "In progress" on {day(snapshots[0])}, the copy of {day(snapshots[1])} shows:**
 
         - **{num(_closed)} closed** ({pct(_closed, _start)}): the company responded;
-        - **{num(_removed)} gone** ({pct(_removed, _start)}): no longer in the database at all;
+        - **{num(_removed)} gone** ({pct(_removed, _start)}; 95% interval
+          {span(_gone_low, _gone_high)}): no longer in the database at all;
         - **{num(_open)} still "In progress"** ({pct(_open, _start, 2)}).
 
         Anyone counting complaints from a single download is counting some that will later
         be removed: here {pct(_removed, _start)} of the open ones never reached a final answer
         in public.
+
+        {method("Wilson score interval for a proportion.")}
         """
     mo.md(prose(f'## 2. What happens to complaints marked "In progress"\n\n{_body}'))
 
@@ -264,48 +309,74 @@ def _(con):
         bounds as (select min(snapshot_date) as first, max(snapshot_date) as last from v),
         before as (select v.* from v, bounds where snapshot_date = first),
         after as (select complaint_id from v, bounds where snapshot_date = last),
-        removed as (select * from before anti join after using (complaint_id)),
-        open_before as (
-            select company, count(*) as open from before
-            where company_response = 'In progress' group by 1
+        removed as (
+            select company, count(*) as removed
+            from (select * from before anti join after using (complaint_id))
+            group by 1
+        ),
+        -- complaints open at the start, and whether each was gone by the end
+        open_fate as (
+            select b.company, count(*) as open,
+                   count(*) filter (where a.complaint_id is null) as open_removed
+            from before b left join after a using (complaint_id)
+            where b.company_response = 'In progress'
+            group by 1
         ),
         by_company as (
             select coalesce(r.company, o.company) as company,
-                   count(r.complaint_id) as removed,
-                   coalesce(any_value(o.open), 0) as open
-            from removed r full join open_before o using (company)
-            group by 1
+                   coalesce(r.removed, 0) as removed,
+                   coalesce(o.open, 0) as open,
+                   coalesce(o.open_removed, 0) as open_removed
+            from removed r full join open_fate o using (company)
         ),
-        shares as (
-            select company, removed,
-                   removed / sum(removed) over () as share_of_removed,
-                   open / sum(open) over () as share_of_in_progress,
-                   row_number() over (order by removed desc) as rank_removed,
-                   row_number() over (order by open desc) as rank_open
+        ranked as (
+            select *,
+                   sum(open) over ()::bigint as all_open,
+                   sum(open_removed) over ()::bigint as all_open_removed,
+                   row_number() over (order by removed desc, company) as rank_removed,
+                   row_number() over (order by open desc, company) as rank_open
             from by_company
         )
         -- the five with the most removed, and the three with the most open complaints
-        select company, removed, share_of_removed, share_of_in_progress
-        from shares where rank_removed <= 5 or rank_open <= 3
+        select company, removed, open, open_removed, all_open, all_open_removed
+        from ranked where rank_removed <= 5 or rank_open <= 3
         order by removed desc
     """).pl()
     return removals, removed_by_company
 
 
 @app.cell
-def _(first, latest, mo, removals, removed_by_company):
+def _(first, latest, mo, removals, removed_by_company, stats):
+    _how = method(
+        "Wilson score interval for the share; for each company, the ratio of two "
+        "proportions (its open complaints removed against all other companies'), with the "
+        "Katz log interval."
+    )
     _removed = sum(r[2] for r in removals)
     _open = sum(r[3] for r in removals)
     _rows = [[f"{day(a)} → {day(b)}", num(n), num(p), pct(p, n)] for a, b, n, p in removals]
+
+    def _against_others(r: dict) -> str:
+        """How much likelier this company's open complaints were to be removed than all others'."""
+        _rest, _rest_removed = r["all_open"] - r["open"], r["all_open_removed"] - r["open_removed"]
+        if not r["open"] or not _rest:
+            return "\u2013"
+        _e = stats.ratio(r["open_removed"], r["open"], _rest_removed, _rest)
+        if _e is None:
+            return "\u2013"
+        return f"{times(_e.estimate)} times ({times(_e.low)} to {times(_e.high)})"
+
     _companies = [
         [
             r["company"],
             num(r["removed"]),
-            pct(r["share_of_removed"], 1),
-            pct(r["share_of_in_progress"], 1),
+            num(r["open"]),
+            pct(r["open_removed"], r["open"]),
+            _against_others(r),
         ]
         for r in removed_by_company.rows(named=True)
     ]
+    _low, _high = stats.wilson(_open, _removed) if _removed else (0.0, 0.0)
     mo.vstack(
         [
             mo.md(
@@ -313,8 +384,8 @@ def _(first, latest, mo, removals, removed_by_company):
                 ## 3. Which complaints disappear
 
                 **Of {num(_removed)} complaints removed between consecutive copies,
-                {num(_open)} ({pct(_open, _removed)}) were still "In progress" just before they
-                went.**
+                {num(_open)} ({pct(_open, _removed)}; 95% interval {span(_low, _high)}) were
+                still "In progress" just before they went.**
                 """)
             ),
             mo.md(
@@ -327,23 +398,33 @@ def _(first, latest, mo, removals, removed_by_company):
             mo.md(
                 prose(f"""
                 Between {day(first)} and {day(latest)}: the five companies with the most complaints
-                removed, and the three with the most complaints open at the start.
+                removed, and the three with the most complaints open at the start. For each, the
+                share of its complaints open at the start that were gone by the end, and that rate
+                against all other companies' (1.00 times means the same rate).
                 """)
             ),
             mo.md(
                 table(
-                    ["Company", "Removed", "Share of removals", "Share of open complaints"],
-                    ["l", "r", "r", "r"],
+                    [
+                        "Company",
+                        "Removed",
+                        "Open at the start",
+                        "Of those, removed",
+                        "Against other companies (95% interval)",
+                    ],
+                    ["l", "r", "r", "r", "r"],
                     _companies,
                 )
             ),
             mo.md(
-                prose("""
-                Removals are not in proportion to open complaints: a company's share of the removals
-                can be far above or far below its share of what was open. **Why** they were removed
-                is not in the data. The CFPB can withdraw complaints (duplicates, complaints filed
-                for someone else, ones that do not meet its criteria), and the public file does not
+                prose(f"""
+                Removals are not spread evenly: an open complaint at some companies was far
+                likelier to be removed than one at others. **Why** they were removed is not in
+                the data. The CFPB can withdraw complaints (duplicates, complaints filed for
+                someone else, ones that do not meet its criteria), and the public file does not
                 say which applied.
+
+                {_how}
                 """)
             ),
         ]
@@ -374,7 +455,11 @@ def _(con):
 
 
 @app.cell
-def _(latest, mo, servicers, student):
+def _(latest, mo, servicers, stats, student):
+    _how = method(
+        "difference of two proportions with Newcombe's hybrid score interval; "
+        "Wilson score interval for each servicer's share."
+    )
     _r = {row["year"]: row for row in student.rows(named=True)}
     _y = latest.year
     _then = _r.get(_y - 4)
@@ -393,27 +478,42 @@ def _(latest, mo, servicers, student):
         _rates = " and ".join(
             f"{pct(r['untimely'], r['complaints'])} in {r['year']}" for r in _recent
         )
+        # the last full year against the earlier one
+        _full = _r.get(_y - 1)
+        _compare = ""
+        if _full:
+            _change = stats.difference(
+                _full["untimely"], _full["complaints"], _then["untimely"], _then["complaints"]
+            )
+            _compare = (
+                f"From {_then['year']} to {_full['year']}, the last full year, that is a change "
+                f"of {points(_change.estimate)} (95% interval "
+                f"{span(_change.low, _change.high, 'points')})."
+            )
         _parts.append(
             mo.md(
                 prose(f"""
                 **The share of student-loan complaints answered late was
                 {pct(_then["untimely"], _then["complaints"])} in {_then["year"]}; it was {_rates}**
-                ({_y} to {day(latest)}). Servicers with at least 1,000 student-loan complaints
-                since {_y - 2}, most late responses first:
+                ({_y} to {day(latest)}). {_compare}
+
+                Servicers with at least 1,000 student-loan complaints since {_y - 2}, most late
+                responses first:
                 """)
             )
         )
         _parts.append(
             mo.md(
                 table(
-                    ["Servicer", "Complaints", "Answered late", "Share"],
-                    ["l", "r", "r", "r"],
+                    ["Servicer", "Complaints", "Answered late", "Share", "95% interval"],
+                    ["l", "r", "r", "r", "r"],
                     [
                         [
                             s["company"],
                             num(s["complaints"]),
                             num(s["untimely"]),
                             pct(s["untimely"], s["complaints"]),
+                            span(*stats.wilson(s["untimely"], s["complaints"])),
                         ]
                         for s in servicers.rows(named=True)
                     ],
@@ -422,9 +522,11 @@ def _(latest, mo, servicers, student):
         )
         _parts.append(
             mo.md(
-                prose("""
+                prose(f"""
                 The CFPB counts a complaint still "In progress" as on time, so open complaints
                 cannot inflate these rates; if anything they are a floor.
+
+                {_how}
                 """)
             )
         )
@@ -543,6 +645,10 @@ def _(con):
 
 @app.cell
 def _(busiest, checks, mo):
+    _how = method(
+        "a full count of every complaint in both sources, not an estimate, so no "
+        "interval: any disagreement is real."
+    )
     _days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
     if not checks or not checks[0]:
         _body = "No API pull is in this warehouse, so there is nothing to cross-check yet."
@@ -565,6 +671,11 @@ def _(busiest, checks, mo):
         {_h % 12 or 12} {"a.m." if _h < 12 else "p.m."} Eastern, with about {num(busiest[2])}
         complaints an hour on average.
         """
+    if checks and checks[0]:
+        _body += f"""
+
+        {_how}
+        """
     mo.md(prose(f"## 6. The API pull checked against the bulk file\n\n{_body}"))
 
 
@@ -578,6 +689,11 @@ def _(con):
 
 @app.cell
 def _(enforcement, mo):
+    _how = method(
+        "difference in differences on the log of monthly complaints; 95% intervals by "
+        "resampling actions with replacement (2,000 resamples)."
+    )
+
     def signed(x: float) -> str:
         return f"{100 * x:+.1f}%"
 
@@ -609,6 +725,8 @@ def _(enforcement, mo):
         with fewer than 5 peers of their size, {_left["window"]} whose months fall outside the
         data. A rise before an action, had there been one, would still be a correlation, not proof
         that complaints led to it.
+
+        {_how}
         """
     mo.md(prose(f"## 7. Complaints before enforcement actions\n\n{_body}"))
 
@@ -629,7 +747,6 @@ def _(alt, enforcement, mo, quiet):
         )
 
     (quiet(curve_chart(pl.DataFrame(enforcement["curve"]))) if enforcement["curve"] else mo.md(""))
-    return
 
 
 @app.cell
