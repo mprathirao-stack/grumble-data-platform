@@ -1,0 +1,18 @@
+{
+  "laws": [
+    {"value": "CFPA", "quote": "constituted deceptive and misleading statements and practices in violation of§ 1031(a)(1) of the", "page": 5}
+  ],
+  "conduct": [
+    {"value": "deceptive_marketing", "quote": "told consumers that the product was a \"no-interest\" loan rather than a deferred-interest loan, or (ii) failed to inform consumers selecting the Deferred-Interest Loan Product that interest would accrue", "page": 5}
+  ],
+  "changes": [
+    {"value": "consumer_remediation", "quote": "Respondent must work with the Issuing Bank to issue a statement credit or send a reimbursement check made payable to the consumer", "page": 7},
+    {"value": "reporting_to_cfpb", "quote": "Respondent must submit to the Enforcement Director for review and non-objection a comprehensive written plan for providing redress consistent vdth this Order (Redress Plan).", "page": 6},
+    {"value": "stop_conduct", "quote": "Should Respondent market or sell any product substantially similar to the terms and conditions of the Deferred-Interest Loan Product (including retroactive interest) in the future, they must first secure a determination of non-objection from the Bureau.", "page": 9},
+    {"value": "compliance_program", "quote": "the Board will have the ultimate responsibility for proper and sound management of Respondent and for ensuring that Respondent complies with Federal consumer financial law and this Order.", "page": 10}
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {"value": 700000, "quote": "A judgment for equitable monetary relief is entered in favor of the Bureau and against Respondent in the amount of $700,000.", "page": 6},
+  "disgorgement_usd": null,
+  "term_years": {"value": 5, "quote": "This Order will terminate 5 years from the Effective Date", "page": 15}
+}

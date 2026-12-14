@@ -1,0 +1,21 @@
+{
+  "laws": [
+    {"value": "CFPA", "quote": "Respondent's representations, as described in Paragraphs 9- 14, constitute deceptive acts or practices in violation of§§ I 031 (a) and I 036(a)(I )(8) of the CFPA", "page": 7}
+  ],
+  "conduct": [
+    {"value": "debt_collection", "quote": "Respondent represented to consumers with Time-Barred Debt, directly or indirectly, expressly or by implication, that if the consumers did not make a payment, Respondent would take action against them.", "page": 6},
+    {"value": "deceptive_marketing", "quote": "Respondent's statements were likely to mislead consumers acting reasonably under the circumstances into believing that Respondent would report consumers' late payments to CRAs.", "page": 8},
+    {"value": "other", "quote": "Respondent's acts and practices, as described in Paragraphs 25-31, thus constitute abusive acts and practices in violation of§§ 1031 (d)(2)(A) and 1036(a)( I )(8) of the CFPA.", "page": 10}
+  ],
+  "changes": [
+    {"value": "stop_conduct", "quote": "may not deduct debt payments from consumers' checks tendered for cashing unless, at the time of the check", "page": 10},
+    {"value": "compliance_program", "quote": "a comprehensive compliance plan designed to ensure that Respondent's offering of loans, debt collection, and check-cashing complies with all applicable laws the Bureau enforces", "page": 11},
+    {"value": "consumer_remediation", "quote": "Respondent must reserve or deposit into a segregated deposit account $32,012.33, for the purpose of providing redress to Affected Consumers as required by this Section.", "page": 13},
+    {"value": "consumer_notices", "quote": "Include the forms of the letters (\"Notification Letters\") to be sent notifying consumers of the redress described in Paragraph 48", "page": 14},
+    {"value": "reporting_to_cfpb", "quote": "Respondent must submit to the Regional Director an accurate written compliance progress report (\"Compliance Report\") that has been approved by the Managers", "page": 18}
+  ],
+  "civil_penalty_usd": {"value": 200000, "quote": "Respondent must pay a civil money penalty of $200,000 to the Bureau.", "page": 16},
+  "redress_usd": {"value": 32012, "quote": "Respondent must reserve or deposit into a segregated deposit account $32,012.33, for the purpose of providing redress to Affected Consumers", "page": 13},
+  "disgorgement_usd": null,
+  "term_years": {"value": 5, "quote": "Duration of the Order: This Consent Order will terminate 5 years from the Effective Date.", "page": 23}
+}

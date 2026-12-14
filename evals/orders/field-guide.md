@@ -11,8 +11,9 @@ state; do not infer.
 
 ## laws
 
-The laws the order says were violated (not laws only mentioned, such as the CFPB's authority to
-bring the case).
+The laws the case was about: laws the order finds were violated, or, in a settlement without
+findings, laws it says the CFPB's complaint alleged were violated. Not laws only mentioned, such
+as the CFPB's authority to bring the case or the law under which the order is issued.
 
 | Value | Law |
 |---|---|
@@ -80,3 +81,19 @@ actually be paid.
 | redress_usd | Redress, restitution or refunds to consumers, when the order states a dollar amount |
 | disgorgement_usd | Disgorgement |
 | term_years | How many years the order stays in force, when it says so |
+
+## Hard cases
+
+| Case | Rule |
+|---|---|
+| An amount with cents | Drop the cents: $3,065,149.55 is 3065149 |
+| "Not less than $X" | Record X |
+| An amount fully suspended (usually for inability to pay) | Record 0, with the quote that suspends it |
+| Amounts owed to a state or another agency | Leave out; record only what is payable under the CFPB's case |
+| A penalty credited for one paid to another regulator | Record the amount the order imposes; do not subtract the credit |
+| An order in force "until the Bureau terminates it" | term_years is null; record a term only when the order states how many years it lasts |
+| Breaking an earlier CFPB order | Record the law as CFPA |
+| consumer_remediation | Only when the company itself must refund, credit or correct consumers' accounts, not when it pays a fund that the CFPB distributes |
+| reporting_to_cfpb | Compliance plans, progress reports, or notices to the CFPB about the company's changes |
+| A document that is not an enforcement order | Record what it states, which may be nothing |
+

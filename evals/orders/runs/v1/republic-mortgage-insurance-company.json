@@ -1,0 +1,45 @@
+{
+  "laws": [
+    {
+      "quote": "has violated Section 8 of the Real Estate Settlement Procedures Act (dERESPA''), 12 U.S.C. j 2607.",
+      "page": 1,
+      "value": "RESPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Giving any thing of value to any person pursuant to an agreement that mortgage insurance business shall be referred by such person to RMIC, in violation of Section 8 of RESPA",
+      "page": 5,
+      "value": "mortgage_origination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Failing to comply with any provision of RESPA, 12 U.S.C. j 2601 e/ seq., and its implementing regulations.",
+      "page": 5,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "RMIC shall provide a written report to the CFPB, sworn to under penalty of perjury, setting forth in detail the manner and form in which it has complied and is complying with this Order",
+      "page": 9,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "for a period of six (6) years 9om the date of entry of this Order, RMIC and its successors and assigns shall retain a1l records and documents necessary to demonstrate full compliance with this Order",
+      "page": 11,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "RMIC shall pay a total civil money penalty of $100,000 (one-hundred thousand dollars) to the CFPB within thirty (30) days aûer the date of entl.y of this Order",
+    "page": 6,
+    "value": 100000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "participating in any Captive Mortgage Reinsurance Arrangement (dsArrangemenf') for a period of ten years from the date of entry of this Order",
+    "page": 4,
+    "value": 10
+  }
+}

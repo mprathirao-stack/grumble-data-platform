@@ -1,0 +1,45 @@
+{
+  "laws": [
+    {
+      "quote": "has identified violations of Section 8(a) of the Real Estate Settlement Procedures Act, 12 U.S.C. § 2607, and its implementing regulation, Regulation X",
+      "page": 1,
+      "value": "RESPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent entered and renewed these MSAs with the agreement or understanding that in return the counterparties would refer closings and title insurance business related to federally related mortgage loans to Respondent.",
+      "page": 5,
+      "value": "mortgage_origination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent and its officers, agents, servants, and employees, who have actual notice of this Consent Order, whether acting directly or indirectly, must not violate Section 8 of RESPA.",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must terminate immediately any and all Marketing Services Agreements currently in effect.",
+      "page": 7,
+      "value": "other"
+    },
+    {
+      "quote": "Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $2oo,ooo to the Bureau.",
+    "page": 8,
+    "value": 200000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five (5) years from the Effective Date",
+    "page": 15,
+    "value": 5
+  }
+}

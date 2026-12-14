@@ -1,0 +1,20 @@
+{
+  "laws": [
+    {"value": "CFPA", "quote": "Respondent engaged in unfair acts or practices during the Rate-Lock Relevant Period, in violation of §§ 1031(c) and 1036(a)(1)(B) of the CFPA.", "page": 9}
+  ],
+  "conduct": [
+    {"value": "unlawful_fees", "quote": "Respondent inappropriately charged certain borrowers rate-lock-extension fees that should have been absorbed by Respondent under its policy.", "page": 8},
+    {"value": "other", "quote": "it forcibly placed duplicative or unnecessary insurance on hundreds of thousands of those borrowers’ vehicles.", "page": 10}
+  ],
+  "changes": [
+    {"value": "stop_conduct", "quote": "whether acting directly or indirectly, may not engage in any Specified Acts and Practices.", "page": 12},
+    {"value": "compliance_program", "quote": "Respondent must submit to the Regional Director for review and determination of Non-Objection an acceptable enterprise-wide Compliance Risk Management Plan", "page": 13},
+    {"value": "consumer_remediation", "quote": "a comprehensive remediation plan to address the findings set forth in this Consent Order with respect to Force-Placed Insurance Specified Acts and Practices and to provide redress to Force-Placed Insurance Affected Consumers", "page": 21},
+    {"value": "consumer_notices", "quote": "describe procedures by which Respondent will notify Force-Placed Insurance Affected Consumers who were subject to any of the Force- Placed Insurance Specified Acts and Practices", "page": 22},
+    {"value": "reporting_to_cfpb", "quote": "The Board shall approve and forward a copy of the Compliance Report, with any additional comments by the Board, to the Regional Director", "page": 27}
+  ],
+  "civil_penalty_usd": {"value": 1000000000, "quote": "$1 billion to the Bureau. Under 12 U.S.C. § 5565(c)(4), the amount Respondent must pay will be remitted by $500 million upon Respondent’s satisfaction of its obligation to pay that amount in penalties to the OCC", "page": 24},
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

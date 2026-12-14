@@ -1,0 +1,18 @@
+{
+  "laws": [
+    {"value": "RESPA", "quote": "Thus, Respondent violated Section 8(a) by entering contracts-the Marketing Services Agreements-v.rith the agreement or understanding that in exchange the counterparties would refer closings and title insurance business", "page": 7}
+  ],
+  "conduct": [
+    {"value": "mortgage_origination", "quote": "Respondent entered the marketing services agreements as quid pro quos for the referral of business, and Respondent paid fees undet: the agreements that were set based on the amount of business that the other party had referred", "page": 1}
+  ],
+  "changes": [
+    {"value": "stop_conduct", "quote": "whether acting directly or indirectly, must not violate Section 8 ofRESPA.", "page": 7},
+    {"value": "industry_ban", "quote": "Respondent must terminate immediately any and all Marketing Services Agreements currently in effect. 28. Respondent must not enter into Marketing Services Agreements.", "page": 8},
+    {"value": "reporting_to_cfpb", "quote": "Respondent must submit additional compliance reports or other requested information, which must be made under penalty of perjury", "page": 13},
+    {"value": "other", "quote": "Respondent must document all exchanges of things of value worth more than $s.oo v.rith persons in a position to refer business", "page": 7}
+  ],
+  "civil_penalty_usd": {"value": 200000, "quote": "Respondent must pay a civil money penalty of $2oo,ooo to the Bureau.", "page": 8},
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {"value": 5, "quote": "This Consent Order will terminate five (5) years from the Effective Date", "page": 15}
+}

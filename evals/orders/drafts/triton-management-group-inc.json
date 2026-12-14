@@ -1,0 +1,20 @@
+{
+  "laws": [
+    {"value": "CFPA", "quote": "Respondents’ representations set forth above constitute deceptive acts or practices in violation of the CFPA. 12 U.S.C. §§ 5531, 5536(a)(1)(B).", "page": 8},
+    {"value": "TILA", "quote": "failed to disclose a finance charge that reflected the terms of the legal obligation between the parties to a credit transaction in violation of TILA and Regulation Z.", "page": 9}
+  ],
+  "conduct": [
+    {"value": "deceptive_marketing", "quote": "when originating auto title pledges in Mississippi, Respondents misrepresented the finance charge consumers would incur for the loan.", "page": 7},
+    {"value": "missing_disclosures", "quote": "advertised closed-end credit and provided the amount of the required payments, but they failed to disclose the annual percentage rate.", "page": 10}
+  ],
+  "changes": [
+    {"value": "stop_conduct", "quote": "Using or disclosing payment schedules for title pledges or loans that contradict or obscure the actual finance charge or other terms of the obligation between the parties;", "page": 11},
+    {"value": "compliance_program", "quote": "the Board will have the ultimate responsibility for proper and sound management of Respondents and for ensuring that Respondents comply with Federal consumer financial law and this Consent Order.", "page": 11},
+    {"value": "consumer_remediation", "quote": "$500,000, as required by this Section, for the purpose of providing redress to the Affected Consumers.", "page": 13},
+    {"value": "reporting_to_cfpb", "quote": "Within 90 days of the Effective Date, Respondents must submit to the Regional Director an accurate written compliance progress report (“Compliance Report”)", "page": 17}
+  ],
+  "civil_penalty_usd": {"value": 1, "quote": "Respondents must pay a civil money penalty of one dollar to the Bureau.", "page": 15},
+  "redress_usd": {"value": 500000, "quote": "Respondents’ demonstrated inability to pay the Total Excess Finance Charge Amount, Respondents are ordered to pay $500,000", "page": 12},
+  "disgorgement_usd": null,
+  "term_years": {"value": 5, "quote": "This Consent Order will terminate five years from the Effective Date.", "page": 21}
+}

@@ -1,0 +1,135 @@
+{
+  "american-debt-settlement-solutions-inc-michael-depanni": [
+    "Redress recorded as 0: the $499,247.96 judgment is fully suspended once the $15,000 penalty is paid (the alternative is null).",
+    "Term left empty: the ban is permanent; only reporting and recordkeeping run 2 years.",
+    "Conduct 'missing_disclosures' (TSR material restriction not disclosed) and 'other' (enrolling consumers who could not finish the program) are judgment calls."
+  ],
+  "dealers-financial-services-llc": [
+    "Laws: CFPA only. The order names TILA violations but says another company committed them.",
+    "The forward-looking disclosure-form requirement went under 'other', not 'consumer_notices'.",
+    "Disgorgement empty: only an unstated shortfall of the $3.3M goes to the Treasury as disgorgement."
+  ],
+  "republic-mortgage-insurance-company": [
+    "RESPA appears only as alleged in the complaint (no findings in the order).",
+    "Captive-reinsurance kickbacks mapped to 'mortgage_origination', the closest fit.",
+    "The 10-year ban on captive arrangements is 'industry_ban'.",
+    "Term empty: no overall term; parts run 4, 6 and 10 years."
+  ],
+  "us-bank": [
+    "Redress $47,900,000 is the 'Estimated Redress' the bank must reserve; the order also sets a $25.5M payment floor.",
+    "Term empty: the order stays in force until the Bureau ends it.",
+    "Internal-audit assessments went under 'other', not 'independent_review', because they are not independent."
+  ],
+  "lighthouse-title": [
+    "'Must not enter into Marketing Services Agreements' recorded as 'industry_ban'.",
+    "Penalty $200,000; the PDF text reads '$2oo,ooo', so the quote keeps that spelling."
+  ],
+  "college-education-services-marcia-elena-vargas-and-frank-liz": [
+    "Laws TSR, CFPA and 'other' (Florida's deceptive practices act) appear only as alleged in the complaint.",
+    "Conduct only 'deceptive_marketing'; advance fees not recorded because the order only defines the term.",
+    "Penalty $25,000 to the CFPB; the Florida Attorney General's deferred $10,000 penalty and $15,000 fees left out."
+  ],
+  "snyder-et-al": [
+    "Stipulated judgment: laws are only alleged in the complaint; recorded CFPA and South Carolina's consumer code as 'other'.",
+    "Two $500 penalties (CFPB and the South Carolina department); only the CFPB's $500 recorded. Could be $1,000.",
+    "'servicemembers' left out: the order mentions the law protecting veterans' pensions but never says veterans were targeted.",
+    "Term empty: the 5-year periods are recordkeeping and order delivery."
+  ],
+  "candy-kern-fuller-howard-sutter-iii-and-upstate-law-group-llc": [
+    "Laws only alleged: CFPA plus South Carolina law as 'other'.",
+    "Redress $725,000 from the judgment for equitable monetary relief ('Order to Pay Redress').",
+    "No civil penalty: the order says they cannot pay more than the redress."
+  ],
+  "omni-financial-of-nevada-inc": [
+    "Requiring repayment by automatic withdrawal recorded as conduct 'other', not 'payments_and_transfers'.",
+    "Training is 'compliance_program'; new statements each billing cycle are 'other'."
+  ],
+  "douglas-mackinnon-amy-mackinnon-mary-kate-mackinnon-and-matthew-mackinnon": [
+    "NOT an enforcement order: a court ruling on summary judgment in a fraudulent-transfer case. Decide whether it stays in the sample.",
+    "'FDCPA' here means the Federal Debt Collection Procedures Act, so the law is 'other'; conduct 'other'.",
+    "All amounts empty: the $666,113.15 is collection on an earlier $60M judgment."
+  ],
+  "3rd-generation-inc-dba-california-auto-finance": [
+    "Redress $168,162 is the cash deposit; the order also requires $117,582 in account credits, not added in.",
+    "'credit_reporting' left out of conduct: inaccurate furnishing appears only in the remedies."
+  ],
+  "servicio-uniteller-inc": [
+    "Redress $29,664, rounded from 'not less than $29,664.37'.",
+    "'consumer_notices' only weakly supported: the redress plan must notify consumers they are entitled to refunds."
+  ],
+  "military-assistance-company": [
+    "Redress $3,065,149 (cents dropped from $3,065,149.55).",
+    "'deceptive_marketing': the order calls the unstated fees 'materially incomplete and therefore misleading statements'.",
+    "No 'consumer_remediation': the money is paid to the CFPB, not refunded by the company."
+  ],
+  "springstone-financial": [
+    "'stop_conduct' for needing the CFPB's non-objection before selling a similar product; 'other' could fit.",
+    "Conduct only 'deceptive_marketing': the written disclosures were adequate, the problem was what providers said aloud."
+  ],
+  "student-financial-resource-center-college-financial-advisory": [
+    "GLBA rests on 'default judgment on Counts I through V', where Count V is the Regulation P count; the quote does not name Regulation P.",
+    "Conduct comes from what the injunctions prohibit; the court's findings are in a separate order."
+  ],
+  "toyota-motor-credit-corporation": [
+    "Redress $19,900,000 is the firm escrow deposit; up to $2,000,000 more may follow.",
+    "Term 3 years, which drops to 2 if a later analysis meets its target.",
+    "The dealer-compensation policy change is 'other'; the settlement administrator is not an independent reviewer."
+  ],
+  "phoenix-title-loans-llc": [
+    "Conduct only 'missing_disclosures' (advertised rates without the APR); the order does not call it deceptive."
+  ],
+  "transunion-interactive-inc-transunion-llc-and-transunion": [
+    "Negative-option auto-billing recorded as 'unlawful_fees'; 'unauthorized_accounts' is arguable.",
+    "Page 13's text is garbled by the PDF conversion; no quotes taken from it."
+  ],
+  "rmk-financial-corp-majestic-home-loan-mhl": [
+    "'servicemembers' tagged: the findings describe VA ads aimed at veterans.",
+    "The order to sell all its loans within 120 days is changes 'other'.",
+    "Term empty: in force until the CFPB ends it. Violating the 2015 order recorded under CFPA."
+  ],
+  "portfolio-recovery-associates-llc": [
+    "Quotes keep the PDF's errors ('FairCredit', 'FDCPAand').",
+    "Redress is the $12.18M minimum; term empty (only 5- and 7-year limits on specific duties)."
+  ],
+  "chime-financial-inc": [
+    "Failing to refund balances after closing accounts recorded as conduct 'other'; 'payments_and_transfers' is arguable.",
+    "Redress is the $1.3M minimum."
+  ],
+  "climb-credit-inc-et-al": [
+    "Redress 0: the $6,618,000 judgment is fully suspended.",
+    "Penalty $950,000, already reduced for inability to pay.",
+    "Laws come from what the complaint alleges; 'unlawful_fees' left out (the order removes the fee but never calls it unlawful)."
+  ],
+  "american-honda-finance-corporation-2025": [
+    "No doubts flagged."
+  ],
+  "draper-kramer-mortgage-corporation": [
+    "Laws ECOA and CFPA as alleged; 'industry_ban' for no mortgage lending for 5 years.",
+    "Term 5, although the ban on discrimination itself is permanent.",
+    "'reporting_to_cfpb' and 'compliance_program' rest on standard sections (notify the CFPB of company changes; the board ensures compliance)."
+  ],
+  "security-national-automotive-acceptance-company-llc": [
+    "The PDF is the 2017 order plus the 2015 order and complaint as an exhibit; only the 2017 order recorded (its violation is breaching the 2015 order), so conduct is 'other'.",
+    "Redress $1,166,057 includes $75,000 of administration costs; alternatives $793,900 (wired to the CFPB) or $1,091,057 (refunds and credits only)."
+  ],
+  "freedom-debt-relief-llc-and-andrew-housser": [
+    "Stipulated judgment without findings: laws TSR and CFPA as alleged; conduct left empty (the prohibitions suggest deceptive_marketing and unlawful_fees).",
+    "Penalty at face value $5,000,000 ($493,500 remitted for the FDIC penalty); restitution $20,000,000."
+  ],
+  "wells-fargo-bank-na-2018": [
+    "Penalty at face value $1,000,000,000 ($500 million remitted once the OCC penalty is paid).",
+    "Rate-lock fees 'unlawful_fees'; force-placed insurance 'other'. Redress empty: no dollar amount stated.",
+    "'independent_review' left out: a third-party review only if the CFPB later asks."
+  ],
+  "triton-management-group-inc": [
+    "Civil penalty $1, stated as 'one dollar'. Redress $500,000 actually payable; the $1,522,298 judgment is suspended."
+  ],
+  "cash-express-llc": [
+    "Redress 32012 from $32,012.33.",
+    "Keeping part of a cashed check to pay an old debt recorded as conduct 'other' (debt_collection already used for threats to sue on time-barred debt).",
+    "False claims about credit reporting are 'deceptive_marketing', not 'credit_reporting' (nothing was furnished)."
+  ],
+  "enova-international-inc": [
+    "Unauthorized debits are 'payments_and_transfers'; unhonored loan extensions 'other'. Penalty '$3.2 million'."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "laws": [
+    {
+      "value": "CFPA",
+      "quote": "The Complaint alleges violations of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536(a)",
+      "page": 1
+    },
+    {
+      "value": "other",
+      "quote": "The Complaint also alleges violations of the South Carolina Consumer Protection Code, S.C. Code Ann. § 37-5-108 (SCCPC), for unconscionable debt collection.",
+      "page": 2
+    }
+  ],
+  "conduct": [
+    {
+      "value": "deceptive_marketing",
+      "quote": "misrepresenting to consumers that the contracts are valid and enforceable",
+      "page": 1
+    },
+    {
+      "value": "missing_disclosures",
+      "quote": "failing to inform consumers of the applicable interest rate on the credit offer",
+      "page": 2
+    },
+    {
+      "value": "debt_collection",
+      "quote": "representing to consumers that consumers may be subject to criminal prosecution if they breached their contracts",
+      "page": 2
+    }
+  ],
+  "changes": [
+    {
+      "value": "industry_ban",
+      "quote": "Defendants, whether acting directly or indirectly, are permanently restrained from engaging in, and Assisting Others in engaging in:",
+      "page": 5
+    },
+    {
+      "value": "stop_conduct",
+      "quote": "attempt to collect, sell, assign, or otherwise transfer any right to collect payment from any consumer who entered into a contract related to their pension or disability income stream.",
+      "page": 6
+    },
+    {
+      "value": "other",
+      "quote": "may not: a. disclose, use, or benefit from customer information",
+      "page": 6
+    },
+    {
+      "value": "reporting_to_cfpb",
+      "quote": "Defendants must submit to Plaintiffs an accurate written compliance progress report sworn to under penalty of perjury (Compliance Report)",
+      "page": 10
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "value": 725000,
+    "quote": "A judgment for equitable monetary relief is entered in favor of the Bureau and against Defendants, jointly and severally, in the amount of $725,000.",
+    "page": 7
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}
