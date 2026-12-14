@@ -39,7 +39,8 @@ def test_the_consent_order_is_chosen_over_other_documents():
         "Consent Order",
         "Order terminating consent order",
     )
-    assert documents.choose_order(a).title == "Consent Order"
+    chosen = documents.choose_order(a)
+    assert chosen is not None and chosen.title == "Consent Order"
 
 
 def test_terminations_dismissals_and_complaints_are_never_the_order():
@@ -51,7 +52,8 @@ def test_terminations_dismissals_and_complaints_are_never_the_order():
 
 def test_a_stipulated_judgment_is_used_when_there_is_no_consent_order():
     a = action("acme", "2016-03-01", "Complaint", "Stipulated Final Judgment and Order")
-    assert documents.choose_order(a).title == "Stipulated Final Judgment and Order"
+    chosen = documents.choose_order(a)
+    assert chosen is not None and chosen.title == "Stipulated Final Judgment and Order"
 
 
 def test_the_draw_takes_each_year_in_turn_and_never_changes():
