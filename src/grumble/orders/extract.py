@@ -17,6 +17,8 @@ import httpx
 from grumble.orders.schema import OrderRecord
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:8009/v1"
+# The reply limit, thinking included. v1 used 6,000 and one long order was cut off mid-answer.
+MAX_TOKENS = 16000
 
 
 @dataclass(frozen=True)
@@ -53,7 +55,7 @@ def extract(
         json={
             "model": model,
             "temperature": 0,
-            "max_tokens": 6000,
+            "max_tokens": MAX_TOKENS,
             "messages": [
                 {"role": "system", "content": prompt.text},
                 {"role": "user", "content": order_text(pages)},

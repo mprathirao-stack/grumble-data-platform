@@ -103,6 +103,7 @@ def cmd_extract(version: str, endpoint: str) -> int:
         "prompt": version,
         "prompt_fingerprint": prompt.fingerprint,
         "model": model,
+        "max_tokens": extract.MAX_TOKENS,
         "finished_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "seconds": timings,
         "failed": failed,
@@ -126,14 +127,15 @@ def cmd_verify(version: str, box_url: str | None) -> int:
     box = verify.Box(box_url)
     try:
         box.start()
-    except verify.BoxBusy as busy:
-        print(f"verify: not started, the machine is in use ({busy}); try again later")
-        return 3
-    try:
         with httpx.Client(base_url=box.api, timeout=600) as client:
             results = verify.verify(client, guide, records, pages)
-    finally:
-        box.stop()  # always hand the machine back, so the reading model returns
+    except verify.BoxBusy as busy:
+        print(f"verify: not started, the machine is in use ({busy}); try again later")
+        return 3  # nothing was started, so nothing to stop
+    except BaseException:
+        box.stop()  # a failed or half-finished start still hands the machine back
+        raise
+    box.stop()  # hand the machine back, so the reading model returns
     out = {
         "verifier": verify.VERIFIER_MODEL,
         "field_guide_sha256": hashlib.sha256(guide.encode()).hexdigest()[:12],

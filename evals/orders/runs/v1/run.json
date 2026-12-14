@@ -36,5 +36,6 @@
   },
   "failed": {
     "military-assistance-company": "Unterminated string starting at: line 54 column 3 (char 2329)"
-  }
+  },
+  "max_tokens": 6000
 }

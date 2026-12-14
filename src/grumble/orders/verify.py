@@ -11,6 +11,7 @@ machine) and stops it afterwards, so the reading model comes back.
 """
 
 import json
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
@@ -51,13 +52,31 @@ class Box:
 
     url: str
 
-    def start(self, wait: int = 600) -> None:
-        r = httpx.post(f"{self.url}/api/activate", json={"class": VERIFIER_CLASS, "wait": wait},
-                       timeout=wait + 60)  # fmt: skip
-        body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
-        if body.get("busy"):
-            raise BoxBusy("; ".join(body.get("steps", [])) or "the machine is in use")
-        r.raise_for_status()
+    def start(self, wait: int = 900) -> None:
+        """Ask for the verifier, then wait until it serves. The activation call itself can give up
+        before a cold load finishes (it has answered 500 while loading went on), so readiness is
+        read from the machine's status, not from that answer."""
+        try:
+            r = httpx.post(f"{self.url}/api/activate", json={"class": VERIFIER_CLASS, "wait": 60},
+                           timeout=120)  # fmt: skip
+            if r.headers.get("content-type", "").startswith("application/json"):
+                body = r.json()
+                if isinstance(body, dict) and body.get("busy"):
+                    raise BoxBusy("; ".join(body.get("steps", [])) or "the machine is in use")
+        except httpx.TimeoutException:
+            pass  # still loading; the status below says when it serves
+        deadline = time.monotonic() + wait
+        while time.monotonic() < deadline:
+            if self.state() == "serving":
+                return
+            time.sleep(10)
+        raise TimeoutError(f"{VERIFIER_CLASS} did not start within {wait} s")
+
+    def state(self) -> str:
+        """The verifier's state on the machine: down, loading or serving."""
+        status = httpx.get(f"{self.url}/api/status", timeout=30).json()
+        engine = next((e for e in status.get("vllm", []) if e.get("class") == VERIFIER_CLASS), {})
+        return "serving" if engine.get("serving") else str(engine.get("state", "down"))
 
     def stop(self) -> None:
         httpx.post(
