@@ -121,8 +121,14 @@ def fetch(orders: list[OrderDoc], folder: Path, pause: float = PAUSE_SECONDS) ->
                 continue
             if downloaded:
                 time.sleep(pause)
-            response = http.get(o.url)
-            if response.status_code != 200:  # a broken link skips this order, not the rest
+            # a few pages link their PDFs relative to the CFPB's site
+            url = o.url if o.url.startswith("http") else f"https://www.consumerfinance.gov{o.url}"
+            try:
+                response = http.get(url)
+            except httpx.HTTPError as error:  # one failed download skips this order, not the rest
+                print(f"{o.slug}: not fetched ({error})")
+                continue
+            if response.status_code != 200:
                 print(f"{o.slug}: not fetched (HTTP {response.status_code})")
                 continue
             target.mkdir(parents=True, exist_ok=True)
