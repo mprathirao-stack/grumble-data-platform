@@ -53,6 +53,7 @@ test("the history section compares two snapshots", async ({ page }) => {
 	await expect(section.getByText("Nov 25, 2026").first()).toBeVisible();
 	await expect(section.getByText("In progress", { exact: true }).first()).toBeVisible();
 	await expect(section.getByText("Closed with explanation", { exact: true }).first()).toBeVisible();
+	await expect(section.getByText("The next weekly copy is due on Dec 16, 2026")).toBeVisible();
 });
 
 test("the daily pull is checked against the bulk file and shows arrival times", async ({ page }) => {
