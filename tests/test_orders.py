@@ -148,3 +148,18 @@ def test_a_busy_machine_refuses_and_nothing_is_started(monkeypatch: pytest.Monke
     monkeypatch.setattr(httpx, "post", busy)
     with pytest.raises(verify.BoxBusy, match="in use"):
         verify.Box("http://machine").start()
+
+
+def test_a_reading_is_reused_only_for_the_same_document_prompt_and_model(tmp_path):
+    from grumble.orders import library
+
+    (tmp_path / "acme").mkdir()
+    (tmp_path / "acme" / "meta.json").write_text(json.dumps({"sha256": "abc"}))
+    key = library.key_for(tmp_path, "acme", "prompt-1", "qwen")
+    assert library.stored(tmp_path, "acme", key) is None
+    library.store(tmp_path, "acme", key, record(), 12.0)
+    assert library.stored(tmp_path, "acme", key) == record()
+    # a new prompt, model or a replaced PDF means a new reading
+    assert library.stored(tmp_path, "acme", library.ReadingKey("abc", "prompt-2", "qwen")) is None
+    assert library.stored(tmp_path, "acme", library.ReadingKey("abc", "prompt-1", "gemma")) is None
+    assert library.stored(tmp_path, "acme", library.ReadingKey("xyz", "prompt-1", "qwen")) is None

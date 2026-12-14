@@ -122,7 +122,9 @@ def fetch(orders: list[OrderDoc], folder: Path, pause: float = PAUSE_SECONDS) ->
             if downloaded:
                 time.sleep(pause)
             response = http.get(o.url)
-            response.raise_for_status()
+            if response.status_code != 200:  # a broken link skips this order, not the rest
+                print(f"{o.slug}: not fetched (HTTP {response.status_code})")
+                continue
             target.mkdir(parents=True, exist_ok=True)
             pdf = target / "order.pdf"
             pdf.write_bytes(response.content)
@@ -144,4 +146,6 @@ def fetch(orders: list[OrderDoc], folder: Path, pause: float = PAUSE_SECONDS) ->
 
 
 def load_pages(folder: Path, slug: str) -> list[str]:
-    return json.loads((folder / slug / "pages.json").read_text())
+    """The order's text by page; empty when it could not be fetched."""
+    path = folder / slug / "pages.json"
+    return json.loads(path.read_text()) if path.exists() else []

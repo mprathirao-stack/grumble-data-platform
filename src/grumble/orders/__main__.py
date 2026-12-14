@@ -5,6 +5,7 @@ check FILE...    validate records and say which quotes are not in the order
 extract VERSION  read the sample's orders with the local model and prompt VERSION (runs/VERSION/)
 verify VERSION   a second model checks every value of that run (runs/VERSION/verify.json)
 score VERSION    score that run against the checked references; appended to results.jsonl
+read VERSION     read every order once with prompt VERSION; a rerun reads only what is new
 """
 
 import argparse
@@ -19,7 +20,7 @@ import httpx
 from pydantic import ValidationError
 
 from grumble import paths
-from grumble.orders import documents, evidence, extract, score, verify
+from grumble.orders import documents, evidence, extract, library, score, verify
 from grumble.orders.schema import OrderRecord
 
 EVALS = paths.PROJECT_ROOT / "evals" / "orders"
@@ -110,6 +111,42 @@ def cmd_extract(version: str, endpoint: str) -> int:
     }
     (out / "run.json").write_text(json.dumps(run, indent=2) + "\n")
     return 1 if failed else 0
+
+
+def cmd_read(version: str, endpoint: str, limit: int | None) -> int:
+    """Read every readable order once. Orders do not change, so a stored reading for the same
+    document, prompt and model is reused, and a rerun only reads what is new."""
+    copy = newest_enforcement_copy()
+    orders = [o for a in documents.read_actions(copy) if (o := documents.choose_order(a))]
+    documents.fetch(orders, ORDERS)  # only orders not stored yet are downloaded
+    readable = [o for o in orders if documents.is_readable(documents.load_pages(ORDERS, o.slug))]
+    prompt = extract.load_prompt(EVALS, version)
+    counts = {"reused": 0, "read": 0, "failed": 0}
+    with httpx.Client(base_url=endpoint, timeout=900) as client:
+        model = extract.model_name(client)
+        for o in readable:
+            key = library.key_for(ORDERS, o.slug, prompt.fingerprint, model)
+            if library.stored(ORDERS, o.slug, key) is not None:
+                counts["reused"] += 1
+                continue
+            if limit is not None and counts["read"] >= limit:
+                break
+            try:
+                record, seconds = extract.extract(
+                    client, model, prompt, documents.load_pages(ORDERS, o.slug)
+                )
+            except (httpx.HTTPError, ValueError) as error:
+                counts["failed"] += 1
+                print(f"{o.slug}: failed ({str(error)[:200]})")
+                continue
+            library.store(ORDERS, o.slug, key, record, seconds)
+            counts["read"] += 1
+            print(f"{o.slug}: {seconds:.0f} s")
+    print(
+        f"read: {len(orders)} orders in the copy of {copy.name}, {len(readable)} readable; "
+        f"{counts['read']} read now, {counts['reused']} already read, {counts['failed']} failed"
+    )
+    return 1 if counts["failed"] else 0
 
 
 def cmd_verify(version: str, box_url: str | None) -> int:
@@ -204,6 +241,12 @@ def main(argv: list[str] | None = None) -> int:
         default=os.environ.get("GRUMBLE_LLM_ENDPOINT", extract.DEFAULT_ENDPOINT),
         help="an OpenAI-compatible endpoint (default: GRUMBLE_LLM_ENDPOINT, else a local vLLM)",
     )
+    rd = sub.add_parser("read", help="read every order once; a rerun reads only what is new")
+    rd.add_argument("version", help="a prompt in evals/orders/prompts/")
+    rd.add_argument("--limit", type=int, help="read at most this many new orders")
+    rd.add_argument(
+        "--endpoint", default=os.environ.get("GRUMBLE_LLM_ENDPOINT", extract.DEFAULT_ENDPOINT)
+    )
     ver = sub.add_parser("verify", help="a second model checks every value of a run")
     ver.add_argument("version")
     sc = sub.add_parser("score", help="score a run against the checked references")
@@ -213,6 +256,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_sample()
     if args.command == "extract":
         return cmd_extract(args.version, args.endpoint)
+    if args.command == "read":
+        return cmd_read(args.version, args.endpoint, args.limit)
     if args.command == "verify":
         return cmd_verify(args.version, os.environ.get("GRUMBLE_AI_BOX"))
     if args.command == "score":
