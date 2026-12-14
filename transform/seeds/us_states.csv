@@ -1,0 +1,53 @@
+state,state_fips,state_name,tile_row,tile_col
+AK,02,Alaska,0,0
+AL,01,Alabama,6,7
+AR,05,Arkansas,5,5
+AZ,04,Arizona,5,2
+CA,06,California,4,1
+CO,08,Colorado,4,3
+CT,09,Connecticut,3,10
+DC,11,District of Columbia,5,9
+DE,10,Delaware,4,10
+FL,12,Florida,7,9
+GA,13,Georgia,6,8
+HI,15,Hawaii,7,0
+IA,19,Iowa,3,5
+ID,16,Idaho,2,2
+IL,17,Illinois,2,6
+IN,18,Indiana,3,6
+KS,20,Kansas,5,4
+KY,21,Kentucky,4,6
+LA,22,Louisiana,6,5
+MA,25,Massachusetts,2,11
+MD,24,Maryland,4,9
+ME,23,Maine,0,11
+MI,26,Michigan,2,8
+MN,27,Minnesota,2,5
+MO,29,Missouri,4,5
+MS,28,Mississippi,6,6
+MT,30,Montana,2,3
+NC,37,North Carolina,5,7
+ND,38,North Dakota,2,4
+NE,31,Nebraska,4,4
+NH,33,New Hampshire,1,11
+NJ,34,New Jersey,3,9
+NM,35,New Mexico,5,3
+NV,32,Nevada,3,2
+NY,36,New York,2,9
+OH,39,Ohio,3,7
+OK,40,Oklahoma,6,4
+OR,41,Oregon,3,1
+PA,42,Pennsylvania,3,8
+PR,72,Puerto Rico,7,11
+RI,44,Rhode Island,2,10
+SC,45,South Carolina,5,8
+SD,46,South Dakota,3,4
+TN,47,Tennessee,5,6
+TX,48,Texas,7,4
+UT,49,Utah,4,2
+VA,51,Virginia,4,8
+VT,50,Vermont,1,10
+WA,53,Washington,2,1
+WI,55,Wisconsin,2,7
+WV,54,West Virginia,4,7
+WY,56,Wyoming,3,3

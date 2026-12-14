@@ -280,3 +280,51 @@ models:
         description: The CFPB's product category for the action, e.g. Mortgage Servicing.
         data_tests:
           - not_null
+
+  - name: stg_state_population
+    description: >
+      Each state's population on July 1 of each year (50 states, DC and Puerto Rico), from the
+      Census Bureau's newest vintage, with its postal code. Empty until the first `grumble census` run.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns:
+              - state
+              - year
+    columns:
+      - name: state
+        description: Two-letter postal code, as complaints record it.
+        data_tests:
+          - not_null
+      - name: population
+        description: Estimated residents on July 1.
+        data_tests:
+          - not_null
+
+  - name: stg_bank_deposits
+    config:
+      meta:
+        spec:
+          grain: "One row per active FDIC-insured bank with reported deposits."
+          owner: Grumble maintainers
+          freshness: "Changes weekly, when the FDIC data is fetched; deposits are quarterly."
+          used_by:
+            - "site: Fair comparisons"
+          breaking_changes: docs/table-specs.md
+    description: >
+      Every active FDIC-insured bank with its total deposits in dollars, as of the newest quarter
+      the FDIC reports. Empty until the first `grumble fdic` run.
+    columns:
+      - name: fdic_cert
+        description: The FDIC's certificate number for the bank.
+        data_tests:
+          - unique
+          - not_null
+      - name: holding_company
+        description: The bank's top holding company, when it has one.
+      - name: holding_company_rssd
+        description: The holding company's Federal Reserve ID; null when there is none.
+      - name: deposits_usd
+        description: Total deposits in dollars.
+        data_tests:
+          - not_null

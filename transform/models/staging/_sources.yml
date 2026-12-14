@@ -47,3 +47,21 @@ sources:
         freshness:
           warn_after: {count: 10, period: day}
           error_after: {count: 30, period: day}
+
+  - name: bronze_fdic
+    description: >
+      Every active FDIC-insured bank and its total deposits (`grumble fdic`), from the FDIC's
+      BankFind API (public data). Optional: models that read it return no rows until the first fetch.
+    schema: bronze_fdic
+    tables:
+      - name: institutions
+        description: One row per active bank, as of the newest weekly copy. DEP is in thousands of dollars.
+
+  - name: bronze_census
+    description: >
+      The Census Bureau's population estimates by state (`grumble census`), from the newest yearly
+      vintage (public data). Optional: models that read it return no rows until the first fetch.
+    schema: bronze_census
+    tables:
+      - name: state_population
+        description: One row per state (with DC and Puerto Rico) and year.
