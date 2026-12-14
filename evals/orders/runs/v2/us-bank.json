@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "the Bank engaged in unfair practices in violation of Sections 1031(a) and 1036(a)(1)(B) of the CFPA, 12 U.S.C. §§ 5531(a), 5536(a)(1)(B)",
+      "page": 7,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "the Customers were billed the full fee for the Identity Protection Products even when they were not receiving all of the credit monitoring or credit report retrieval benefits of the product",
+      "page": 6,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate, and must take reasonable measures to ensure that its Service Providers, affiliates, and other agents do not violate, Sections 1031 and 1036 of the CFPA",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "The Bank must submit to the Regional Director a comprehensive compliance plan (Compliance Plan) designed to ensure that the Bank's marketing, servicing, and billing of Identity Protection Products",
+      "page": 7,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "For any open account, the Bank must provide a credit posted to the account, regardless of whether the crediting of an Affected Customer's account results in a credit balance",
+      "page": 15,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "The Redress Plan must include: (1) the form of the letter (Redress Notification Letter) to be sent notifying Affected Customers of the redress",
+      "page": 16,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "the Bank must submit to the Regional Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 23,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "the Bank must pay a civil money penalty of $5,000,000 to the Bureau",
+    "page": 20,
+    "value": 5000000
+  },
+  "redress_usd": {
+    "quote": "the Bank must reserve or deposit into a segregated deposit account $47,900,000 (Estimated Redress), which represents the approximate amount of Customer injury",
+    "page": 14,
+    "value": 47900000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

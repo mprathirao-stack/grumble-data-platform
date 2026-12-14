@@ -1,0 +1,69 @@
+{
+  "laws": [
+    {
+      "quote": "Respondents deceptively market credit scores to consumers by falsely representing, in violation of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "the vast majority of the online advertisements also misrepresented to consumers that they could have access to “free” credit scores and “$1” credit reports",
+      "page": 10,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "consumers who did not cancel their subscription were automatically enrolled in the monthly subscription-based credit monitoring service that usually cost $16.99 per month",
+      "page": 10,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not misrepresent, or assist others in misrepresenting, expressly or impliedly: Any material fact about the cost or price of a Credit-Related Product",
+      "page": 12,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondents must submit to the Assistant Deputy for Consumer Reporting for review and determination of non-objection a comprehensive compliance plan",
+      "page": 16,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondents must reserve or deposit into a segregated deposit account $13,930,000 for the purpose of providing redress to Affected Consumers",
+      "page": 18,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Include the form of the letters (“Notification Letters”) and envelopes to be sent notifying consumers of the redress payments",
+      "page": 19,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Respondents must submit to the Assistant Deputy for Consumer Reporting an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 23,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondents must create, or if already created, must retain for at least five years from the Effective Date, the following business records",
+      "page": 24,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondents must pay a civil money penalty of $3,000,000 to the Bureau.",
+    "page": 20,
+    "value": 3000000
+  },
+  "redress_usd": {
+    "quote": "Respondents must reserve or deposit into a segregated deposit account $13,930,000 for the purpose of providing redress to Affected Consumers.",
+    "page": 18,
+    "value": 13930000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five years from the Effective Date or five years from the most recent date that the Bureau initiates an action",
+    "page": 29,
+    "value": 5
+  }
+}

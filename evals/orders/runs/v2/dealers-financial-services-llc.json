@@ -1,0 +1,75 @@
+{
+  "laws": [
+    {
+      "quote": "DFS made deceptive statements regarding the cost of the add-on products and the scope of coverage of the Vehicle Service Contract, which violated the CFPA’s prohibition on deceptive acts and practices, 12 U.S.C. §§ 5531, 5536(a)(1)(B).",
+      "page": 6,
+      "value": "CFPA"
+    },
+    {
+      "quote": "The Bureau has also identified violations of the Truth in Lending Act (“TILA”), 15 U.S.C. § 1601 et seq., and Regulation Z (Truth in Lending), 12 C.F.R. Part 1026, associated with the mandatory use of military pay allotments",
+      "page": 3,
+      "value": "TILA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "(a) deceptively marketing the prices of an add-on vehicle service contract and an add-on GAP insurance product, and (b) deceptively marketing the scope of the coverage of a vehicle service contract.",
+      "page": 1,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "The DFS call script included statements that the “service contract covers mechanical breakdowns” … but did not prominently disclose the parts excluded from coverage.",
+      "page": 4,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "DFS, when offering or providing any add-on product in connection with Auto Loan Programs Directed to Servicemembers, shall not … misrepresent: (a) the monthly cost and total price of such add-on products",
+      "page": 9,
+      "value": "servicemembers"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "DFS shall cease and desist from any further violations of sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536 with respect to Auto Loan Programs Directed to Servicemembers.",
+      "page": 8,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "DFS shall review, revise, and/or develop a risk-based compliance management system and submit to the Regional Director for review and determination of non-objection a comprehensive written compliance plan",
+      "page": 10,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "DFS shall submit to the Regional Director for review and determination of non-objection the name of a proposed qualified independent consultant (“Compliance Plan Consultant”)",
+      "page": 10,
+      "value": "independent_review"
+    },
+    {
+      "quote": "DFS shall provide redress for the violation identified in Paragraph 22 by providing restitution to Affected Consumers, totaling $3,300,000",
+      "page": 11,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Within 30 days of the Regional Director’s non-objection, DFS shall require MILES dealers to provide the Disclosure Form(s) to servicemembers who are purchasing add-on products under the MILES Program.",
+      "page": 9,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "DFS shall submit to the Regional Director a true and accurate written compliance progress report (“Compliance Report”), which has been approved by the Board",
+      "page": 14,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "quote": "DFS shall provide redress for the violation identified in Paragraph 22 by providing restitution to Affected Consumers, totaling $3,300,000",
+    "page": 11,
+    "value": 3300000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Order shall be effective on the date of issuance, and shall remain effective and enforceable for five years",
+    "page": 16,
+    "value": 5
+  }
+}
