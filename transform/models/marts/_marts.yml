@@ -156,6 +156,42 @@ models:
       - name: days_to_company
         description: "{{ doc('days_to_company') }}"
 
+  - name: agg_company_month
+    config:
+      meta:
+        spec:
+          grain: "One row per month and company with at least one complaint that month."
+          owner: Grumble maintainers
+          freshness: "Changes every day, with fct_complaints."
+          used_by:
+            - "site: Before enforcement"
+            - "findings report"
+          breaking_changes: docs/table-specs.md
+    description: Complaints per company and month. Its total matches fct_complaints.
+    data_tests:
+      - total_matches:
+          arguments:
+            column: complaints
+            compare_model: ref('fct_complaints')
+      - unique_combination:
+          arguments:
+            columns:
+              - month_start
+              - company_key
+    columns:
+      - name: month_start
+        description: "{{ doc('month_start') }}"
+      - name: company_key
+        description: Key to dim_company.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_company')
+                field: company_key
+      - name: complaints
+        description: "{{ doc('complaints') }}"
+
   - name: agg_monthly_by_family
     config:
       meta:
