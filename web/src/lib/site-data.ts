@@ -163,6 +163,52 @@ export const SiteData = z.object({
 		})
 		.nullable()
 		.default(null),
+	// Fair comparisons (#55): states per 100,000 people, banks per $1 billion of deposits. Either part is
+	// null until its source (Census, FDIC) has been fetched; absent from site data published before it.
+	fair: z
+		.object({
+			states: z
+				.object({
+					year: z.number(),
+					states: z.array(
+						z.object({
+							state: z.string(),
+							name: z.string(),
+							population: z.number(),
+							complaints: z.number(),
+							complaints_not_bureaus: z.number(),
+							per_100k: z.number(),
+							per_100k_not_bureaus: z.number(),
+							/** The state's square on the tile map. */
+							row: z.number(),
+							col: z.number(),
+						}),
+					),
+				})
+				.nullable(),
+			banks: z
+				.object({
+					deposits_as_of: z.string(),
+					from: z.string(),
+					to: z.string(),
+					min_deposits_usd: z.number(),
+					min_complaints: z.number(),
+					unmatched: z.number(),
+					banks: z.array(
+						z.object({
+							name: z.string(),
+							holding_company: z.string(),
+							deposits_usd: z.number(),
+							complaints: z.number(),
+							per_billion: z.number(),
+							complaint_names: z.array(z.string()),
+						}),
+					),
+				})
+				.nullable(),
+		})
+		.nullable()
+		.default(null),
 	pipeline: z.object({
 		finished_at: z.string(),
 		elapsed_seconds: z.number(),

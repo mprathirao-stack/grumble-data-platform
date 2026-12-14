@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BeforeEnforcement } from "#/components/grumble/before-enforcement";
+import { FairComparisons } from "#/components/grumble/fair-comparisons";
 import { Hero } from "#/components/grumble/hero";
 import { HistorySection } from "#/components/grumble/history";
 import { LatestDays } from "#/components/grumble/latest-days";
@@ -60,7 +61,26 @@ function Home() {
 				<div className="mt-12">{data ? <Monthly data={data} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="enforcement" tone="muted">
+			<Section id="fair" tone="muted">
+				<SectionHeader
+					eyebrow="Fair comparisons"
+					title="Complaints scaled to size"
+					lead="Raw counts mostly rank states and banks by how big they are. Here states are compared per 100,000 people (Census Bureau) and the largest banks per $1 billion of deposits (FDIC)."
+				/>
+				<div className="mt-12">
+					{data ? (
+						data.fair ? (
+							<FairComparisons fair={data.fair} />
+						) : (
+							<p className="text-muted-foreground">Not in this copy of the data yet.</p>
+						)
+					) : (
+						<Placeholder />
+					)}
+				</div>
+			</Section>
+
+			<Section id="enforcement">
 				<SectionHeader
 					eyebrow="Enforcement"
 					title="Do complaints rise before the CFPB acts?"
@@ -79,7 +99,7 @@ function Home() {
 				</div>
 			</Section>
 
-			<Section id="changes">
+			<Section id="changes" tone="muted">
 				<SectionHeader
 					eyebrow="Changes"
 					title="Complaints keep changing after they're published"
@@ -88,7 +108,7 @@ function Home() {
 				<div className="mt-12">{data ? <HistorySection history={data.history} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="feed" tone="muted">
+			<Section id="feed">
 				<SectionHeader
 					eyebrow="Daily pull"
 					title="How the daily API pull compares with the bulk file"
@@ -97,7 +117,7 @@ function Home() {
 				<div className="mt-12">{data ? <LiveFeed feed={data.api} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="pipeline">
+			<Section id="pipeline" tone="muted">
 				<SectionHeader
 					eyebrow="Pipeline"
 					title="How today's numbers were made"

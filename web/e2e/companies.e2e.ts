@@ -14,6 +14,8 @@ test.beforeAll(() => {
 });
 
 test("the company list filters by name and links to a company's page", async ({ page }) => {
+	// reduced motion: nothing mid-fade when axe measures colour contrast at the end
+	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/companies");
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText("Companies named in enforcement actions");
 	const rows = page.getByRole("row");
