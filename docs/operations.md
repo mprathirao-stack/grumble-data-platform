@@ -33,7 +33,23 @@ site keeps yesterday's data. `status` and `deploy` still run, so the status page
 **Only released code runs.** The run works in its own checkout, moved to the newest release tag
 before each run, and the deploy refuses a checkout that isn't exactly at it. Code reaches the
 schedule only through a reviewed pull request and a release; data reaches the site only after every
-dbt test has passed. The checkout shares the data folder with development (`CFPB_DATA_DIR`).
+dbt test has passed.
+
+**Dev and production data are separate.** The scheduled run keeps its data in its own folder, named
+by `CFPB_DATA_DIR` in the service's settings. Local commands default to `data-dev/`, so a dev build
+never locks or changes the data the site is published from. To work on real data, fill dev from
+production:
+
+```sh
+uv run grumble dev-copy --from <production data folder>          # add --replace to start dev over
+```
+
+It copies the warehouse while holding production's file open read-only, so it stops with "in use"
+if a run is writing (avoid 11:30 UTC, when the daily run starts; a dev-copy holding the file then
+would fail the run's build). Bronze files are hard-linked rather than copied, since a landed file is
+never rewritten. The lake is not copied: its catalog records absolute paths, so dev registers the
+same bronze files in a lake of its own and can never write into production's. Nothing in
+production is written.
 
 **Why weekly copies and daily API pulls.** Each full copy of the bulk file is a 340 MB to 1.6 GB zip
 and 140 to 175 MB of bronze Parquet, and it grows the warehouse. With four copies the warehouse is
@@ -81,7 +97,7 @@ All in the Airflow service's environment file on the machine, never in the repo:
 
 | Variable | Meaning |
 |---|---|
-| `CFPB_DATA_DIR` | the data folder: raw files, lake, warehouse, run logs |
+| `CFPB_DATA_DIR` | production's data folder: raw files, lake, warehouse, run logs (local commands default to `data-dev/`) |
 | `GRUMBLE_UPDATE_CHECKOUT=1` | move the run's checkout to the newest release before each run |
 | `GRUMBLE_DEPLOY_COMMAND` | the deploy command; unset, the deploy step is skipped |
 | `GRUMBLE_DRIVE_FOLDER` | the Google Drive folder for the cold archive; unset, the archive step is skipped |
