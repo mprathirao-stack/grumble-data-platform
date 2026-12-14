@@ -8,7 +8,7 @@ from pathlib import Path
 
 import duckdb
 
-from grumble import devcopy, drive, lake, match, ops, paths, publish, report
+from grumble import devcopy, drive, lake, match, ops, paths, publish, report, restore
 from grumble.ingest import api, archive, bronze, bulk, check, enforcement
 
 
@@ -62,6 +62,11 @@ def main(argv: list[str] | None = None) -> int:
     status.add_argument("--run-id", required=True)
     drv = sub.add_parser("drive", help="copy downloaded zips to the Google Drive cold archive")
     drv.add_argument("--keep", type=int, default=8, help="newest archived copies to keep")
+    drill = sub.add_parser(
+        "restore-drill",
+        help="restore one archived zip from Drive, check it and rebuild bronze from it (scratch)",
+    )
+    drill.add_argument("snapshot", help="the snapshot date of an archived copy, YYYY-MM-DD")
     dev = sub.add_parser(
         "dev-copy", help="fill the dev data folder from production (never writes production)"
     )
@@ -220,6 +225,18 @@ def run(args: argparse.Namespace) -> int:
         print(
             f"drive: uploaded {len(result.uploaded)} ({', '.join(result.uploaded) or 'none'}), "
             f"{len(result.already)} already archived, removed {len(result.removed)} older"
+        )
+    elif args.step == "restore-drill":
+        folder = os.environ.get("GRUMBLE_DRIVE_FOLDER")
+        if not folder:
+            print("restore-drill: set GRUMBLE_DRIVE_FOLDER to the archive folder", file=sys.stderr)
+            return 2
+        drilled = restore.drill(paths.DATA_DIR, drive.Drive(), folder, args.snapshot)
+        steps = ", ".join(f"{k} {v:.0f}s" for k, v in drilled.seconds.items())
+        print(
+            f"restore-drill: {drilled.snapshot} restored ({drilled.bytes / 1e6:,.0f} MB), MD5 and"
+            f" SHA-256 match, bronze rebuilt ({drilled.rows:,} rows) and identical to the lake's;"
+            f" {steps}; total {sum(drilled.seconds.values()):.0f}s"
         )
     elif args.step == "dev-copy":
         print(f"dev-copy: {args.prod} -> {paths.DATA_DIR} ...", flush=True)

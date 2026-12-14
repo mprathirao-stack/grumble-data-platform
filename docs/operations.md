@@ -77,8 +77,26 @@ If it fails, nothing is deleted locally and the run is marked failed in Airflow;
 page reports on the site's data only. To set it up on a new machine:
 `gcloud auth application-default login --scopes=openid,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/drive.file`,
 then `gcloud auth application-default set-quota-project <a project with the Drive API on>`, then
-set `GRUMBLE_DRIVE_FOLDER`. To restore a file, download it from that folder into
-`data/raw/bulk/<snapshot date>/`.
+set `GRUMBLE_DRIVE_FOLDER`.
+
+### Restore drill
+
+An archive is only worth having if a file comes back from it. `grumble restore-drill <snapshot
+date>` brings one archived zip back from Drive into a scratch folder, checks it twice (Drive's MD5
+proves the transfer; the SHA-256 in the original download's manifest proves it is the file the
+CFPB published), rebuilds bronze from it with the daily run's own code, compares the result with
+the lake's bronze file column by column (only the load time may differ), then deletes the scratch
+folder. It writes nothing outside that folder. Run it against the dev folder (`data-dev/`, which
+shares production's bronze files) so production is not touched.
+
+| Drill | Copy restored | Size | Download | Checksums | Rebuild bronze | Compare | Result |
+|---|---|---|---|---|---|---|---|
+| 14 Dec 2026 | 2026-10-21 | 357 MB | 5 s | 1 s | 15 s (18,560,908 rows) | 1 s | Identical to the lake |
+
+So a lost local copy costs about half a minute per file to bring back. To put a restored file
+back for real (to rebuild bronze after losing it), download it from the archive folder into
+`data/raw/bulk/<snapshot date>/` next to its manifest and run `grumble bronze --all`. Run the drill
+again after any change to the archive or bronze code, and add a row here.
 
 ## Service-level objectives
 

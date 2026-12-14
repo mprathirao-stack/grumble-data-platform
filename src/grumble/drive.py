@@ -162,3 +162,11 @@ class Drive:
 
     def delete(self, file_id: str) -> None:
         self._check(self.http.delete(f"{API}/{file_id}"), "delete")
+
+    def download(self, file_id: str, target: Path) -> None:
+        """Stream one archived file to target (the restore drill)."""
+        with self.http.stream("GET", f"{API}/{file_id}", params={"alt": "media"}) as r:
+            self._check(r, "download")
+            with target.open("wb") as out:
+                for chunk in r.iter_bytes(8 << 20):
+                    out.write(chunk)
