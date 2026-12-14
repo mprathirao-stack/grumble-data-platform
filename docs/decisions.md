@@ -299,3 +299,14 @@ description, grain, freshness and columns from the dbt manifest, so the docs and
 disagree. The site keeps every file under 5 MB: a CSV over that is gzip-compressed rather than
 split, and the two complaint-level tables (about 20 million rows each) are listed with how to get
 them instead of published. Rows are written sorted, so a rerun publishes identical files.
+
+## D28. SQL runs in the visitor's browser, with the engine loaded from a CDN only on that page (2026-12-14, accepted)
+
+The query page runs DuckDB compiled to WebAssembly, so there is no server to run, secure or pay
+for, and visitors' queries never leave their browser. The engine is 35 MB (about 6 MB compressed),
+over the free Cloudflare plan's 25 MB file limit, so it comes from the jsDelivr CDN at a pinned
+version, and only the SQL page loads it. The page treats the download as something that can be slow
+or fail: it shows real progress, lets a query be written and queued meanwhile, fails within seconds
+with Try again and a link to the downloads, and gives up after 90 seconds. The engine's worker never
+reports a failed download, so the page downloads the engine file itself and passes it on. Browser
+tests answer the CDN's requests from the installed package, so CI never depends on the CDN.

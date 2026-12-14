@@ -120,13 +120,14 @@ Shows today:
 - Every published table as Parquet and CSV, with its description, grain, freshness, columns and
   row count ([downloads](https://grumble.mprathi.com/tables),
   [#38](https://github.com/mprathirao-stack/grumble-data-platform/issues/38)).
+- SQL on those tables in the browser with DuckDB, with no server: examples, the result as CSV
+  ([query page](https://grumble.mprathi.com/sql),
+  [#37](https://github.com/mprathirao-stack/grumble-data-platform/issues/37)).
 
 Ideas:
 
 - A dashboard with filters on the semantic layer, built with Evidence
   ([#58](https://github.com/mprathirao-stack/grumble-data-platform/issues/58)).
-- In-browser SQL over the published data
-  ([#37](https://github.com/mprathirao-stack/grumble-data-platform/issues/37)).
 
 ### Data science
 
