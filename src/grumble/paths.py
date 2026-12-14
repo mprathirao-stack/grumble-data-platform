@@ -4,7 +4,9 @@ import os
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = Path(os.environ.get("CFPB_DATA_DIR", PROJECT_ROOT / "data"))
+# Local work defaults to data-dev/; the scheduled run sets CFPB_DATA_DIR to production's own folder,
+# so a dev build never touches the data the site is published from (`grumble dev-copy` fills dev).
+DATA_DIR = Path(os.environ.get("CFPB_DATA_DIR", PROJECT_ROOT / "data-dev"))
 
 RAW_BULK = DATA_DIR / "raw" / "bulk"  # the zip files exactly as downloaded
 BRONZE = DATA_DIR / "bronze"  # raw rows as Parquet, all text, plus load metadata

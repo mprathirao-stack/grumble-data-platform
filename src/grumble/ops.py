@@ -198,9 +198,10 @@ def bulk_is_due(newest_snapshot: str | None, today: date, every_days: int) -> bo
     return (today - date.fromisoformat(newest_snapshot)).days >= every_days
 
 
-def dbt_build(project_dir: Path, target: Path, check_copy: bool = False) -> None:
+def dbt_build(project_dir: Path, target: Path, data_dir: Path, check_copy: bool = False) -> None:
     """dbt build (every model and test), then the docs into a separate folder so the build's
-    run_results.json, which the site reports, is never overwritten. check_copy: reconcile the API
+    run_results.json, which the site reports, is never overwritten. dbt reads and writes data_dir.
+    check_copy: reconcile the API
     pull against the same-day copy in data/check instead of the lake's newest copy."""
     dbt = Path(sys.executable).parent / "dbt"
     common = ["--project-dir", str(project_dir), "--profiles-dir", str(project_dir)]
@@ -211,7 +212,11 @@ def dbt_build(project_dir: Path, target: Path, check_copy: bool = False) -> None
         ["docs", "generate", *common, "--static", "--target-path", str(target / "docs")],
     ):
         result = subprocess.run(
-            [str(dbt), *args], capture_output=True, text=True, check=False, env=dict(os.environ)
+            [str(dbt), *args],
+            capture_output=True,
+            text=True,
+            check=False,
+            env={**os.environ, "CFPB_DATA_DIR": str(data_dir)},
         )
         if result.returncode != 0:
             failures = [x for x in result.stdout.splitlines() if "ERROR" in x or "FAIL" in x]

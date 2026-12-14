@@ -8,7 +8,7 @@ from pathlib import Path
 
 import duckdb
 
-from grumble import drive, lake, match, ops, paths, publish, report
+from grumble import devcopy, drive, lake, match, ops, paths, publish, report
 from grumble.ingest import api, archive, bronze, bulk, check, enforcement
 
 
@@ -62,6 +62,17 @@ def main(argv: list[str] | None = None) -> int:
     status.add_argument("--run-id", required=True)
     drv = sub.add_parser("drive", help="copy downloaded zips to the Google Drive cold archive")
     drv.add_argument("--keep", type=int, default=8, help="newest archived copies to keep")
+    dev = sub.add_parser(
+        "dev-copy", help="fill the dev data folder from production (never writes production)"
+    )
+    dev.add_argument(
+        "--from",
+        dest="prod",
+        type=Path,
+        default=Path(os.environ.get("GRUMBLE_PROD_DATA_DIR", paths.PROJECT_ROOT / "data")),
+        help="the production data folder (default: GRUMBLE_PROD_DATA_DIR, else data/)",
+    )
+    dev.add_argument("--replace", action="store_true", help="start an existing dev folder over")
     prune = sub.add_parser("prune", help="delete downloaded zips already landed in bronze")
     prune.add_argument("--keep", type=int, default=2, help="newest zips to keep regardless")
     args = parser.parse_args(argv)
@@ -179,7 +190,9 @@ def run(args: argparse.Namespace) -> int:
         print(f"check: copy of {copy.snapshot_date} ({copy.how})")
     elif args.step == "build":
         has_copy = check.current(paths.CHECK) is not None
-        ops.dbt_build(paths.PROJECT_ROOT / "transform", paths.DBT_TARGET, check_copy=has_copy)
+        ops.dbt_build(
+            paths.PROJECT_ROOT / "transform", paths.DBT_TARGET, paths.DATA_DIR, check_copy=has_copy
+        )
         print("build: every dbt model and test passed; docs generated")
     elif args.step == "report":
         page = report.export(args.out)
@@ -207,6 +220,13 @@ def run(args: argparse.Namespace) -> int:
         print(
             f"drive: uploaded {len(result.uploaded)} ({', '.join(result.uploaded) or 'none'}), "
             f"{len(result.already)} already archived, removed {len(result.removed)} older"
+        )
+    elif args.step == "dev-copy":
+        print(f"dev-copy: {args.prod} -> {paths.DATA_DIR} ...", flush=True)
+        copied = devcopy.copy_to_dev(args.prod, paths.DATA_DIR, replace=args.replace)
+        print(
+            f"dev-copy: warehouse copied, {copied.bronze_files} bronze files linked,"
+            f" {copied.manifests} manifests, {copied.lake_commits} commits in dev's own lake"
         )
     elif args.step == "prune":
         removed = ops.prune_raw(paths.RAW_BULK, paths.BRONZE, args.keep)
