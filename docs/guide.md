@@ -76,7 +76,7 @@ flowchart LR
   subgraph Warehouse["Warehouse (dbt + DuckDB)"]
     I[Silver: staging models<br/>typed, cleaned]
     J[Gold: star schema,<br/>history, aggregates]
-    K[76 data tests]
+    K[77 data tests]
   end
   subgraph Out["Published"]
     L[site.json + Parquet<br/>publish.py]
@@ -211,7 +211,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 
 | Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
-| Data tests | Checks on the data itself (no blanks, no duplicates, valid values) | 76 dbt tests, plus [transform/tests/](../transform/tests/) | Built, v0.1 | Analytics engineering |
+| Data tests | Checks on the data itself (no blanks, no duplicates, valid values) | 77 dbt tests, plus [transform/tests/](../transform/tests/) | Built, v0.1 | Analytics engineering |
 | Tests gate publishing | A failed check stops bad data from going live | `build` must pass before `publish` ([D3](decisions.md)) | Built, v0.1 | Data governance |
 | Data contract | A typed promise between producer and consumer | [contracts/site.schema.json](../contracts/site.schema.json), checked on both sides ([D4](decisions.md)) | Built, v0.1 | Data governance |
 | Freshness | Is the data recent enough? | dbt source freshness (v0.1), and the 30-hour objective (v0.6) | Built, v0.1 | Data governance, platform |

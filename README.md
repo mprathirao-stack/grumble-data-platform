@@ -35,7 +35,7 @@ change history, governance, and the product decisions around them.
 2. **Rust-first engines, no JVM by default.** DuckDB and Polars do the work on one machine in
    seconds; Spark-style code is planned on Sail, with real Spark only in CI. Smaller, faster and
    cheaper, while still showing the Spark API.
-3. **Tests that refuse to publish.** dbt runs 76 data tests, including reconciliation checks that row
+3. **Tests that refuse to publish.** dbt runs 77 data tests, including reconciliation checks that row
    counts and totals match between layers, and a type 2 history check. If one fails, nothing reaches
    the website.
 4. **A contract between pipeline and site.** The site's data shape is a zod schema; its JSON Schema
@@ -63,7 +63,7 @@ change history, governance, and the product decisions around them.
 | Backfill | Three past copies from the Internet Archive (Dec 2025, Aug and Oct 2026) | download-bound |
 | API pull | 625,042 complaints from the last 30 days, in pages of 10,000 | ~9 min, waiting on the API |
 | Enforcement | 386 CFPB enforcement action pages read and parsed, weekly | ~10 min, one page every 1.5 s |
-| Warehouse | dbt loads 4 seeds, builds 18 models and runs 76 data tests on four snapshots, all passing | ~1 min (DuckDB capped at 16 GB) |
+| Warehouse | dbt loads 4 seeds, builds 18 models and runs 77 data tests on four snapshots, all passing | ~1 min (DuckDB capped at 16 GB) |
 | Publish | Small files for the site, each checked under 5 MB and against the contract | < 1 s |
 
 What the data showed (the [findings report](https://grumble.mprathi.com/data/findings/) has more,
@@ -138,7 +138,7 @@ flowchart LR
   subgraph Warehouse["Warehouse (dbt + DuckDB)"]
     I[Silver: staging models<br/>typed, cleaned]
     J[Gold: star schema,<br/>history, aggregates]
-    K[76 data tests]
+    K[77 data tests]
   end
   subgraph Out["Published"]
     L[site.json + Parquet<br/>publish.py]

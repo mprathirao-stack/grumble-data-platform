@@ -40,7 +40,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Area | Shows today | Planned |
 |---|---|---|
 | Data engineering | Three sources, incremental loads, a versioned Iceberg lake, a dbt warehouse, a daily Airflow run, safe reruns | Spark, S3-style storage, change-only storage |
-| Analytics engineering | A star schema, 76 data tests, a type 2 history, table specs, published dbt docs | Metrics defined once in a semantic layer |
+| Analytics engineering | A star schema, 77 data tests, a type 2 history, table specs, published dbt docs | Metrics defined once in a semantic layer |
 | Data analysis | Six findings with caveats, a reconciliation of two sources | Complaints before enforcement, statistics, fair comparisons |
 | BI | A public site with charts and a status page | Company pages, a BI dashboard, downloads, in-browser SQL |
 | Data science | Not yet | A late-response classifier, a forecast, an early-warning backtest, segmentation |
@@ -78,7 +78,7 @@ Shows today:
 
 - A star schema with conformed company, product and date dimensions.
 - Product names mapped across four taxonomy eras.
-- 76 data tests.
+- 77 data tests.
 - A type 2 history.
 - A spec for every table the site reads.
 - Column definitions written once and published as dbt docs.
@@ -243,10 +243,8 @@ Sizes are rough estimates in working days.
   history with hosted dbt docs; a daily API pull with dlt, reconciled against the bulk file; bronze
   as an Iceberg table with time travel; a first findings report.
 - **M3, operations (v0.6 to v0.10; next about 3 days).** Done: a daily Airflow run from released
-  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check, a rerun test, dev and production data, a restore drill. Next:
-  headline numbers from each day's file
-  ([#85](https://github.com/mprathirao-stack/grumble-data-platform/issues/85)), cost per run, the
-  Cloudflare side as code, milestone results notes; alerts are on hold.
+  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check, a rerun test, dev and production data, a restore drill, headline numbers from each day's file. Next:
+  cost per run, the Cloudflare side as code, milestone results notes; alerts are on hold.
 - **M7, first slice: reading and searching the orders (next, about 3 days).** Reading the orders
   with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).
   The incident draft (#77) follows the alert in M3.
