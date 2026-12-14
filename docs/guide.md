@@ -237,7 +237,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Alerting | Telling someone when a run fails | A GitHub issue opened on failure | Planned, [#47](https://github.com/mprathirao-stack/grumble-data-platform/issues/47) | Platform |
 | Environments | Separate dev and production data | Two data folders: the scheduled run's and `data-dev/` for local work, filled by `grumble dev-copy` ([devcopy.py](../src/grumble/devcopy.py)) | Built, v0.13.0 | Platform |
 | Backup and restore | Proving a backup can be brought back | `grumble restore-drill`: an archived copy restored from Drive, checked by MD5 and SHA-256 and rebuilt into the same bronze ([restore.py](../src/grumble/restore.py), [operations](operations.md#restore-drill)) | Built, v0.14.0 | Platform |
-| Cost and performance | What each run costs in time and disk | Seconds and bytes per step, on the status page | Planned, [#52](https://github.com/mprathirao-stack/grumble-data-platform/issues/52) | Platform |
+| Cost and performance | What each run costs in time and disk | Seconds, disk reads and writes per step and the data folder's size, charted on the status page; history models reused when unchanged (build 102 s to 11 s) ([operations](operations.md#what-a-run-costs)) | Built, v0.16.0 | Platform |
 | Infrastructure as code | Hosting set up from files, not clicks | The Cloudflare side with OpenTofu | Planned, [#39](https://github.com/mprathirao-stack/grumble-data-platform/issues/39) | Platform |
 | Streaming | Processing events as they happen instead of in daily batches | Daily changes replayed through Kafka | Planned, [#68](https://github.com/mprathirao-stack/grumble-data-platform/issues/68) | Streaming |
 

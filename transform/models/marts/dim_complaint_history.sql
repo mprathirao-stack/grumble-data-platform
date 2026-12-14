@@ -2,6 +2,10 @@
 -- whenever its fingerprint changes between snapshots. valid_from is the first snapshot that showed
 -- the version; valid_to is the snapshot that showed something else (null while it is current).
 -- Built from stored snapshots rather than a dbt snapshot, so backfilled history keeps its real dates.
+-- Reused as it is when its input and code are unchanged (macros/reuse_history.sql, #52).
+{% if history_is_current(['valid_from', 'valid_to', 'last_seen']) %}
+select * from {{ this }}
+{% else %}
 with ordered as (
     select
         *,
@@ -48,7 +52,9 @@ select
     starts.version_hash,
     last_seen.last_seen,
     -- Gone from the newest file: the CFPB removed it (or it was withdrawn).
-    last_seen.last_seen < latest.snapshot_date                        as is_removed
+    last_seen.last_seen < latest.snapshot_date                        as is_removed,
+    '{{ model_checksum() }}'                                          as _model_checksum
 from starts
 join last_seen using (complaint_id)
 cross join latest
+{% endif %}

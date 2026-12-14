@@ -1,4 +1,8 @@
 -- Gold: what changed between each pair of consecutive snapshots.
+-- Reused as it is when its input and code are unchanged (macros/reuse_history.sql, #52).
+{% if history_is_current(['from_snapshot', 'to_snapshot']) %}
+select * from {{ this }}
+{% else %}
 with pairs as (
     select
         lag(snapshot_date) over (order by snapshot_date)     as from_snapshot,
@@ -28,8 +32,10 @@ select
     count(*) filter (where a.company_response <> b.company_response)                    as response_changed,
     count(*) filter (where a.product <> b.product or a.issue <> b.issue)                as recategorized,
     count(*) filter (where a.company <> b.company)                                      as company_changed,
-    count(*) filter (where a.version_hash = b.version_hash)                             as unchanged
+    count(*) filter (where a.version_hash = b.version_hash)                             as unchanged,
+    '{{ model_checksum() }}'                                                            as _model_checksum
 from before a
 full outer join after b
     on b.to_snapshot = a.to_snapshot and b.complaint_id = a.complaint_id
 group by all
+{% endif %}

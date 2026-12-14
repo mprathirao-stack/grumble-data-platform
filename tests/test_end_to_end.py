@@ -331,3 +331,35 @@ def test_running_the_same_day_twice_gives_the_same_result(
     assert second_site == first_site
     history = lake.history(data)
     assert history is not None and len(history["commits"]) == 2  # no new commit for the same files
+
+
+def test_history_models_are_reused_until_a_copy_or_their_code_changes(tmp_path: Path):
+    """#52: the two history models read every stored copy, so they are rebuilt only when a copy
+    is added or their SQL changes; otherwise the build keeps them as they are."""
+    data, target = tmp_path / "data", tmp_path / "dbt-target"
+    compiled = target / "run" / "grumble" / "models" / "marts" / "dim_complaint_history.sql"
+
+    def built_from_scratch() -> bool:
+        return "lag(version_hash)" in compiled.read_text()
+
+    land(data, EARLIER, "2026-11-25")
+    land(data, FIXTURE, "2026-12-09")
+    dbt_build(data, target, tmp_path / "logs")
+    assert built_from_scratch()
+
+    with duckdb.connect(str(data / "warehouse.duckdb"), read_only=True) as con:
+        before = con.sql("select * from gold.dim_complaint_history order by all").fetchall()
+    dbt_build(data, target, tmp_path / "logs")  # nothing new: reused
+    assert not built_from_scratch()
+    with duckdb.connect(str(data / "warehouse.duckdb"), read_only=True) as con:
+        assert con.sql("select * from gold.dim_complaint_history order by all").fetchall() == before
+
+    # as if the table had been built by older code: the checksum differs, so it is rebuilt
+    with duckdb.connect(str(data / "warehouse.duckdb")) as con:
+        con.execute("update gold.dim_complaint_history set _model_checksum = 'older code'")
+    dbt_build(data, target, tmp_path / "logs")
+    assert built_from_scratch()
+    with duckdb.connect(str(data / "warehouse.duckdb"), read_only=True) as con:
+        assert con.sql(
+            "select count(*) from gold.dim_complaint_history where _model_checksum = 'older code'"
+        ).fetchall() == [(0,)]
