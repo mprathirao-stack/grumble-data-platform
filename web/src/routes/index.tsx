@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BeforeEnforcement } from "#/components/grumble/before-enforcement";
 import { Hero } from "#/components/grumble/hero";
 import { HistorySection } from "#/components/grumble/history";
 import { LatestDays } from "#/components/grumble/latest-days";
@@ -59,7 +60,26 @@ function Home() {
 				<div className="mt-12">{data ? <Monthly data={data} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="changes" tone="muted">
+			<Section id="enforcement" tone="muted">
+				<SectionHeader
+					eyebrow="Enforcement"
+					title="Do complaints rise before the CFPB acts?"
+					lead="Each enforcement action matched to a complaint company is compared with peer companies of the same size that faced no action, over the same months. A rise before an action would be a correlation, not proof that complaints led to it."
+				/>
+				<div className="mt-12">
+					{data ? (
+						data.before_enforcement ? (
+							<BeforeEnforcement study={data.before_enforcement} />
+						) : (
+							<p className="text-muted-foreground">Not in this copy of the data yet.</p>
+						)
+					) : (
+						<Placeholder />
+					)}
+				</div>
+			</Section>
+
+			<Section id="changes">
 				<SectionHeader
 					eyebrow="Changes"
 					title="Complaints keep changing after they're published"
@@ -68,7 +88,7 @@ function Home() {
 				<div className="mt-12">{data ? <HistorySection history={data.history} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="feed">
+			<Section id="feed" tone="muted">
 				<SectionHeader
 					eyebrow="Daily pull"
 					title="How the daily API pull compares with the bulk file"
@@ -77,7 +97,7 @@ function Home() {
 				<div className="mt-12">{data ? <LiveFeed feed={data.api} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="pipeline" tone="muted">
+			<Section id="pipeline">
 				<SectionHeader
 					eyebrow="Pipeline"
 					title="How today's numbers were made"

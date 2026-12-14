@@ -473,6 +473,248 @@
 				}
 			]
 		},
+		"before_enforcement": {
+			"default": null,
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"events": {
+							"type": "number"
+						},
+						"actions": {
+							"type": "number"
+						},
+						"matched_actions": {
+							"type": "number"
+						},
+						"through": {
+							"type": "string"
+						},
+						"left_out": {
+							"type": "object",
+							"properties": {
+								"window": {
+									"type": "number"
+								},
+								"small": {
+									"type": "number"
+								},
+								"few_peers": {
+									"type": "number"
+								}
+							},
+							"required": [
+								"window",
+								"small",
+								"few_peers"
+							],
+							"additionalProperties": false
+						},
+						"method": {
+							"type": "object",
+							"properties": {
+								"baseline_months": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									}
+								},
+								"before_months": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									}
+								},
+								"after_months": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									}
+								},
+								"min_baseline_complaints": {
+									"type": "number"
+								},
+								"peer_size_range": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									}
+								},
+								"resamples": {
+									"type": "number"
+								}
+							},
+							"required": [
+								"baseline_months",
+								"before_months",
+								"after_months",
+								"min_baseline_complaints",
+								"peer_size_range",
+								"resamples"
+							],
+							"additionalProperties": false
+						},
+						"before": {
+							"anyOf": [
+								{
+									"type": "object",
+									"properties": {
+										"mean": {
+											"type": "number"
+										},
+										"low": {
+											"type": "number"
+										},
+										"high": {
+											"type": "number"
+										},
+										"median": {
+											"type": "number"
+										},
+										"rose": {
+											"type": "number"
+										}
+									},
+									"required": [
+										"mean",
+										"low",
+										"high",
+										"median",
+										"rose"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"after": {
+							"anyOf": [
+								{
+									"type": "object",
+									"properties": {
+										"mean": {
+											"type": "number"
+										},
+										"low": {
+											"type": "number"
+										},
+										"high": {
+											"type": "number"
+										},
+										"median": {
+											"type": "number"
+										},
+										"rose": {
+											"type": "number"
+										}
+									},
+									"required": [
+										"mean",
+										"low",
+										"high",
+										"median",
+										"rose"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"curve": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"month": {
+										"type": "number"
+									},
+									"change": {
+										"type": "number"
+									},
+									"low": {
+										"type": "number"
+									},
+									"high": {
+										"type": "number"
+									}
+								},
+								"required": [
+									"month",
+									"change",
+									"low",
+									"high"
+								],
+								"additionalProperties": false
+							}
+						},
+						"by_event": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"company": {
+										"type": "string"
+									},
+									"action": {
+										"type": "string"
+									},
+									"url": {
+										"type": "string"
+									},
+									"filed_on": {
+										"type": "string"
+									},
+									"baseline_complaints": {
+										"type": "number"
+									},
+									"peers": {
+										"type": "number"
+									},
+									"before": {
+										"type": "number"
+									},
+									"after": {
+										"type": "number"
+									}
+								},
+								"required": [
+									"company",
+									"action",
+									"url",
+									"filed_on",
+									"baseline_complaints",
+									"peers",
+									"before",
+									"after"
+								],
+								"additionalProperties": false
+							}
+						}
+					},
+					"required": [
+						"events",
+						"actions",
+						"matched_actions",
+						"through",
+						"left_out",
+						"method",
+						"before",
+						"after",
+						"curve",
+						"by_event"
+					],
+					"additionalProperties": false
+				},
+				{
+					"type": "null"
+				}
+			]
+		},
 		"pipeline": {
 			"type": "object",
 			"properties": {
@@ -544,6 +786,7 @@
 		"history",
 		"lake",
 		"api",
+		"before_enforcement",
 		"pipeline"
 	],
 	"additionalProperties": false

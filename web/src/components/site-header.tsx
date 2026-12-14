@@ -18,6 +18,9 @@ export function SiteHeader() {
 					<a href="/#history" className="hover:text-foreground">
 						Trends
 					</a>
+					<a href="/#enforcement" className="hover:text-foreground">
+						Enforcement
+					</a>
 					<a href="/#changes" className="hover:text-foreground">
 						Changes
 					</a>

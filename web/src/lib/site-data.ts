@@ -12,6 +12,15 @@ const Step = z.object({
 	seconds: z.number(),
 });
 
+/** A change against peer companies: 0.1 means 10% more complaints than peers would suggest. */
+const Change = z.object({
+	mean: z.number(),
+	low: z.number(),
+	high: z.number(),
+	median: z.number(),
+	rose: z.number(),
+});
+
 export const SiteData = z.object({
 	generated_at: z.string(),
 	source: z.object({
@@ -117,6 +126,40 @@ export const SiteData = z.object({
 				response_differs: z.number(),
 			}),
 			arrivals: z.array(z.object({ weekday: z.number(), hour: z.number(), per_day: z.number() })),
+		})
+		.nullable()
+		.default(null),
+	// Complaints before each enforcement action (#36); absent from site data published before it.
+	before_enforcement: z
+		.object({
+			events: z.number(),
+			actions: z.number(),
+			matched_actions: z.number(),
+			through: z.string(),
+			left_out: z.object({ window: z.number(), small: z.number(), few_peers: z.number() }),
+			method: z.object({
+				baseline_months: z.array(z.number()),
+				before_months: z.array(z.number()),
+				after_months: z.array(z.number()),
+				min_baseline_complaints: z.number(),
+				peer_size_range: z.array(z.number()),
+				resamples: z.number(),
+			}),
+			before: Change.nullable(),
+			after: Change.nullable(),
+			curve: z.array(z.object({ month: z.number(), change: z.number(), low: z.number(), high: z.number() })),
+			by_event: z.array(
+				z.object({
+					company: z.string(),
+					action: z.string(),
+					url: z.string(),
+					filed_on: z.string(),
+					baseline_complaints: z.number(),
+					peers: z.number(),
+					before: z.number(),
+					after: z.number(),
+				}),
+			),
 		})
 		.nullable()
 		.default(null),
