@@ -258,3 +258,15 @@ Chase, from a joint action). Names are instead grouped when they were matched to
 an action, across actions, so spellings of one company join and co-defendants don't. The pages are
 static JSON files written by the publish step, one per company, rather than a server query: the
 site has no database, and 172 small files cost nothing on the free plan ([company pages](company-pages.md)).
+
+## D24. Closed-form intervals in the report, with what they cannot cover said up front (2026-12-14, accepted)
+
+Every comparison in the findings report now gives its size with a 95% interval and a line naming
+the method: Wilson score intervals for a share, Newcombe's hybrid score interval for a difference
+of two shares, and the Katz log interval for a ratio. They are standard, need only the standard
+library, and are tested against published worked examples. Bootstrapping every comparison was
+rejected: it is slower and no more accurate for simple proportions; it stays where there is no
+formula (the enforcement study). The complaint database is close to a full count, so the
+intervals only show how much a number could move by chance; the report says so at the top, and
+that they cannot correct for who chooses to complain. The API check against the bulk file is a full
+count with no interval, and says so.

@@ -48,7 +48,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Twenty-three decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Twenty-four decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -266,7 +266,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Descriptive analysis | What happened, counted carefully | Six findings in the [report](https://grumble.mprathi.com/data/findings/) ([findings.py](../notebooks/findings.py), [D12](decisions.md)) | Built, v0.5 | Data analysis |
 | Normalising | Comparing shares, not raw counts | Growth measured against each company's own history (finding 1) | Built, v0.5 | Data analysis |
 | Stating caveats | Saying what the data cannot show | Each finding's limits, and "complaints are not a sample" | Built, v0.5 | Data analysis |
-| Confidence intervals and effect sizes | How big a difference is and how sure we are | Added to every comparison in the report | Planned, [#54](https://github.com/mprathirao-stack/grumble-data-platform/issues/54) | Data analysis |
+| Confidence intervals and effect sizes | How big a difference is and how sure we are | Added to every comparison in the report (`src/grumble/stats.py`) | Built, [#54](https://github.com/mprathirao-stack/grumble-data-platform/issues/54) | Data analysis |
 | Event study (difference-in-differences) | Comparing a group before and after an event against similar groups without it | Complaints before enforcement, against peer companies ([results](before-enforcement.md)) | Done, [#36](https://github.com/mprathirao-stack/grumble-data-platform/issues/36) | Data analysis, data science |
 | Backtesting | Testing a signal on the past to see if it would have worked | An early-warning signal against past actions | Planned, [#56](https://github.com/mprathirao-stack/grumble-data-platform/issues/56) | Data science |
 | Time series and forecasting | Trend, season and a forecast against a simple baseline | Daily complaint volume | Planned, [#41](https://github.com/mprathirao-stack/grumble-data-platform/issues/41) | Data science |
