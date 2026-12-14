@@ -61,6 +61,14 @@ def method(text: str) -> str:
 
 
 @app.function
+def from_iso(iso: str):
+    """A date from its ISO text."""
+    from datetime import date
+
+    return date.fromisoformat(iso)
+
+
+@app.function
 def day(d) -> str:
     """Dec 9, 2026."""
     return "\u2013" if d is None else f"{d:%b} {d.day}, {d.year}"
@@ -750,6 +758,92 @@ def _(alt, enforcement, mo, quiet):
 
 
 @app.cell
+def _(con):
+    from grumble import before_enforcement as _be
+    from grumble import early_warning
+
+    _, _actions, _ = _be.load(con)
+    warning = early_warning.run(con, _actions)
+    return (warning,)
+
+
+@app.cell
+def _(mo, warning):
+    _how = method(
+        "hit rate and precision with Wilson score intervals; precision against the base rate as "
+        "a ratio of two proportions, with the Katz log interval."
+    )
+    _b = warning["backtest"]
+    if _b is None:
+        _parts = [mo.md("## 8. An early-warning signal\n\nNot enough history to backtest.")]
+    else:
+        _lift = _b["lift"]
+        _rows = [
+            [
+                f"{x['ratio']:g} times",
+                f"{x['hits']} of {x['actions']}",
+                num(x["alerts"]),
+                pct(x["alerts_followed"], x["alerts"]),
+                f"{x['lift']['value']:.2f} ({x['lift']['low']:.2f} to {x['lift']['high']:.2f})"
+                if x["lift"]
+                else "\u2013",
+            ]
+            for x in warning["sensitivity"]
+            if x
+        ]
+        _missed = "; ".join(m["company"] for m in _b["missed"][:5]).rstrip(".")
+        _from, _to = day(from_iso(_b["from"])), day(from_iso(_b["to"]))
+        _parts = [
+            mo.md(
+                prose(f"""
+                ## 8. An early-warning signal
+
+                Could rising complaints flag a company before the CFPB acts? The signal: a company's
+                share of complaints (leaving out the credit bureaus) over the last 3 months is at
+                least twice its share in the 12 months before, with at least 50 complaints in the 3
+                months. It was run month by month from {_from} and judged on alerts up to {_to}, so
+                that 24 months of outcome are known for each.
+
+                **It does not work. It fired in the 24 months before {_b["hits"]} of
+                {_b["actions"]} enforcement actions ({pct(_b["hits"], _b["actions"])}; 95%
+                interval {span(_b["hit_rate"]["low"], _b["hit_rate"]["high"])}), and only
+                {pct(_b["alerts_followed"], _b["alerts"])} of its {num(_b["alerts"])} alerts were
+                followed by an action within 24 months, against
+                {pct(_b["base_rate"], 1)} for any company-month big enough to judge: an alert made
+                an action {_lift["value"]:.2f} times as likely as average
+                ({_lift["low"]:.2f} to {_lift["high"]:.2f}), less likely, not more.** Missed, for
+                example: {_missed}.
+
+                The result does not depend on the threshold; none of three beats the base rate:
+                """)
+            ),
+            mo.md(
+                table(
+                    [
+                        "Share rise",
+                        "Actions caught",
+                        "Alerts",
+                        "Followed by an action",
+                        "Against the base rate",
+                    ],
+                    ["l", "r", "r", "r", "r"],
+                    _rows,
+                )
+            ),
+            mo.md(
+                prose(f"""
+                This agrees with section 7, which found no rise in complaints in the year before a
+                typical action. Why a company's complaints jump is not in the data. A rise is still
+                worth a look for its own sake; it is not a forecast of enforcement.
+
+                {_how}
+                """)
+            ),
+        ]
+    mo.vstack(_parts)
+
+
+@app.cell
 def _(mo):
     mo.md(
         prose("""
@@ -764,6 +858,8 @@ def _(mo):
         - **The latest year is partial**, and the most recent two weeks of any copy are still
           filling in.
         - **Removals are unexplained** in the public data.
+        - **The early-warning backtest starts in 2013,** when the CFPB was still adding products;
+          a new product can make a company's share jump with no change in its conduct.
         - **Enforcement matches are by name.** An action counts only the complaint names matched
           to it; complaints filed under a name the match misses are not counted.
 
