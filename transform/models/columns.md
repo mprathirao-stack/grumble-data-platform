@@ -66,6 +66,8 @@
 
 {% docs last_seen %}The newest snapshot that contained the complaint.{% enddocs %}
 
+{% docs _model_checksum %}A checksum of the SQL that built the table. The build reuses the table unchanged when no new copy of the bulk file arrived and this checksum still matches the model's code; otherwise it rebuilds it (macros/reuse_history.sql).{% enddocs %}
+
 {% docs is_removed %}True when the complaint is missing from the newest snapshot. The public data does not say why.{% enddocs %}
 
 {% docs from_snapshot %}The earlier snapshot of a consecutive pair.{% enddocs %}

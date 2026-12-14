@@ -105,6 +105,35 @@ back for real (to rebuild bronze after losing it), download it from the archive 
 `data/raw/bulk/<snapshot date>/` next to its manifest and run `grumble bronze --all`. Run the drill
 again after any change to the archive or bronze code, and add a row here.
 
+## What a run costs
+
+Every step logs its seconds, the bytes it read from and wrote to disk (counted by the operating
+system for the step and the processes it started, such as dbt; reads served from memory are not
+counted), and the data folder's size afterwards. The [status page](https://grumble.mprathi.com/status)
+charts each run's minutes by part (API pull, dbt build, other steps) and lists the disk numbers. Runs
+before 15 December 2026 have times only.
+
+Where the time goes, from the runs of 11 to 14 December 2026: the API pull takes 6 to 18 minutes
+(about 80 pages of 10,000 complaints, mostly waiting for the CFPB's servers, with a one-second pause
+between pages), the dbt build 1 to 2 minutes, everything else under a minute.
+
+**One optimisation, measured.** Two models, `agg_snapshot_changes` and `dim_complaint_history`, read
+every row of every stored copy (67.7 million rows at four copies) and took most of the build. Their
+input only changes when a weekly copy arrives, so they now keep their table when the copies they
+cover and their own SQL are unchanged (each stores a checksum of its SQL, so a code change always
+rebuilds it; [macros/reuse_history.sql](../transform/macros/reuse_history.sql)). On the real data, on
+a day with no new copy (dev folder, 14 December 2026):
+
+| | Before | After |
+|---|---|---|
+| Build step | 102 s | 11 s |
+| `agg_snapshot_changes` / `dim_complaint_history` | 79 s / 91 s | 1.2 s / 2.9 s |
+| Read from disk | 17.2 GB | 1.1 GB |
+| Written to disk | 33.2 GB | 1.5 GB |
+
+All 77 data tests pass either way, and a test checks that the reused tables equal rebuilt ones. On a
+weekly-copy day both are rebuilt, as before.
+
 ## Service-level objectives
 
 | Objective | Target | Measured from |

@@ -94,6 +94,17 @@ test("the status page shows the objectives and every recent run", async ({ page 
 	await expect(page.getByText("Failed at api")).toBeVisible();
 });
 
+test("the status page shows each run's time and disk use", async ({ page }) => {
+	await page.goto("/status");
+	const card = page.locator("figure", { hasText: "Time and disk per run" });
+	await expect(card).toBeVisible();
+	await card.getByText("Show the numbers").click();
+	const table = card.getByRole("table");
+	await expect(table.getByRole("columnheader", { name: "Data folder" })).toBeVisible();
+	await expect(table.getByText("6.5 GB")).toBeVisible(); // the newest run, measured
+	await expect(table.getByText("not recorded").first()).toBeVisible(); // an older run
+});
+
 test("the header links to the status page", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByRole("link", { name: "Status" })).toHaveAttribute("href", "/status");

@@ -21,4 +21,11 @@ export const fmt = {
 			timeZone: "UTC",
 		}),
 	year: (iso: string) => iso.slice(0, 4),
+	/** "6.5 GB", "170 MB": decimal units, as disks are sold. */
+	bytes: (n: number) =>
+		n >= 1e9
+			? `${(n / 1e9).toFixed(1)} GB`
+			: n >= 1e6
+				? `${Math.round(n / 1e6)} MB`
+				: `${Math.round(n / 1e3)} kB`,
 };

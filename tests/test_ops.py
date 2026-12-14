@@ -1,6 +1,7 @@
 """The daily run's bookkeeping: step log, run summary, objectives, promote and pruning."""
 
 import json
+import os
 import re
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -138,3 +139,45 @@ def test_the_status_page_lists_every_step_of_the_daily_run_in_order():
     in_dag = re.findall(r"""grumble\(f?["']([a-z]+)""", dag)
     housekeeping = {"drive", "prune", "status"}  # after promote; they never change the site's data
     assert [s for s in in_dag if s not in housekeeping] == ops.STEPS
+
+
+def test_timed_step_records_disk_reads_writes_and_the_data_folders_size(tmp_path: Path):
+    """#52: each step logs the bytes it read from and wrote to disk, and the data folder's size."""
+    (tmp_path / "existing.bin").write_bytes(b"x" * 1000)
+
+    def step() -> int:
+        target = tmp_path / "written.bin"
+        with target.open("wb") as f:
+            f.write(b"y" * 4_000_000)
+            f.flush()
+            os.fsync(f.fileno())  # make the write reach the disk, so the kernel counts it
+        return 0
+
+    assert ops.timed_step(tmp_path, "r1", "build", [], step) == 0
+    [line] = ops.read_run(tmp_path, "r1")
+    assert line["written_bytes"] >= 4_000_000
+    assert line["read_bytes"] >= 0
+    # the run log itself lives in the data folder too, so the size is at least the two files
+    assert line["data_bytes"] >= 4_001_000
+
+    run = ops.summarize(tmp_path, "r1", NOW)
+    build = next(s for s in run["steps"] if s["step"] == "build")
+    assert build["written_bytes"] == line["written_bytes"]
+    assert run["data_bytes"] == line["data_bytes"]
+
+
+def test_older_runs_without_disk_numbers_still_make_valid_status_data(tmp_path: Path):
+    old = {
+        "run_id": "old", "started_at": "2026-12-10T11:30:00+00:00",
+        "finished_at": "2026-12-10T11:40:00+00:00", "status": "succeeded", "failed_step": None,
+        "steps": [{"step": s, "status": "ok", "seconds": 1.0, "error": None} for s in ops.STEPS],
+    }  # fmt: skip
+    history = tmp_path / "runs" / "history.jsonl"
+    history.parent.mkdir(parents=True)
+    history.write_text(json.dumps(old) + "\n")
+    for step in ops.STEPS:
+        log(tmp_path, "new", step)
+    status = ops.write_status(tmp_path, tmp_path / "site", "new", NOW)
+    old_run = next(r for r in status["runs"] if r["run_id"] == "old")
+    assert old_run["data_bytes"] is None
+    assert old_run["steps"][0]["read_bytes"] is None

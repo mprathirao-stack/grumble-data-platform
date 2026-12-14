@@ -23,6 +23,10 @@ const RunStep = z.object({
 	status: z.enum(["ok", "failed", "not run"]),
 	seconds: z.number().nonnegative().nullable(),
 	error: z.string().nullable(),
+	// bytes the step read from and wrote to disk (reads served from memory are not counted);
+	// null for runs logged before these were recorded
+	read_bytes: z.number().int().nonnegative().nullable(),
+	written_bytes: z.number().int().nonnegative().nullable(),
 });
 
 const Run = z.object({
@@ -32,6 +36,8 @@ const Run = z.object({
 	status: z.enum(["succeeded", "failed"]),
 	failed_step: z.enum(STEP_NAMES).nullable(),
 	steps: z.array(RunStep),
+	// the data folder's size after the run (raw files, lake, warehouse, logs); null before recorded
+	data_bytes: z.number().int().nonnegative().nullable(),
 });
 export type Run = z.infer<typeof Run>;
 
@@ -95,6 +101,16 @@ export function useStatusData(): State {
 export function duration(seconds: number) {
 	const s = Math.round(seconds);
 	return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
+}
+
+/** Bytes a run read from and wrote to disk, over its steps; null when it recorded none. */
+export function runDisk(run: Run): { read: number; written: number } | null {
+	const measured = run.steps.filter((s) => s.read_bytes !== null && s.written_bytes !== null);
+	if (measured.length === 0) return null;
+	return {
+		read: measured.reduce((t, s) => t + (s.read_bytes ?? 0), 0),
+		written: measured.reduce((t, s) => t + (s.written_bytes ?? 0), 0),
+	};
 }
 
 /** How long a run took, from its step timings (steps that never ran count as zero). */

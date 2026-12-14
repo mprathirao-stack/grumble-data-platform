@@ -47,7 +47,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | ML engineering | Not yet | Experiment tracking, a model card, scoring in the daily run, drift checks |
 | AI engineering | Not yet | Language-model extraction with an evaluation, semantic search, cited answers, incident drafts, themes, plain-English questions |
 | Data governance | Contracts, specs, reviewed corrections and matches, freshness, reconciliation and volume tests | Lineage, a metadata catalog |
-| Platform | Runs from releases only, dev and production data, objectives, a status page, postmortems, an archive and a restore drill | Alerts, cost per run, infrastructure as code |
+| Platform | Runs from releases only, dev and production data, objectives, a status page, postmortems, an archive and a restore drill, cost per run | Alerts, infrastructure as code |
 | Streaming | Not yet | Daily changes replayed as events through Kafka |
 | Product and program | One-pager, roadmap, decision log, milestones and issues, release notes | Each milestone's results written up against its goal |
 
@@ -195,6 +195,7 @@ Shows today:
 - Runs only from released code.
 - Two service-level objectives on a public status page.
 - Separate dev and production data, with a safe copy from production into dev.
+- Time and disk use per run on the status page, and a measured speed-up of the build.
 - Postmortems.
 - A cold archive on Google Drive with least-privilege access, and a restore drill that proves a
   copy comes back intact.
@@ -204,8 +205,6 @@ Ideas:
 
 - An alert when a run fails
   ([#47](https://github.com/mprathirao-stack/grumble-data-platform/issues/47)).
-- Time and cost per run
-  ([#52](https://github.com/mprathirao-stack/grumble-data-platform/issues/52)).
 - The Cloudflare side as code
   ([#39](https://github.com/mprathirao-stack/grumble-data-platform/issues/39)).
 
@@ -243,8 +242,8 @@ Sizes are rough estimates in working days.
   history with hosted dbt docs; a daily API pull with dlt, reconciled against the bulk file; bronze
   as an Iceberg table with time travel; a first findings report.
 - **M3, operations (v0.6 to v0.10; next about 3 days).** Done: a daily Airflow run from released
-  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check, a rerun test, dev and production data, a restore drill, headline numbers from each day's file. Next:
-  cost per run, the Cloudflare side as code, milestone results notes; alerts are on hold.
+  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check, a rerun test, dev and production data, a restore drill, headline numbers from each day's file, cost per run. Next:
+  the Cloudflare side as code, milestone results notes; alerts are on hold.
 - **M7, first slice: reading and searching the orders (next, about 3 days).** Reading the orders
   with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).
   The incident draft (#77) follows the alert in M3.

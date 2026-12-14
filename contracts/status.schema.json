@@ -187,16 +187,54 @@
 										"string",
 										"null"
 									]
+								},
+								"read_bytes": {
+									"anyOf": [
+										{
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										{
+											"type": "null"
+										}
+									]
+								},
+								"written_bytes": {
+									"anyOf": [
+										{
+											"type": "integer",
+											"minimum": 0,
+											"maximum": 9007199254740991
+										},
+										{
+											"type": "null"
+										}
+									]
 								}
 							},
 							"required": [
 								"step",
 								"status",
 								"seconds",
-								"error"
+								"error",
+								"read_bytes",
+								"written_bytes"
 							],
 							"additionalProperties": false
 						}
+					},
+					"data_bytes": {
+						"anyOf": [
+							{
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 9007199254740991
+							},
+							{
+								"type": "null"
+							}
+						]
 					}
 				},
 				"required": [
@@ -205,7 +243,8 @@
 					"finished_at",
 					"status",
 					"failed_step",
-					"steps"
+					"steps",
+					"data_bytes"
 				],
 				"additionalProperties": false
 			}
