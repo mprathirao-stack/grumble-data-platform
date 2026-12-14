@@ -48,7 +48,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Twenty-four decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Twenty-five decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -58,6 +58,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [Searching the orders](order-search.md) | Keyword, meaning and combined search, and their scores |
 | [Asking the orders](order-answers.md) | Cited answers from a local model, and their scores |
 | [Company pages](company-pages.md) | One page per company: complaints, share, timely responses and actions |
+| [Fair comparisons](fair-comparisons.md) | States per 100,000 people and banks per $1 billion of deposits |
 | [Column definitions](../transform/models/columns.md) | Each column defined once, reused by the dbt docs |
 | This guide | Where everything is and how each concept appears |
 
@@ -182,7 +183,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Web scraping, politely | Reading pages built for people, slowly and with a named client | Enforcement pages, one request every 1.5 seconds ([ingest/enforcement.py](../src/grumble/ingest/enforcement.py)) | Built, v0.11 | Data engineering |
 | Structured, semi-structured, unstructured | Tables, JSON, and free text | The CSV, the API's JSON, and enforcement page text | Built | Data engineering |
 | Checksums and manifests | A fingerprint of each file, to prove it is unchanged | SHA-256 in each copy's `manifest.json` | Built, v0.1 | Data governance |
-| Fair comparisons with outside data | Joining other datasets so big and small can be compared | FDIC deposits and Census population | Planned, [#55](https://github.com/mprathirao-stack/grumble-data-platform/issues/55) | Data analysis |
+| Fair comparisons with outside data | Joining other datasets so big and small can be compared | FDIC deposits and Census population ([fair comparisons](fair-comparisons.md)) | Built, [#55](https://github.com/mprathirao-stack/grumble-data-platform/issues/55) | Data analysis |
 
 ### Storing it
 

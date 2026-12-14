@@ -439,6 +439,16 @@ models:
         description: "{{ doc('per_day') }}"
 
   - name: fct_enforcement_actions
+    config:
+      meta:
+        spec:
+          grain: "One row per CFPB enforcement action."
+          owner: Grumble maintainers
+          freshness: "Changes weekly, when the enforcement actions are fetched."
+          used_by:
+            - "site: Before enforcement"
+            - "site: company pages"
+          breaking_changes: docs/table-specs.md
     description: >
       One row per CFPB enforcement action: when it was filed, its status, the money ordered as
       stated on its page (suspended amounts left out, reviewed corrections applied), and how many
@@ -475,6 +485,16 @@ models:
         description: The action's page on consumerfinance.gov.
 
   - name: bridge_enforcement_companies
+    config:
+      meta:
+        spec:
+          grain: "One row per enforcement action and complaint company it covers."
+          owner: Grumble maintainers
+          freshness: "Changes when the actions or the reviewed matches change."
+          used_by:
+            - "site: Before enforcement"
+            - "site: company pages"
+          breaking_changes: docs/table-specs.md
     description: >
       Which complaint companies each enforcement action covers, from the accepted rows of the
       reviewed match table. One row per action and company.
@@ -499,3 +519,26 @@ models:
         description: The company as the complaint data names it.
       - name: match_method
         description: exact when a party's name matched the company's exactly, else candidate (a reviewed, accepted match).
+
+  - name: agg_state_year
+    config:
+      meta:
+        spec:
+          grain: "One row per state and year with a Census population estimate."
+          owner: Grumble maintainers
+          freshness: "Complaints change every day; populations once a year, each December."
+          used_by:
+            - "site: Fair comparisons"
+          breaking_changes: docs/table-specs.md
+    description: Complaints per state and year, with and without the credit bureaus, against the state's population.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns:
+              - state
+              - year
+    columns:
+      - name: per_100k
+        description: Complaints per 100,000 residents that year.
+      - name: per_100k_not_bureaus
+        description: The same, leaving out complaints about the three credit bureaus.

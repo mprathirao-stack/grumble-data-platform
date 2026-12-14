@@ -57,3 +57,39 @@ seeds:
                 severity: warn
       - name: note
         description: Why, in a few words.
+
+  - name: us_states
+    config:
+      column_types: {state_fips: varchar, tile_row: integer, tile_col: integer}
+    description: >
+      The 50 states, DC and Puerto Rico: postal code, Census FIPS code, name, and the square each
+      takes on the site's tile map (row and column on a 8 by 12 grid, roughly where it lies).
+    columns:
+      - name: state
+        data_tests:
+          - unique
+          - not_null
+      - name: state_fips
+        data_tests:
+          - unique
+          - not_null
+
+  - name: bank_name_aliases
+    description: >
+      Reviewed links from a complaint company name to an FDIC holding company, for the few large
+      banks whose names the automatic match (names compared after clean-up) cannot link. Each row
+      says why. Used by the fair comparisons (src/grumble/fair.py).
+    columns:
+      - name: company_name
+        description: The company name exactly as complaints give it.
+        data_tests:
+          - unique
+          - not_null
+      - name: holding_company
+        description: The holding company exactly as the FDIC gives it (stg_bank_deposits.holding_company).
+        data_tests:
+          - not_null
+      - name: reason
+        data_tests:
+          - not_null
+

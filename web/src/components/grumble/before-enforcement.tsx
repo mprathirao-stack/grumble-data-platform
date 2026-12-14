@@ -11,14 +11,12 @@ import {
 } from "recharts";
 import { ChartCard, NumbersTable, Tip } from "#/components/grumble/chart-bits";
 import { fmt } from "#/lib/format";
+import { tidyName } from "#/lib/names";
 import type { SiteData } from "#/lib/site-data";
 
 type Study = NonNullable<SiteData["before_enforcement"]>;
 type Change = NonNullable<Study["before"]>;
 
-/** Names in the complaint data are sometimes all capitals; show them in title case. */
-const tidy = (name: string) =>
-	name === name.toUpperCase() ? name.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : name;
 const signed = (n: number) => `${n > 0 ? "+" : ""}${fmt.pct(n)}`;
 const month = (k: number) => (k === 0 ? "Filing month" : `${k > 0 ? "+" : ""}${k} months`);
 
@@ -58,7 +56,7 @@ export function BeforeEnforcement({ study }: { study: Study }) {
 				company's complaints moved with its peers' (median {signed(median)}), and {misses} of {study.events}{" "}
 				had no rise at all.
 				{collapsed.length > 0 &&
-					` The average, ${signed(study.before.mean)}, is lower because the complaints of ${collapsed.length} ${collapsed.length === 1 ? "company" : "companies"} fell by more than half: ${collapsed.map((e) => tidy(e.company)).join("; ")}. The data doesn't say why; a company winding down, or complaints filed under a name the match doesn't cover, would both look like this.`}
+					` The average, ${signed(study.before.mean)}, is lower because the complaints of ${collapsed.length} ${collapsed.length === 1 ? "company" : "companies"} fell by more than half: ${collapsed.map((e) => tidyName(e.company)).join("; ")}. The data doesn't say why; a company winding down, or complaints filed under a name the match doesn't cover, would both look like this.`}
 			</p>
 			<div className="grid gap-5 md:grid-cols-2">
 				<Stat label="The year before the action" change={study.before} events={study.events} />
@@ -71,7 +69,7 @@ export function BeforeEnforcement({ study }: { study: Study }) {
 					<NumbersTable
 						head={["Company", "Filed", "Year before", "Year after", "Baseline complaints"]}
 						rows={study.by_event.map((e) => [
-							`${tidy(e.company)} (${e.action})`,
+							`${tidyName(e.company)} (${e.action})`,
 							e.filed_on,
 							signed(e.before),
 							signed(e.after),

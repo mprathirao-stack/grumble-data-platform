@@ -12,6 +12,8 @@ export const STEP_NAMES = [
 	"api",
 	"check",
 	"enforcement",
+	"fdic",
+	"census",
 	"build",
 	"publish",
 	"report",

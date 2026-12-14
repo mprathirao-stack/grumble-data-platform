@@ -9,7 +9,7 @@ from pathlib import Path
 import duckdb
 
 from grumble import devcopy, drive, lake, match, ops, paths, publish, report, restore
-from grumble.ingest import api, archive, bronze, bulk, check, enforcement
+from grumble.ingest import api, archive, bronze, bulk, census, check, enforcement, fdic
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -47,6 +47,11 @@ def main(argv: list[str] | None = None) -> int:
     enf.add_argument(
         "--reparse", action="store_true", help="parse the newest copy's saved pages again; no fetch"
     )
+    fd = sub.add_parser("fdic", help="fetch every active bank's deposits (when due) and load them")
+    fd.add_argument(
+        "--every-days", type=int, default=0, help="skip the fetch unless the last copy is this old"
+    )
+    sub.add_parser("census", help="fetch a newer state population vintage, if any, and load it")
     sub.add_parser(
         "match", help="propose enforcement-to-complaint company matches for review (not scheduled)"
     )
@@ -172,6 +177,21 @@ def run(args: argparse.Namespace) -> int:
             )
         rows = enforcement.load(paths.ENFORCEMENT, paths.WAREHOUSE)
         print(f"enforcement: {rows} actions loaded into the warehouse")
+    elif args.step == "fdic":
+        with fdic.client() as http:
+            got = fdic.fetch(paths.FDIC, http, every_days=args.every_days)
+        print(
+            "fdic: the last copy is recent enough; not fetching"
+            if got is None
+            else f"fdic: saved {got.name}"
+        )
+        print(f"fdic: {fdic.load(paths.FDIC, paths.WAREHOUSE)} banks loaded into the warehouse")
+    elif args.step == "census":
+        with census.client() as http:
+            got = census.fetch(paths.CENSUS, http)
+        print("census: no newer vintage" if got is None else f"census: saved {got.name}")
+        rows = census.load(paths.CENSUS, paths.WAREHOUSE)
+        print(f"census: {rows} state-years loaded into the warehouse")
     elif args.step == "match":
         with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
             actions = dict(

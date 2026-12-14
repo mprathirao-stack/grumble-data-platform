@@ -715,6 +715,169 @@
 				}
 			]
 		},
+		"fair": {
+			"default": null,
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"states": {
+							"anyOf": [
+								{
+									"type": "object",
+									"properties": {
+										"year": {
+											"type": "number"
+										},
+										"states": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"state": {
+														"type": "string"
+													},
+													"name": {
+														"type": "string"
+													},
+													"population": {
+														"type": "number"
+													},
+													"complaints": {
+														"type": "number"
+													},
+													"complaints_not_bureaus": {
+														"type": "number"
+													},
+													"per_100k": {
+														"type": "number"
+													},
+													"per_100k_not_bureaus": {
+														"type": "number"
+													},
+													"row": {
+														"type": "number"
+													},
+													"col": {
+														"type": "number"
+													}
+												},
+												"required": [
+													"state",
+													"name",
+													"population",
+													"complaints",
+													"complaints_not_bureaus",
+													"per_100k",
+													"per_100k_not_bureaus",
+													"row",
+													"col"
+												],
+												"additionalProperties": false
+											}
+										}
+									},
+									"required": [
+										"year",
+										"states"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "null"
+								}
+							]
+						},
+						"banks": {
+							"anyOf": [
+								{
+									"type": "object",
+									"properties": {
+										"deposits_as_of": {
+											"type": "string"
+										},
+										"from": {
+											"type": "string"
+										},
+										"to": {
+											"type": "string"
+										},
+										"min_deposits_usd": {
+											"type": "number"
+										},
+										"min_complaints": {
+											"type": "number"
+										},
+										"unmatched": {
+											"type": "number"
+										},
+										"banks": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"name": {
+														"type": "string"
+													},
+													"holding_company": {
+														"type": "string"
+													},
+													"deposits_usd": {
+														"type": "number"
+													},
+													"complaints": {
+														"type": "number"
+													},
+													"per_billion": {
+														"type": "number"
+													},
+													"complaint_names": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													}
+												},
+												"required": [
+													"name",
+													"holding_company",
+													"deposits_usd",
+													"complaints",
+													"per_billion",
+													"complaint_names"
+												],
+												"additionalProperties": false
+											}
+										}
+									},
+									"required": [
+										"deposits_as_of",
+										"from",
+										"to",
+										"min_deposits_usd",
+										"min_complaints",
+										"unmatched",
+										"banks"
+									],
+									"additionalProperties": false
+								},
+								{
+									"type": "null"
+								}
+							]
+						}
+					},
+					"required": [
+						"states",
+						"banks"
+					],
+					"additionalProperties": false
+				},
+				{
+					"type": "null"
+				}
+			]
+		},
 		"pipeline": {
 			"type": "object",
 			"properties": {
@@ -787,6 +950,7 @@
 		"lake",
 		"api",
 		"before_enforcement",
+		"fair",
 		"pipeline"
 	],
 	"additionalProperties": false

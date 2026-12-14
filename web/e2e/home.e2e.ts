@@ -39,10 +39,28 @@ test("the enforcement section shows the year before and after, and lists the mis
 	await expect(page.getByText("1 of 2 had no rise in the year before.", { exact: false })).toBeVisible();
 });
 
+test("the fair comparisons map states and rank banks by size", async ({ page }) => {
+	await page.goto("/#fair");
+	await expect(page.getByRole("heading", { name: "Complaints scaled to size" })).toBeVisible();
+	// the map starts without the credit bureaus; the button switches to all complaints
+	const georgia = page.getByRole("listitem", { name: /^Georgia:/ });
+	await expect(georgia).toHaveAccessibleName("Georgia: 532 complaints per 100,000 people");
+	await page.getByRole("button", { name: "All complaints" }).click();
+	await expect(page.getByRole("button", { name: "All complaints" })).toHaveAttribute("aria-pressed", "true");
+	await expect(georgia).toHaveAccessibleName("Georgia: 3,779 complaints per 100,000 people");
+	// bank names are tidied, and "The" moves to the front
+	const banks = page.locator("figure").filter({ hasText: "Complaints per $1 billion of deposits" });
+	await banks.getByText("Show the numbers").click();
+	await expect(
+		banks.getByRole("cell", { name: "Ada Savings Bank, N.A.", exact: true }).first(),
+	).toBeVisible();
+	await expect(banks.getByRole("cell", { name: "The Rex Trust Company", exact: true }).first()).toBeVisible();
+});
+
 test("every chart has a table view", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByText("Show the numbers").first()).toBeVisible();
-	expect(await page.getByText("Show the numbers").count()).toBe(6);
+	expect(await page.getByText("Show the numbers").count()).toBe(8);
 });
 
 test("charts fade in once scrolled to, even though they render after the data loads", async ({ page }) => {

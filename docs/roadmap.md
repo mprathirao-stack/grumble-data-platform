@@ -96,6 +96,9 @@ Shows today:
 - A findings report with seven findings, each number computed from the warehouse and each caveat
   stated.
 - Late-arriving data shaded rather than hidden.
+- States per 100,000 people on a tile map, and the largest banks per $1 billion of deposits, from
+  two more public sources (done; [fair comparisons](fair-comparisons.md),
+  [#55](https://github.com/mprathirao-stack/grumble-data-platform/issues/55)).
 - Every comparison in the report with an effect size, a 95% interval and its method named
   (done; [D24](decisions.md), [#54](https://github.com/mprathirao-stack/grumble-data-platform/issues/54)).
 
@@ -103,8 +106,6 @@ Ideas:
 
 - Complaints before enforcement, as an event study against peer companies with a confidence interval
   and the misses shown (done; [results](before-enforcement.md), [#36](https://github.com/mprathirao-stack/grumble-data-platform/issues/36)).
-- Complaints per dollar of deposits and per person by state, with a map
-  ([#55](https://github.com/mprathirao-stack/grumble-data-platform/issues/55)).
 
 ### BI
 

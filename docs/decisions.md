@@ -270,3 +270,14 @@ formula (the enforcement study). The complaint database is close to a full count
 intervals only show how much a number could move by chance; the report says so at the top, and
 that they cannot correct for who chooses to complain. The API check against the bulk file is a full
 count with no interval, and says so.
+
+## D25. Fair comparisons: a tile map, holding companies, and reviewed aliases only where rules fail (2026-12-14, accepted)
+
+States are compared per 100,000 people on a tile map rather than a geographic map: every state is
+the same size, so small states are readable, and it needs no map package or shape files. Banks are
+grouped under their FDIC holding company, because complaints name the company people know, and
+matched to complaint names by the same clean-up the enforcement match uses, with the FDIC's
+abbreviations spelled out. A reviewed seed of aliases covers the few large banks no rule can link,
+and a name shared by several banks goes to the biggest only when it is ten times the next, so the
+match never guesses between similar banks. Banks under $10 billion of deposits are left out: the
+CFPB handles few of their complaints ([fair comparisons](fair-comparisons.md)).
