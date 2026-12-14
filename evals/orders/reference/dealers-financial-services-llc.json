@@ -1,0 +1,65 @@
+{
+  "laws": [
+    {
+      "value": "CFPA",
+      "quote": "DFS made deceptive statements regarding the cost of the add-on products and the scope of coverage of the Vehicle Service Contract, which violated the CFPA’s prohibition on deceptive acts and practices,",
+      "page": 6
+    }
+  ],
+  "conduct": [
+    {
+      "value": "deceptive_marketing",
+      "quote": "(a) deceptively marketing the prices of an add-on vehicle service contract and an add-on GAP insurance product, and (b) deceptively marketing the scope of the coverage of a vehicle service contract.",
+      "page": 1
+    },
+    {
+      "value": "servicemembers",
+      "quote": "DFS and U.S. Bank National Association (“U.S. Bank”) jointly developed the MILES Program as a loan program for U.S. military servicemembers (“servicemembers”) to finance the acquisition of new or used cars",
+      "page": 2
+    }
+  ],
+  "changes": [
+    {
+      "value": "stop_conduct",
+      "quote": "DFS shall cease and desist from any further violations of sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536 with respect to Auto Loan Programs Directed to Servicemembers.",
+      "page": 8
+    },
+    {
+      "value": "independent_review",
+      "quote": "the name of a proposed qualified independent consultant (“Compliance Plan Consultant”) to assist in the development, revision, review, and implementation of DFS’s compliance plan",
+      "page": 10
+    },
+    {
+      "value": "compliance_program",
+      "quote": "DFS shall review, revise, and/or develop a risk-based compliance management system and submit to the Regional Director for review and determination of non-objection a comprehensive written compliance plan",
+      "page": 10
+    },
+    {
+      "value": "consumer_remediation",
+      "quote": "DFS shall provide redress for the violation identified in Paragraph 22 by providing restitution to Affected Consumers, totaling $3,300,000",
+      "page": 11
+    },
+    {
+      "value": "reporting_to_cfpb",
+      "quote": "DFS shall submit to the Regional Director a true and accurate written compliance progress report (“Compliance Report”), which has been approved by the Board",
+      "page": 14
+    },
+    {
+      "value": "other",
+      "quote": "DFS shall submit to the Regional Director for non-objection a Disclosure Form or forms that clearly and prominently (a) discloses the total cash price of such add-on products;",
+      "page": 9
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "value": 3300000,
+    "quote": "DFS shall provide redress for the violation identified in Paragraph 22 by providing restitution to Affected Consumers, totaling $3,300,000",
+    "page": 11
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "value": 5,
+    "quote": "This Order shall be effective on the date of issuance, and shall remain effective and enforceable for five years",
+    "page": 16
+  }
+}

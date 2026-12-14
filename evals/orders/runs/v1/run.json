@@ -1,0 +1,40 @@
+{
+  "prompt": "v1",
+  "prompt_fingerprint": "bbe917530400",
+  "model": "qwen-fast",
+  "finished_at": "2026-12-14T19:05:25+00:00",
+  "seconds": {
+    "american-debt-settlement-solutions-inc-michael-depanni": 54.8,
+    "dealers-financial-services-llc": 41.1,
+    "republic-mortgage-insurance-company": 38.4,
+    "us-bank": 23.3,
+    "lighthouse-title": 36.1,
+    "college-education-services-marcia-elena-vargas-and-frank-liz": 23.0,
+    "springstone-financial": 27.1,
+    "student-financial-resource-center-college-financial-advisory": 32.2,
+    "toyota-motor-credit-corporation": 23.5,
+    "phoenix-title-loans-llc": 26.9,
+    "transunion-interactive-inc-transunion-llc-and-transunion": 37.6,
+    "security-national-automotive-acceptance-company-llc": 49.5,
+    "freedom-debt-relief-llc-and-andrew-housser": 37.3,
+    "wells-fargo-bank-na-2018": 56.9,
+    "triton-management-group-inc": 31.9,
+    "cash-express-llc": 40.4,
+    "enova-international-inc": 20.8,
+    "snyder-et-al": 46.9,
+    "candy-kern-fuller-howard-sutter-iii-and-upstate-law-group-llc": 37.7,
+    "omni-financial-of-nevada-inc": 19.1,
+    "douglas-mackinnon-amy-mackinnon-mary-kate-mackinnon-and-matthew-mackinnon": 24.3,
+    "3rd-generation-inc-dba-california-auto-finance": 35.0,
+    "servicio-uniteller-inc": 28.8,
+    "rmk-financial-corp-majestic-home-loan-mhl": 32.8,
+    "portfolio-recovery-associates-llc": 44.3,
+    "chime-financial-inc": 18.0,
+    "climb-credit-inc-et-al": 44.3,
+    "american-honda-finance-corporation-2025": 35.5,
+    "draper-kramer-mortgage-corporation": 20.5
+  },
+  "failed": {
+    "military-assistance-company": "Unterminated string starting at: line 54 column 3 (char 2329)"
+  }
+}

@@ -1,0 +1,4 @@
+- Not an enforcement order; keep in the sample? → It stays (by instruction); recorded only what the guide's fields cover, per the hard case for documents that are not enforcement orders.
+- 'FDCPA' here is the Federal Debt Collection Procedures Act, so law 'other' and conduct 'other'? → Agree, because the court grants judgment on a constructive fraudulent-transfer claim under that act, which is not the Fair Debt Collection Practices Act; the earlier debt-collection case is background, not this ruling's conduct.
+- All amounts empty? → Agree, because the $666,113.15 disbursed to the Bureau and the State is collection on the earlier $60 million judgment, not a penalty, redress or disgorgement ordered here.
+- No other changes.

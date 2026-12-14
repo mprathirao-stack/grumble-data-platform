@@ -1,0 +1,56 @@
+{
+  "laws": [
+    {
+      "quote": "From July 21, 2011, through September 30, 2016, Respondent engaged in unfair acts or practices, in violation of §§ 1031(c) and 1036(a)(1)(B) of the CFPA.",
+      "page": 12,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "inappropriately charged borrowers rate-lock-extension fees that should have been absorbed by Respondent.",
+      "page": 6,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent and its officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, may not engage in any Specified Acts and Practices.",
+      "page": 12,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "within 60 days of the Effective Date, Respondent must submit to the Regional Director for review and determination of Non-Objection an acceptable enterprise-wide Compliance Risk Management Plan (Compliance Risk Management Plan)",
+      "page": 13,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "an independent unit, third party, or Internal Audit, shall prepare a report validating that Respondent’s implementation of the Consumer Remediation Plan complies with the requirements of Respondent’s Remediation Program",
+      "page": 20,
+      "value": "independent_review"
+    },
+    {
+      "quote": "a comprehensive remediation plan to address the findings set forth in this Consent Order with respect to Force-Placed Insurance Specified Acts and Practices and to provide redress to Force-Placed Insurance Affected Consumers",
+      "page": 21,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "describe procedures by which Respondent will notify Force-Placed Insurance Affected Consumers who were subject to any of the Force-Placed Insurance Specified Acts and Practices",
+      "page": 22,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "The Board shall approve and forward a copy of the Compliance Report, with any additional comments by the Board, to the Regional Director",
+      "page": 27,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "$1 billion to the Bureau. Under 12 U.S.C. § 5565(c)(4), the amount Respondent must pay will be remitted by $500 million",
+    "page": 24,
+    "value": 1000000000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

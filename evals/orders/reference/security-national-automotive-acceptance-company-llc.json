@@ -1,0 +1,44 @@
+{
+  "laws": [
+    {
+      "value": "CFPA",
+      "quote": "By violating the 2015 Consent Order, SNAAC violated § 1036(a)(1)(A) of the Consumer Financial Protection Act of 2010 (CFPA).",
+      "page": 1
+    }
+  ],
+  "conduct": [
+    {
+      "value": "other",
+      "quote": "SNAAC violated the 2015 Consent Order by failing to provide the required consumer redress and failing to submit a redress plan consistent with the 2015 Consent Order.",
+      "page": 1
+    }
+  ],
+  "changes": [
+    {
+      "value": "consumer_remediation",
+      "quote": "$372,157 in account credits to be issued by SNAAC in equal amounts",
+      "page": 12
+    },
+    {
+      "value": "reporting_to_cfpb",
+      "quote": "Within 30 days of the Effective Date, SNAAC must submit to the Enforcement Director for review and non-objection a comprehensive written plan for (a) providing $372,157 in account credits to Credit-Redress Consumers",
+      "page": 12
+    }
+  ],
+  "civil_penalty_usd": {
+    "value": 1250000,
+    "quote": "SNAAC must pay a civil money penalty of $1,250,000 to the Bureau.",
+    "page": 14
+  },
+  "redress_usd": {
+    "value": 1166057,
+    "quote": "A judgment for equitable monetary relief is entered in favor of the Bureau and against SNAAC in the amount of $1,166,057, which includes:",
+    "page": 11
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "value": 5,
+    "quote": "This Consent Order will terminate 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of the Consent Order by SNAAC.",
+    "page": 21
+  }
+}

@@ -1,0 +1,4 @@
+- Laws only alleged; CFPA plus South Carolina law as 'other'? → Keep both, because the guide counts laws the complaint is said to allege (CFPA on page 1, SCCPC § 37-5-108 on page 2).
+- Redress $725,000 from the judgment for equitable monetary relief? → Keep 725000, because it sits under "Order to Pay Redress" and the funds go to redress for injured consumers.
+- No civil penalty? → Keep null, because the order imposes none; it states inability to pay more than the redress, so there is no suspended penalty to record as 0.
+- No other changes.

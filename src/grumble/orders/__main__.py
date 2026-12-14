@@ -3,10 +3,12 @@
 sample           draw the evaluation sample and fetch its orders (evals/orders/sample.json)
 check FILE...    validate records and say which quotes are not in the order
 extract VERSION  read the sample's orders with the local model and prompt VERSION (runs/VERSION/)
+verify VERSION   a second model checks every value of that run (runs/VERSION/verify.json)
 score VERSION    score that run against the checked references; appended to results.jsonl
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -17,7 +19,7 @@ import httpx
 from pydantic import ValidationError
 
 from grumble import paths
-from grumble.orders import documents, evidence, extract, score
+from grumble.orders import documents, evidence, extract, score, verify
 from grumble.orders.schema import OrderRecord
 
 EVALS = paths.PROJECT_ROOT / "evals" / "orders"
@@ -80,6 +82,7 @@ def cmd_extract(version: str, endpoint: str) -> int:
     prompt = extract.load_prompt(EVALS, version)
     out = EVALS / "runs" / version
     out.mkdir(parents=True, exist_ok=True)
+    (out / "prompt.md").write_text(prompt.text)  # the exact prompt, as the model saw it
     timings: dict[str, float] = {}
     failed: dict[str, str] = {}
     with httpx.Client(base_url=endpoint, timeout=900) as client:
@@ -108,10 +111,48 @@ def cmd_extract(version: str, endpoint: str) -> int:
     return 1 if failed else 0
 
 
+def cmd_verify(version: str, box_url: str | None) -> int:
+    if not box_url:
+        print("verify: set GRUMBLE_AI_BOX to the machine that serves the verifier")
+        return 2
+    run = EVALS / "runs" / version
+    records = {
+        f.stem: OrderRecord.model_validate_json(f.read_text())
+        for f in sorted(run.glob("*.json"))
+        if f.stem not in ("run", "verify")
+    }
+    pages = {slug: documents.load_pages(ORDERS, slug) for slug in records}
+    guide = (EVALS / "field-guide.md").read_text()
+    box = verify.Box(box_url)
+    try:
+        box.start()
+    except verify.BoxBusy as busy:
+        print(f"verify: not started, the machine is in use ({busy}); try again later")
+        return 3
+    try:
+        with httpx.Client(base_url=box.api, timeout=600) as client:
+            results = verify.verify(client, guide, records, pages)
+    finally:
+        box.stop()  # always hand the machine back, so the reading model returns
+    out = {
+        "verifier": verify.VERIFIER_MODEL,
+        "field_guide_sha256": hashlib.sha256(guide.encode()).hexdigest()[:12],
+        "finished_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "orders": results,
+    }
+    (run / "verify.json").write_text(json.dumps(out, indent=2) + "\n")
+    values = [v for vs in results.values() for v in vs]
+    print(f"verify: {sum(v['verified'] for v in values)} of {len(values)} values verified")
+    return 0
+
+
 def cmd_score(version: str) -> int:
     run = json.loads((EVALS / "runs" / version / "run.json").read_text())
     total = score.Score()
     missing = []
+    verify_file = EVALS / "runs" / version / "verify.json"
+    verdicts = json.loads(verify_file.read_text())["orders"] if verify_file.exists() else None
+    checked: list[tuple[bool, bool]] = []
     for slug in sample_slugs():
         reference = EVALS / "reference" / f"{slug}.json"
         got = EVALS / "runs" / version / f"{slug}.json"
@@ -125,12 +166,13 @@ def cmd_score(version: str) -> int:
             )  # fmt: skip
         else:
             got_record = OrderRecord.model_validate_json(got.read_text())
-        score.add(
-            total,
-            got_record,
-            OrderRecord.model_validate_json(reference.read_text()),
-            documents.load_pages(ORDERS, slug),
-        )
+        reference_record = OrderRecord.model_validate_json(reference.read_text())
+        score.add(total, got_record, reference_record, documents.load_pages(ORDERS, slug))
+        if verdicts is not None:
+            for v in verdicts.get(slug, []):
+                checked.append(
+                    (v["verified"], score.is_right(reference_record, v["field"], v["value"]))
+                )
     result = {
         "prompt": version,
         "prompt_fingerprint": run["prompt_fingerprint"],
@@ -139,6 +181,7 @@ def cmd_score(version: str) -> int:
         "scored_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "no_answer": missing,
         **total.summary(),
+        "verification": score.verification(checked) if verdicts is not None else None,
     }
     with (EVALS / "results.jsonl").open("a") as f:
         f.write(json.dumps(result) + "\n")
@@ -159,6 +202,8 @@ def main(argv: list[str] | None = None) -> int:
         default=os.environ.get("GRUMBLE_LLM_ENDPOINT", extract.DEFAULT_ENDPOINT),
         help="an OpenAI-compatible endpoint (default: GRUMBLE_LLM_ENDPOINT, else a local vLLM)",
     )
+    ver = sub.add_parser("verify", help="a second model checks every value of a run")
+    ver.add_argument("version")
     sc = sub.add_parser("score", help="score a run against the checked references")
     sc.add_argument("version")
     args = parser.parse_args(argv)
@@ -166,6 +211,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_sample()
     if args.command == "extract":
         return cmd_extract(args.version, args.endpoint)
+    if args.command == "verify":
+        return cmd_verify(args.version, os.environ.get("GRUMBLE_AI_BOX"))
     if args.command == "score":
         return cmd_score(args.version)
     return cmd_check(args.files)

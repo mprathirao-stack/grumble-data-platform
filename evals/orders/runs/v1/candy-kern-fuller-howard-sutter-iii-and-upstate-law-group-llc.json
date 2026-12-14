@@ -1,0 +1,61 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536(a), 5564, 5565",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "The Complaint also alleges violations of the South Carolina Consumer Protection Code, S.C. Code Ann. § 37-5-108 (SCCPC), for unconscionable debt collection.",
+      "page": 2,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "misrepresenting to consumers that the contracts are valid and enforceable when, in fact, the contracts are void from inception",
+      "page": 1,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "failing to inform consumers of the applicable interest rate on the credit offer",
+      "page": 2,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "representing to consumers that consumers may be subject to criminal prosecution if they breached their contracts",
+      "page": 2,
+      "value": "debt_collection"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendants, whether acting directly or indirectly, are permanently restrained from engaging in, and Assisting Others in engaging in",
+      "page": 5,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "any financial-services business in the State of South Carolina (including the business of securities, commodities, banking, insurance, or real estate), unless acting in the regular course of the practice of law",
+      "page": 6,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Defendants must submit to Plaintiffs an accurate written compliance progress report sworn to under penalty of perjury (Compliance Report)",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Defendants must create all documents and business records necessary to demonstrate full compliance with each provision of the Order",
+      "page": 12,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "quote": "A judgment for equitable monetary relief is entered in favor of the Bureau and against Defendants, jointly and severally, in the amount of $725,000.",
+    "page": 7,
+    "value": 725000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

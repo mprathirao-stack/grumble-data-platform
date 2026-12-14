@@ -1,0 +1,18 @@
+{
+  "laws": [
+    {"value": "CFPA", "quote": "Enova engaged in unfair acts or practices in violation of sections 1031 and 1036 of the Consumer Financial Protection Act of 2010 (“CFPA”), 12 U.S.C. §§ 5531, 5536", "page": 1}
+  ],
+  "conduct": [
+    {"value": "payments_and_transfers", "quote": "Enova then electronically debited payments on 5,520 consumers’ outstanding loans from the new bank accounts.", "page": 4},
+    {"value": "other", "quote": "As a result, 308 consumers did not actually receive the extensions for which they were approved.", "page": 7}
+  ],
+  "changes": [
+    {"value": "stop_conduct", "quote": "are permanently restrained and enjoined from: i. Debiting or attempting to debit any consumer’s bank account without having obtained the consumer’s express informed consent", "page": 8},
+    {"value": "compliance_program", "quote": "The Board will have the ultimate responsibility for proper and sound management of Respondent and for ensuring that Respondent complies with Federal consumer financial law and this Consent Order.", "page": 9},
+    {"value": "reporting_to_cfpb", "quote": "Respondent must submit to the Regional Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board", "page": 13}
+  ],
+  "civil_penalty_usd": {"value": 3200000, "quote": "Respondent must pay a civil money penalty of $3.2 million to the Bureau.", "page": 10},
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {"value": 5, "quote": "This Consent Order will terminate five years from the Effective Date of the Consent Order by Respondent.", "page": 18}
+}

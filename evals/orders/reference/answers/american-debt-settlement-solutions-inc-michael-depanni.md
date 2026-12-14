@@ -1,0 +1,4 @@
+- Redress recorded as 0 → Keep 0, because Section II's $499,247.96 judgment is fully suspended once the Section III penalty is paid, and the guide records a fully suspended amount as 0 with the suspending quote.
+- Term left empty → Keep null, because only the ban (permanent) and the 2-year supervision, reporting and recordkeeping duties have durations; the order states no term for itself.
+- Conduct 'missing_disclosures' and 'other' → Keep both: the order finds ADSS failed to disclose a material restriction the TSR requires it to disclose (p. 7-8), and the abusive enrollment of consumers who could not finish the program (p. 8) fits no other kind.
+- No other changes.

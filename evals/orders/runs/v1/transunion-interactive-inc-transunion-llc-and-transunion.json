@@ -1,0 +1,64 @@
+{
+  "laws": [
+    {
+      "quote": "Respondents deceptively market credit scores to consumers by falsely representing, in violation of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondents’ representations, as described in Paragraphs 4 through 27, are false or misleading and constitute deceptive acts or practices in violation of sections 1031(a) and 1036(a)(1)(B) of the CFPA",
+      "page": 10,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "in connection with the advertising, marketing, promotion, offering for sale, sale, or performance of Credit-Related Products, may not misrepresent, or assist others in misrepresenting, expressly or impliedly",
+      "page": 12,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "a comprehensive compliance plan designed to ensure that Respondents’ advertising practices comply with all applicable Federal consumer financial laws and the terms of this Consent Order",
+      "page": 16,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondents must reserve or deposit into a segregated deposit account $13,930,000 for the purpose of providing redress to Affected Consumers.",
+      "page": 18,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "the form of the letters (“Notification Letters”) and envelopes to be sent notifying consumers of the redress payments",
+      "page": 19,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Respondents must submit to the Assistant Deputy for Consumer Reporting an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 23,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondents must create, or if already created, must retain for at least five years from the Effective Date, the following business records",
+      "page": 24,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondents must pay a civil money penalty of $3,000,000 to the Bureau.",
+    "page": 20,
+    "value": 3000000
+  },
+  "redress_usd": {
+    "quote": "Respondents must reserve or deposit into a segregated deposit account $13,930,000 for the purpose of providing redress to Affected Consumers.",
+    "page": 18,
+    "value": 13930000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five years from the Effective Date",
+    "page": 29,
+    "value": 5
+  }
+}

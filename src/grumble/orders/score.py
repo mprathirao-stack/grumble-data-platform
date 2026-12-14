@@ -103,3 +103,30 @@ def add(score: Score, model: OrderRecord, reference: OrderRecord, pages: list[st
         score.values[name].append(right)
         if got is not None:
             (score.kept if evidence.quote_found(pages, got) else score.reviewed).append(right)
+
+
+def is_right(reference: OrderRecord, field_name: str, value: object) -> bool:
+    """Whether one recorded value matches the reference."""
+    want = getattr(reference, field_name)
+    if isinstance(want, list):
+        return value in {f.value for f in want}
+    return want is not None and want.value == value
+
+
+def verification(checked: list[tuple[bool, bool]]) -> dict:
+    """How the published/unverified split did: checked holds (verified, right) per model value."""
+    published = [right for verified, right in checked if verified]
+    held = [right for verified, right in checked if not verified]
+
+    def share(marks: list[bool]) -> float | None:
+        return round(sum(marks) / len(marks), 3) if marks else None
+
+    return {
+        "values": len(checked),
+        "published": len(published),
+        "right_when_published": share(published),
+        "held_back": len(held),
+        "right_when_held_back": share(held),
+        "right_values_held_back": sum(held),
+        "wrong_values_published": len(published) - sum(published),
+    }

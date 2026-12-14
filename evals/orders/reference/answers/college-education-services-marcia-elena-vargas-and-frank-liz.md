@@ -1,0 +1,4 @@
+- Laws TSR, CFPA and 'other' (FDUTPA) only as alleged in the complaint → Keep all three, because the guide now counts laws a settlement without findings says the complaint alleged, and FDUTPA is a law said to be violated that is not in the list.
+- Conduct only 'deceptive_marketing'; advance fees not recorded → Keep, because the order describes the conduct only as deceptive and abusive acts in marketing and selling debt-relief services; "Advance Fee" appears only in a definition.
+- Penalty $25,000 to the CFPB; Florida's $10,000 penalty and $15,000 fees left out → Keep, because the guide leaves out amounts owed to a state.
+- No other changes.

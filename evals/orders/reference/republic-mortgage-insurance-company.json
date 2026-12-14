@@ -1,0 +1,18 @@
+{
+  "laws": [
+    {"value": "RESPA", "quote": "The Complaint alleges that defendant Republic Mortgage lnsurance Company ($dRMIC'' or çfDefendanf') has violated Section 8 of the Real Estate Settlement Procedures Act (dERESPA''), 12 U.S.C. j 2607.", "page": 1}
+  ],
+  "conduct": [
+    {"value": "mortgage_origination", "quote": "Giving any thing of value to any person pursuant to an agreement that mortgage insurance business shall be referred by such person to RMIC, in violation of Section 8 of RESPA", "page": 5}
+  ],
+  "changes": [
+    {"value": "industry_ban", "quote": "participating in any Captive Mortgage Reinsurance Arrangement (dsArrangemenf') for a period of ten years from the date of entry of this Order", "page": 4},
+    {"value": "stop_conduct", "quote": "Failing to comply with any provision of RESPA, 12 U.S.C. j 2601 e/ seq., and its implementing regulations.", "page": 5},
+    {"value": "reporting_to_cfpb", "quote": "RMIC shall provide a written report to the CFPB, sworn to under penalty of perjury, setting forth in detail the manner and form in which it has complied and is complying with this Order", "page": 9},
+    {"value": "other", "quote": "Relinquish to the CFPB any and a1l rights possessed by RMIC to receive, claim, or utilize any funds held in any Captive Trust pursuant to any existing Captive Mortgage Reinsurance Arrangement", "page": 5}
+  ],
+  "civil_penalty_usd": {"value": 100000, "quote": "RMIC shall pay a total civil money penalty of $100,000 (one- hundred thousand dollars) to the CFPB within thirty (30) days", "page": 6},
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

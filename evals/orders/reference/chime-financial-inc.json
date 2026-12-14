@@ -1,0 +1,59 @@
+{
+  "laws": [
+    {
+      "value": "CFPA",
+      "quote": "Chime violated §§ 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536",
+      "page": 1
+    }
+  ],
+  "conduct": [
+    {
+      "value": "other",
+      "quote": "by failing to provide refunds of balances remaining in certain accounts after closure within a reasonable amount of time.",
+      "page": 1
+    }
+  ],
+  "changes": [
+    {
+      "value": "stop_conduct",
+      "quote": "are prohibited from unfairly failing to provide refund checks for closed accounts within a reasonable amount of time.",
+      "page": 7
+    },
+    {
+      "value": "compliance_program",
+      "quote": "Respondent must create and implement a comprehensive compliance plan",
+      "page": 7
+    },
+    {
+      "value": "reporting_to_cfpb",
+      "quote": "Respondent must submit to the Enforcement Director an accurate written compliance progress report",
+      "page": 8
+    },
+    {
+      "value": "consumer_remediation",
+      "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $1.3 million, for the purpose of providing redress to Affected Consumers",
+      "page": 10
+    },
+    {
+      "value": "consumer_notices",
+      "quote": "include the form of the communications (Redress Notices) to be sent to Affected Consumers notifying them of their right to redress",
+      "page": 11
+    }
+  ],
+  "civil_penalty_usd": {
+    "value": 3250000,
+    "quote": "Respondent must pay a civil money penalty of $3.25 million to the Bureau.",
+    "page": 16
+  },
+  "redress_usd": {
+    "value": 1300000,
+    "quote": "an amount not less than $1.3 million, for the purpose of providing redress to Affected Consumers",
+    "page": 10
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "value": 5,
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date",
+    "page": 26
+  }
+}

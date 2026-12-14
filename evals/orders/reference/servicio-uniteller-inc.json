@@ -1,0 +1,69 @@
+{
+  "laws": [
+    {
+      "value": "EFTA",
+      "quote": "Therefore, Respondent violated the Remittance Rule, 12 C.F.R. § 1005.33(c)(2)(ii), and EFTA, 15 U.S.C. § 1693o-1(d).",
+      "page": 17
+    },
+    {
+      "value": "CFPA",
+      "quote": "Respondent therefore violated § 1036(a)(1)(A) of the CFPA.",
+      "page": 17
+    }
+  ],
+  "conduct": [
+    {
+      "value": "payments_and_transfers",
+      "quote": "Respondent did not refund fees or taxes in at least 3,154 instances where a sender properly submitted an error notice alleging a date of availability error",
+      "page": 17
+    },
+    {
+      "value": "missing_disclosures",
+      "quote": "Until at least 2020, Respondent disclosed inaccurate “date available” information on some disclosures.",
+      "page": 14
+    }
+  ],
+  "changes": [
+    {
+      "value": "stop_conduct",
+      "quote": "are prohibited from offering or providing remittance transfers without complying with the error-resolution requirements of EFTA",
+      "page": 18
+    },
+    {
+      "value": "compliance_program",
+      "quote": "maintain a compliance management system that is designed to ensure that Respondent’s operations comply with EFTA and the Remittance Rule",
+      "page": 22
+    },
+    {
+      "value": "consumer_remediation",
+      "quote": "method by which Respondent will refund Affected Consumers",
+      "page": 26
+    },
+    {
+      "value": "consumer_notices",
+      "quote": "and notifying them that they are entitled to refunds",
+      "page": 26
+    },
+    {
+      "value": "reporting_to_cfpb",
+      "quote": "Respondent must submit to the Regional Director an accurate written compliance progress report (Compliance Report)",
+      "page": 31
+    }
+  ],
+  "civil_penalty_usd": {
+    "value": 700000,
+    "quote": "Respondent must pay a civil money penalty of $700,000 to the Bureau.",
+    "page": 27
+  },
+  "redress_usd": {
+    "value": 29664,
+    "quote": "an amount not less than $29,664.37, for the purpose of providing redress to Affected Consumers",
+    "page": 25
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "value": 5,
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date",
+    "page": 37
+  }
+}

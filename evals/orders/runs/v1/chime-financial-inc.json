@@ -1,0 +1,59 @@
+{
+  "laws": [
+    {
+      "quote": "Chime violated §§ 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Chime's failure to return consumer funds in a reasonable amount of time caused or was likely to cause substantial injury in the form of the lost use of funds.",
+      "page": 6,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate §§ 1031 and 1036 of the CFPA, and are prohibited from unfairly failing to provide refund checks for closed accounts within a reasonable amount of time",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent must create and implement a comprehensive compliance plan designed to ensure that Respondent's post-closure account-refund practices comply with all applicable laws",
+      "page": 7,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $1.3 million, for the purpose of providing redress to Affected Consumers",
+      "page": 10,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "include the form of the communications (Redress Notices) to be sent to Affected Consumers notifying them of their right to redress",
+      "page": 11,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "One year after the Effective Date, Respondent must submit to the Enforcement Director an accurate written compliance progress report that has been approved by the Board",
+      "page": 8,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $3.25 million to the Bureau.",
+    "page": 16,
+    "value": 3250000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $1.3 million, for the purpose of providing redress to Affected Consumers",
+    "page": 10,
+    "value": 1300000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 26,
+    "value": 5
+  }
+}

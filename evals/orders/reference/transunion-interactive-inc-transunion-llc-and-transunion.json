@@ -1,0 +1,69 @@
+{
+  "laws": [
+    {
+      "value": "CFPA",
+      "quote": "Respondents engaged in deceptive acts or practices in violation of sections 1031(a) and 1036(a)(1)(B) of the CFPA, 12 U.S.C. §§ 5531(a), 5536(a)(1)(B).",
+      "page": 11
+    }
+  ],
+  "conduct": [
+    {
+      "value": "deceptive_marketing",
+      "quote": "Respondents deceptively market credit scores to consumers by falsely representing",
+      "page": 1
+    },
+    {
+      "value": "unlawful_fees",
+      "quote": "consumers did not know they had been automatically enrolled in a Negative Option subscription plan for the TUCM Product until they discovered a charge – usually of $16.99 per month",
+      "page": 11
+    }
+  ],
+  "changes": [
+    {
+      "value": "stop_conduct",
+      "quote": "may not misrepresent, or assist others in misrepresenting, expressly or impliedly: i. Any material fact about the cost or price of a Credit-Related Product",
+      "page": 12
+    },
+    {
+      "value": "other",
+      "quote": "must provide a simple mechanism for a consumer to immediately cancel the purchase of any Credit-Related Product",
+      "page": 14
+    },
+    {
+      "value": "compliance_program",
+      "quote": "Further develop and implement comprehensive policies and procedures for improving communication with consumers regarding Credit-Related Products",
+      "page": 15
+    },
+    {
+      "value": "consumer_remediation",
+      "quote": "If a redress check for any consumer is returned to Respondent after such second mailing",
+      "page": 19
+    },
+    {
+      "value": "consumer_notices",
+      "quote": "Include the form of the letters (“Notification Letters”) and envelopes to be sent notifying consumers of the redress payments",
+      "page": 19
+    },
+    {
+      "value": "reporting_to_cfpb",
+      "quote": "Respondents must submit to the Assistant Deputy for Consumer Reporting an accurate written compliance progress report (Compliance Report)",
+      "page": 23
+    }
+  ],
+  "civil_penalty_usd": {
+    "value": 3000000,
+    "quote": "Respondents must pay a civil money penalty of $3,000,000 to the Bureau.",
+    "page": 20
+  },
+  "redress_usd": {
+    "value": 13930000,
+    "quote": "Respondents must reserve or deposit into a segregated deposit account $13,930,000 for the purpose of providing redress to Affected Consumers.",
+    "page": 18
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "value": 5,
+    "quote": "This Consent Order will terminate five years from the Effective Date",
+    "page": 29
+  }
+}

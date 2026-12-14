@@ -1,0 +1,36 @@
+{
+  "laws": [
+    {
+      "quote": "Plaintiffs have established entitlement to judgment as a matter of law on the FDCPA and Article 10 constructive-fraud claims against Douglas and Mary-Kate MacKinnon",
+      "page": 10,
+      "value": "FDCPA"
+    },
+    {
+      "quote": "The same conclusion is reached on the State's Article 10 claim. Under the law applicable at the time of Douglas's transfer",
+      "page": 9,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "a reasonable person would have believed that he would incur debts (i.e. civil monetary judgments) beyond his ability to pay where (1) he was engaging in unlawful debt-collection activities",
+      "page": 8,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "Douglas 'knew that his entities were engaged in unlawful practices, including adding unwarranted charges to consumers' accounts and collectors collecting amounts over the balance due.'",
+      "page": 8,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Douglas had fraudulently conveyed a million-dollar property located in East Amherst, New York, to Amy and Mary-Kate.",
+      "page": 2,
+      "value": "other"
+    }
+  ],
+  "changes": [],
+  "civil_penalty_usd": null,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

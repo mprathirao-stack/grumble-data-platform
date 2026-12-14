@@ -1,0 +1,4 @@
+- Redress $29,664 from 'not less than $29,664.37'? → Keep 29664, because "not less than X" is X and cents are dropped.
+- 'consumer_notices' only weakly supported? → Keep it, because the required Redress Plan must cover "locating Affected Consumers and notifying them that they are entitled to refunds" (page 25-26).
+- Changed the consumer_remediation quote from the deposit sentence (page 25) to "method by which Respondent will refund Affected Consumers" (page 26), because it shows the company itself refunds consumers, which the guide requires; value unchanged.
+- No other changes.
