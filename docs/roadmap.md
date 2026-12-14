@@ -45,7 +45,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | BI | A public site with charts and a status page | Company pages, a BI dashboard, downloads, in-browser SQL |
 | Data science | Not yet | A late-response classifier, a forecast, an early-warning backtest, segmentation |
 | ML engineering | Not yet | Experiment tracking, a model card, scoring in the daily run, drift checks |
-| AI engineering | Not yet | Language-model extraction with an evaluation, themes, plain-English questions |
+| AI engineering | Not yet | Language-model extraction with an evaluation, semantic search, cited answers, incident drafts, themes, plain-English questions |
 | Data governance | Contracts, specs, reviewed corrections and matches, freshness and reconciliation tests | Volume checks, lineage, a metadata catalog |
 | Platform | Runs from releases only, objectives, a status page, postmortems, an archive | Alerts, environments, a restore drill, cost per run, infrastructure as code |
 | Streaming | Not yet | Daily changes replayed as events through Kafka |
@@ -156,7 +156,18 @@ Ideas:
 Ideas:
 
 - A local open model reading the enforcement orders into validated fields, scored against a hand-
-  checked sample ([#62](https://github.com/mprathirao-stack/grumble-data-platform/issues/62)).
+  checked sample, with each prompt version kept with its score ([#62](https://github.com/mprathirao-stack/grumble-data-platform/issues/62)).
+- Search the orders by meaning: paragraph embeddings stored in DuckDB, combined with keyword
+  search, scored on 30 test searches ([#75](https://github.com/mprathirao-stack/grumble-data-platform/issues/75)).
+- Questions about the orders answered from the paragraphs the search returns, with citations,
+  scored on whether answers are supported and on saying "not in the orders" when they aren't
+  ([#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76)).
+- A draft incident summary when a check fires, from an agent with read-only tools, tested on faults
+  injected on purpose ([#77](https://github.com/mprathirao-stack/grumble-data-platform/issues/77)).
+- A written summary on each company page, with a check that every number in it matches the
+  warehouse ([#78](https://github.com/mprathirao-stack/grumble-data-platform/issues/78)).
+- Optional: a small model fine-tuned with LoRA against prompting alone, on the same held-out
+  orders ([#79](https://github.com/mprathirao-stack/grumble-data-platform/issues/79)).
 - Themes in enforcement actions from sentence embeddings
   ([#63](https://github.com/mprathirao-stack/grumble-data-platform/issues/63)).
 - Plain-English questions answered through the semantic layer, scored on questions with known
@@ -239,7 +250,10 @@ Sizes are rough estimates in working days.
   code, objectives and a status page, postmortems, a cold archive, table specs. Next: diagrams,
   milestone results notes, alerts, a row-count check, a restore drill, a rerun test, dev and production data, cost per run,
   the Cloudflare side as code.
-- **M4, enforcement and analysis (v0.11; next about 6 days).** Done: the 386 enforcement actions
+- **M7, first slice: reading and searching the orders (next, about 3 days).** Reading the orders
+  with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).
+  The incident draft (#77) follows the alert and row-count check in M3.
+- **M4, enforcement and analysis (v0.11; then about 6 days).** Done: the 386 enforcement actions
   read into records and matched to complaint companies ([enforcement actions](enforcement.md)).
   Next: complaints before enforcement, company pages, statistics in the report, fair comparisons, an
   early-warning backtest.
@@ -247,13 +261,15 @@ Sizes are rough estimates in working days.
   in-browser SQL.
 - **M6, data science and ML (about 7 days).** The late-response classifier with tracking, a model
   card and daily scoring; a forecast; segmentation; probabilistic name matching.
-- **M7, AI (about 6 days).** Reading the orders with a language model, themes, and plain-English
-  questions, each with an evaluation.
+- **M7, AI, the rest (about 5 days).** Incident drafts, company summaries, themes, plain-English
+  questions and the optional fine-tuning comparison, each with an evaluation.
 - **M8, platform at scale (about 9 days).** Spark, S3-style storage and a catalog service, lineage
   and a metadata catalog, Kafka, change-only storage, a benchmark.
 
-The order follows what each step adds: first the operations gaps a reviewer would notice, then the
-project's own question, then BI, models and AI, and the scale-out work last because the one-machine
+The order follows what each step adds: first the operations gaps a reviewer would notice, then a
+first AI slice on the enforcement orders, because the orders are the richest text Grumble holds and
+the later AI work builds on reading them, then the project's own question, then BI, models and the
+rest of the AI work, and the scale-out work last because the one-machine
 platform already answers every question here.
 
 ## Pipeline
@@ -287,6 +303,7 @@ platform already answers every question here.
 | Collibra / Alation | OpenMetadata (Apache 2.0) with OpenLineage (M8) |
 | SageMaker / Databricks ML | scikit-learn, LightGBM, MLflow (BSD / MIT / Apache 2.0) (M6) |
 | Hosted LLM APIs | A local open-weights model with an OSI licence (M7) |
+| Pinecone / hosted vector databases | DuckDB's `vss` extension (MIT) (M7) |
 | Confluent Cloud | Redpanda or Apache Kafka (M8) |
 | Terraform Cloud | OpenTofu (MPL 2.0) (M3) |
 
