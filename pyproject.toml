@@ -11,6 +11,7 @@ dependencies = [
     "beautifulsoup4>=4.15.0",
     "dbt-core>=1.12.8",
     "dbt-duckdb>=1.11.1",
+    "dbt-metricflow>=0.16.0",
     "dlt[duckdb]>=1.33",
     "duckdb>=2.0.1",
     "fastembed>=0.10.0",

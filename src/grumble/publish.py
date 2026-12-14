@@ -12,7 +12,7 @@ from typing import Any
 
 import duckdb
 
-from grumble import before_enforcement, companies, fair, lake, paths, tables
+from grumble import before_enforcement, companies, fair, lake, metrics, paths, tables
 
 MAX_FILE_BYTES = 5 * 1024 * 1024  # keep each published file a quick download
 
@@ -23,35 +23,32 @@ def _rows(con: duckdb.DuckDBPyConnection, sql: str) -> list[dict[str, Any]]:
     return [dict(zip(names, row, strict=True)) for row in cursor.fetchall()]
 
 
-def summary(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
-    """Headline numbers for the landing page."""
+def summary(con: duckdb.DuckDBPyConnection, layer: metrics.SemanticLayer) -> dict[str, Any]:
+    """Headline numbers for the landing page. The three metrics come from the semantic layer."""
     [row] = _rows(
         con,
         """
         select
-            count(*)                                            as complaints,
             count(distinct company_key)                         as companies,
             min(date_received)::varchar                         as first_complaint,
             max(date_received)::varchar                         as last_complaint,
             count(*) filter (where is_in_progress)              as in_progress,
-            round(avg(is_timely::int), 4)                       as timely_share,
             count(*) filter (where date_received >
                 (select max(date_received) from gold.fct_complaints) - interval 30 day)
                                                                 as last_30_days
         from gold.fct_complaints
         """,
     )
-    [bureaus] = _rows(
-        con,
-        """
-        select round(avg(c.is_credit_bureau::int), 4) as credit_bureau_share
-        from gold.fct_complaints f join gold.dim_company c using (company_key)
-        """,
-    )
+    [m] = layer.rows(metrics.METRICS)
+    defined = {
+        "complaints": m["complaints"],
+        "timely_share": round(m["timely_response_rate"], 4),
+        "credit_bureau_share": round(m["credit_bureau_share"], 4),
+    }
     [snap] = _rows(
         con, "select max(snapshot_date)::varchar as snapshot_date from silver.stg_complaints"
     )
-    return {**row, **bureaus, **snap}
+    return {**defined, **row, **snap}
 
 
 def latest_days(con: duckdb.DuckDBPyConnection, days: int = 60) -> list[dict[str, Any]]:
@@ -68,18 +65,18 @@ def latest_days(con: duckdb.DuckDBPyConnection, days: int = 60) -> list[dict[str
     )
 
 
-def monthly_totals(con: duckdb.DuckDBPyConnection) -> list[dict[str, Any]]:
+def monthly_totals(layer: metrics.SemanticLayer) -> list[dict[str, Any]]:
     """Complaints per month, credit bureaus and everyone else, for the long-run chart."""
-    return _rows(
-        con,
-        """
-        select month_start::varchar as month,
-               coalesce(sum(complaints) filter (where is_credit_bureau), 0)     as credit_bureaus,
-               coalesce(sum(complaints) filter (where not is_credit_bureau), 0) as other_companies
-        from gold.agg_monthly_by_family
-        group by all order by month
-        """,
-    )
+    months: dict[str, dict[str, Any]] = {}
+    for row in layer.rows(
+        ["complaints"], ["metric_time__month", "company__is_credit_bureau"], ["metric_time__month"]
+    ):
+        month = row["metric_time__month"].date().isoformat()
+        out = months.setdefault(month, {"month": month, "credit_bureaus": 0, "other_companies": 0})
+        out["credit_bureaus" if row["company__is_credit_bureau"] else "other_companies"] += row[
+            "complaints"
+        ]
+    return list(months.values())
 
 
 def pipeline_run(dbt_target: Path) -> dict[str, Any]:
@@ -227,6 +224,7 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
     """Write the site's data files and return their paths."""
     out_dir.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(warehouse), read_only=True)
+    layer = metrics.SemanticLayer(dbt_target / "semantic_manifest.json", con)
     written: list[Path] = []
 
     monthly = out_dir / "monthly_by_family.parquet"
@@ -245,9 +243,9 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
     site = {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "source": {k: source.get(k) for k in ("url", "last_modified", "snapshot_date", "bytes")},
-        "summary": summary(con),
+        "summary": summary(con, layer),
         "latest_days": latest_days(con),
-        "monthly": monthly_totals(con),
+        "monthly": monthly_totals(layer),
         "history": history(con, raw_bulk),
         "api": api_feed(con),
         "before_enforcement": before_enforcement.run(con),

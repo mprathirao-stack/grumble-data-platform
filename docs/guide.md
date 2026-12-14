@@ -48,7 +48,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Twenty-eight decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Twenty-nine decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -60,6 +60,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [Company pages](company-pages.md) | One page per company: complaints, share, timely responses and actions |
 | [Fair comparisons](fair-comparisons.md) | States per 100,000 people and banks per $1 billion of deposits |
 | [Early warning](early-warning.md) | A complaint signal backtested against enforcement actions, and why it fails |
+| [Semantic layer](semantic-layer.md) | The metrics defined once with dbt MetricFlow, and how the site reads them |
 | [Column definitions](../transform/models/columns.md) | Each column defined once, reused by the dbt docs |
 | This guide | Where everything is and how each concept appears |
 
@@ -211,7 +212,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Incremental models | Rebuilding only new partitions of a big table | `stg_complaint_versions` | Built, v0.2 | Analytics engineering |
 | Entity resolution | Deciding which names mean the same company | `grumble match`, exact names automatic, close ones reviewed ([match.py](../src/grumble/match.py), [D16](decisions.md)) | Built, v0.11 | Data governance, data science |
 | Probabilistic record linkage | Matching by learned scores instead of rules | Splink, tested against the reviewed matches | Planned, [#42](https://github.com/mprathirao-stack/grumble-data-platform/issues/42) | Data science |
-| Semantic layer | Each metric defined once, used everywhere | dbt MetricFlow for complaints, timely-response rate, complaint share | Planned, [#57](https://github.com/mprathirao-stack/grumble-data-platform/issues/57) | Analytics engineering |
+| Semantic layer | Each metric defined once, used everywhere | dbt MetricFlow for complaints, timely-response rate, credit-bureau share ([semantic layer](semantic-layer.md)) | Built, [#57](https://github.com/mprathirao-stack/grumble-data-platform/issues/57) | Analytics engineering |
 | Distributed compute (Spark) | Splitting work over many machines | One PySpark job on Spark and on Sail | Planned, [#65](https://github.com/mprathirao-stack/grumble-data-platform/issues/65) | Data engineering |
 | Engine benchmarking | Measuring which engine is fastest for this work | DuckDB, Polars, Sail and Spark on the same job | Planned, [#33](https://github.com/mprathirao-stack/grumble-data-platform/issues/33) | Platform |
 

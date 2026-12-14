@@ -57,8 +57,12 @@ models:
 
   - name: dim_date
     description: One row per calendar day, from the first complaint to the snapshot date.
+    # the semantic layer's calendar (MetricFlow fills and rolls up days from it)
+    time_spine:
+      standard_granularity_column: date_day
     columns:
       - name: date_day
+        granularity: day
         description: "{{ doc('date_day') }}"
         data_tests:
           - unique
