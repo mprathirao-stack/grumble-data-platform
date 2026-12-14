@@ -310,3 +310,13 @@ or fail: it shows real progress, lets a query be written and queued meanwhile, f
 with Try again and a link to the downloads, and gives up after 90 seconds. The engine's worker never
 reports a failed download, so the page downloads the engine file itself and passes it on. Browser
 tests answer the CDN's requests from the installed package, so CI never depends on the CDN.
+
+## D29. MetricFlow defines the metrics; publish compiles them and runs the SQL itself (2026-12-14, accepted)
+
+The site's three headline metrics are defined once in dbt's semantic layer, so the site and the
+dashboard can't disagree on what "answered on time" means. Publish uses MetricFlow only to compile a
+metric request into SQL and runs it on its own read-only DuckDB connection, rather than letting
+MetricFlow open a second connection through dbt, which would conflict with the open warehouse. The
+switch was accepted only after the published summary and monthly series came out identical to the
+hand-written SQL they replace. A company's monthly share stays in Python: it is a share of a total
+that ignores the company, which MetricFlow does not express ([semantic layer](semantic-layer.md)).

@@ -40,7 +40,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Area | Shows today | Planned |
 |---|---|---|
 | Data engineering | Three sources, incremental loads, a versioned Iceberg lake, a dbt warehouse, a daily Airflow run, safe reruns | Spark, S3-style storage, change-only storage |
-| Analytics engineering | A star schema, 77 data tests, a type 2 history, table specs, published dbt docs | Metrics defined once in a semantic layer |
+| Analytics engineering | A star schema, 77 data tests, a type 2 history, table specs, published dbt docs, a semantic layer | |
 | Data analysis | Six findings with caveats, a reconciliation of two sources | Complaints before enforcement, statistics, fair comparisons |
 | BI | A public site with charts and a status page | Company pages, a BI dashboard, downloads, in-browser SQL |
 | Data science | Not yet | A late-response classifier, a forecast, an early-warning backtest, segmentation |
@@ -82,12 +82,12 @@ Shows today:
 - A type 2 history.
 - A spec for every table the site reads.
 - Column definitions written once and published as dbt docs.
+- Complaints, the timely-response rate and the credit-bureau share defined once with dbt MetricFlow;
+  the site's headline numbers and monthly chart are computed from those definitions
+  (done; [semantic layer](semantic-layer.md),
+  [#57](https://github.com/mprathirao-stack/grumble-data-platform/issues/57)).
 
 Ideas:
-
-- Complaints, timely-response rate and complaint share defined once with dbt MetricFlow and read by
-  the site and the dashboard
-  ([#57](https://github.com/mprathirao-stack/grumble-data-platform/issues/57)).
 
 ### Data analysis
 
