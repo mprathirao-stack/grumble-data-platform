@@ -38,6 +38,8 @@ def test_the_steps_run_in_pipeline_order(dag):
     assert downstream(dag, "promote") == {"drive", "status"}
     assert downstream(dag, "drive") == {"prune"}
     assert downstream(dag, "status") == {"deploy"}
+    assert downstream(dag, "deploy") == {"alert"}
+    assert downstream(dag, "prune") == {"alert"}
 
 
 def test_status_and_deploy_run_even_when_a_step_failed(dag):
@@ -47,7 +49,14 @@ def test_status_and_deploy_run_even_when_a_step_failed(dag):
     # prune runs when the archive is switched off (skipped), never when it failed
     assert dag.get_task("drive").trigger_rule == "all_success"
     assert dag.get_task("prune").trigger_rule == "none_failed"
-    assert downstream(dag, "prune") == set()
+
+
+def test_the_alert_runs_last_and_is_the_only_leaf(dag):
+    # Airflow marks a run failed only when a leaf task fails; the alert exits 1 after a failed
+    # run, so it must be the one leaf, and it must run whatever happened before it
+    assert dag.get_task("alert").trigger_rule == "all_done"
+    assert dag.get_task("alert").retries == 0
+    assert [t.task_id for t in dag.leaves] == ["alert"]
 
 
 def test_the_schedule_is_daily_with_no_replays_and_one_run_at_a_time(dag):

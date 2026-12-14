@@ -136,5 +136,6 @@ def test_prune_keeps_the_newest_and_anything_not_yet_in_bronze(tmp_path: Path):
 def test_the_status_page_lists_every_step_of_the_daily_run_in_order():
     dag = (Path(__file__).parents[1] / "orchestration" / "dags" / "grumble_daily.py").read_text()
     in_dag = re.findall(r"""grumble\(f?["']([a-z]+)""", dag)
-    housekeeping = {"drive", "prune", "status"}  # after promote; they never change the site's data
+    # after promote; they never change the site's data
+    housekeeping = {"drive", "prune", "status", "deploy", "alert"}
     assert [s for s in in_dag if s not in housekeeping] == ops.STEPS

@@ -98,10 +98,15 @@ def timed_step(
     return code
 
 
+def read_run(data_dir: Path, run_id: str) -> list[dict[str, Any]]:
+    """Every line of a run's log, oldest first (a retried step appears more than once)."""
+    path = _run_file(data_dir, run_id)
+    return [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
+
+
 def summarize(data_dir: Path, run_id: str, finished: datetime) -> dict[str, Any]:
     """One run, from its log: every step's outcome and whether the run as a whole succeeded."""
-    path = _run_file(data_dir, run_id)
-    lines = [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
+    lines = read_run(data_dir, run_id)
     latest = {line["step"]: line for line in lines}  # a retried step: its last attempt counts
     steps = []
     for name in STEPS:

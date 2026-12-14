@@ -15,6 +15,9 @@ Settings come from the service's environment, never from this file:
   GRUMBLE_PRUNE_KEEP        delete downloaded zips already in bronze but the newest N;
                             unset: keep them all
   GRUMBLE_BULK_EVERY_DAYS   how often to take a full copy of the bulk file (default 7)
+  GRUMBLE_ALERT_REPO        owner/name of the GitHub repository to open failure issues in
+  GRUMBLE_ALERT_TOKEN       a token that can only write that repository's issues;
+                            either unset: failures show on the status page only
 """
 
 from datetime import datetime, timedelta
@@ -147,9 +150,17 @@ with DAG(
         task_id="deploy",
         doc_md="Deploy: fresh data after a good run; after a failed one, yesterday's data and "
         "today's status, so the status page shows the failure.",
-        bash_command='[ -n "${GRUMBLE_DEPLOY_COMMAND:-}" ] || exit 99; '
-        'GRUMBLE_CHECKOUT="$PWD" bash -c "$GRUMBLE_DEPLOY_COMMAND"',
+        bash_command='[ -n "${GRUMBLE_DEPLOY_COMMAND:-}" ] || exit 99; ' + grumble("deploy"),
         trigger_rule=TriggerRule.ALL_DONE,
+    )
+    alert = BashOperator(
+        task_id="alert",
+        doc_md="Last: after a failed run, open a GitHub issue naming the failed step (or comment "
+        "on the open one); after a good run, close it. Exits 1 after a failed run, so the run "
+        "is marked failed.",
+        bash_command=grumble("alert"),
+        trigger_rule=TriggerRule.ALL_DONE,
+        retries=0,  # it exits 1 to mark a failed run; running it again changes nothing
     )
 
     (
@@ -164,6 +175,7 @@ with DAG(
         >> report
         >> promote
     )
-    # a leaf: if any data step or the archive failed, the whole run is marked failed
     promote >> drive >> prune
     promote >> status >> deploy
+    # last, after everything else, so it sees every step's outcome
+    [deploy, prune] >> alert

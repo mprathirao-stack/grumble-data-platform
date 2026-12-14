@@ -2,13 +2,14 @@
 
 import argparse
 import os
+import subprocess
 import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
 
 import duckdb
 
-from grumble import drive, lake, match, ops, paths, publish, report
+from grumble import alert, drive, lake, match, ops, paths, publish, report
 from grumble.ingest import api, archive, bronze, bulk, check, enforcement
 
 
@@ -62,6 +63,10 @@ def main(argv: list[str] | None = None) -> int:
     status.add_argument("--run-id", required=True)
     drv = sub.add_parser("drive", help="copy downloaded zips to the Google Drive cold archive")
     drv.add_argument("--keep", type=int, default=8, help="newest archived copies to keep")
+    sub.add_parser("deploy", help="run GRUMBLE_DEPLOY_COMMAND to deploy the site's data")
+    sub.add_parser(
+        "alert", help="open, update or close the GitHub issue for this run (GRUMBLE_RUN_ID)"
+    )
     prune = sub.add_parser("prune", help="delete downloaded zips already landed in bronze")
     prune.add_argument("--keep", type=int, default=2, help="newest zips to keep regardless")
     args = parser.parse_args(argv)
@@ -208,6 +213,26 @@ def run(args: argparse.Namespace) -> int:
             f"drive: uploaded {len(result.uploaded)} ({', '.join(result.uploaded) or 'none'}), "
             f"{len(result.already)} already archived, removed {len(result.removed)} older"
         )
+    elif args.step == "deploy":
+        command = os.environ.get("GRUMBLE_DEPLOY_COMMAND")
+        if not command:
+            print("deploy: set GRUMBLE_DEPLOY_COMMAND to the deploy command", file=sys.stderr)
+            return 2
+        env = {**os.environ, "GRUMBLE_CHECKOUT": os.getcwd()}
+        return subprocess.run(["bash", "-c", command], env=env, check=False).returncode
+    elif args.step == "alert":
+        run_id = os.environ.get("GRUMBLE_RUN_ID")
+        if not run_id:
+            print("alert: set GRUMBLE_RUN_ID to the run to report on", file=sys.stderr)
+            return 2
+        found = alert.failures(paths.DATA_DIR, run_id)
+        token, repo = os.environ.get("GRUMBLE_ALERT_TOKEN"), os.environ.get("GRUMBLE_ALERT_REPO")
+        if token and repo:
+            print(f"alert: {alert.sync(alert.GitHub(repo, token), run_id, found)}")
+        else:
+            print("alert: GRUMBLE_ALERT_TOKEN or GRUMBLE_ALERT_REPO not set; no issue opened")
+        # like `status`: exit 1 after a failed run, so Airflow marks the run failed
+        return 1 if found else 0
     elif args.step == "prune":
         removed = ops.prune_raw(paths.RAW_BULK, paths.BRONZE, args.keep)
         print(f"prune: removed {len(removed)} zip(s) already in bronze")
