@@ -36,32 +36,54 @@ export function HistorySection({ history }: { history: History }) {
 	);
 }
 
+// The daily run takes a new full copy of the bulk file when the newest stored one is this many days
+// old (GRUMBLE_BULK_EVERY_DAYS in the scheduler, 7 by default).
+const WEEKLY_COPY_DAYS = 7;
+
+/** The date the next weekly copy is due: the newest stored copy plus WEEKLY_COPY_DAYS. */
+export function nextCopyDue(snapshots: History["snapshots"]): string | null {
+	const newest = snapshots.at(-1)?.snapshot_date;
+	if (!newest) return null;
+	const due = new Date(`${newest}T00:00:00Z`);
+	due.setUTCDate(due.getUTCDate() + WEEKLY_COPY_DAYS);
+	return due.toISOString().slice(0, 10);
+}
+
 function Timeline({ snapshots }: { snapshots: History["snapshots"] }) {
+	const due = nextCopyDue(snapshots);
 	return (
-		<ol className="reveal grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Stored snapshots">
-			{snapshots.map((s, i) => {
-				const archived = s.source === "internet-archive";
-				const Icon = archived ? Archive : Download;
-				return (
-					<li
-						key={s.snapshot_date}
-						className="reveal flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 shadow-sm"
-						style={stagger(i, 45)}
-					>
-						<span className="grid size-8 place-items-center rounded-full bg-brand/10 text-brand">
-							<Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
-						</span>
-						<span>
-							<span className="block font-semibold text-sm">{fmt.date(s.snapshot_date)}</span>
-							<span className="block text-[12px] text-muted-foreground">
-								{fmt.full(s.complaints)} complaints ·{" "}
-								{archived ? "Internet Archive copy" : "downloaded from the CFPB"}
+		<div className="space-y-3">
+			<ol className="reveal grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Stored snapshots">
+				{snapshots.map((s, i) => {
+					const archived = s.source === "internet-archive";
+					const Icon = archived ? Archive : Download;
+					return (
+						<li
+							key={s.snapshot_date}
+							className="reveal flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 shadow-sm"
+							style={stagger(i, 45)}
+						>
+							<span className="grid size-8 place-items-center rounded-full bg-brand/10 text-brand">
+								<Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />
 							</span>
-						</span>
-					</li>
-				);
-			})}
-		</ol>
+							<span>
+								<span className="block font-semibold text-sm">{fmt.date(s.snapshot_date)}</span>
+								<span className="block text-[12px] text-muted-foreground">
+									{fmt.full(s.complaints)} complaints ·{" "}
+									{archived ? "Internet Archive copy" : "downloaded from the CFPB"}
+								</span>
+							</span>
+						</li>
+					);
+				})}
+			</ol>
+			{due && (
+				<p className="reveal text-[13px] text-muted-foreground">
+					These are the full copies compared below. The next weekly copy is due on {fmt.date(due)}; the
+					headline numbers use each day's file.
+				</p>
+			)}
+		</div>
 	);
 }
 

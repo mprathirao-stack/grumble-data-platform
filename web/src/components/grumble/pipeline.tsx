@@ -21,10 +21,7 @@ export function Pipeline({ data }: { data: SiteData }) {
 	return (
 		<div className="space-y-5">
 			<dl className="reveal grid overflow-hidden rounded-3xl border bg-card shadow-sm sm:grid-cols-2 lg:grid-cols-5">
-				<Kpi
-					label="CFPB file published"
-					value={data.source.last_modified ? fmt.date(data.source.last_modified) : "—"}
-				/>
+				<Kpi label="CFPB file used" value={fmt.date(data.summary.snapshot_date)} />
 				<Kpi label="Rows loaded" value={fmt.full(data.summary.complaints)} />
 				<Kpi label="Tables built" value={String(p.models)} />
 				<Kpi
