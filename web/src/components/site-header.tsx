@@ -36,6 +36,9 @@ export function SiteHeader() {
 					<a href="/#pipeline" className="hover:text-foreground">
 						Pipeline
 					</a>
+					<Link to="/tables" className="hover:text-foreground">
+						Download
+					</Link>
 					<a href="/data/findings/" className="font-semibold text-brand hover:underline">
 						Findings
 					</a>

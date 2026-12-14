@@ -58,6 +58,15 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
         if path.name != "index.json":
             jsonschema.validate(json.loads(path.read_text()), company_schema)
     assert len(company_files) == len(index["companies"]) + 1
+    # the table downloads: an index meeting its contract, and every file it lists
+    tables = json.loads((out / "tables" / "index.json").read_text())
+    jsonschema.validate(tables, json.loads((contracts / "table-index.schema.json").read_text()))
+    assert {t["name"] for t in tables["not_published"]} == {
+        "fct_complaints",
+        "dim_complaint_history",
+    }
+    assert all((out / f["path"]).exists() for t in tables["tables"] for f in t["files"])
+    assert any(t["name"] == "agg_company_month" and t["grain"] for t in tables["tables"])
     run = site["pipeline"]
     # one warning by design: complaint 1002's response differs between the API and the bulk file
     assert run["tests"] == run["tests_passed"] + run["tests_warned"]

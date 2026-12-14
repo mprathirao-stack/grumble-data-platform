@@ -1,17 +1,20 @@
 // Writes the data contracts in contracts/ from the zod schemas the site validates with:
 // site.schema.json (src/lib/site-data.ts), status.schema.json (src/lib/status-data.ts), and
-// company-index.schema.json and company.schema.json (src/lib/company-data.ts).
+// company-index.schema.json and company.schema.json (src/lib/company-data.ts), and
+// table-index.schema.json (src/lib/table-data.ts).
 import { writeFileSync } from "node:fs";
 import { z } from "zod";
 import { Company, CompanyIndex } from "../src/lib/company-data";
 import { SiteData } from "../src/lib/site-data";
 import { StatusData } from "../src/lib/status-data";
+import { TableIndex } from "../src/lib/table-data";
 
 for (const [name, schema] of [
 	["site", SiteData],
 	["status", StatusData],
 	["company-index", CompanyIndex],
 	["company", Company],
+	["table-index", TableIndex],
 ] as const) {
 	const path = new URL(`../../contracts/${name}.schema.json`, import.meta.url);
 	writeFileSync(path, `${JSON.stringify(z.toJSONSchema(schema), null, "\t")}\n`);

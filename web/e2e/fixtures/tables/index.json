@@ -1,0 +1,120 @@
+{
+  "tables": [
+    {
+      "name": "agg_company_month",
+      "schema": "gold",
+      "description": "",
+      "grain": null,
+      "owner": null,
+      "freshness": null,
+      "rows": 12,
+      "columns": [
+        {
+          "name": "company_key",
+          "type": "VARCHAR",
+          "description": ""
+        },
+        {
+          "name": "month_start",
+          "type": "TIMESTAMP",
+          "description": ""
+        },
+        {
+          "name": "complaints",
+          "type": "BIGINT",
+          "description": ""
+        }
+      ],
+      "files": [
+        {
+          "format": "parquet",
+          "path": "tables/gold.agg_company_month.parquet",
+          "bytes": 735
+        },
+        {
+          "format": "csv",
+          "path": "tables/gold.agg_company_month.csv",
+          "bytes": 359
+        }
+      ]
+    },
+    {
+      "name": "dim_company",
+      "schema": "gold",
+      "description": "One row per company.",
+      "grain": "A company.",
+      "owner": null,
+      "freshness": "Daily.",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "company_key",
+          "type": "VARCHAR",
+          "description": ""
+        },
+        {
+          "name": "company_name",
+          "type": "VARCHAR",
+          "description": "The name."
+        },
+        {
+          "name": "complaints",
+          "type": "INTEGER",
+          "description": ""
+        }
+      ],
+      "files": [
+        {
+          "format": "parquet",
+          "path": "tables/gold.dim_company.parquet",
+          "bytes": 547
+        },
+        {
+          "format": "csv",
+          "path": "tables/gold.dim_company.csv",
+          "bytes": 77
+        }
+      ]
+    },
+    {
+      "name": "us_states",
+      "schema": "reference",
+      "description": "",
+      "grain": null,
+      "owner": null,
+      "freshness": null,
+      "rows": 1,
+      "columns": [
+        {
+          "name": "state",
+          "type": "VARCHAR",
+          "description": ""
+        },
+        {
+          "name": "state_fips",
+          "type": "VARCHAR",
+          "description": ""
+        }
+      ],
+      "files": [
+        {
+          "format": "parquet",
+          "path": "tables/reference.us_states.parquet",
+          "bytes": 323
+        },
+        {
+          "format": "csv",
+          "path": "tables/reference.us_states.csv",
+          "bytes": 23
+        }
+      ]
+    }
+  ],
+  "not_published": [
+    {
+      "name": "fct_complaints",
+      "rows": 1,
+      "reason": "One row per complaint, about 20 million rows: too big to host here. Download the CFPB's bulk file, or build the warehouse with the commands in the README."
+    }
+  ]
+}

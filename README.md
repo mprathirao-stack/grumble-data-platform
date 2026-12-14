@@ -11,7 +11,8 @@ build data platforms and want to see one done in the open.
 
 **Live site:** [grumble.mprathi.com](https://grumble.mprathi.com) (Cloudflare Workers, free tier) ·
 **[Findings report](https://grumble.mprathi.com/data/findings/)**: what the data shows, every number computed ·
-**[Status](https://grumble.mprathi.com/status)**: the daily run, its objectives and every recent run.
+**[Status](https://grumble.mprathi.com/status)**: the daily run, its objectives and every recent run ·
+**[Download the tables](https://grumble.mprathi.com/tables)**: every published table as Parquet and CSV.
 
 New here? The [guide](docs/guide.md) links every page and shows where each data concept appears in the project.
 

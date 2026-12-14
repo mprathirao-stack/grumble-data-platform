@@ -1,6 +1,32 @@
 version: 2
 
 seeds:
+  - name: credit_bureaus
+    description: >
+      The three nationwide credit bureaus as the complaint data names them. Complaints about them
+      are most of the total since 2020, so many charts and rates are also shown without them.
+    columns:
+      - name: company
+        description: The company name exactly as complaints give it.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: product_families
+    description: >
+      Groups the CFPB's product names into stable families. The CFPB renamed its products in 2017
+      and 2023; a family puts the old and new names for the same kind of product together.
+    columns:
+      - name: product
+        description: The product exactly as complaints give it.
+        data_tests:
+          - unique
+          - not_null
+      - name: product_family
+        description: The family it belongs to.
+      - name: taxonomy_era
+        description: The years the CFPB used this product name.
+
   - name: enforcement_amount_corrections
     config:
       column_types: {reported_usd: bigint, corrected_usd: bigint}
@@ -66,13 +92,21 @@ seeds:
       takes on the site's tile map (row and column on a 8 by 12 grid, roughly where it lies).
     columns:
       - name: state
+        description: Two-letter postal code.
         data_tests:
           - unique
           - not_null
       - name: state_fips
+        description: The Census Bureau's two-digit FIPS code, as text to keep its leading zero.
         data_tests:
           - unique
           - not_null
+      - name: state_name
+        description: The state's name.
+      - name: tile_row
+        description: Row of the state's square on the site's tile map, from the top.
+      - name: tile_col
+        description: Column of the state's square on the site's tile map, from the left.
 
   - name: bank_name_aliases
     description: >
@@ -90,6 +124,7 @@ seeds:
         data_tests:
           - not_null
       - name: reason
+        description: Why the two names are the same bank, in a sentence.
         data_tests:
           - not_null
 

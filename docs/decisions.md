@@ -290,3 +290,12 @@ It failed at all three thresholds tried, below the base rate each time. The writ
 and keeps the threshold sweep, so the result can't be read as a tuning problem. The current list of
 companies whose signal is on was dropped: publishing named companies as an "early warning" would
 imply a forecast the backtest refutes ([results](early-warning.md)).
+
+## D27. Tables are published whole, in Parquet and CSV, with their specs beside them (2026-12-14, accepted)
+
+Every gold and reference table goes to the site as Parquet (small, typed, read by every data tool
+and by the in-browser SQL page) and CSV (for spreadsheets). An index carries each table's
+description, grain, freshness and columns from the dbt manifest, so the docs and the downloads can't
+disagree. The site keeps every file under 5 MB: a CSV over that is gzip-compressed rather than
+split, and the two complaint-level tables (about 20 million rows each) are listed with how to get
+them instead of published. Rows are written sorted, so a rerun publishes identical files.

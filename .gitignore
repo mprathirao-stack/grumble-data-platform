@@ -19,6 +19,9 @@ web/.data-next/
 *.csv
 !tests/fixtures/*.csv
 !transform/seeds/*.csv
+# tiny synthetic tables for the browser tests (made by tests/test_tables.py's warehouse)
+!web/e2e/fixtures/tables/*.csv
+!web/e2e/fixtures/tables/*.parquet
 
 # Python
 .venv/
