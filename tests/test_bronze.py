@@ -12,12 +12,12 @@ from grumble.ingest import bronze
 FIXTURE = Path(__file__).parent / "fixtures" / "complaints_sample.csv"
 
 
-def make_snapshot(tmp_path: Path, csv_text: str) -> Path:
-    snapshot = tmp_path / "raw" / "2026-12-09"
+def make_snapshot(tmp_path: Path, csv_text: str, day: str = "2026-12-09") -> Path:
+    snapshot = tmp_path / "raw" / day
     snapshot.mkdir(parents=True)
     with zipfile.ZipFile(snapshot / "complaints.csv.zip", "w") as zf:
         zf.writestr("complaints.csv", csv_text)
-    manifest = {"snapshot_date": "2026-12-09", "sha256": "f" * 64}
+    manifest = {"snapshot_date": day, "sha256": "f" * 64}
     (snapshot / "manifest.json").write_text(json.dumps(manifest))
     return snapshot
 
@@ -76,3 +76,32 @@ def test_older_files_load_without_consumer_narratives(tmp_path):
     assert "consumer_complaint_narrative" not in columns
     assert {"consumer_consent_provided", "consumer_disputed"} <= set(columns)
     assert result.rows == 4
+
+
+def first_rows(n: int) -> str:
+    """The fixture's header and its first n complaints (no fixture row spans lines)."""
+    return "".join(FIXTURE.read_text().splitlines(keepends=True)[: n + 1])
+
+
+def test_a_new_copy_with_far_fewer_rows_is_refused(tmp_path):
+    bronze_dir = tmp_path / "bronze"
+    bronze_dir.mkdir()
+    bronze.load_snapshot(make_snapshot(tmp_path, FIXTURE.read_text(), "2026-11-25"), bronze_dir)
+    cut = make_snapshot(tmp_path, first_rows(2), "2026-12-09")
+
+    with pytest.raises(bronze.ShrunkCopy, match="2 complaints, the last copy had 4"):
+        bronze.load_snapshot(cut, bronze_dir)
+    # nothing left behind that the lake or dbt could pick up
+    assert not (bronze_dir / "complaints" / "snapshot_date=2026-12-09").exists()
+
+    # a drop someone has checked can be let through
+    assert bronze.load_snapshot(cut, bronze_dir, max_drop_share=0.6).rows == 2
+
+
+def test_the_drop_check_ignores_an_older_copy_being_backfilled(tmp_path):
+    bronze_dir = tmp_path / "bronze"
+    bronze_dir.mkdir()
+    bronze.load_snapshot(make_snapshot(tmp_path, FIXTURE.read_text(), "2026-12-09"), bronze_dir)
+    # an old copy is expected to be smaller than today's
+    older = make_snapshot(tmp_path, first_rows(1), "2026-11-25")
+    assert bronze.load_snapshot(older, bronze_dir).rows == 1

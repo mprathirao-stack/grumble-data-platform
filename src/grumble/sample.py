@@ -24,7 +24,7 @@ TODAY = FIXTURES / "complaints_sample.csv"
 EARLIER = FIXTURES / "complaints_sample_earlier.csv"
 
 
-def land(data: Path, csv: Path, day: str) -> None:
+def land(data: Path, csv: Path, day: str, max_drop_share: float = bronze.MAX_DROP_SHARE) -> None:
     """Put a fixture CSV in the lake as the raw snapshot for `day`, then load it into bronze."""
     raw = data / "raw" / "bulk" / day
     raw.mkdir(parents=True)
@@ -41,13 +41,16 @@ def land(data: Path, csv: Path, day: str) -> None:
     }
     (raw / "manifest.json").write_text(json.dumps(manifest))
     (data / "bronze").mkdir(exist_ok=True)
-    bronze.load_snapshot(raw, data / "bronze")
+    bronze.load_snapshot(raw, data / "bronze", max_drop_share)
     lake.register(data)
 
 
-def dbt_build(data: Path, target: Path, logs: Path, dbt_vars: str | None = None) -> None:
+def dbt_build(
+    data: Path, target: Path, logs: Path, dbt_vars: str | None = None, *, expect_ok: bool = True
+) -> str:
     """dbt runs in its own process, as in production, so its DuckDB connection is closed before
-    publish opens the warehouse read-only."""
+    publish opens the warehouse read-only. Returns dbt's output; a test that expects a failing
+    build passes expect_ok=False."""
     dbt = Path(sys.executable).parent / "dbt"
     result = subprocess.run(
         [
@@ -63,7 +66,8 @@ def dbt_build(data: Path, target: Path, logs: Path, dbt_vars: str | None = None)
         text=True,
         check=False,
     )  # fmt: skip
-    assert result.returncode == 0, result.stdout[-2000:]
+    assert (result.returncode == 0) == expect_ok, result.stdout[-2000:]
+    return result.stdout
 
 
 def api_hit(row: dict[str, str], received_at: str, response: str | None = None) -> dict[str, Any]:

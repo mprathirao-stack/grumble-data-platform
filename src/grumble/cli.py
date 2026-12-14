@@ -28,6 +28,12 @@ def main(argv: list[str] | None = None) -> int:
     backfill.add_argument("--list", action="store_true", help="list the captures and stop")
     bronze_cmd = sub.add_parser("bronze", help="land raw snapshots as bronze Parquet")
     bronze_cmd.add_argument(
+        "--max-drop",
+        type=float,
+        default=bronze.MAX_DROP_SHARE,
+        help="land a newest copy with up to this share fewer rows than the last (default 0.01)",
+    )
+    bronze_cmd.add_argument(
         "--all", action="store_true", help="every snapshot not yet in bronze (default: newest)"
     )
     sub.add_parser("lake", help="register bronze files in the Iceberg table and list its commits")
@@ -112,7 +118,7 @@ def run(args: argparse.Namespace) -> int:
         if not todo:
             print("bronze: every snapshot is already loaded")
         for snapshot in todo:
-            result = bronze.load_snapshot(snapshot, paths.BRONZE)
+            result = bronze.load_snapshot(snapshot, paths.BRONZE, args.max_drop)
             print(f"bronze: {result.rows:,} rows -> {result.path}")
             if result.new_columns:
                 print(f"note: columns beyond today's 15: {result.new_columns}", file=sys.stderr)

@@ -58,13 +58,42 @@ def check_columns(headers: list[str]) -> list[str]:
     return [n for n in names if n not in EXPECTED_COLUMNS]
 
 
+# A new copy with this share fewer complaints than the last one is refused. Between copies the count
+# has only grown; the most removed so far was 90,028 of 12.3 million (0.7%, Dec 2025 to Aug 2026),
+# while far more were added. A bigger drop looks like a cut-off or partial file (#48).
+MAX_DROP_SHARE = 0.01
+
+
+class ShrunkCopy(RuntimeError):
+    """The newest copy has far fewer complaints than the last one, so it was not landed."""
+
+
 # Columns never stored. Copies of the file from before 2026 carry consumers' own written accounts;
 # the CFPB withdrew them, so Grumble drops them on load rather than keep personal stories.
 DROPPED_COLUMNS = {"consumer_complaint_narrative"}
 
 
-def load_snapshot(snapshot_dir: Path, bronze_dir: Path) -> BronzeResult:
-    """Convert raw/bulk/<date>/complaints.csv.zip to bronze/complaints/snapshot_date=<date>/."""
+def previous_rows(bronze_dir: Path, snapshot_date: str) -> int | None:
+    """Rows in the newest bronze copy before snapshot_date, or None if this copy isn't the newest
+    (a backfilled older copy is expected to be smaller) or there is no earlier one."""
+    loaded = sorted(bronze_dir.glob("complaints/snapshot_date=*/complaints.parquet"))
+    dates = [p.parent.name.removeprefix("snapshot_date=") for p in loaded]
+    earlier = [p for p, d in zip(loaded, dates, strict=True) if d < snapshot_date]
+    if not earlier or any(d > snapshot_date for d in dates):
+        return None
+    with duckdb.connect() as con:  # its own connection: the shared default one is not ours
+        row = con.execute(
+            "SELECT sum(num_rows) FROM parquet_file_metadata(?)", [str(earlier[-1])]
+        ).fetchone()
+    return int(row[0]) if row and row[0] is not None else None
+
+
+def load_snapshot(
+    snapshot_dir: Path, bronze_dir: Path, max_drop_share: float = MAX_DROP_SHARE
+) -> BronzeResult:
+    """Convert raw/bulk/<date>/complaints.csv.zip to bronze/complaints/snapshot_date=<date>/.
+
+    Refuses (ShrunkCopy) a newest copy with more than max_drop_share fewer rows than the last."""
     manifest = json.loads((snapshot_dir / "manifest.json").read_text())
     out_dir = bronze_dir / "complaints" / f"snapshot_date={manifest['snapshot_date']}"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -114,8 +143,18 @@ def load_snapshot(snapshot_dir: Path, bronze_dir: Path) -> BronzeResult:
             # Older files have multi-line quoted narratives, which the parallel reader can't
             # split safely; DuckDB says so rather than guessing, and one thread reads them fine.
             copy(parallel=False)
-        part_path.rename(out_path)
-        rows = con.execute("SELECT count(*) FROM read_parquet(?)", [str(out_path)]).fetchone()
+        counted = con.execute("SELECT count(*) FROM read_parquet(?)", [str(part_path)]).fetchone()
         con.close()
+        rows = counted[0] if counted else 0
+        previous = previous_rows(bronze_dir, manifest["snapshot_date"])
+        if previous and rows < previous * (1 - max_drop_share):
+            part_path.unlink()
+            out_dir.rmdir()
+            raise ShrunkCopy(
+                f"copy of {manifest['snapshot_date']} has {rows:,} complaints, the last copy had"
+                f" {previous:,}: more than {max_drop_share:.0%} fewer, so it was not landed"
+                " (see docs/operations.md, 'When the row-count check fails')"
+            )
+        part_path.rename(out_path)
 
-    return BronzeResult(path=out_path, rows=rows[0] if rows else 0, new_columns=new_columns)
+    return BronzeResult(path=out_path, rows=rows, new_columns=new_columns)
