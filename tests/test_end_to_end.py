@@ -13,6 +13,7 @@ import jsonschema
 import pytest
 
 from grumble import publish, report
+from grumble.ingest import bronze
 from grumble.sample import EARLIER, ROOT, dbt_build, fixture_api_hits, land, pull_api
 from grumble.sample import TODAY as FIXTURE
 
@@ -211,3 +212,20 @@ def test_a_complaint_removed_between_pulls_is_not_counted_as_api_only(tmp_path: 
     con.close()
     assert still_stored == 1  # the merged table still has it...
     assert (api_only, bulk_only) == (0, 0)  # ...but it is not reported as a difference
+
+
+def test_a_smaller_copy_let_through_by_hand_shows_as_a_warning(tmp_path: Path):
+    """Bronze refuses a far smaller copy (#48); one let through on purpose still shows up."""
+    import csv
+
+    cut = tmp_path / "cut.csv"
+    with FIXTURE.open(newline="") as src, cut.open("w", newline="") as out:
+        csv.writer(out).writerows(list(csv.reader(src))[:3])  # the header and 2 of 4 complaints
+
+    data, target = tmp_path / "data", tmp_path / "dbt-target"
+    land(data, EARLIER, "2026-11-25")
+    with pytest.raises(bronze.ShrunkCopy):
+        land(data, cut, "2026-12-09")
+    land(data, cut, "2026-12-10", max_drop_share=0.6)
+    output = dbt_build(data, target, tmp_path / "logs")
+    assert "WARN 1 bulk_copy_not_shrunk" in output
