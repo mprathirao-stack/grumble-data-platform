@@ -165,9 +165,10 @@ models:
           freshness: "Changes every day, with fct_complaints."
           used_by:
             - "site: Before enforcement"
+            - "site: company pages"
             - "findings report"
           breaking_changes: docs/table-specs.md
-    description: Complaints per company and month. Its total matches fct_complaints.
+    description: Complaints per company and month, with responses and timely responses. Its total matches fct_complaints.
     data_tests:
       - total_matches:
           arguments:
@@ -191,6 +192,10 @@ models:
                 field: company_key
       - name: complaints
         description: "{{ doc('complaints') }}"
+      - name: with_response
+        description: Complaints whose timely-response flag is set (yes or no); excludes those with no response yet.
+      - name: timely
+        description: Complaints the company answered on time.
 
   - name: agg_monthly_by_family
     config:
