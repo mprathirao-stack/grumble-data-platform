@@ -382,3 +382,35 @@ def test_history_models_are_reused_until_a_copy_or_their_code_changes(tmp_path: 
         assert con.sql(
             "select count(*) from gold.dim_complaint_history where _model_checksum = 'older code'"
         ).fetchall() == [(0,)]
+
+
+def test_the_semantic_layer_agrees_with_plain_sql(built: tuple[Path, Path]):
+    """Every metric compiles from the semantic manifest, and the site's three agree with SQL written
+    by hand on the sample (#57)."""
+    from grumble import metrics
+
+    data, target = built
+    manifest = json.loads((target / "semantic_manifest.json").read_text())
+    defined = {m["name"] for m in manifest["metrics"]}
+    assert set(metrics.METRICS) <= defined
+    with duckdb.connect(str(data / "warehouse.duckdb"), read_only=True) as con:
+        layer = metrics.SemanticLayer(target / "semantic_manifest.json", con)
+        for name in sorted(defined):
+            layer.rows([name])  # compiles and runs
+        [got] = layer.rows(metrics.METRICS)
+        [want] = con.sql(
+            """
+            select count(*), avg(f.is_timely::int), avg(c.is_credit_bureau::int)
+            from gold.fct_complaints f join gold.dim_company c using (company_key)
+            """
+        ).fetchall()
+        by_family = layer.rows(["complaints"], ["product__product_family"])
+        [(families,)] = con.sql(
+            "select count(distinct product_family) from gold.fct_complaints"
+            " join gold.dim_product using (product_key)"
+        ).fetchall()
+    assert got["complaints"] == want[0] == 4
+    assert got["timely_response_rate"] == pytest.approx(want[1])
+    assert got["credit_bureau_share"] == pytest.approx(want[2])
+    assert len(by_family) == families
+    assert sum(r["complaints"] for r in by_family) == 4
