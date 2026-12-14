@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, CircleAlert } from "lucide-react";
 import type { ReactNode } from "react";
+import { RunCost } from "#/components/grumble/run-cost";
 import { Eyebrow } from "#/components/site/eyebrow";
 import { Section } from "#/components/site/section";
 import { fmt } from "#/lib/format";
@@ -85,6 +86,7 @@ function Status({ data }: { data: StatusData }) {
 				/>
 			</div>
 			<Runs runs={data.runs} />
+			<RunCost runs={data.runs} />
 		</div>
 	);
 }
