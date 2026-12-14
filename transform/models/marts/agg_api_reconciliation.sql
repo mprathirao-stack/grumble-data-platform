@@ -1,8 +1,7 @@
 -- Gold: the API pull against the bulk file, one row per day received. Both come from the same CFPB
 -- database, so on days both cover they should agree complaint for complaint, if both were taken the
--- same day. The lake keeps a full copy only weekly, so the daily run also keeps a same-day copy for
--- this check (data/check, `grumble check`); `grumble build` sets check_copy when it exists. Without
--- one (a fresh clone, the tests), the newest copy in the lake is used.
+-- same day. stg_complaints is the newest copy of the file: the same-day copy (data/check) when the
+-- run has one, else the lake's newest.
 {%- set status_columns = {'received_from': 'varchar', '_dlt_load_id': 'varchar'} %}
 with latest_pull as (
     -- the newest pull, and the first day it covers in full: it asks for complaints from
@@ -24,16 +23,9 @@ api as (
 ),
 
 copy as (
-    {% if var('check_copy', false) %}
-    select cast(complaint_id as bigint)        as complaint_id,
-           cast(date_received as date)         as date_received,
-           company_response_to_consumer        as company_response,
-           _snapshot_date                      as snapshot_date
-    from read_parquet('{{ env_var('CFPB_DATA_DIR', 'data-dev') }}/check/complaints/*/complaints.parquet')
-    {% else %}
+    -- the newest copy of the bulk file: the same-day copy when there is one (see stg_complaints)
     select complaint_id, date_received, company_response, snapshot_date
     from {{ ref('stg_complaints') }}
-    {% endif %}
 ),
 
 bulk as (

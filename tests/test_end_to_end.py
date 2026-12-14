@@ -157,18 +157,25 @@ def test_a_logged_run_writes_status_data_that_meets_the_contract(
     assert [s["step"] for s in run["steps"]] == ops.STEPS
 
 
-def test_the_reconciliation_reads_the_same_day_check_copy_when_there_is_one(tmp_path: Path):
-    """The lake's newest copy is a week old; the API is compared with today's copy instead."""
+def with_same_day_copy(tmp_path: Path, csv: Path, day: str) -> Path:
+    """A data folder whose lake's newest copy is EARLIER (Nov 25), plus a same-day copy of csv."""
     import shutil
 
-    data, target = tmp_path / "data", tmp_path / "dbt-target"
+    data = tmp_path / "data"
     land(data, EARLIER, "2026-11-25")  # the lake's newest copy: two weeks old
-    same_day = data / "check" / "complaints" / "snapshot_date=2026-12-09" / "complaints.parquet"
-    land(tmp_path / "today", FIXTURE, "2026-12-09")
+    same_day = data / "check" / "complaints" / f"snapshot_date={day}" / "complaints.parquet"
+    land(tmp_path / "today", csv, day)
     same_day.parent.mkdir(parents=True)
     shutil.copyfile(
-        tmp_path / "today/bronze/complaints/snapshot_date=2026-12-09/complaints.parquet", same_day
+        tmp_path / f"today/bronze/complaints/snapshot_date={day}/complaints.parquet", same_day
     )
+    return data
+
+
+def test_the_current_state_comes_from_the_same_day_copy_when_there_is_one(tmp_path: Path):
+    """The lake's newest copy is two weeks old; the headline, the per-day chart and the API check
+    use today's copy instead, while the history stays weekly (#85)."""
+    data, target = with_same_day_copy(tmp_path, FIXTURE, "2026-12-09"), tmp_path / "dbt-target"
     pull_api(data, fixture_api_hits(FIXTURE), datetime(2026, 12, 9, 20, tzinfo=UTC))
     dbt_build(data, target, tmp_path / "logs", dbt_vars="{check_copy: true}")
     con = duckdb.connect(str(data / "warehouse.duckdb"), read_only=True)
@@ -179,6 +186,29 @@ def test_the_reconciliation_reads_the_same_day_check_copy_when_there_is_one(tmp_
     # compared with the 2026-12-09 copy: days up to Dec 8 are checked, not only those before Nov 25
     assert str(latest_day) > "2026-11-25"
     assert in_both > 0
+
+    site = tmp_path / "site"
+    publish.publish(data / "warehouse.duckdb", target, data / "raw" / "bulk", site)
+    published = json.loads((site / "site.json").read_text())
+    assert published["summary"]["snapshot_date"] == "2026-12-09"  # the headline: today's file
+    assert published["summary"]["complaints"] == 4
+    assert max(d["day"] for d in published["latest_days"]) == "2026-12-01"
+    # the history only holds the lake's weekly copies
+    assert [s["snapshot_date"] for s in published["history"]["snapshots"]] == ["2026-11-25"]
+
+
+def test_a_same_day_copy_with_far_fewer_complaints_stops_the_build(tmp_path: Path):
+    import csv
+
+    cut = tmp_path / "cut.csv"
+    with FIXTURE.open(newline="") as src, cut.open("w", newline="") as out:
+        csv.writer(out).writerows(list(csv.reader(src))[:3])  # the header and 2 of 4 complaints
+    data = with_same_day_copy(tmp_path, cut, "2026-12-09")
+    output = dbt_build(
+        data, tmp_path / "dbt-target", tmp_path / "logs", dbt_vars="{check_copy: true}",
+        expect_ok=False,
+    )  # fmt: skip
+    assert "FAIL 1 same_day_copy_not_shrunk" in output
 
 
 def test_a_complaint_removed_between_pulls_is_not_counted_as_api_only(tmp_path: Path):

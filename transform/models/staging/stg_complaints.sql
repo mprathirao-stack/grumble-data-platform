@@ -1,9 +1,30 @@
--- Silver: the current state of every complaint, typed and cleaned, from the newest snapshot.
-with latest as (
+-- Silver: the current state of every complaint, typed and cleaned, from the newest copy of the
+-- bulk file. The lake keeps a full copy weekly; the daily run also keeps a same-day copy
+-- (data/check, `grumble check`). When that copy is newer, the current state comes from it, so the
+-- site's headline numbers are as fresh as the day's file; the history (stg_complaint_versions)
+-- stays weekly. `grumble build` sets check_copy when the copy exists.
+with lake as (
     select *
     from {{ source('bronze', 'complaints') }}
     where _snapshot_date = (select max(_snapshot_date) from {{ source('bronze', 'complaints') }})
+),
+
+{% if var('check_copy', false) -%}
+same_day as (
+    select *
+    from read_parquet('{{ env_var('CFPB_DATA_DIR', 'data-dev') }}/check/complaints/*/complaints.parquet')
+),
+
+latest as (
+    select * from same_day
+    where (select max(_snapshot_date) from same_day) > (select max(_snapshot_date) from lake)
+    union all by name
+    select * from lake
+    where (select max(_snapshot_date) from same_day) <= (select max(_snapshot_date) from lake)
 )
+{%- else -%}
+latest as (select * from lake)
+{%- endif %}
 
 select
     cast(complaint_id as bigint)                      as complaint_id,
