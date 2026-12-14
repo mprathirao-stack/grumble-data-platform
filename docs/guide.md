@@ -48,7 +48,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Twenty-two decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Twenty-three decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -57,6 +57,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [Reading the orders](order-reading.md) | The local model that reads the orders, and its evaluation |
 | [Searching the orders](order-search.md) | Keyword, meaning and combined search, and their scores |
 | [Asking the orders](order-answers.md) | Cited answers from a local model, and their scores |
+| [Company pages](company-pages.md) | One page per company: complaints, share, timely responses and actions |
 | [Column definitions](../transform/models/columns.md) | Each column defined once, reused by the dbt docs |
 | This guide | Where everything is and how each concept appears |
 
@@ -254,7 +255,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Dashboard | Charts that answer known questions | The [home page](https://grumble.mprathi.com) | Built, v0.1 | BI |
 | Accessible charts | Every chart readable without colour or a mouse | A table view for every chart, checked by axe in CI | Built, v0.1 | BI |
 | Data documentation | What each table and column means, published | [Warehouse docs](https://grumble.mprathi.com/data/dbt/) | Built, v0.2 | Analytics engineering |
-| Company pages | Drilling from the whole into one entity | One page per company with enforcement on its timeline | Planned, [#53](https://github.com/mprathirao-stack/grumble-data-platform/issues/53) | BI |
+| Company pages | Drilling from the whole into one entity | One page per company with enforcement on its timeline ([company pages](company-pages.md)) | Built, [#53](https://github.com/mprathirao-stack/grumble-data-platform/issues/53) | BI |
 | BI tool | Self-serve filtering on governed metrics | Evidence on the semantic layer | Planned, [#58](https://github.com/mprathirao-stack/grumble-data-platform/issues/58) | BI |
 | Self-serve access | Letting people take or query the data themselves | Downloads ([#38](https://github.com/mprathirao-stack/grumble-data-platform/issues/38)) and in-browser SQL ([#37](https://github.com/mprathirao-stack/grumble-data-platform/issues/37)) | Planned | BI |
 

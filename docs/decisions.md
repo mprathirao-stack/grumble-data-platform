@@ -249,3 +249,12 @@ and its verdicts would need checking themselves. The cost is that a right fact i
 sentence still scores as right, which the write-up shows with an example. Each passage is indexed
 with its company's name, because most pages never name the company and questions usually do
 ([results](order-answers.md)).
+
+## D23. Company pages group names by the party they were matched to (2026-12-14, accepted)
+
+A company page needs one company from many complaint names. Grouping every name in the same action
+was tried first and wrongly joined co-defendants (Bank of America with Wells Fargo and JPMorgan
+Chase, from a joint action). Names are instead grouped when they were matched to the same party of
+an action, across actions, so spellings of one company join and co-defendants don't. The pages are
+static JSON files written by the publish step, one per company, rather than a server query: the
+site has no database, and 172 small files cost nothing on the free plan ([company pages](company-pages.md)).
