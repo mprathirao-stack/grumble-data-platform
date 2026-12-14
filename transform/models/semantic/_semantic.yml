@@ -1,0 +1,128 @@
+version: 2
+
+# The semantic layer (#57): each metric the site and the dashboard show is defined here once, with
+# MetricFlow, and every number of it is computed from this definition. See docs/semantic-layer.md.
+
+semantic_models:
+  - name: complaints
+    description: One row per complaint in the newest copy of the bulk file.
+    model: ref('fct_complaints')
+    defaults:
+      agg_time_dimension: date_received
+    entities:
+      - name: complaint
+        type: primary
+        expr: complaint_id
+      - name: company
+        type: foreign
+        expr: company_key
+      - name: product
+        type: foreign
+        expr: product_key
+    dimensions:
+      - name: date_received
+        type: time
+        type_params:
+          time_granularity: day
+      - name: state
+        type: categorical
+        description: Two-letter code of the consumer's state, as given; empty for many.
+      - name: submitted_via
+        type: categorical
+        description: How the complaint reached the CFPB (web, phone, referral...).
+      - name: is_in_progress
+        type: categorical
+        description: The company has not given its final response yet.
+    measures:
+      - name: complaint_count
+        description: Complaints.
+        agg: count
+        expr: complaint_id
+      - name: responses
+        description: Complaints with a timely-response flag (yes or no); in-progress ones have none yet.
+        agg: sum
+        expr: case when is_timely is not null then 1 else 0 end
+      - name: timely_responses
+        description: Complaints the company answered within 15 days.
+        agg: sum
+        expr: case when is_timely then 1 else 0 end
+
+  - name: companies
+    description: One row per company name in the complaint data.
+    model: ref('dim_company')
+    entities:
+      - name: company
+        type: primary
+        expr: company_key
+    dimensions:
+      - name: company_name
+        type: categorical
+      - name: is_credit_bureau
+        type: categorical
+        description: One of the three nationwide credit bureaus (reference.credit_bureaus).
+
+  - name: products
+    description: One row per CFPB product name.
+    model: ref('dim_product')
+    entities:
+      - name: product
+        type: primary
+        expr: product_key
+    dimensions:
+      - name: product_name
+        type: categorical
+        expr: product
+        description: The product exactly as the CFPB names it.
+      - name: product_family
+        type: categorical
+        description: The product's family, stable across the CFPB's 2017 and 2023 renames.
+
+metrics:
+  - name: complaints
+    label: Complaints
+    description: Complaints received, by the date the CFPB received them.
+    type: simple
+    type_params:
+      measure: complaint_count
+
+  - name: timely_response_rate
+    label: Answered on time
+    description: >
+      Of the complaints the company has responded to, the share it answered within 15 days.
+      Complaints still in progress have no response yet and are left out.
+    type: ratio
+    type_params:
+      numerator: timely_responses_count
+      denominator: responses_count
+
+  - name: timely_responses_count
+    label: Answered on time (count)
+    description: Complaints answered within 15 days.
+    type: simple
+    type_params:
+      measure: timely_responses
+
+  - name: responses_count
+    label: Responded to (count)
+    description: Complaints with a response, on time or not.
+    type: simple
+    type_params:
+      measure: responses
+
+  - name: credit_bureau_complaints
+    label: Complaints about the credit bureaus
+    description: Complaints about the three nationwide credit bureaus; 0 when there are none.
+    type: simple
+    type_params:
+      measure:
+        name: complaint_count
+        fill_nulls_with: 0
+    filter: "{{ Dimension('company__is_credit_bureau') }}"
+
+  - name: credit_bureau_share
+    label: Share about the credit bureaus
+    description: The share of complaints about the three nationwide credit bureaus.
+    type: ratio
+    type_params:
+      numerator: credit_bureau_complaints
+      denominator: complaints
