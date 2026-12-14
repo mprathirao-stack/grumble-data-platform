@@ -135,13 +135,13 @@ documentation's [overview](https://cfpb.github.io/api/ccdb/),
 | Limit | Why it matters | What Grumble does |
 |---|---|---|
 | Not a sample | Counts show who complains, not how often things go wrong | Never ranks "worst companies"; findings say what the data cannot show |
-| Big companies get more complaints | The CFPB asks readers to "consider company size and market share" | Compares a company with its own history; per-dollar comparisons are planned ([#55](https://github.com/mprathirao-stack/grumble-data-platform/issues/55)) |
-| Big states get more complaints | The CFPB asks readers to consider "the size of the population" | Per-person comparisons by state are planned ([#55](https://github.com/mprathirao-stack/grumble-data-platform/issues/55)) |
+| Big companies get more complaints | The CFPB asks readers to "consider company size and market share" | Compares a company with its own history, and the largest banks per $1 billion of deposits ([fair comparisons](fair-comparisons.md)) |
+| Big states get more complaints | The CFPB asks readers to consider "the size of the population" | Compares states per 100,000 people ([fair comparisons](fair-comparisons.md)) |
 | Recent days are incomplete | Complaints are published up to 15 days after they arrive | The site shades recent days instead of hiding them |
 | Records change after publication | Responses, products and company names are updated | Keeps every copy in the lake and a full history of each complaint |
 | Product names changed | The same product appears under several names | Maps every name to a stable product family |
 | Products started at different times | Early years undercount newer products | This page lists when each product joined |
-| Smaller banks are missing | Their complaints go to other regulators | This page says so; bank comparisons are planned with that caveat ([#55](https://github.com/mprathirao-stack/grumble-data-platform/issues/55)) |
+| Smaller banks are missing | Their complaints go to other regulators | This page says so; bank comparisons cover only banks with $10 billion or more of deposits ([fair comparisons](fair-comparisons.md)) |
 | One market dominates | 83% of complaints are about credit reporting | Shows product families separately, and gives the credit bureaus a chart of their own |
 
 Complaints are "not 'information' for purposes of the Information Quality Act", in the CFPB's

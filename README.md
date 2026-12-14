@@ -128,12 +128,14 @@ flowchart LR
     B[Complaint search API]
     C[Enforcement action pages]
     D[Internet Archive<br/>past copies]
+    R[FDIC deposits,<br/>Census population]
   end
   subgraph Lake["Lake (bronze)"]
     E[Raw files + manifests<br/>ingest/bulk.py]
     F[Iceberg table<br/>bronze.complaints<br/>lake.py]
     G[API rows<br/>ingest/api.py, dlt]
     H[Nested action records<br/>ingest/enforcement.py]
+    S[Banks and states<br/>ingest/fdic.py, census.py]
   end
   subgraph Warehouse["Warehouse (dbt + DuckDB)"]
     I[Silver: staging models<br/>typed, cleaned]
@@ -150,6 +152,7 @@ flowchart LR
   D --> E
   B --> G --> I
   C --> H --> I
+  R --> S --> I
   I --> J --> K --> L --> O
   J --> M --> O
   J --> N --> O
