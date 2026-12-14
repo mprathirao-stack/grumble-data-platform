@@ -234,7 +234,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Service-level objectives | Targets for reliability, measured in public | Fresh within 30 hours; 95% of runs succeed ([status](https://grumble.mprathi.com/status)) | Built, v0.6 | Platform |
 | Postmortems | Writing up a failure without blame, with fixes | [postmortems/](postmortems/) | Built, v0.6 | Platform, product |
 | CI | Every change checked automatically before it merges | [ci.yml](../.github/workflows/ci.yml): lint, types, tests, the pipeline on sample data, browser and accessibility tests, secret scan | Built, v0.1 | Platform |
-| Alerting | Telling someone when a run fails | A GitHub issue opened on failure | Planned, [#47](https://github.com/mprathirao-stack/grumble-data-platform/issues/47) | Platform |
+| Alerting | Telling someone when a run fails | A GitHub issue opened on failure and closed by the next good run ([alert.py](../src/grumble/alert.py)) | Built, v0.13.0 | Platform |
 | Environments | Separate dev and production data | Two data folders | Planned, [#51](https://github.com/mprathirao-stack/grumble-data-platform/issues/51) | Platform |
 | Backup and restore | Proving a backup can be brought back | A restore drill from the Drive archive | Planned, [#49](https://github.com/mprathirao-stack/grumble-data-platform/issues/49) | Platform |
 | Cost and performance | What each run costs in time and disk | Seconds and bytes per step, on the status page | Planned, [#52](https://github.com/mprathirao-stack/grumble-data-platform/issues/52) | Platform |

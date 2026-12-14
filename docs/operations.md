@@ -22,13 +22,14 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | report | `grumble report --out web/.data-next` | The findings report, into the same staging folder | 1 |
 | promote | `grumble promote web/.data-next` | Swaps the staging folder in as the site's data, all at once | 1 |
 | status | `grumble status --run-id …` | Writes the status page's data: always runs, even after a failure | 0 |
-| deploy | the deploy command | Deploys the site's data (portfolio-ship's `ship-data`) | 1 |
+| deploy | `grumble deploy` | Runs the deploy command: deploys the site's data (portfolio-ship's `ship-data`) | 1 |
 | drive | `grumble drive --keep 8` | Optional: copies downloaded zips to the Google Drive cold archive, keeps the newest 8 | 2 |
 | prune | `grumble prune --keep N` | Optional: deletes downloaded zips already landed in bronze, once the archive step passed or is off | 1 |
+| alert | `grumble alert` | Last, always: after a failed run, opens a GitHub issue naming the failed step (or comments on the open one); after a good run, closes it | 0 |
 
 **A failed step stops the data.** The steps after it don't run, nothing is promoted, and the live
-site keeps yesterday's data. `status` and `deploy` still run, so the status page shows the failure
-(which step, and its error's last line with local folders removed).
+site keeps yesterday's data. `status`, `deploy` and `alert` still run, so the status page shows the
+failure (which step, and its error's last line with local folders removed) and an issue is opened.
 
 **Only released code runs.** The run works in its own checkout, moved to the newest release tag
 before each run, and the deploy refuses a checkout that isn't exactly at it. Code reaches the
@@ -90,8 +91,16 @@ All in the Airflow service's environment file on the machine, never in the repo:
 | `GRUMBLE_BULK_EVERY_DAYS` | days between full copies of the bulk file (default 7) |
 | `GRUMBLE_ENFORCEMENT_EVERY_DAYS` | days between copies of the enforcement actions (default 7) |
 | `GRUMBLE_DUCKDB_MEMORY` | DuckDB's memory limit for dbt (default 16GB) |
+| `GRUMBLE_ALERT_REPO` | the GitHub repository to open failure issues in (`owner/name`) |
+| `GRUMBLE_ALERT_TOKEN` | a fine-grained GitHub token with **Issues: read and write** on that repository only; unset, failures show on the status page only |
 
 ## When a run fails
+
+The `alert` step opens an issue labelled `run failed` in the repository, naming the failed step and
+its error (with local folders taken out, as on the status page). A failure that lasts several days
+stays one issue, with a comment for each failed run, and the next good run closes it. The issue
+links the status page; the full log stays in Airflow, which is not public.
+
 
 1. Read the status page or the Airflow UI (served on the machine's private network only) for the
    failed step and its error.
