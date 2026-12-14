@@ -113,7 +113,7 @@ counted), and the data folder's size afterwards. The [status page](https://grumb
 charts each run's minutes by part (API pull, dbt build, other steps) and lists the disk numbers. Runs
 before 15 December 2026 have times only.
 
-Where the time goes, from the runs of 11 to 14 December 2026: the API pull takes 6 to 11 minutes
+Where the time goes, from the runs of 11 to 14 December 2026: the API pull takes 6 to 18 minutes
 (about 80 pages of 10,000 complaints, mostly waiting for the CFPB's servers, with a one-second pause
 between pages), the dbt build 1 to 2 minutes, everything else under a minute.
 
