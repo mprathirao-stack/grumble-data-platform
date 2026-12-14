@@ -48,6 +48,16 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
 
     jsonschema.validate(site, SCHEMA)
     assert site["summary"]["complaints"] == 4
+    # the company pages: an index and one file per company, each meeting its contract
+    contracts = ROOT / "contracts"
+    company_files = sorted((out / "companies").glob("*.json"))
+    index = json.loads((out / "companies" / "index.json").read_text())
+    jsonschema.validate(index, json.loads((contracts / "company-index.schema.json").read_text()))
+    company_schema = json.loads((contracts / "company.schema.json").read_text())
+    for path in company_files:
+        if path.name != "index.json":
+            jsonschema.validate(json.loads(path.read_text()), company_schema)
+    assert len(company_files) == len(index["companies"]) + 1
     run = site["pipeline"]
     # one warning by design: complaint 1002's response differs between the API and the bulk file
     assert run["tests"] == run["tests_passed"] + run["tests_warned"]

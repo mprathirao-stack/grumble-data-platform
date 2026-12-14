@@ -12,7 +12,7 @@ from typing import Any
 
 import duckdb
 
-from grumble import before_enforcement, lake, paths
+from grumble import before_enforcement, companies, lake, paths
 
 MAX_FILE_BYTES = 5 * 1024 * 1024  # keep each published file a quick download
 
@@ -255,6 +255,7 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
         "lake": lake.history(warehouse.parent),
         "pipeline": pipeline_run(dbt_target),
     }
+    written.extend(companies.publish(con, out_dir))
     con.close()
     site_json = out_dir / "site.json"
     site_json.write_text(json.dumps(site, indent=2, default=str) + "\n")
