@@ -6,7 +6,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-READERS = [ROOT / "src" / "grumble" / "publish.py", ROOT / "notebooks" / "findings.py"]
+READERS = [
+    ROOT / "src" / "grumble" / name
+    for name in ("publish.py", "companies.py", "before_enforcement.py", "fair.py")
+] + [ROOT / "notebooks" / "findings.py"]
 MODEL_FILES = sorted((ROOT / "transform" / "models").glob("*/_*.yml"))
 FIELDS = ("grain", "owner", "freshness", "used_by", "breaking_changes")
 
