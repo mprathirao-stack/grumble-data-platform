@@ -21,6 +21,7 @@
 		"recreate-drill": "bun scripts/recreate-drill.ts"
 	},
 	"dependencies": {
+		"@duckdb/duckdb-wasm": "1.33.1-dev57.0",
 		"@fontsource-variable/instrument-sans": "^5.3.1",
 		"@fontsource-variable/jetbrains-mono": "^5.3.1",
 		"@tailwindcss/vite": "^4.1.18",

@@ -48,7 +48,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Twenty-seven decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Twenty-eight decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -259,7 +259,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Data documentation | What each table and column means, published | [Warehouse docs](https://grumble.mprathi.com/data/dbt/) | Built, v0.2 | Analytics engineering |
 | Company pages | Drilling from the whole into one entity | One page per company with enforcement on its timeline ([company pages](company-pages.md)) | Built, [#53](https://github.com/mprathirao-stack/grumble-data-platform/issues/53) | BI |
 | BI tool | Self-serve filtering on governed metrics | Evidence on the semantic layer | Planned, [#58](https://github.com/mprathirao-stack/grumble-data-platform/issues/58) | BI |
-| Self-serve access | Letting people take or query the data themselves | [Downloads](https://grumble.mprathi.com/tables) ([#38](https://github.com/mprathirao-stack/grumble-data-platform/issues/38)); in-browser SQL ([#37](https://github.com/mprathirao-stack/grumble-data-platform/issues/37)) | Downloads built; SQL planned | BI |
+| Self-serve access | Letting people take or query the data themselves | [Downloads](https://grumble.mprathi.com/tables) ([#38](https://github.com/mprathirao-stack/grumble-data-platform/issues/38)) and [SQL in the browser](https://grumble.mprathi.com/sql) ([#37](https://github.com/mprathirao-stack/grumble-data-platform/issues/37)) | Built | BI |
 
 ### Understanding it
 

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HealthRouteImport } from './routes/health'
+import { Route as SqlRouteImport } from './routes/sql'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TablesRouteImport } from './routes/tables'
 import { Route as CompaniesIndexRouteImport } from './routes/companies/index'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const HealthRoute = HealthRouteImport.update({
   id: '/health',
   path: '/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SqlRoute = SqlRouteImport.update({
+  id: '/sql',
+  path: '/sql',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StatusRoute = StatusRouteImport.update({
@@ -50,6 +56,7 @@ const CompaniesSlugRoute = CompaniesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/health': typeof HealthRoute
+  '/sql': typeof SqlRoute
   '/status': typeof StatusRoute
   '/tables': typeof TablesRoute
   '/companies/$slug': typeof CompaniesSlugRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/health': typeof HealthRoute
+  '/sql': typeof SqlRoute
   '/status': typeof StatusRoute
   '/tables': typeof TablesRoute
   '/companies/$slug': typeof CompaniesSlugRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/health': typeof HealthRoute
+  '/sql': typeof SqlRoute
   '/status': typeof StatusRoute
   '/tables': typeof TablesRoute
   '/companies/$slug': typeof CompaniesSlugRoute
@@ -75,14 +84,27 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/health' | '/status' | '/tables' | '/companies/$slug' | '/companies/'
+    | '/'
+    | '/health'
+    | '/sql'
+    | '/status'
+    | '/tables'
+    | '/companies/$slug'
+    | '/companies/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/health' | '/status' | '/tables' | '/companies/$slug' | '/companies'
+    | '/'
+    | '/health'
+    | '/sql'
+    | '/status'
+    | '/tables'
+    | '/companies/$slug'
+    | '/companies'
   id:
     | '__root__'
     | '/'
     | '/health'
+    | '/sql'
     | '/status'
     | '/tables'
     | '/companies/$slug'
@@ -92,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HealthRoute: typeof HealthRoute
+  SqlRoute: typeof SqlRoute
   StatusRoute: typeof StatusRoute
   TablesRoute: typeof TablesRoute
   CompaniesSlugRoute: typeof CompaniesSlugRoute
@@ -112,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/health'
       fullPath: '/health'
       preLoaderRoute: typeof HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sql': {
+      id: '/sql'
+      path: '/sql'
+      fullPath: '/sql'
+      preLoaderRoute: typeof SqlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/status': {
@@ -148,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HealthRoute: HealthRoute,
+  SqlRoute: SqlRoute,
   StatusRoute: StatusRoute,
   TablesRoute: TablesRoute,
   CompaniesSlugRoute: CompaniesSlugRoute,

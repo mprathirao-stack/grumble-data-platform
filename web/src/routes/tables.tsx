@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NotYet } from "#/components/grumble/coming-soon";
+import { DataTabs } from "#/components/grumble/data-tabs";
 import { Eyebrow } from "#/components/site/eyebrow";
 import { Section } from "#/components/site/section";
 import { fmt } from "#/lib/format";
@@ -33,6 +34,7 @@ function TablesPage() {
 					Spark) and CSV (for a spreadsheet). Each comes with what one row means, how fresh it is and what its
 					columns hold.
 				</p>
+				<DataTabs />
 			</div>
 			<div className="mt-10">
 				{state.status === "loading" && <p className="text-muted-foreground">Loading…</p>}
