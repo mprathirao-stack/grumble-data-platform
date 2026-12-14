@@ -49,7 +49,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Data governance | Contracts, specs, reviewed corrections and matches, freshness, reconciliation and volume tests | Lineage, a metadata catalog |
 | Platform | Runs from releases only, dev and production data, objectives, a status page, postmortems, an archive and a restore drill, cost per run, the hosting as code | Alerts |
 | Streaming | Not yet | Daily changes replayed as events through Kafka |
-| Product and program | One-pager, roadmap, decision log, milestones and issues, release notes | Each milestone's results written up against its goal |
+| Product and program | One-pager, roadmap, decision log, milestones and issues, release notes, results against each milestone's goal | Nothing open |
 
 ### Data engineering
 
@@ -224,25 +224,23 @@ Shows today:
 - Milestones and issues on GitHub.
 - Release notes for every change.
 - An [operations guide](operations.md) and postmortems.
-
-Ideas:
-
-- A results note for each finished milestone: what was planned, what shipped, what slipped and why
-  ([#69](https://github.com/mprathirao-stack/grumble-data-platform/issues/69)).
+- [Results](milestone-results.md) for each finished milestone: what was planned, what shipped, the
+  numbers, and what slipped and why.
 
 ## Milestones
 
 Sizes are rough estimates in working days.
 
-- **M1, the thin slice (v0.1, done).** Download → bronze → dbt warehouse with tests → small
+- **M1, the thin slice (v0.1, done; [results](milestone-results.md#m1-the-thin-slice-9-december-2026)).** Download → bronze → dbt warehouse with tests → small
   published files → the website with the latest days, fifteen years of trends and the pipeline's own
   run.
-- **M2, history and incremental loads (v0.2 to v0.5, done).** Backfilled snapshots and a type 2
+- **M2, history and incremental loads (v0.2 to v0.5, done; [results](milestone-results.md#m2-history-and-incremental-loads-10-december-2026)).** Backfilled snapshots and a type 2
   history with hosted dbt docs; a daily API pull with dlt, reconciled against the bulk file; bronze
   as an Iceberg table with time travel; a first findings report.
-- **M3, operations (v0.6 to v0.10; next about 3 days).** Done: a daily Airflow run from released
-  code, objectives and a status page, postmortems, a cold archive, table specs, a row-count check, a rerun test, dev and production data, a restore drill, headline numbers from each day's file, cost per run, the hosting as code. Next:
-  milestone results notes; alerts are on hold.
+- **M3, operations (v0.6 to v0.17, done; [results](milestone-results.md#m3-operations-10-to-14-december-2026)).**
+  A daily Airflow run from released code, objectives and a status page, postmortems, a cold
+  archive, table specs, a row-count check, a rerun test, dev and production data, a restore drill,
+  headline numbers from each day's file, cost per run, the hosting as code. Alerts are on hold.
 - **M7, first slice: reading and searching the orders (next, about 3 days).** Reading the orders
   with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).
   The incident draft (#77) follows the alert in M3.

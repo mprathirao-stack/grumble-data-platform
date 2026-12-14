@@ -291,7 +291,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Roadmap and milestones | What comes next and in what order | [Roadmap](roadmap.md), [milestones](https://github.com/mprathirao-stack/grumble-data-platform/milestones), [board](https://github.com/users/mprathirao-stack/projects/1) | Built, v0.2 (by area in v0.11) | Product |
 | Scope and non-goals | What the project will not do, and why | [Roadmap, out of scope](roadmap.md#out-of-scope) | Built, v0.2 | Product |
 | Release notes | What changed in each release | [Releases](https://github.com/mprathirao-stack/grumble-data-platform/releases) | Built, v0.1 | Product |
-| Results against goals | Did each milestone do what it set out to do? | A results note per milestone | Planned, [#69](https://github.com/mprathirao-stack/grumble-data-platform/issues/69) | Product |
+| Results against goals | Did each milestone do what it set out to do? | [Milestone results](milestone-results.md): planned, shipped, numbers, slipped and why, for M1 to M3 | Built, v0.17.1 | Product |
 
 ## A learning path
 
