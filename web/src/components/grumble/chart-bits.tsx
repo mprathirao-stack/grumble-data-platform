@@ -68,7 +68,7 @@ export function NumbersTable({ head, rows }: { head: string[]; rows: (string | n
 			</thead>
 			<tbody>
 				{rows.map((r) => (
-					<tr key={String(r[0])} className="border-t">
+					<tr key={r.join("\u001f")} className="border-t">
 						{r.map((c, i) => (
 							// biome-ignore lint/suspicious/noArrayIndexKey: columns are fixed per table
 							<td key={i} className="px-3 py-1.5">
