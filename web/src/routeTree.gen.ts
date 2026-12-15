@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as QualityRouteImport } from './routes/quality'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SqlRouteImport } from './routes/sql'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TablesRouteImport } from './routes/tables'
@@ -37,6 +38,11 @@ const HealthRoute = HealthRouteImport.update({
 const QualityRoute = QualityRouteImport.update({
   id: '/quality',
   path: '/quality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SqlRoute = SqlRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/health': typeof HealthRoute
   '/quality': typeof QualityRoute
+  '/reviews': typeof ReviewsRoute
   '/sql': typeof SqlRoute
   '/status': typeof StatusRoute
   '/tables': typeof TablesRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/health': typeof HealthRoute
   '/quality': typeof QualityRoute
+  '/reviews': typeof ReviewsRoute
   '/sql': typeof SqlRoute
   '/status': typeof StatusRoute
   '/tables': typeof TablesRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/health': typeof HealthRoute
   '/quality': typeof QualityRoute
+  '/reviews': typeof ReviewsRoute
   '/sql': typeof SqlRoute
   '/status': typeof StatusRoute
   '/tables': typeof TablesRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/health'
     | '/quality'
+    | '/reviews'
     | '/sql'
     | '/status'
     | '/tables'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/health'
     | '/quality'
+    | '/reviews'
     | '/sql'
     | '/status'
     | '/tables'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/health'
     | '/quality'
+    | '/reviews'
     | '/sql'
     | '/status'
     | '/tables'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   HealthRoute: typeof HealthRoute
   QualityRoute: typeof QualityRoute
+  ReviewsRoute: typeof ReviewsRoute
   SqlRoute: typeof SqlRoute
   StatusRoute: typeof StatusRoute
   TablesRoute: typeof TablesRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/quality'
       fullPath: '/quality'
       preLoaderRoute: typeof QualityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sql': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   HealthRoute: HealthRoute,
   QualityRoute: QualityRoute,
+  ReviewsRoute: ReviewsRoute,
   SqlRoute: SqlRoute,
   StatusRoute: StatusRoute,
   TablesRoute: TablesRoute,

@@ -7,7 +7,7 @@ export const DATA_FILES = {
 	companies: "/data/companies/index.json",
 	tables: "/data/tables/index.json",
 	dashboard: "/data/dashboard/cube.json",
-	quality: "/data/quality.json",
+	reviews: "/data/reviews.json",
 } as const;
 export type DataFile = keyof typeof DATA_FILES;
 

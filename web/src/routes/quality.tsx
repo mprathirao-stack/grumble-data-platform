@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NotYet } from "#/components/grumble/coming-soon";
+import { ReviewTabs } from "#/components/grumble/review-tabs";
 import { Eyebrow } from "#/components/site/eyebrow";
 import { Section } from "#/components/site/section";
 import {
@@ -39,6 +40,7 @@ function QualityPage() {
 					examples of what went wrong. Held-out tests come first, because the feature was not adjusted after
 					seeing them.
 				</p>
+				<ReviewTabs />
 			</div>
 			<div className="mt-10">
 				{state.status === "loading" && <p className="text-muted-foreground">Loading…</p>}

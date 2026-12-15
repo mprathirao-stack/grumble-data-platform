@@ -1,0 +1,228 @@
+{
+ "reviews": [
+  {
+   "week_start": "2026-12-14",
+   "week_end": "2026-12-20",
+   "written_at": "2026-12-21T12:00:00+00:00",
+   "model": "qwen-fast",
+   "scorecard": [
+    {
+     "label": "Pipeline runs that succeeded",
+     "value": "5 of 7",
+     "ok": false
+    },
+    {
+     "label": "Age of the data at the week's end",
+     "value": "12 hours",
+     "ok": true
+    },
+    {
+     "label": "Complaints, November 23 to November 29",
+     "value": "105,000",
+     "ok": false
+    },
+    {
+     "label": "Average of the 12 weeks before",
+     "value": "147,750",
+     "ok": null
+    },
+    {
+     "label": "Answered on time",
+     "value": "99.6%",
+     "ok": null
+    },
+    {
+     "label": "New enforcement actions",
+     "value": "1",
+     "ok": null
+    }
+   ],
+   "facts": [
+    {
+     "id": "runs",
+     "text": "5 of 7 pipeline runs succeeded from December 14 to December 20, and 2 failed.",
+     "url": "/status"
+    },
+    {
+     "id": "failed_run_1",
+     "text": "The run on December 15 failed at the check step.",
+     "url": "/status"
+    },
+    {
+     "id": "failed_run_2",
+     "text": "The run on December 16 failed at the build step.",
+     "url": "/status"
+    },
+    {
+     "id": "freshness",
+     "text": "The site's data was up to date when the week ended: the last successful run was 12 hours earlier, and the limit is 30 hours.",
+     "url": "/status"
+    },
+    {
+     "id": "volume",
+     "text": "The CFPB received 105,000 complaints from November 23 to November 29, the newest week with complete counts. Complaints fell 28.6% from the week before, which had 147,000.",
+     "url": "/dashboard"
+    },
+    {
+     "id": "usual_range",
+     "text": "The 105,000 complaints from November 23 to November 29 are 29% below the average of the 12 weeks before, 147,750. That is an unusual week: more than 20% away from the average counts as unusual.",
+     "url": "/dashboard"
+    },
+    {
+     "id": "largest_move",
+     "text": "The largest change by product was in Credit reporting: complaints fell 28.6%, from 132,300 to 94,500.",
+     "url": "/dashboard"
+    },
+    {
+     "id": "on_time",
+     "text": "Companies answered 99.6% of that week's complaints on time. The average of the 12 weeks before was 99.7%.",
+     "url": "/dashboard"
+    },
+    {
+     "id": "actions",
+     "text": "The CFPB filed 1 new enforcement action from December 14 to December 20.",
+     "url": "/#enforcement"
+    },
+    {
+     "id": "action_1",
+     "text": "The CFPB filed an enforcement action on December 17: Ada Lending, Inc.",
+     "url": "https://www.consumerfinance.gov/enforcement/actions/"
+    }
+   ],
+   "main": "failed_run_1",
+   "text": null,
+   "corrections": [
+    {
+     "date": "2026-12-22",
+     "text": "A made-up correction, to show where one appears."
+    }
+   ]
+  },
+  {
+   "week_start": "2026-12-07",
+   "week_end": "2026-12-13",
+   "written_at": "2026-12-15T12:00:00+00:00",
+   "model": "qwen-fast",
+   "scorecard": [
+    {
+     "label": "Pipeline runs that succeeded",
+     "value": "6 of 6",
+     "ok": true
+    },
+    {
+     "label": "Age of the data at the week's end",
+     "value": "12 hours",
+     "ok": true
+    },
+    {
+     "label": "Complaints, November 16 to November 22",
+     "value": "182,408",
+     "ok": true
+    },
+    {
+     "label": "Average of the 12 weeks before",
+     "value": "159,912",
+     "ok": null
+    },
+    {
+     "label": "Answered on time",
+     "value": "99.8%",
+     "ok": null
+    },
+    {
+     "label": "New enforcement actions",
+     "value": "0",
+     "ok": null
+    }
+   ],
+   "facts": [
+    {
+     "id": "runs",
+     "text": "6 of 6 pipeline runs succeeded from December 7 to December 13, and 0 failed.",
+     "url": "/status"
+    },
+    {
+     "id": "freshness",
+     "text": "The site's data was up to date when the week ended: the last successful run was 12 hours earlier, and the limit is 30 hours.",
+     "url": "/status"
+    },
+    {
+     "id": "volume",
+     "text": "The CFPB received 182,408 complaints from November 16 to November 22, the newest week with complete counts. Complaints rose 1.2% from the week before, which had 180,280.",
+     "url": "/dashboard"
+    },
+    {
+     "id": "usual_range",
+     "text": "The 182,408 complaints from November 16 to November 22 are 14% above the average of the 12 weeks before, 159,912. That is a usual week: more than 20% away from the average counts as unusual.",
+     "url": "/dashboard"
+    },
+    {
+     "id": "largest_move",
+     "text": "The largest change by product was in Credit reporting: complaints rose 1.2%, from 167,423 to 169,416.",
+     "url": "/dashboard"
+    },
+    {
+     "id": "on_time",
+     "text": "Companies answered 99.8% of that week's complaints on time. The average of the 12 weeks before was 99.7%.",
+     "url": "/dashboard"
+    },
+    {
+     "id": "actions",
+     "text": "The CFPB filed no new enforcement actions.",
+     "url": "/#enforcement"
+    }
+   ],
+   "main": "volume",
+   "text": {
+    "headline": {
+     "text": "The CFPB received 182,408 complaints from November 16 to November 22, up 1.2% from the week before.",
+     "facts": [
+      "volume"
+     ]
+    },
+    "points": [
+     {
+      "text": "The 182,408 complaints are 14% above the average of the 12 weeks before, which is within the usual range.",
+      "facts": [
+       "usual_range"
+      ]
+     },
+     {
+      "text": "The largest change by product was in Credit reporting, where complaints rose 1.2%, from 167,423 to 169,416.",
+      "facts": [
+       "largest_move"
+      ]
+     },
+     {
+      "text": "Companies answered 99.8% of that week's complaints on time, slightly above the 12-week average of 99.7%.",
+      "facts": [
+       "on_time"
+      ]
+     },
+     {
+      "text": "The CFPB filed no new enforcement actions.",
+      "facts": [
+       "actions"
+      ]
+     }
+    ],
+    "watch": [
+     {
+      "text": "Whether complaint volume continues to sit above the 12-week average or returns closer to it.",
+      "facts": [
+       "usual_range",
+       "volume"
+      ]
+     },
+     {
+      "text": "Whether Credit reporting complaints keep rising or reverse direction.",
+      "facts": [
+       "largest_move"
+      ]
+     }
+    ]
+   },
+   "corrections": []
+  }
+ ]
+}
