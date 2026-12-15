@@ -34,8 +34,91 @@ sources:
     tables:
       - name: complaints
         description: One row per complaint received in the pull's window, as the API last showed it.
+        columns:
+          - name: complaint_id
+            data_type: bigint
+            description: "The CFPB's id for the complaint."
+          - name: date_received
+            data_type: timestamp with time zone
+            description: "When the CFPB received the complaint."
+          - name: date_sent_to_company
+            data_type: date
+            description: "When the CFPB sent it to the company."
+          - name: product
+            data_type: varchar
+            description: "The product the consumer named."
+          - name: sub_product
+            data_type: varchar
+            description: "The sub-product, where the product has them."
+          - name: issue
+            data_type: varchar
+            description: "The issue the consumer named."
+          - name: sub_issue
+            data_type: varchar
+            description: "The sub-issue, where the issue has them."
+          - name: company
+            data_type: varchar
+            description: "The company the complaint is about."
+          - name: company_response
+            data_type: varchar
+            description: "How the company responded."
+          - name: company_public_response
+            data_type: varchar
+            description: "The company's optional public statement."
+          - name: timely
+            data_type: varchar
+            description: "Whether the company responded on time (Yes or No)."
+          - name: state
+            data_type: varchar
+            description: "The consumer's state."
+          - name: zip_code
+            data_type: varchar
+            description: "The consumer's ZIP code, as published."
+          - name: submitted_via
+            data_type: varchar
+            description: "How the complaint was submitted."
+          - name: tags
+            data_type: varchar
+            description: "Older American, Servicemember, both, or empty."
+          - name: _dlt_load_id
+            data_type: varchar
+            description: "dlt's id for the load that wrote the row."
+          - name: _dlt_id
+            data_type: varchar
+            description: "dlt's id for the row."
       - name: api_status
         description: One row per pull, with the CFPB's own health flags for its data.
+        columns:
+          - name: pulled_at
+            data_type: timestamp with time zone
+            description: "When the pull ran."
+          - name: last_updated
+            data_type: timestamp with time zone
+            description: "When the CFPB says its data last changed."
+          - name: last_indexed
+            data_type: timestamp with time zone
+            description: "When the CFPB's search index was last rebuilt."
+          - name: total_record_count
+            data_type: bigint
+            description: "How many complaints the CFPB's database holds."
+          - name: is_data_stale
+            data_type: boolean
+            description: "The CFPB's own flag: the data is out of date."
+          - name: has_data_issue
+            data_type: boolean
+            description: "The CFPB's own flag: there is a known problem with the data."
+          - name: license
+            data_type: varchar
+            description: "The data's licence, as the API states it (CC0)."
+          - name: received_from
+            data_type: varchar
+            description: "The first day of the pull's window (complaints received on or after it)."
+          - name: _dlt_load_id
+            data_type: varchar
+            description: "dlt's id for the load that wrote the row."
+          - name: _dlt_id
+            data_type: varchar
+            description: "dlt's id for the row."
         loaded_at_field: pulled_at
         freshness:
           warn_after: {count: 2, period: day}
@@ -50,6 +133,49 @@ sources:
     tables:
       - name: actions
         description: One row per enforcement action, as of the newest weekly copy.
+        columns:
+          - name: slug
+            data_type: varchar
+            description: "The action's address on consumerfinance.gov."
+          - name: url
+            data_type: varchar
+            description: "The action's page."
+          - name: company
+            data_type: varchar
+            description: "The parties the action names, as the page lists them."
+          - name: filed_on
+            data_type: date
+            description: "When the action was filed."
+          - name: forum
+            data_type: varchar
+            description: "Administrative Proceeding, Civil Action, or both."
+          - name: court
+            data_type: varchar
+            description: "The court, or the CFPB's Office of Administrative Adjudication."
+          - name: docket_number
+            data_type: varchar
+            description: "The docket or file number."
+          - name: status
+            data_type: varchar
+            description: "The action's status on the page, e.g. Pending Litigation."
+          - name: products
+            data_type: varchar[]
+            description: "The product categories the page names."
+          - name: documents
+            data_type: struct(title varchar, url varchar)[]
+            description: "The documents the page links to."
+          - name: summary
+            data_type: varchar
+            description: "The page's summary text."
+          - name: amounts
+            data_type: struct(kind varchar, usd bigint, suspended boolean, sentence varchar)[]
+            description: "Dollar amounts read from the text: kind, amount, whether suspended, and the sentence."
+          - name: fetched_at
+            data_type: timestamp with time zone
+            description: "When the page was fetched."
+          - name: _copy_date
+            data_type: varchar
+            description: "The weekly copy the row came from."
         loaded_at_field: fetched_at
         freshness:
           warn_after: {count: 10, period: day}
@@ -63,6 +189,31 @@ sources:
     tables:
       - name: institutions
         description: One row per active bank, as of the newest weekly copy. DEP is in thousands of dollars.
+        columns:
+          - name: CERT
+            data_type: integer
+            description: "The FDIC certificate number."
+          - name: NAME
+            data_type: varchar
+            description: "The bank's name."
+          - name: DEP
+            data_type: bigint
+            description: "Total deposits, in thousands of dollars."
+          - name: NAMEHCR
+            data_type: varchar
+            description: "The bank's holding company."
+          - name: RSSDHCR
+            data_type: varchar
+            description: "The holding company's Federal Reserve id."
+          - name: REPDTE
+            data_type: varchar
+            description: "The quarter-end date of the figures (MM/DD/YYYY)."
+          - name: STALP
+            data_type: varchar
+            description: "The state of the bank's main office."
+          - name: _copy_date
+            data_type: date
+            description: "The weekly copy the row came from."
 
   - name: bronze_census
     description: >
@@ -72,3 +223,19 @@ sources:
     tables:
       - name: state_population
         description: One row per state (with DC and Puerto Rico) and year.
+        columns:
+          - name: state_fips
+            data_type: varchar
+            description: "The state's FIPS code."
+          - name: state_name
+            data_type: varchar
+            description: "The state's name."
+          - name: year
+            data_type: integer
+            description: "The year of the estimate (July 1)."
+          - name: population
+            data_type: bigint
+            description: "The estimated population."
+          - name: _vintage
+            data_type: varchar
+            description: "The Census Bureau vintage the estimate is from."

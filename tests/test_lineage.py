@@ -114,3 +114,14 @@ def test_events_trimmed_for_openmetadata_keep_only_its_fields(events: list):
     assert sources
     assert all(set(source) == {"namespace", "name", "field"} for source in sources)
     assert all(f.get("type") for d in outputs for f in d["facets"]["schema"]["fields"])
+
+
+def test_every_source_has_columns_for_the_catalog(built: tuple[Path, Path]):
+    from grumble import openmetadata
+
+    data, target = built
+    manifest = json.loads((target / "manifest.json").read_text())
+    found = openmetadata.source_columns(manifest, data / "warehouse.duckdb")
+    sources = {f"{s['database']}.{s['schema']}.{s['name']}" for s in manifest["sources"].values()}
+    assert set(found) == sources
+    assert all(found.values())
