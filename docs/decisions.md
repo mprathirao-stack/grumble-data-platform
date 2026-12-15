@@ -399,3 +399,17 @@ Five groups came back almost unchanged (0.96 on average). The groups are named b
 mixes and largest companies, and the code only describes them, since a name chosen by a rule
 ("mostly debt collection") would hide the difference that matters: two collector groups that
 differ in how they close complaints ([companies grouped by their complaints](segments.md)).
+
+## D37. Enforcement themes come from a codebook, not from clusters (2026-12-14, accepted)
+
+The themes in the enforcement actions (#63) were first sought without guidance, by k-means on
+sentence embeddings of the summaries. The groups followed the CFPB's writing style and era as much
+as the conduct, and no number of groups was stable (0.69 at best under resampling, against 0.96
+for the company groups), even after removing names, amounts and procedure. So each theme is a
+one-sentence description of a kind of conduct, and each action gets the most similar description,
+plus a second one. The unguided check is still run and saved for comparison. A codebook means a
+theme says one thing, and a wrong assignment can be seen and fixed. Its cost is that the themes
+are chosen, not found, and the descriptions were revised once after reading a sample. The score is
+measured on a second sample read afterwards: 39 of 60 first themes right, 48 of 60 within the
+first two. The reading was done by an AI assistant and is labelled as such
+([themes in the enforcement actions](themes.md)).
