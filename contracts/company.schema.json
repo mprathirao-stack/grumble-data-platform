@@ -90,6 +90,33 @@
 				],
 				"additionalProperties": false
 			}
+		},
+		"summary": {
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"text": {
+							"type": "string"
+						},
+						"through": {
+							"type": "string"
+						},
+						"model": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"text",
+						"through",
+						"model"
+					],
+					"additionalProperties": false
+				},
+				{
+					"type": "null"
+				}
+			]
 		}
 	},
 	"required": [

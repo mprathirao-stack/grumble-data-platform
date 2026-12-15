@@ -42,6 +42,21 @@ test("the company table shows when reached from another page", async ({ page }) 
 	await expect(page.getByRole("table")).toHaveCSS("opacity", "1");
 });
 
+test("a company page shows its written summary, labelled as written by an AI model", async ({ page }) => {
+	// the fixture company's file has a summary; real published files may not
+	const response = await page.request.get("/data/companies/ada-lending.json");
+	test.skip(!response.ok() || (await response.json()).summary === null, "no summary in this data");
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.goto("/companies/ada-lending");
+	const summary = page.getByRole("region", { name: "Summary" });
+	await expect(summary).toBeVisible();
+	await expect(summary).toContainText("1,679 complaints");
+	await expect(summary).toContainText("Written by a local AI model");
+	await expect(summary).toContainText("not proof that a company did anything wrong");
+	const scan = await new AxeBuilder({ page }).analyze();
+	expect(scan.violations).toEqual([]);
+});
+
 test("an unknown company gets the not-found page", async ({ page }) => {
 	await page.goto("/companies/no-such-company");
 	await expect(page.getByRole("heading", { name: "This page doesn't exist" })).toBeVisible();
