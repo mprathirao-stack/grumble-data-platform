@@ -1,12 +1,20 @@
 -- Silver: the current state of every complaint, typed and cleaned, from the newest copy of the
--- bulk file. The lake keeps a full copy weekly; the daily run also keeps a same-day copy
--- (data/check, `grumble check`). When that copy is newer, the current state comes from it, so the
--- site's headline numbers are as fresh as the day's file; the history (stg_complaint_versions)
--- stays weekly. `grumble build` sets check_copy when the copy exists.
+-- bulk file. In the lake that copy is the last copy stored in full plus every change file after
+-- it: the newest row of each complaint, unless it says "removed" (#32). The daily run also keeps a
+-- same-day copy (data/check, `grumble check`). When that copy is newer, the current state comes
+-- from it, so the site's headline numbers are as fresh as the day's file even on a day the lake
+-- gets no copy. `grumble build` sets check_copy when the copy exists.
 with lake as (
-    select *
-    from {{ source('bronze', 'complaints') }}
-    where _snapshot_date = (select max(_snapshot_date) from {{ source('bronze', 'complaints') }})
+    select * exclude (_change) replace (
+        (select max(_snapshot_date) from {{ source('bronze', 'complaints') }}) as _snapshot_date
+    )
+    from (
+        select *
+        from {{ source('bronze', 'complaints') }}
+        where _snapshot_date >= date '{{ last_full_copy() }}'
+        qualify row_number() over (partition by complaint_id order by _snapshot_date desc) = 1
+    )
+    where _change is distinct from 'removed'
 ),
 
 {% if var('check_copy', false) -%}

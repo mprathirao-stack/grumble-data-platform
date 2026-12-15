@@ -134,8 +134,8 @@ def history(con: duckdb.DuckDBPyConnection, raw_bulk: Path) -> dict[str, Any]:
     snapshots = _rows(
         con,
         """
-        select snapshot_date::varchar as snapshot_date, count(*) as complaints
-        from silver.stg_complaint_versions group by all order by snapshot_date
+        select snapshot_date::varchar as snapshot_date, complaints
+        from silver.stg_copies order by snapshot_date
         """,
     )
     for snap in snapshots:

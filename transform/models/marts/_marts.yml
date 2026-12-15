@@ -7,7 +7,7 @@ models:
         spec:
           grain: "One row per product name the CFPB has used."
           owner: Grumble maintainers
-          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest weekly copy when the run has none."
+          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest copy when the run has none."
           used_by:
             - "site: Latest days chart (product family)"
           breaking_changes: docs/table-specs.md
@@ -33,7 +33,7 @@ models:
         spec:
           grain: "One row per company name in the newest snapshot."
           owner: Grumble maintainers
-          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest weekly copy when the run has none."
+          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest copy when the run has none."
           used_by:
             - "site: the company count in the hero"
           breaking_changes: docs/table-specs.md
@@ -92,7 +92,7 @@ models:
         spec:
           grain: "One row per complaint, in its current state."
           owner: Grumble maintainers
-          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest weekly copy when the run has none."
+          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest copy when the run has none."
           used_by:
             - "site: the hero numbers"
             - "site: Latest days chart"
@@ -207,7 +207,7 @@ models:
         spec:
           grain: "One row per month, product family and credit-bureau flag."
           owner: Grumble maintainers
-          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest weekly copy when the run has none."
+          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest copy when the run has none."
           used_by:
             - "site: Trends charts"
             - "findings report"
@@ -293,7 +293,7 @@ models:
         spec:
           grain: "One row per pair of consecutive snapshots."
           owner: Grumble maintainers
-          freshness: "Gains one snapshot for each weekly copy of the bulk file."
+          freshness: "Gains one snapshot for each copy of the bulk file the lake stores (daily since #32)."
           used_by:
             - "site: Changes section"
           breaking_changes: docs/table-specs.md
@@ -331,7 +331,7 @@ models:
         spec:
           grain: "One row per pair of consecutive snapshots and company-response move."
           owner: Grumble maintainers
-          freshness: "Gains one snapshot for each weekly copy of the bulk file."
+          freshness: "Gains one snapshot for each copy of the bulk file the lake stores (daily since #32)."
           used_by:
             - "site: Changes section"
           breaking_changes: docs/table-specs.md

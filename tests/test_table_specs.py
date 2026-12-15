@@ -24,7 +24,8 @@ def tables_read() -> set[str]:
     """Model names the readers query as silver.<name> or gold.<name>."""
     found: set[str] = set()
     for path in READERS:
-        found |= set(re.findall(r"\b(?:silver|gold)\.([a-z_]+)\b", path.read_text()))
+        # a name followed by "(" is a table macro such as complaints_as_of(day), not a table
+        found |= set(re.findall(r"\b(?:silver|gold)\.([a-z_]+)\b(?!\s*\()", path.read_text()))
     return found
 
 
@@ -39,7 +40,7 @@ def specs() -> dict[str, dict]:
 
 def test_the_readers_name_published_tables() -> None:
     # guards the regex: if the readers stop matching, the spec check below would pass vacuously
-    assert {"fct_complaints", "agg_api_reconciliation", "stg_complaint_versions"} <= tables_read()
+    assert {"fct_complaints", "agg_api_reconciliation", "stg_copies"} <= tables_read()
 
 
 def test_every_table_read_by_the_site_or_report_has_a_complete_spec() -> None:
