@@ -37,7 +37,8 @@ def test_the_steps_run_in_pipeline_order(dag):
     ]
     for before, after in pairwise(order):
         assert downstream(dag, before) == {after}
-    assert downstream(dag, "promote") == {"drive", "status"}
+    assert downstream(dag, "promote") == {"drive", "score", "status"}
+    assert downstream(dag, "score") == set()  # a leaf: a failure marks the run failed
     assert downstream(dag, "drive") == {"prune"}
     assert downstream(dag, "status") == {"deploy"}
 

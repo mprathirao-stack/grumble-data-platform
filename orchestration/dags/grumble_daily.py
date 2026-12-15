@@ -132,6 +132,14 @@ with DAG(
         doc_md="Swap the staging folder in as the site's data, all at once.",
         bash_command=grumble(f"promote {STAGING}"),
     )
+    score = BashOperator(
+        task_id="score",
+        doc_md="Score the last 30 days of complaints for late-response risk and check the inputs "
+        "for drift; first train and register a new model version when one is due. Its output stays "
+        "in the data folder: the site's data is already in place.",
+        bash_command=grumble("score"),
+        retries=0,  # training is deterministic: a failure repeats
+    )
     drive = BashOperator(
         task_id="drive",
         doc_md="Copy downloaded zips to the Google Drive cold archive (checked by MD5) and keep "
@@ -180,4 +188,5 @@ with DAG(
     )
     # a leaf: if any data step or the archive failed, the whole run is marked failed
     promote >> drive >> prune
+    promote >> score
     promote >> status >> deploy
