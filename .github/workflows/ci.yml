@@ -2,7 +2,8 @@
 #   pipeline: Python (ruff, ty, pytest) and the dbt project, including an end-to-end run on the
 #             synthetic fixture that validates the site's data contract.
 #   engines:  the engine benchmark's queries on DuckDB, Polars, Sail and Spark (Java 21), which must
-#             all give the same answers on the fixture; Spark runs only here, never locally.
+#             all give the same answers on the fixture, and the PySpark history job, which must build
+#             exactly dbt's table on Sail and Spark; Spark runs only here, never locally.
 #   orchestration: the Airflow DAG (its own environment): it loads, and runs the steps in order.
 #   web:      the site (Biome, types, unit tests, production build, browser and accessibility tests).
 #   secrets:  every push, the whole history is scanned for keys and tokens with gitleaks (MIT).
@@ -95,8 +96,13 @@ jobs:
         run: uv sync --locked --group bench
       - name: Types, with PySpark installed
         run: uv run --group bench ty check
-      - name: Same answers on every engine, Spark included
-        run: GRUMBLE_REQUIRE_SPARK=1 uv run --group bench pytest tests/test_engines.py -rs
+      - name: Same answers on every engine, and the history job identical to dbt's, Spark included
+        run: |
+          {
+            echo "| Job | Engine | Data | Job time | Engine start | Rows | Result |"
+            echo "|---|---|---|---|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          GRUMBLE_REQUIRE_SPARK=1 uv run --group bench pytest tests/test_engines.py tests/test_spark_history.py -rs
 
   orchestration:
     needs: changes
