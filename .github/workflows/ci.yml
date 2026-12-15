@@ -39,6 +39,7 @@ jobs:
               - 'scripts/**'
               - 'transform/**'
               - 'contracts/**'
+              - 'evals/**'
               - 'pyproject.toml'
               - 'uv.lock'
               - '.python-version'

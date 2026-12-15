@@ -20,6 +20,7 @@ DBT_TARGET = PROJECT_ROOT / "transform" / "target"  # dbt's run_results.json liv
 MATCHES = PROJECT_ROOT / "transform" / "seeds" / "enforcement_company_matches.csv"  # reviewed
 WEB_DATA = PROJECT_ROOT / "web" / "public" / "data"  # what the site downloads
 LINKS = DATA_DIR / "links"  # company-name links (#42)
+EVALS = PROJECT_ROOT / "evals"  # test sets and saved scores of the AI features
 LINK_LABELS = PROJECT_ROOT / "evals" / "company-links" / "labels.csv"  # the checked pairs
 SEGMENTS = DATA_DIR / "segments"  # companies grouped by complaint profile (#61)
 THEMES = DATA_DIR / "themes"  # themes in the enforcement actions (#63)

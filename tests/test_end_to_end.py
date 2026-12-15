@@ -67,6 +67,9 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
     }
     assert all((out / f["path"]).exists() for t in tables["tables"] for f in t["files"])
     assert any(t["name"] == "agg_company_month" and t["grain"] for t in tables["tables"])
+    # every AI feature's scores, read from evals/
+    quality = json.loads((out / "quality.json").read_text())
+    jsonschema.validate(quality, json.loads((contracts / "quality.schema.json").read_text()))
     # the sample is far too short for a forecast, which says so rather than guessing
     assert site["forecast"] is None
     # the dashboard: its counts meet the contract and add up to the site's summary
