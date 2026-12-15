@@ -309,6 +309,35 @@
 											"number",
 											"null"
 										]
+									},
+									"stored_as": {
+										"default": null,
+										"anyOf": [
+											{
+												"type": "string",
+												"enum": [
+													"full",
+													"changes"
+												]
+											},
+											{
+												"type": "null"
+											}
+										]
+									},
+									"bytes": {
+										"default": null,
+										"type": [
+											"number",
+											"null"
+										]
+									},
+									"copy_rows": {
+										"default": null,
+										"type": [
+											"number",
+											"null"
+										]
 									}
 								},
 								"required": [
@@ -318,7 +347,10 @@
 									"release",
 									"added_rows",
 									"total_rows",
-									"schema_id"
+									"schema_id",
+									"stored_as",
+									"bytes",
+									"copy_rows"
 								],
 								"additionalProperties": false
 							}
