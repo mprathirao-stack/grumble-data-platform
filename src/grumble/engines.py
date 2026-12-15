@@ -42,7 +42,8 @@ from typing import Any
 
 QUERIES = ("by_product_year", "company_on_time", "big_company_states", "latest_per_complaint")
 ENGINES = ("duckdb", "polars", "sail", "spark")
-BIG_COMPANY = 10_000  # complaints, for big_company_states
+# complaints, for big_company_states (the tests set a small one: the fixture's companies are small)
+BIG_COMPANY = int(os.environ.get("GRUMBLE_BENCH_BIG_COMPANY", "10000"))
 TOP = 25
 DUCKDB_MEMORY = "16GB"  # as the pipeline's dbt runs (GRUMBLE_DUCKDB_MEMORY): a shared machine
 

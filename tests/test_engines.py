@@ -29,15 +29,13 @@ def copies(tmp_path_factory: pytest.TempPathFactory) -> tuple[str, str]:
 
 @pytest.fixture(autouse=True)
 def small_companies_count(monkeypatch):
-    monkeypatch.setattr(engines, "BIG_COMPANY", 2)  # the fixture's companies are small
+    monkeypatch.setenv("GRUMBLE_BENCH_BIG_COMPANY", "2")  # the fixture's companies are small
 
 
 def answers(engine: str, copies: tuple[str, str]) -> dict[str, list]:
-    run, stop = engines.start(engine)
-    try:
-        return {q: engines.ordered(run(q, *copies)) for q in engines.QUERIES}
-    finally:
-        stop()
+    """Each query in its own process, as the benchmark runs it: a PySpark process that has spoken
+    to Sail (Spark Connect) can't start a local Spark session afterwards."""
+    return {q: engines.measure(engine, q, *copies)["rows"] for q in engines.QUERIES}
 
 
 def test_duckdbs_answers_are_the_expected_ones(copies):
@@ -47,7 +45,7 @@ def test_duckdbs_answers_are_the_expected_ones(copies):
     assert on_time["EXAMPLE BANK N.A."] == (2, 2)  # 2 complaints, both answered on time
     assert on_time["DEMO RECOVERY INC."] == (1, 0)
     # only EXAMPLE BANK has 2 or more: one complaint in MA, one with no state
-    assert found["big_company_states"] == [(None, 1), ("MA", 1)]
+    assert found["big_company_states"] == [[None, 1], ["MA", 1]]
     # the newest row of each complaint in either copy: 4 today, 1 only in the earlier copy
     assert sum(n for _, n in found["latest_per_complaint"]) == 5
 
