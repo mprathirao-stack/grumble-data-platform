@@ -123,11 +123,9 @@ Shows today:
 - SQL on those tables in the browser with DuckDB, with no server: examples, the result as CSV
   ([query page](https://grumble.mprathi.com/sql),
   [#37](https://github.com/mprathirao-stack/grumble-data-platform/issues/37)).
-
-Ideas:
-
-- A dashboard with filters on the semantic layer, built with Evidence
-  ([#58](https://github.com/mprathirao-stack/grumble-data-platform/issues/58)).
+- A dashboard on the semantic layer, filtered by year, product, state and company, with the filters
+  in the address so a view can be shared ([dashboard](https://grumble.mprathi.com/dashboard),
+  [#58](https://github.com/mprathirao-stack/grumble-data-platform/issues/58)).
 
 ### Data science
 
@@ -300,7 +298,7 @@ platform already answers every question here.
 | Fivetran / Airbyte Cloud | dlt (Apache 2.0) |
 | MongoDB Atlas | Not needed: nested records in DuckDB ([D15](decisions.md)) |
 | Looker / Power BI semantic model | dbt MetricFlow (Apache 2.0) (M5) |
-| Tableau / Power BI | Evidence (MIT) (M5), and the public site itself |
+| Tableau / Power BI | The site's dashboard on the semantic layer (M5), and the public site itself |
 | Collibra / Alation | OpenMetadata (Apache 2.0) with OpenLineage (M8) |
 | SageMaker / Databricks ML | scikit-learn, LightGBM, MLflow (BSD / MIT / Apache 2.0) (M6) |
 | Hosted LLM APIs | A local open-weights model with an OSI licence (M7) |
