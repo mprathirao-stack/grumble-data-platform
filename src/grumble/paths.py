@@ -19,3 +19,4 @@ DLT_STATE = DATA_DIR / "dlt"  # dlt's pipeline state (the API pull's high-water 
 DBT_TARGET = PROJECT_ROOT / "transform" / "target"  # dbt's run_results.json lives here
 MATCHES = PROJECT_ROOT / "transform" / "seeds" / "enforcement_company_matches.csv"  # reviewed
 WEB_DATA = PROJECT_ROOT / "web" / "public" / "data"  # what the site downloads
+MODELS = DATA_DIR / "models"  # model evaluations, and later the experiment log and registry

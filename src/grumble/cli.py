@@ -1,6 +1,7 @@
 """Command line for the pipeline steps: `uv run grumble <step>`."""
 
 import argparse
+import json
 import os
 import sys
 from datetime import UTC, date, datetime
@@ -8,7 +9,7 @@ from pathlib import Path
 
 import duckdb
 
-from grumble import devcopy, drive, lake, match, ops, paths, publish, report, restore
+from grumble import devcopy, drive, lake, late_response, match, ops, paths, publish, report, restore
 from grumble.ingest import api, archive, bronze, bulk, census, check, enforcement, fdic
 
 
@@ -57,6 +58,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub.add_parser("check", help="keep a same-day copy of the bulk file to check the API against")
     sub.add_parser("build", help="dbt build (all models and tests), then the dbt docs")
+    late = sub.add_parser(
+        "late-response", help="train and test the late-response model against its baseline"
+    )
+    late.add_argument("--out", type=Path, default=paths.MODELS / "late_response.json")
     rep = sub.add_parser("report", help="run the findings notebook and export it for the site")
     rep.add_argument("--out", type=Path, default=paths.WEB_DATA)
     pub = sub.add_parser("publish", help="write the small gold files the web app reads")
@@ -219,6 +224,20 @@ def run(args: argparse.Namespace) -> int:
             paths.PROJECT_ROOT / "transform", paths.DBT_TARGET, paths.DATA_DIR, check_copy=has_copy
         )
         print("build: every dbt model and test passed; docs generated")
+    elif args.step == "late-response":
+        with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
+            result = late_response.evaluate(con)
+        if result is None:
+            print("late-response: too few months with final outcomes to test a model")
+            return 0
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(result, indent=2) + "\n")
+        model, baseline = result["test"]["model"], result["test"]["baseline"]
+        print(
+            f"late-response: test {result['periods']['test']}: average precision "
+            f"{model['average_precision']} (baseline {baseline['average_precision']}); "
+            f"written to {args.out}"
+        )
     elif args.step == "report":
         page = report.export(args.out)
         print(f"published {page.name} for /findings/ ({page.stat().st_size:,} bytes)")
