@@ -16,6 +16,7 @@ from grumble import (
     before_enforcement,
     companies,
     dashboard,
+    desk,
     fair,
     forecast,
     lake,
@@ -277,6 +278,7 @@ def publish(
     written.append(dashboard.publish(layer, out_dir))
     written.extend(tables.publish(con, dbt_target / "manifest.json", out_dir, MAX_FILE_BYTES))
     written.append(quality.publish(paths.EVALS, out_dir))
+    written.append(desk.publish(paths.DATA_DIR, out_dir))
     con.close()
     site_json = out_dir / "site.json"
     site_json.write_text(json.dumps(site, indent=2, default=str) + "\n")

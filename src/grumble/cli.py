@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import subprocess
 import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -12,6 +13,7 @@ import duckdb
 from grumble import (
     ask,
     company_links,
+    desk,
     devcopy,
     drive,
     incident,
@@ -69,6 +71,7 @@ def run_incident(args: argparse.Namespace) -> int:
     ops.incident_file(paths.DATA_DIR, args.run_id).write_text(
         json.dumps(drafted.as_json(), indent=1) + "\n"
     )
+    desk.add_incidents(paths.DATA_DIR)  # for a person to confirm, fix or send back (#129)
     ops.render_status(paths.DATA_DIR, paths.WEB_DATA, datetime.now(UTC))
     print(
         f"incident: drafted ({drafted.cause}; {len(drafted.claims)} claims kept,"
@@ -287,6 +290,8 @@ def main(argv: list[str] | None = None) -> int:
         default=os.environ.get("GRUMBLE_SUMMARY_ENDPOINT", summaries.DEFAULT_ENDPOINT),
         help="OpenAI-compatible endpoint of the local model",
     )
+    desk_page = sub.add_parser("desk", help="open the approval desk, on this machine only (#129)")
+    desk_page.add_argument("--port", type=int, default=2719)
     weekly = sub.add_parser(
         "review", help="write the weekly review with a local model, every number checked (#128)"
     )
@@ -571,6 +576,13 @@ def run(args: argparse.Namespace) -> int:
         return run_ask(args)
     elif args.step == "incident":
         return run_incident(args)
+    elif args.step == "desk":
+        # this machine only, and only with the token in the printed link: `marimo run` has no token
+        # unless asked, and another account on the machine could then approve drafts
+        command = [str(Path(sys.executable).parent / "marimo"), "run", "--headless", "--token"]
+        command += ["--host", "127.0.0.1", "--port", str(args.port)]
+        command.append(str(paths.PROJECT_ROOT / "notebooks" / "desk.py"))
+        return subprocess.run(command, check=False).returncode
     elif args.step == "review":
         return run_review(args)
     elif args.step == "summaries":

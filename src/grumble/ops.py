@@ -262,19 +262,27 @@ def write_status(data_dir: Path, out_dir: Path, run_id: str, now: datetime) -> d
 
 def render_status(data_dir: Path, out_dir: Path, now: datetime) -> dict[str, Any]:
     """Write status.json from the run history, each failed run with its incident draft if one
-    was written (an unconfirmed draft by an AI model, #77)."""
+    was written (a draft by an AI model, #77), as it stands after a person's decision on the
+    approval desk (#129): `person` is what they decided. A draft they sent back is left out."""
+    from grumble import desk
+
     history = _history(data_dir)
+    on_desk = {d["id"]: d for d in desk.drafts(data_dir)}
     runs = []
     for run in list(reversed(history))[:SHOW_RUNS]:
         drafted = incident_file(data_dir, run["run_id"])
-        runs.append(
-            {
-                **run,
-                "incident": json.loads(drafted.read_text())
-                if run["status"] == "failed" and drafted.exists()
-                else None,
-            }
-        )
+        shown = None
+        if run["status"] == "failed" and drafted.exists():
+            on = on_desk.get(desk.incident_id(drafted))
+            state = on["state"] if on else desk.WAITING
+            person = None
+            if on and state in (desk.APPROVED, desk.CHANGED):
+                # their wording only when they changed it; their reason stays on the desk
+                text = f"{on['title']}\n{on['text']}" if state == desk.CHANGED else None
+                person = {"decision": state, "text": text}
+            if state != desk.SENT_BACK:
+                shown = {**json.loads(drafted.read_text()), "person": person}
+        runs.append({**run, "incident": shown})
     from grumble.ingest import outage
 
     status = {
