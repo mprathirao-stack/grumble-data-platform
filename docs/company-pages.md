@@ -12,6 +12,40 @@ month of each action, and a table of the actions with their penalties and redres
 
 The list at `/companies` has every company, most complaints first, with a filter by name.
 
+## The written summary
+
+Above the charts, each page has two or three sentences for readers who don't read charts, such as:
+
+> Conduent Incorporated has received 2,462 complaints through November 2026, starting in April
+> 2016, with the busiest month being May 2020 at 146 complaints. The last 12 months saw 449
+> complaints, up from 221 in the prior 12 months, and Conduent answered 59% on time. Conduent has
+> faced 2 enforcement actions: one in November 2017 with a $1,100,000 civil penalty and another in
+> May 2019 with a $3,900,000 civil penalty.
+
+A local open model writes it (`grumble summaries`, `src/grumble/summaries.py`). It sees nothing but
+that company's **facts**, taken from its page and already formatted:
+- complaints in total, and the first, last and busiest months;
+- the last 12 months against the 12 before;
+- the on-time rate;
+- each action's date and penalties.
+
+The facts stop at the last complete month, so they change once a month, and a summary is written
+again only when its facts change.
+
+**Every number is checked.** Each number in the text, in figures or in words ("two actions"), must
+be one of the facts, in any of the forms a fact may take ($1,500,000 or $1.5 million, 97% or 97
+percent). A summary that fails is written again, at most three times, and otherwise left out. The
+site build checks again: a summary is shown only while its facts are still the page's facts. A
+shown summary with a number that isn't one of them fails the build.
+
+The page labels it as written by a local AI model from the page's numbers, and repeats the site's
+caveat that complaints are not proof that a company did anything wrong. In the first full run, 170
+of 172 summaries passed the check; the other two companies have no summary.
+
+The check covers numbers only. A summary could still order facts in a misleading way, or say
+"up" where the numbers went down. The prompt forbids causes, judgements and predictions, and the
+summaries read so far keep to that, but nothing checks it automatically.
+
 ## How names become companies
 
 The complaint data names a company in many ways ("Flagstar Bank, N.A." and "Flagstar Bank,
@@ -31,6 +65,8 @@ small file per company (the largest is under 20 kB), each checked against a cont
 site's schema. A page loads only its own file, so the home page's data stays the same size.
 
 ## Limits
+
+- A summary is checked for its numbers, not for its wording.
 
 - Only companies with a matched enforcement action get a page; a company the match missed has none.
 - Complaints filed under a name the match missed are not counted.

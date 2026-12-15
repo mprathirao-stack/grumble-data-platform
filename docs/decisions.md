@@ -427,3 +427,16 @@ and so are filters the question never names, with a note for each. The cost is r
 metrics and seven dimensions can be asked about. It was scored on 60 questions with known answers
 (written by an AI assistant). Questions 51 to 60 were written after the last change, as a
 held-out check ([Ask Grumble](ask.md)).
+
+## D39. Company summaries are written from formatted facts and every number is checked (2026-12-15, accepted)
+
+Each company page gets two or three sentences written by a local model (#78). The model is given
+the page's facts already formatted ("1,679", "97%", "$250,000"), and every number in its text,
+in figures or words, must be one of them; a summary that fails is written again or left out, and
+the site build fails if a published one doesn't match. The step runs after the site's data is
+promoted, so the model can never hold up or break the daily data; its summaries appear with the
+next publish, and since the facts stop at the last complete month they change only monthly. The
+alternatives were templated sentences, which need no model and can't be wrong but read the same
+on every page, or a model given the raw data, which reads better but whose numbers can't be checked
+one by one. The check covers numbers, not wording, and the page says the text was written by an
+AI model ([company pages](company-pages.md)).
