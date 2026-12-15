@@ -67,6 +67,10 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
     }
     assert all((out / f["path"]).exists() for t in tables["tables"] for f in t["files"])
     assert any(t["name"] == "agg_company_month" and t["grain"] for t in tables["tables"])
+    # the dashboard: its counts meet the contract and add up to the site's summary
+    cube = json.loads((out / "dashboard" / "cube.json").read_text())
+    jsonschema.validate(cube, json.loads((contracts / "dashboard-cube.schema.json").read_text()))
+    assert sum(cube["counts"]["complaints"]) == site["summary"]["complaints"]
     run = site["pipeline"]
     # one warning by design: complaint 1002's response differs between the API and the bulk file
     assert run["tests"] == run["tests_passed"] + run["tests_warned"]
@@ -414,3 +418,28 @@ def test_the_semantic_layer_agrees_with_plain_sql(built: tuple[Path, Path]):
     assert got["credit_bureau_share"] == pytest.approx(want[2])
     assert len(by_family) == families
     assert sum(r["complaints"] for r in by_family) == 4
+
+
+def test_the_dashboard_groups_small_companies_and_keeps_every_count(
+    built: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch
+):
+    """With room for one named company, the rest fold into "All other companies" and no complaint,
+    response or bureau complaint is lost (#58)."""
+    from grumble import dashboard, metrics
+
+    data, target = built
+    monkeypatch.setattr(dashboard, "TOP_COMPANIES", 1)
+    with duckdb.connect(str(data / "warehouse.duckdb"), read_only=True) as con:
+        cube = dashboard.cube(metrics.SemanticLayer(target / "semantic_manifest.json", con))
+        [want] = con.sql(
+            """
+            select count(*), count(f.is_timely), count(*) filter (where f.is_timely),
+                count(*) filter (where c.is_credit_bureau)
+            from gold.fct_complaints f join gold.dim_company c using (company_key)
+            """
+        ).fetchall()
+    companies = cube["dimensions"]["company"]["values"]
+    assert len(companies) == 2
+    assert dashboard.OTHER_COMPANIES in companies
+    got = tuple(sum(cube["counts"][name]) for name in dashboard.COUNTS)
+    assert got == want

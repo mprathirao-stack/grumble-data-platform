@@ -320,3 +320,13 @@ MetricFlow open a second connection through dbt, which would conflict with the o
 switch was accepted only after the published summary and monthly series came out identical to the
 hand-written SQL they replace. A company's monthly share stays in Python: it is a share of a total
 that ignores the company, which MetricFlow does not express ([semantic layer](semantic-layer.md)).
+
+## D30. The dashboard is a page of the site, not an Evidence project (2026-12-14, accepted)
+
+The roadmap planned the dashboard (#58) in Evidence, an open-source BI tool. Evidence's open-source
+framework has had no release since February 2026 and its successor is a hosted product that needs an
+account, so the dashboard is a page of the existing site instead. It reads one file of counts that
+publish writes from the semantic layer, so its numbers come from the same definitions as the rest of
+the site, and it needs no new tool, account or hosting. What is given up is a BI tool's authoring
+experience: a new chart is a code change. Time is by year and the smaller companies are grouped,
+which keeps the file under 3 MB ([semantic layer](semantic-layer.md)).
