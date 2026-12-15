@@ -44,7 +44,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Data analysis | Six findings with caveats, a reconciliation of two sources | Complaints before enforcement, statistics, fair comparisons |
 | BI | A public site with charts and a status page | Company pages, a BI dashboard, downloads, in-browser SQL |
 | Data science | An early-warning backtest, a daily volume forecast, a late-response model | Segmentation, name matching |
-| ML engineering | Experiment tracking in MLflow, a model registry, a model card | Scoring in the daily run, drift checks |
+| ML engineering | Experiment tracking in MLflow, a model registry, a model card, daily scoring with retraining, calibration and drift checks | |
 | AI engineering | Not yet | Language-model extraction with an evaluation, semantic search, cited answers, incident drafts, themes, plain-English questions |
 | Data governance | Contracts, specs, reviewed corrections and matches, freshness, reconciliation and volume tests | Lineage, a metadata catalog |
 | Platform | Runs from releases only, dev and production data, objectives, a status page, postmortems, an archive and a restore drill, cost per run, the hosting as code | Alerts |
@@ -155,11 +155,10 @@ Ideas:
 - Every training run logged to MLflow with its data version, code, settings and scores; each
   late-response run registers a model version, described by a model card (done;
   [model card](model-card.md), [#59](https://github.com/mprathirao-stack/grumble-data-platform/issues/59)).
-
-Ideas:
-
-- New complaints scored in the daily run, with checks for drift
-  ([#60](https://github.com/mprathirao-stack/grumble-data-platform/issues/60)).
+- New complaints scored in the daily run with the newest registered model, retrained when newer
+  outcomes are final, calibrated, and checked for drift (done;
+  [scoring every day](late-response.md#scoring-every-day),
+  [#60](https://github.com/mprathirao-stack/grumble-data-platform/issues/60)).
 
 ### AI engineering
 

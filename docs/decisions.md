@@ -362,3 +362,16 @@ project with one person training models. The data version is the lake commit and
 the warehouse, which the project already records, rather than a copy of the training rows. Each
 late-response run registers a new model version, and the
 [model card](model-card.md) describes the one that was tested.
+
+## D34. Daily scores stay private, drift only warns, and the bins are fixed (2026-12-14, accepted)
+
+The daily run scores the last 30 days of complaints with the newest registered model (#60), and
+retrains when a newer month's outcomes are final. The scores are not published: a public list of
+complaints likely to be answered late would read as a judgement of named companies, from a model
+that mostly repeats each company's recent record. Because nothing published depends on it, a drift
+warning is printed and logged rather than failing the run. Drift is measured by PSI over fixed,
+readable bins (complaint counts by powers of ten, rates by the same bands as the risk). Deciles of
+the training data were tried first and reported false drift: the credit bureaus' values sat exactly
+on the cut points. The probabilities are calibrated with isotonic regression on the test months,
+checked on the last of them; it helped the top of the range and hurt one middle band, which the
+write-up reports ([late responses](late-response.md#scoring-every-day)).

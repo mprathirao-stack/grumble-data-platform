@@ -95,15 +95,52 @@ several times too low there. At the top the model is too confident (88% predicte
 The company's recent late rate carries 84% of the model's gain, the number of its recent complaints
 10%, and the company itself 5%; the complaint's own details add little.
 
+## Scoring every day
+
+The daily run's `score` step ([`src/grumble/scoring.py`](../src/grumble/scoring.py)) uses the
+newest registered model version. It trains and registers a new version first when there is none,
+or when a newer month's outcomes have become final than the model was tested on. The model in use
+is therefore never more than a month behind its recipe.
+
+It then scores every complaint received in the last 30 days, open or closed: about 600,000 in
+mid-December 2026. The scores and a report stay in the data folder's `models/`; they are not
+published.
+
+**Calibration.** The model's probabilities are passed through a monotone correction (isotonic
+regression) fitted on the test months, where the model had never been trained. To check it, the
+correction was fitted on the first three test months and applied to the fourth (September 2026):
+
+| On September 2026 | Before | After |
+|---|---|---|
+| Brier score | 0.001354 | **0.001297** |
+| Predicted 50% and over: predicted, actual | 88%, 74% | **79%, 74%** |
+| Predicted 20% to 50%: predicted, actual | 34%, 38% | **33%, 33%** |
+| Predicted 5% to 20%: predicted, actual | **8.0%, 7.6%** | 6.3%, 3.0% |
+
+The top bands are closer to the truth and the Brier score is 4% lower. The 5% to 20% band gets worse:
+September's complaints there were later than the correction expected. The correction is a small
+gain, not a fix.
+
+**Drift.** Each input's spread over the training months, and the risks' spread over the test
+months, is saved with the model. Every day the new complaints are compared with it by the
+population stability index (PSI) over fixed bins ([`src/grumble/drift.py`](../src/grumble/drift.py)).
+Over 0.25 counts as drift: the step prints a warning and logs it with the scores, and the run goes
+on, because nothing it writes is published. The first check, on December 14, 2026, found every input
+stable: the largest shift was the mix of companies (PSI 0.07).
+
+The bins are fixed ranges, not the training months' deciles. With deciles, the first check reported
+the recent late rate and its number of complaints as drifting (PSI over 6). The three credit bureaus
+file most complaints, so the deciles fell exactly on their values, and a small change in a bureau's
+count moved a third of the rows across a line.
+
 ## Limits
 
 - **It predicts the company, mostly.** A complaint's own details barely matter; whether an answer is
   late is about which company it goes to and whether that company is behind.
 - **New episodes are missed at first.** The recent rate is two months old, so the first weeks of a
   company falling behind look normal.
-- **Overconfident at the top.** Above 50% predicted risk, 78% were late, not 88%. Calibrating on a
-  held-out month would fix it; the daily scoring ([#60](https://github.com/mprathirao-stack/grumble-data-platform/issues/60))
-  is the place to add it.
+- **Overconfident at the top.** Above 50% predicted risk, 78% were late, not 88%. The daily scoring
+  corrects part of it (see above).
 - **Retraining is part of the recipe.** It was tested as retrained on the four months before; a
   model left unchanged for longer would do worse.
 - **Recent complaints have no outcome yet**, so the test months end about three months before today.
