@@ -39,7 +39,7 @@ semantic_models:
         agg: count
         expr: complaint_id
       - name: responses
-        description: Complaints with a timely-response flag (yes or no); in-progress ones have none yet.
+        description: Complaints where the CFPB records whether the company responded on time (yes or no). Today that is every complaint, in progress or not; a blank flag would be left out.
         agg: sum
         expr: case when is_timely is not null then 1 else 0 end
       - name: timely_responses
@@ -88,8 +88,8 @@ metrics:
   - name: timely_response_rate
     label: Answered on time
     description: >
-      Of the complaints the company has responded to, the share it answered within 15 days.
-      Complaints still in progress have no response yet and are left out.
+      The share of complaints the CFPB marks as answered on time (within 15 days).
+      Complaints with no on-time flag recorded are left out (today there are none).
     type: ratio
     type_params:
       numerator: timely_responses_count
@@ -104,7 +104,7 @@ metrics:
 
   - name: responses_count
     label: Responded to (count)
-    description: Complaints with a response, on time or not.
+    description: Complaints with an on-time flag recorded, yes or no.
     type: simple
     type_params:
       measure: responses
