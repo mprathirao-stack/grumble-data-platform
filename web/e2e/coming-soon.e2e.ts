@@ -13,7 +13,7 @@ async function withoutNewData(page: Page) {
 		route.fulfill({ status: 404 }),
 	);
 	await page.route(/\/data\/site\.json$/, (route) =>
-		route.fulfill({ json: { ...site, fair: null, before_enforcement: null } }),
+		route.fulfill({ json: { ...site, fair: null, before_enforcement: null, forecast: null } }),
 	);
 }
 
@@ -28,7 +28,8 @@ test("pages and sections without their data yet are badged Coming soon", async (
 	await expect(header.getByRole("link", { name: "Dashboard Coming soon" })).toBeVisible();
 	await expect(header.getByRole("link", { name: "Status", exact: true })).toBeVisible();
 	const row = page.getByRole("navigation", { name: "On this page" });
-	await expect(row.getByText("Coming soon")).toHaveCount(2);
+	await expect(row.getByText("Coming soon")).toHaveCount(3);
+	await expect(row.getByRole("link", { name: "Forecast Coming soon" })).toBeVisible();
 	await expect(row.getByRole("link", { name: "Compare Coming soon" })).toBeVisible();
 	await expect(row.getByRole("link", { name: "Enforcement Coming soon" })).toBeVisible();
 	await expect(page.locator("#fair").getByRole("status")).toContainText("arrive with the next daily run");

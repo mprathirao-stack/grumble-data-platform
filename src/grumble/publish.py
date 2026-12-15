@@ -12,7 +12,17 @@ from typing import Any
 
 import duckdb
 
-from grumble import before_enforcement, companies, dashboard, fair, lake, metrics, paths, tables
+from grumble import (
+    before_enforcement,
+    companies,
+    dashboard,
+    fair,
+    forecast,
+    lake,
+    metrics,
+    paths,
+    tables,
+)
 
 MAX_FILE_BYTES = 5 * 1024 * 1024  # keep each published file a quick download
 
@@ -250,6 +260,7 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
         "api": api_feed(con),
         "before_enforcement": before_enforcement.run(con),
         "fair": fair.run(con),
+        "forecast": forecast.run(layer),
         # the warehouse lives in the data folder, beside the lake's catalog
         "lake": lake.history(warehouse.parent),
         "pipeline": pipeline_run(dbt_target),

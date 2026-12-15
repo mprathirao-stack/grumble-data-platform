@@ -15,6 +15,7 @@ export const PAGES = [
 
 export const SECTIONS = [
 	{ id: "latest", label: "Latest days" },
+	{ id: "forecast", label: "Forecast" },
 	{ id: "history", label: "Trends" },
 	{ id: "fair", label: "Compare" },
 	{ id: "enforcement", label: "Enforcement" },
