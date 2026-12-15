@@ -125,3 +125,11 @@ def test_every_source_has_columns_for_the_catalog(built: tuple[Path, Path]):
     sources = {f"{s['database']}.{s['schema']}.{s['name']}" for s in manifest["sources"].values()}
     assert set(found) == sources
     assert all(found.values())
+
+
+def test_a_model_built_from_a_seed_reads_it(events: list):
+    product = by_table(events)["warehouse.gold.dim_product"]
+    inputs = {d.name: d for d in product.inputs}
+    assert "warehouse.reference.product_families" in inputs
+    fields = inputs["warehouse.reference.product_families"].facets["schema"].fields
+    assert "product_family" in {f.name for f in fields}
