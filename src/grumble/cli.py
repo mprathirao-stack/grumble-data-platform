@@ -14,6 +14,7 @@ from grumble import (
     company_links,
     devcopy,
     drive,
+    incident,
     lake,
     late_response,
     match,
@@ -31,6 +32,35 @@ from grumble import (
 from grumble.ingest import api, archive, bronze, bulk, census, check, enforcement, fdic
 
 ASK_EVALS = paths.PROJECT_ROOT / "evals" / "ask"
+
+
+def run_incident(args: argparse.Namespace) -> int:
+    """Draft an incident note for a failed run and put it on the status page. Never fails the
+    run: the status step has already marked it, and without a model the page simply has no draft."""
+    import httpx
+
+    run = ops.summarize(paths.DATA_DIR, args.run_id, datetime.now(UTC))
+    if run["status"] == "succeeded":
+        print("incident: the run succeeded; nothing to draft")
+        return 0
+    bundle = incident.collect(
+        paths.DATA_DIR, args.run_id, args.airflow_logs, paths.DBT_TARGET / "run_results.json"
+    )
+    try:
+        with httpx.Client(base_url=args.endpoint, timeout=180) as client:
+            drafted = incident.draft(bundle, client)
+    except httpx.HTTPError as error:
+        print(f"incident: skipped, no model answered ({type(error).__name__})")
+        return 0
+    ops.incident_file(paths.DATA_DIR, args.run_id).write_text(
+        json.dumps(drafted.as_json(), indent=1) + "\n"
+    )
+    ops.render_status(paths.DATA_DIR, paths.WEB_DATA, datetime.now(UTC))
+    print(
+        f"incident: drafted ({drafted.cause}; {len(drafted.claims)} claims kept,"
+        f" {drafted.dropped_claims} dropped; tools {', '.join(drafted.tool_calls)})"
+    )
+    return 0
 
 
 def run_ask(args: argparse.Namespace) -> int:
@@ -167,6 +197,24 @@ def main(argv: list[str] | None = None) -> int:
         "--endpoint",
         default=os.environ.get("GRUMBLE_ASK_ENDPOINT", ask.DEFAULT_ENDPOINT),
         help="OpenAI-compatible endpoint of the local model",
+    )
+    drafted = sub.add_parser(
+        "incident",
+        help="draft what went wrong in a failed run, with a local model and read-only tools (#77)",
+    )
+    drafted.add_argument("--run-id", required=True)
+    drafted.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_INCIDENT_ENDPOINT", incident.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
+    )
+    drafted.add_argument(
+        "--airflow-logs",
+        type=Path,
+        default=Path(os.environ["AIRFLOW_HOME"]) / "logs"
+        if os.environ.get("AIRFLOW_HOME")
+        else None,
+        help="Airflow's log folder, for each step's output (default: $AIRFLOW_HOME/logs)",
     )
     summarise = sub.add_parser(
         "summaries", help="write company page summaries with a local model, numbers checked (#78)"
@@ -387,6 +435,8 @@ def run(args: argparse.Namespace) -> int:
         )
     elif args.step == "ask":
         return run_ask(args)
+    elif args.step == "incident":
+        return run_incident(args)
     elif args.step == "summaries":
         import httpx
 
