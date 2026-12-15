@@ -55,6 +55,15 @@ def test_every_table_read_by_the_site_or_report_has_a_complete_spec() -> None:
     assert not incomplete, f"tables without a complete spec (see docs/table-specs.md): {incomplete}"
 
 
+def test_every_model_has_a_complete_spec_and_an_owner() -> None:
+    # the catalog (docs/lineage.md) shows each table's owner, so none may be left without one
+    models = {path.stem for path in (ROOT / "transform" / "models").glob("*/*.sql")}
+    all_specs = specs()
+    assert models <= set(all_specs), f"models not in a yml file: {sorted(models - set(all_specs))}"
+    incomplete = {m: [f for f in FIELDS if not all_specs[m].get(f)] for m in sorted(models)}
+    assert not {m: f for m, f in incomplete.items() if f}, incomplete
+
+
 def test_the_breaking_change_rules_exist() -> None:
     for table in tables_read():
         assert (ROOT / specs()[table]["breaking_changes"]).is_file()
