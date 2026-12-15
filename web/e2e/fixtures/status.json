@@ -89,7 +89,8 @@
      "written_bytes": 2000000
     }
    ],
-   "data_bytes": 6512000000
+   "data_bytes": 6512000000,
+   "incident": null
   },
   {
    "run_id": "scheduled__2026-12-10T11:30:00+00:00",
@@ -163,7 +164,93 @@
      "written_bytes": null
     }
    ],
-   "data_bytes": null
+   "data_bytes": null,
+   "incident": {
+    "cause": "source unavailable",
+    "cause_text": "The CFPB complaints search API returned HTTP 503 (Service Unavailable), preventing the pipeline from extracting any data during the api step.",
+    "cause_evidence": [
+     {
+      "id": "out:api:7",
+      "text": "dlt.extract.exceptions.ResourceExtractionError: In processing pipe `complaints`: extraction of resource `complaints` in `generator` `complaints` caused an exception: Server error '503 Service Unavailable' for url 'https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=10000&date_received_min=2026-11-15&sort=created_date_desc&no_aggs=true'"
+     },
+     {
+      "id": "src:api",
+      "text": "HTTP 503 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+     }
+    ],
+    "claims": [
+     {
+      "text": "The api step failed with a 503 Service Unavailable error from the CFPB complaints search API.",
+      "evidence": [
+       {
+        "id": "out:api:7",
+        "text": "dlt.extract.exceptions.ResourceExtractionError: In processing pipe `complaints`: extraction of resource `complaints` in `generator` `complaints` caused an exception: Server error '503 Service Unavailable' for url 'https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=10000&date_received_min=2026-11-15&sort=created_date_desc&no_aggs=true'"
+       }
+      ]
+     },
+     {
+      "text": "The source status check independently confirms the API is returning HTTP 503.",
+      "evidence": [
+       {
+        "id": "src:api",
+        "text": "HTTP 503 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+       }
+      ]
+     },
+     {
+      "text": "The bulk file source is healthy (HTTP 200), so the outage is limited to the API endpoint.",
+      "evidence": [
+       {
+        "id": "src:bulk_file",
+        "text": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip"
+       }
+      ]
+     },
+     {
+      "text": "The preflight, fetch, and bronze steps all passed before the api step failed.",
+      "evidence": [
+       {
+        "id": "run:1",
+        "text": "2026-12-15T13:16:55+00:00 step preflight ok in 0.1s"
+       },
+       {
+        "id": "run:2",
+        "text": "2026-12-15T13:16:55+00:00 step fetch ok in 0.1s"
+       },
+       {
+        "id": "run:3",
+        "text": "2026-12-15T13:16:55+00:00 step bronze ok in 0.1s"
+       }
+      ]
+     },
+     {
+      "text": "Disk space is not a factor; 117.5 GB is free.",
+      "evidence": [
+       {
+        "id": "disk:free",
+        "text": "117.5 GB free"
+       }
+      ]
+     }
+    ],
+    "checks": [
+     "Check the CFPB status page or social media for a known outage or maintenance window on the complaints search API.",
+     "Retry the api step after some time to see if the 503 resolves on its own.",
+     "Confirm whether the bulk file (which is currently available) can serve as a temporary fallback to keep the warehouse and website up to date."
+    ],
+    "dropped_claims": 0,
+    "tool_calls": [
+     "run_steps",
+     "step_output(api)",
+     "source_status",
+     "previous_runs",
+     "stored_copies",
+     "dbt_failures",
+     "disk_space"
+    ],
+    "model": "qwen-fast",
+    "drafted_at": "2026-12-10T11:37:10+00:00"
+   }
   }
  ]
 }

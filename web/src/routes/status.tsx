@@ -6,7 +6,14 @@ import { Eyebrow } from "#/components/site/eyebrow";
 import { Section } from "#/components/site/section";
 import { fmt } from "#/lib/format";
 import { useReveal } from "#/lib/motion";
-import { duration, type Run, runSeconds, type StatusData, useStatusData } from "#/lib/status-data";
+import {
+	duration,
+	type Incident,
+	type Run,
+	runSeconds,
+	type StatusData,
+	useStatusData,
+} from "#/lib/status-data";
 import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/status")({
@@ -147,6 +154,7 @@ function Runs({ runs }: { runs: Run[] }) {
 								{run.status === "failed" && (
 									<p className="mt-1 max-w-md text-muted-foreground text-xs">{failure(run)}</p>
 								)}
+								{run.incident && <IncidentDraft incident={run.incident} />}
 							</td>
 							<td className="px-3 py-4">
 								<StepStrip run={run} />
@@ -164,6 +172,66 @@ function Runs({ runs }: { runs: Run[] }) {
 				<Key className="border bg-muted">did not run</Key>
 			</p>
 		</div>
+	);
+}
+
+/** A local model's draft of what went wrong, closed by default; every line it cites is shown. */
+function IncidentDraft({ incident }: { incident: Incident }) {
+	return (
+		<details className="mt-2 max-w-xl text-xs">
+			<summary className="cursor-pointer font-medium text-foreground">
+				Likely cause (draft): {incident.cause}
+			</summary>
+			<div className="mt-2 space-y-3 rounded-2xl border bg-muted/40 p-4">
+				<p className="text-muted-foreground leading-relaxed">
+					Drafted by a local AI model from this run's logs, using tools that can only read. Not yet confirmed
+					by a person. Each statement shows the log lines it came from; statements that cited lines the model
+					never saw, or numbers that aren't in those lines, were removed
+					{incident.dropped_claims > 0 && ` (${incident.dropped_claims} here)`}. It looked at:{" "}
+					{incident.tool_calls.join(", ")}.
+				</p>
+				{incident.cause_text && <p className="text-sm leading-relaxed">{incident.cause_text}</p>}
+				<Cited evidence={incident.cause_evidence} />
+				{incident.claims.length > 0 && (
+					<div>
+						<p className="font-medium">What the logs show</p>
+						<ul className="mt-1 space-y-2">
+							{incident.claims.map((claim) => (
+								<li key={claim.text}>
+									{claim.text}
+									<Cited evidence={claim.evidence} />
+								</li>
+							))}
+						</ul>
+					</div>
+				)}
+				{incident.checks.length > 0 && (
+					<div>
+						<p className="font-medium">Worth checking next</p>
+						<ul className="mt-1 list-disc space-y-1 pl-4">
+							{incident.checks.map((check) => (
+								<li key={check}>{check}</li>
+							))}
+						</ul>
+					</div>
+				)}
+			</div>
+		</details>
+	);
+}
+
+function Cited({ evidence }: { evidence: Incident["cause_evidence"] }) {
+	return (
+		<ul className="mt-1 space-y-0.5" aria-label="Evidence">
+			{evidence.map((line) => (
+				<li
+					key={line.id}
+					className="overflow-x-auto whitespace-pre-wrap break-words rounded-md bg-background px-2 py-1 font-mono text-[11px] text-muted-foreground"
+				>
+					<span className="text-foreground">{line.id}</span> {line.text}
+				</li>
+			))}
+		</ul>
 	);
 }
 

@@ -18,6 +18,7 @@ function run(steps: Run["steps"], data_bytes: number | null = null): Run {
 		failed_step: "build",
 		steps,
 		data_bytes,
+		incident: null,
 	};
 }
 
