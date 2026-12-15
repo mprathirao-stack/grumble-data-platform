@@ -581,3 +581,15 @@ Considered: GitHub issues or labels as the queue. Rejected because the drafts wo
 anyone had read them. The site gets counts per kind. Incident drafts are the exception: they are
 already public, so the status page says when a person has checked one, shows their wording if they
 corrected it, and drops a draft they sent back ([approval desk](approval-desk.md)).
+
+## D52. The morning brief is a rule-based list, and stays quiet about one odd day (2026-12-15, accepted)
+
+#130 lists what needs attention after each daily run. Every item comes from a fixed rule, so no model
+writes it. Complaint counts are compared with the forecast as it was published before those days were
+complete, which means each run now saves its forecast. The range is built to hold 80% of days, so about
+one day in five falls outside it when nothing is wrong. The brief mentions counts only when at least 4
+of the newest 7 complete days are outside. If days were independent, that would happen by chance in
+about 3% of weeks; real days are not independent, so it may happen more often. The brief runs after the
+deploy to check that the live site has the new data. Airflow judges a run by its last steps, so a second
+last step, `deployed`, keeps a failed deploy from being marked as a good run
+([morning brief](morning-brief.md)).
