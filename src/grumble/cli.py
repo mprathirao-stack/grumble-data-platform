@@ -29,9 +29,22 @@ from grumble import (
     themes,
     tracking,
 )
-from grumble.ingest import api, archive, bronze, bulk, census, check, enforcement, fdic
+from grumble.ingest import api, archive, bronze, bulk, census, check, enforcement, fdic, outage
 
 ASK_EVALS = paths.PROJECT_ROOT / "evals" / "ask"
+
+
+def bulk_missing(step: str, error: str) -> int:
+    """The bulk file is missing: record it and go on, or fail once it has been too long (D42)."""
+    record = outage.note(paths.DATA_DIR, error)  # raises TooLong after the grace period
+    kept = check.current(paths.CHECK)
+    print(
+        f"{step}: WARNING the CFPB bulk file is unavailable ({error}), since"
+        f" {record['since'][:10]}; going on with the stored copies"
+        + (f" (the check copy of {kept.parent.name.split('=')[1]})" if kept else "")
+        + f" and the API. Runs fail if it is still missing after {record['grace_days']} days."
+    )
+    return 0
 
 
 def run_incident(args: argparse.Namespace) -> int:
@@ -277,7 +290,11 @@ def run(args: argparse.Namespace) -> int:
         if not ops.bulk_is_due(last, datetime.now(UTC).date(), args.every_days):
             print(f"bulk copy of {last} is recent enough; not fetching")
             return 0
-        manifest = bulk.fetch(paths.RAW_BULK)
+        try:
+            manifest = bulk.fetch(paths.RAW_BULK)
+        except bulk.Unavailable as error:
+            return bulk_missing("fetch", str(error))
+        outage.clear(paths.DATA_DIR)
         if manifest is None:
             print("bulk file unchanged; nothing to download")
         else:
@@ -386,7 +403,11 @@ def run(args: argparse.Namespace) -> int:
             + (f" (fill in decision and note in {paths.MATCHES.name})" if todo else "")
         )
     elif args.step == "check":
-        copy = check.refresh(paths.RAW_BULK, paths.BRONZE, paths.CHECK)
+        try:
+            copy = check.refresh(paths.RAW_BULK, paths.BRONZE, paths.CHECK)
+        except bulk.Unavailable as error:
+            return bulk_missing("check", str(error))
+        outage.clear(paths.DATA_DIR)
         print(f"check: copy of {copy.snapshot_date} ({copy.how})")
     elif args.step == "build":
         has_copy = check.current(paths.CHECK) is not None

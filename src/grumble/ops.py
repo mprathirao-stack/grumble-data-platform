@@ -273,9 +273,13 @@ def render_status(data_dir: Path, out_dir: Path, now: datetime) -> dict[str, Any
                 else None,
             }
         )
+    from grumble.ingest import outage
+
     status = {
         "generated_at": now.isoformat(timespec="seconds"),
         "objectives": objectives(history, now),
+        # the CFPB's bulk file is missing and runs are going on without it (D42); null otherwise
+        "bulk_outage": outage.current(data_dir),
         "runs": runs,
     }
     out_dir.mkdir(parents=True, exist_ok=True)
