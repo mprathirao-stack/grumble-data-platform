@@ -20,6 +20,7 @@ from grumble import (
     publish,
     report,
     restore,
+    scoring,
     tracking,
 )
 from grumble.ingest import api, archive, bronze, bulk, census, check, enforcement, fdic
@@ -79,6 +80,11 @@ def main(argv: list[str] | None = None) -> int:
         dest="track",
         action="store_false",
         help="don't log the run to the experiment log or register the model",
+    )
+    sub.add_parser(
+        "score",
+        help="score the last 30 days of complaints for late-response risk and check for drift"
+        " (trains a new model version first when one is due)",
     )
     rep = sub.add_parser("report", help="run the findings notebook and export it for the site")
     rep.add_argument("--out", type=Path, default=paths.WEB_DATA)
@@ -263,6 +269,22 @@ def run(args: argparse.Namespace) -> int:
                 paths.MODELS, trained, data, late_response.settings()
             )
             print(f"late-response: logged run {run_id} and registered a new model version")
+    elif args.step == "score":
+        with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
+            scored = scoring.run(con, paths.MODELS, paths.DATA_DIR)
+        if scored is None:
+            print("score: no model, and too few months with final outcomes to train one")
+            return 0
+        out, retrained = scored
+        version = out["model"]["version"]
+        if retrained:
+            print(f"score: trained and registered model version {version}")
+        print(
+            f"score: {out['complaints']:,} complaints from {out['scored_from']} to"
+            f" {out['scored_to']} with model version {version}; mean risk {out['mean_risk']:.2%}"
+        )
+        for warning in out["warnings"]:
+            print(f"score: WARNING {warning}")
     elif args.step == "report":
         page = report.export(args.out)
         print(f"published {page.name} for /findings/ ({page.stat().st_size:,} bytes)")
