@@ -6,6 +6,7 @@
 // exists, the link carries a "Coming soon" badge. `also` is another page the link counts as current on.
 export const PAGES = [
 	{ label: "Overview", to: "/" },
+	{ label: "Dashboard", to: "/dashboard", needs: "dashboard" },
 	{ label: "Companies", to: "/companies", needs: "companies" },
 	{ label: "Findings", href: "/data/findings/" },
 	{ label: "Data", to: "/tables", needs: "tables", also: "/sql" },

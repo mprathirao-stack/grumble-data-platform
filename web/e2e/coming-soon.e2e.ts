@@ -9,7 +9,9 @@ import { expect, type Page, test } from "@playwright/test";
 const site = JSON.parse(readFileSync(new URL("./fixtures/site.json", import.meta.url), "utf8"));
 
 async function withoutNewData(page: Page) {
-	await page.route(/\/data\/(companies|tables)\/index\.json$/, (route) => route.fulfill({ status: 404 }));
+	await page.route(/\/data\/((companies|tables)\/index|dashboard\/cube)\.json$/, (route) =>
+		route.fulfill({ status: 404 }),
+	);
 	await page.route(/\/data\/site\.json$/, (route) =>
 		route.fulfill({ json: { ...site, fair: null, before_enforcement: null } }),
 	);
@@ -23,6 +25,7 @@ test("pages and sections without their data yet are badged Coming soon", async (
 	const header = page.getByRole("navigation", { name: "Pages" });
 	await expect(header.getByRole("link", { name: "Companies Coming soon" })).toBeVisible();
 	await expect(header.getByRole("link", { name: "Data Coming soon" })).toBeVisible();
+	await expect(header.getByRole("link", { name: "Dashboard Coming soon" })).toBeVisible();
 	await expect(header.getByRole("link", { name: "Status", exact: true })).toBeVisible();
 	const row = page.getByRole("navigation", { name: "On this page" });
 	await expect(row.getByText("Coming soon")).toHaveCount(2);
@@ -49,7 +52,7 @@ test("a page whose data isn't published says when it arrives", async ({ page }) 
 
 test("once the data is published no badge is shown", async ({ page }) => {
 	await page.route(/\/data\/site\.json$/, (route) => route.fulfill({ json: site }));
-	await page.route(/\/data\/(companies|tables)\/index\.json$/, (route) =>
+	await page.route(/\/data\/((companies|tables)\/index|dashboard\/cube)\.json$/, (route) =>
 		route.fulfill({ json: { companies: [], tables: [], not_published: [] } }),
 	);
 	await page.goto("/");
