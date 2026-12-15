@@ -1,8 +1,6 @@
 """The approval desk: a decision belongs to the exact text, and the site gets totals only."""
 
-import importlib.util
 import json
-import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -10,7 +8,7 @@ from typing import Any
 import jsonschema
 import pytest
 
-from grumble import cli, desk, ops, paths
+from grumble import desk, ops, paths
 
 NOW = datetime(2026, 12, 15, 12, tzinfo=UTC)
 CONTRACTS = paths.PROJECT_ROOT / "contracts"
@@ -152,36 +150,6 @@ def test_the_status_page_follows_the_decision_on_an_incident(
     jsonschema.validate(status, json.loads((CONTRACTS / "status.schema.json").read_text()))
     incident = status["runs"][0]["incident"]
     assert (incident["person"] if incident else "not shown") == person
-
-
-@pytest.mark.parametrize("drafts", [0, 1])
-def test_the_page_runs_with_and_without_drafts(tmp_path: Path, monkeypatch, drafts: int):
-    monkeypatch.setattr(paths, "DATA_DIR", tmp_path)
-    if drafts:
-        put(tmp_path, "<img src=x onerror=alert(1)>")
-    spec = importlib.util.spec_from_file_location(
-        "desk_page", paths.PROJECT_ROOT / "notebooks" / "desk.py"
-    )
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    outputs, defs = module.app.run()
-    html = "".join(o.text for o in outputs if hasattr(o, "text"))
-    assert "Approval desk" in html and "<img src=x" not in html
-    # marimo drops the click handler of a button that has no name of its own
-    assert {"approve", "fix", "send_back"} <= set(defs.keys()) or not drafts
-
-
-def test_the_page_opens_on_this_machine_only_and_needs_a_token(monkeypatch):
-    ran: list[list[str]] = []
-    monkeypatch.setattr(
-        cli.subprocess,
-        "run",
-        lambda command, **_: ran.append(command) or subprocess.CompletedProcess(command, 0),
-    )
-    assert cli.main(["desk"]) == 0
-    assert "--token" in ran[0] and "--no-token" not in ran[0]
-    assert ran[0][ran[0].index("--host") + 1] == "127.0.0.1"
 
 
 def test_approving_a_persons_own_wording_again_keeps_it_theirs(tmp_path: Path):

@@ -3,7 +3,6 @@
 import argparse
 import json
 import os
-import subprocess
 import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -708,12 +707,9 @@ def run(args: argparse.Namespace) -> int:
         brief.save(paths.DATA_DIR, made)
         print(brief.text(paths.DATA_DIR, now))
     elif args.step == "desk":
-        # this machine only unless --host says otherwise, and only with the token in the printed
-        # link: `marimo run` has no token unless asked, and then anyone who can reach it can decide
-        command = [str(Path(sys.executable).parent / "marimo"), "run", "--headless", "--token"]
-        command += ["--host", args.host, "--port", str(args.port)]
-        command.append(str(paths.PROJECT_ROOT / "notebooks" / "desk.py"))
-        return subprocess.run(command, check=False).returncode
+        from grumble import desk_server
+
+        return desk_server.run(paths.DATA_DIR, args.host, args.port)
     elif args.step == "review":
         return run_review(args)
     elif args.step == "summaries":

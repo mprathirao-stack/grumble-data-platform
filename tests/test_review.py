@@ -220,9 +220,7 @@ def test_a_strange_answer_from_the_model_leaves_the_week_for_the_next_run(
     (tmp_path / "runs" / "history.jsonl").write_text("\n".join(lines) + "\n")
     monkeypatch.setattr(paths, "DATA_DIR", tmp_path)
     monkeypatch.setattr(paths, "REVIEWS", tmp_path / "reviews")
-    monkeypatch.setattr(
-        cli.duckdb, "connect", lambda *_, **__: contextlib.nullcontext()
-    )  # never queried
+    monkeypatch.setattr(cli.duckdb, "connect", lambda *_, **__: contextlib.nullcontext())
     monkeypatch.setattr("grumble.metrics.SemanticLayer", lambda *_: None)
     monkeypatch.setattr(review, "from_warehouse", lambda *_: (*counts(), []))
     odd = httpx.MockTransport(lambda _: httpx.Response(200, json={"data": []}))

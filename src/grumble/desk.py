@@ -3,7 +3,7 @@
 Reviews and summaries are published once their checks pass. A draft that would lead to an action
 (open an issue, set a target, change code) waits here instead. Each draft is one file beside the
 evidence it came from. A person approves it, fixes it, or sends it back with a reason
-(`grumble desk` opens the page, notebooks/desk.py), and each decision is added to a log that is
+(`grumble desk` opens the page, desk_server.py), and each decision is added to a log that is
 never rewritten.
 
 A decision belongs to the exact text it was made on, by its hash. When the text changes, the draft
