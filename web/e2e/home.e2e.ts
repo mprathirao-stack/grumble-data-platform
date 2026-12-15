@@ -1,6 +1,7 @@
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { place } from "./place";
 
 // The browser tests use the small sample built from the synthetic fixture (4 complaints), unless a real
 // published file is already there (local runs after `grumble publish`).
@@ -8,7 +9,7 @@ test.beforeAll(() => {
 	mkdirSync(new URL("../public/data/", import.meta.url), { recursive: true });
 	for (const name of ["site.json", "status.json"]) {
 		const target = new URL(`../public/data/${name}`, import.meta.url);
-		if (!existsSync(target)) copyFileSync(new URL(`./fixtures/${name}`, import.meta.url), target);
+		place(new URL(`./fixtures/${name}`, import.meta.url), target);
 	}
 });
 
@@ -150,6 +151,8 @@ test("the status page shows the objectives and every recent run", async ({ page 
 test("a failed run's incident draft is labelled, closed at first, and shows its evidence", async ({
 	page,
 }) => {
+	// reduced motion: nothing mid-fade when axe measures colour contrast at the end
+	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/status");
 	const draft = page.locator("details", { hasText: "Likely cause (draft): source unavailable" });
 	await expect(draft).toBeVisible();
@@ -163,6 +166,34 @@ test("a failed run's incident draft is labelled, closed at first, and shows its 
 	await expect(page.locator("details", { hasText: "Likely cause (draft)" })).toHaveCount(1); // the failed run only
 	const results = await new AxeBuilder({ page }).include("details").analyze(); // the page: see below
 	expect(results.violations).toEqual([]);
+});
+
+test("while the CFPB's bulk file is missing, the status page says so and until when", async ({ page }) => {
+	const fixture = JSON.parse(readFileSync(new URL("./fixtures/status.json", import.meta.url), "utf8"));
+	const outage = {
+		since: "2026-12-15T11:30:00+00:00",
+		last_checked: "2026-12-16T11:31:02+00:00",
+		error: "HTTP 404 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+		grace_days: 7,
+	};
+	await page.route("**/data/status.json", (route) =>
+		route.fulfill({
+			status: 200,
+			contentType: "application/json",
+			body: JSON.stringify({ ...fixture, bulk_outage: outage }),
+		}),
+	);
+	await page.goto("/status");
+	const note = page.getByRole("status").filter({ hasText: "bulk file has been unavailable" });
+	await expect(note).toContainText("unavailable since Dec 15, 2026");
+	await expect(note).toContainText("still missing after Dec 22, 2026");
+	await expect(note).toContainText("HTTP 404");
+});
+
+test("without an outage the status page shows no notice", async ({ page }) => {
+	await page.goto("/status");
+	await expect(page.getByText("Recent runs").first()).toBeVisible();
+	await expect(page.getByText("bulk file has been unavailable")).toHaveCount(0);
 });
 
 test("the status page shows each run's time and disk use", async ({ page }) => {
