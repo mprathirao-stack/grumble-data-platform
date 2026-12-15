@@ -5,6 +5,7 @@ import json
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import jsonschema
 import pytest
@@ -24,7 +25,7 @@ def seen(data: Path, draft_id: str = "issue-1") -> str:
     return desk.sha(draft["title"], draft["text"])
 
 
-def decide(data: Path, decision: str, **extra: str) -> None:
+def decide(data: Path, decision: str, **extra: Any) -> None:
     desk.decide(data, "issue-1", seen(data), decision, NOW, **extra)
 
 

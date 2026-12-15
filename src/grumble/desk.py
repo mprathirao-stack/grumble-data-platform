@@ -126,10 +126,12 @@ def decide(
     reason: str = "",
     title: str | None = None,
     text: str | None = None,
+    wrong: bool = False,
 ) -> None:
     """Record a person's decision on the text they saw (`seen` is its hash).
 
-    CHANGED saves their wording and approves it. A fix and a draft sent back need a reason."""
+    CHANGED saves their wording and approves it. A fix and a draft sent back need a reason.
+    `wrong` marks a draft sent back because it was mistaken, not just unwanted."""
     path = _path(data_dir, draft_id)
     draft = json.loads(path.read_text())
     if sha(draft["title"], draft["text"]) != seen:
@@ -139,7 +141,14 @@ def decide(
         raise ValueError(f"unknown decision: {decision}")
     if decision != APPROVED and not reason:
         raise ValueError("Give a reason, so the next draft can be better.")
-    record = {"id": draft_id, "kind": draft["kind"], "decision": decision, "reason": reason}
+    record: dict[str, Any] = {
+        "id": draft_id,
+        "kind": draft["kind"],
+        "decision": decision,
+        "reason": reason,
+    }
+    if decision == SENT_BACK:
+        record["wrong"] = wrong
     if decision == CHANGED:
         new = {"title": (title or "").strip(), "text": (text or "").strip()}
         if not all(new.values()):
@@ -212,5 +221,8 @@ def totals(data_dir: Path) -> list[dict[str, Any]]:
 
 def publish(data_dir: Path, out_dir: Path) -> Path:
     target = out_dir / FILE
-    target.write_text(json.dumps({"kinds": totals(data_dir)}, indent=1) + "\n")
+    from grumble import feedback
+
+    totals_now = {"kinds": totals(data_dir), "ai_reviewers": feedback.ai_totals(data_dir)}
+    target.write_text(json.dumps(totals_now, indent=1) + "\n")
     return target

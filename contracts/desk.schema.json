@@ -50,10 +50,51 @@
 				],
 				"additionalProperties": false
 			}
+		},
+		"ai_reviewers": {
+			"default": null,
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"waiting": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"accepted": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"rejected": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						},
+						"wrong": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 9007199254740991
+						}
+					},
+					"required": [
+						"waiting",
+						"accepted",
+						"rejected",
+						"wrong"
+					],
+					"additionalProperties": false
+				},
+				{
+					"type": "null"
+				}
+			]
 		}
 	},
 	"required": [
-		"kinds"
+		"kinds",
+		"ai_reviewers"
 	],
 	"additionalProperties": false
 }

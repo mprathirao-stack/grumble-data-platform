@@ -1,0 +1,7 @@
+[
+ {"id": "first-visit", "role": "someone who followed a link and has never heard of Grumble", "task": "Find out what this site is, how many complaints it covers, and whether the most recent days can be trusted.", "width": 1280, "keyboard": false},
+ {"id": "analyst", "role": "a data analyst deciding whether to use this data", "task": "Find out what one row of the table agg_company_month is, and where the table's data comes from.", "width": 1280, "keyboard": false},
+ {"id": "company", "role": "a customer with a complaint about their bank", "task": "Find the page of one large bank and find out how quickly it answers complaints.", "width": 1280, "keyboard": false},
+ {"id": "phone", "role": "someone on a phone who uses the site's data every week", "task": "Find out whether the last daily update worked, and if it didn't, why.", "width": 390, "keyboard": false},
+ {"id": "keyboard", "role": "someone who uses only a keyboard", "task": "Reach the Dashboard page from the home page and change one of its filters.", "width": 1280, "keyboard": true}
+]

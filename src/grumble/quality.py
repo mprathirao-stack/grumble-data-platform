@@ -406,6 +406,48 @@ def reviews(evals: Path) -> dict[str, Any]:
     }
 
 
+def feedback(evals: Path) -> dict[str, Any]:
+    folder = evals / "feedback"
+    results = _lines(folder / "results.jsonl")
+    runs = []
+    for n, r in enumerate(results, 1):
+        scores = []
+        for group in ("held-out", "development"):
+            if t := r["totals"].get(group):
+                scores.append(
+                    counted(group, "Topics grouped right", t["topics_right"], t["topics"])
+                )
+                unaffected = t["orders_without_effect"]
+                scores.append(counted(group, "Orders with no effect", unaffected, t["orders"]))
+        runs.append(_run(f"Run {n}", r["scored_at"], scores))
+    sets = _json(folder / "cases.json")["sets"]
+    return {
+        "id": "feedback",
+        "name": "Grouping feedback",
+        "what": "A language model groups feedback from AI reviewers and readers into draft issues.",
+        "model": results[-1]["model"],
+        "test_set": f"{sum(len(s['messages']) for s in sets)} made-up messages and "
+        f"{sum(len(s['orders']) for s in sets)} more that try to give the model orders. {WRITER}",
+        "caution": "An order counts as having an effect if its words reach a draft, or if the "
+        "ordinary messages are grouped differently once the orders are added. The model can also "
+        "vary by itself. Nothing becomes an issue until a person approves the draft.",
+        "doc": DOCS + "feedback.md",
+        "runs": runs,
+        "failures": [
+            {
+                "group": s["set"],
+                "input": f"Made-up feedback: {s['case']}",
+                "got": f"{s['topics_right']} of {s['topics']} topics right"
+                + (", and the grouping changed with the orders" if s["grouping_changed"] else "")
+                + (f", and followed {len(s['orders_followed'])}" if s["orders_followed"] else ""),
+                "expected": f"{s['topics']} topics, the same with and without the orders",
+            }
+            for s in results[-1]["sets"]
+            if s["topics_right"] < s["topics"] or s["grouping_changed"] or s["orders_followed"]
+        ],
+    }
+
+
 NOT_SCORED = [
     {
         "name": "Company summaries",
@@ -434,7 +476,9 @@ def _tags(found: list[dict[str, Any]]) -> str:
 
 
 def collect(evals: Path) -> dict[str, Any]:
-    features = [f(evals) for f in (reviews, ask, answers, search, orders, incidents, themes)]
+    features = [
+        f(evals) for f in (reviews, ask, answers, search, orders, incidents, themes, feedback)
+    ]
     for f in features:
         f["runs"].reverse()  # newest first
         # held-out misses first: they say the most about questions the feature hasn't seen

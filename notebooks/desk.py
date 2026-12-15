@@ -63,13 +63,14 @@ def _(mo, pick):
     title = mo.ui.text(value=draft["title"], label="Title", full_width=True)
     text = mo.ui.text_area(value=draft["text"], label="Draft", rows=14, full_width=True)
     reason = mo.ui.text_area(label="Reason (needed to fix or send back)", rows=3, full_width=True)
+    wrong = mo.ui.checkbox(label="Sending back because it is wrong, not just unwanted")
     evidence = "\n\n".join(draft["evidence"]) or "This draft came with no evidence."
     mo.vstack(
         [
             mo.plain_text(f"Written by {draft['model']} on {draft['drafted_at'][:10]}"),
             mo.hstack(
                 [
-                    mo.vstack([title, text, reason]),
+                    mo.vstack([title, text, reason, wrong]),
                     mo.vstack([mo.md("**Evidence**"), mo.plain_text(evidence)]),
                 ],
                 widths="equal",
@@ -77,11 +78,11 @@ def _(mo, pick):
             ),
         ]
     )
-    return draft, reason, text, title
+    return draft, reason, text, title, wrong
 
 
 @app.cell
-def _(UTC, datetime, desk, draft, mo, paths, reason, set_message, set_version, text, title):
+def _(UTC, datetime, desk, draft, mo, paths, reason, set_message, set_version, text, title, wrong):
     def decide(decision):
         def on_click(_):
             try:
@@ -99,6 +100,7 @@ def _(UTC, datetime, desk, draft, mo, paths, reason, set_message, set_version, t
                     reason=reason.value,
                     title=title.value,
                     text=text.value,
+                    wrong=wrong.value,
                 )
             except ValueError as error:
                 set_problem(str(error))

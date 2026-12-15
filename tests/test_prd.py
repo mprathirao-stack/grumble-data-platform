@@ -65,7 +65,7 @@ def run(data: Path, reply: Any = None) -> tuple[dict[str, Any], list[str]]:
         return prd.run(7, ISSUE, docs, data, client, NOW), asked
 
 
-def decide(data: Path, section: str, decision: str, **extra: str) -> None:
+def decide(data: Path, section: str, decision: str, **extra: Any) -> None:
     draft = next(d for d in desk.drafts(data) if d["id"] == f"prd-7-{section}")
     seen = desk.sha(draft["title"], draft["text"])
     desk.decide(data, draft["id"], seen, decision, NOW, title=draft["title"], **extra)

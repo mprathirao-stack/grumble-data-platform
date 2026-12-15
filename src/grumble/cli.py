@@ -17,6 +17,7 @@ from grumble import (
     desk,
     devcopy,
     drive,
+    feedback,
     incident,
     lake,
     late_response,
@@ -133,6 +134,28 @@ def run_prd(args: argparse.Namespace) -> int:
         print(f"prd: {section}: dropped {len(problems)} ({'; '.join(problems)})")
     for section in done["empty"]:
         print(f"prd: {section}: no usable draft; a person has to write it")
+    return 0
+
+
+def run_feedback(args: argparse.Namespace) -> int:
+    """Put AI reviewers' and readers' feedback on the desk as draft issues, or open the approved
+    ones on GitHub."""
+    import httpx
+
+    if args.create:
+        for url in feedback.create(paths.DATA_DIR):
+            print(f"feedback: opened {url}")
+        return 0
+    if args.visit:
+        kept = feedback.folder(paths.DATA_DIR) / "ai"
+        kept.mkdir(parents=True, exist_ok=True)
+        visited = json.loads(args.visit.read_text())["visited_at"]
+        (kept / f"{visited[:19].replace(':', '')}.json").write_text(args.visit.read_text())
+    with httpx.Client(base_url=args.endpoint, timeout=300) as client:
+        done = feedback.run(paths.DATA_DIR, client, datetime.now(UTC))
+    print(f"feedback: {done['messages']} new messages, {done['drafts']} drafts on the desk")
+    for problem in done["dropped"]:
+        print(f"feedback: dropped a draft ({problem})")
     return 0
 
 
@@ -322,6 +345,18 @@ def main(argv: list[str] | None = None) -> int:
     desk_page.add_argument("--port", type=int, default=2719)
     desk_page.add_argument(
         "--host", default="127.0.0.1", help="another private address of this machine to open it on"
+    )
+    said = sub.add_parser(
+        "feedback", help="group feedback into draft issues for a person to approve (#132)"
+    )
+    said.add_argument("--visit", type=Path, help="add a visit by web/scripts/ai-review.ts first")
+    said.add_argument(
+        "--create", action="store_true", help="open the approved drafts as GitHub issues"
+    )
+    said.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_FEEDBACK_ENDPOINT", feedback.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
     )
     requirements = sub.add_parser(
         "prd", help="draft an issue's requirements for a person to accept or rewrite (#131)"
@@ -619,6 +654,8 @@ def run(args: argparse.Namespace) -> int:
         return run_ask(args)
     elif args.step == "incident":
         return run_incident(args)
+    elif args.step == "feedback":
+        return run_feedback(args)
     elif args.step == "prd":
         return run_prd(args)
     elif args.step == "brief":
