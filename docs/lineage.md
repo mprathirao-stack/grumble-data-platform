@@ -15,9 +15,16 @@ data catalog, so the lineage can be browsed and searched.
    and `run_results.json`) with `openlineage-dbt` and writes one event per step to
    `<data>/lineage/dbt-<time>.jsonl`. A model's events name its inputs and its output table. They
    also carry the output's columns and, for each column, the source columns it came from.
-   [`lineage.py`](../src/grumble/lineage.py) adds two things dbt leaves out: the spec's owner, and
-   one fixed namespace (`duckdb://grumble`) for every table. It also replaces the local data
-   folder in the compiled SQL with `<data>`, so no machine path leaves the build.
+   [`lineage.py`](../src/grumble/lineage.py) adds what the dbt integration leaves out:
+   - the spec's owner (every model has a spec with an owner, and a test requires it);
+   - the seeds a model reads, with their columns (otherwise `dim_product`, built only from a seed,
+     would have no inputs);
+   - one fixed namespace (`duckdb://grumble`) for every table.
+
+   It also replaces the local data folder in the compiled SQL with `<data>`, so no machine path
+   leaves the build. Some COMPLETE events are dbt's test results rather than model runs: one per
+   tested model, carrying the outcome of each test, and one per custom data test. They name no
+   output table.
 2. **Airflow.** The OpenLineage provider is installed with Airflow. When a transport is configured,
    Airflow sends a START and a COMPLETE event for each task. A test runs a small DAG through
    `airflow dags test` with events going to a file and checks them
@@ -26,12 +33,15 @@ data catalog, so the lineage can be browsed and searched.
    OpenMetadata and loads the events into it:
    - It creates the team "Grumble maintainers" and a database service named `grumble`, and turns on
      OpenMetadata's OpenLineage endpoint, which creates tables it hasn't seen.
-   - It sends the COMPLETE events to that endpoint in batches. OpenMetadata reports the result for
-     each event.
+   - It sends each model's COMPLETE event to that endpoint and records what OpenMetadata made of
+     it. The test-result events aren't sent: the endpoint builds lineage, and they have none.
+   - Sources get their columns from `_sources.yml`, where each one declares them (the bronze lake
+     table's are read from the lake). OpenMetadata creates a table only from an event that lists
+     its columns.
    - It writes each table's spec into its description (grain, freshness, owner, used by) and sets
-     the owner team where the spec names it.
-   - It checks the result: every model in the catalog, owners set, column lineage present. If any
-     of these fails, the job fails.
+     the owner team.
+   - It checks the result: every model in the catalog with its owner, every model's lineage
+     accepted, column lineage present. If any of these fails, the job fails.
 
 ## Where it runs
 
@@ -52,20 +62,25 @@ From the run on the fixture build (two small copies of the bulk file):
 |---|---|
 | OpenLineage events from the dbt build (START and COMPLETE) | 118 |
 | COMPLETE events | 59 |
-| Events with column lineage | 21 |
-| dbt models | 23 |
-| Models found as tables in OpenMetadata | 23 |
-| Tables with an owner team | 17 |
-| Tables with column lineage upstream | 12 |
-| Column-to-column lineage entries on those tables | 78 |
+| ... of model runs, sent to OpenMetadata | 23 |
+| ... of test results, not sent | 36 |
+| Model events with column lineage | 21 |
+| Model events OpenMetadata accepted | 23 |
+| Lineage edges it created | 41 |
+| Tables in OpenMetadata (23 models and the 5 seeds they read) | 28 |
+| Models with an owner team | 23 |
+| Models with column lineage upstream | 14 |
+| Column-to-column lineage entries on those models | 86 |
 
-OpenMetadata created 29 lineage edges from the 59 events: 15 fully, 2 in part, and 37 skipped
-without a reason given. Five events failed, all for the same reason: their input is a source table the
-fixture never fills (the API pull, enforcement actions, bank and census data). OpenMetadata creates
-a table only from an event that lists its columns, and no build there wrote those tables. The
-bronze complaints table, which the fixture does fill, appears with its 21 columns.
-Of the 23 models, 17 have specs that name the team; the other six have no spec, so they have no
-owner.
+Every source reaches the catalog, including the four the fixture leaves empty (the API pull,
+enforcement actions, bank and census data), because their columns are declared. So every model's
+lineage now starts at a raw table or a seed.
+
+21 events carry column lineage, but only 14 models show it in OpenMetadata. In the other seven,
+dbt's SQL parser traces each column only as far as a step inside the model's own SQL (a CTE such as
+`latest` or `copies`, or the `iceberg_scan` that reads the lake), or to nothing: `dim_date`
+generates its days. None of those names is a table, so there is nothing for OpenMetadata to link
+to. Table-level lineage for those seven is still there.
 
 ![fct_complaints' lineage: the bronze table, stg_complaints, then the marts built on it](img/openmetadata-lineage.png)
 
@@ -101,5 +116,6 @@ events would show the runs and their timing but no tables. The table lineage com
 
 - Declare inlets and outlets on the DAG's tasks, so Airflow's events name the files they read and
   write.
-- Columns for the sources, from the bronze files' own schemas, so the lineage starts at the raw data
-  for every source and not only the complaints table.
+- Send dbt's test results to OpenMetadata's data-quality API, so each table's page shows its tests.
+- A check that the source columns declared in `_sources.yml` match the bronze tables, run on the
+  dev warehouse (the fixture leaves four sources empty).

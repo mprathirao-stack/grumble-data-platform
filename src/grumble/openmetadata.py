@@ -345,7 +345,7 @@ class OpenMetadata:
             "tables_with_owner": owned,
             "tables_with_column_lineage": len(with_columns),
             "column_lineage_entries": column_edges,
-            "example": with_columns[:5],
+            "with_column_lineage": sorted(with_columns),
         }
 
 
@@ -410,9 +410,11 @@ def main(argv: list[str] | None = None) -> int:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(result, indent=1) + "\n")
     catalog = result["catalog"]
+    # every model in the catalog with its owner, every model's lineage accepted, some column lineage
     ok = (
         catalog["tables_in_catalog"] == catalog["models"]
-        and catalog["tables_with_owner"] > 0
+        and catalog["tables_with_owner"] == catalog["models"]
+        and result["sent"]["outcomes"] == {"successful": catalog["models"]}
         and catalog["tables_with_column_lineage"] > 0
     )
     return 0 if ok else 1
