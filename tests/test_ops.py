@@ -52,6 +52,14 @@ def test_errors_on_the_public_page_never_name_local_folders():
     assert "/srv" not in text
 
 
+def test_an_http_errors_pointer_to_the_status_codes_page_is_not_shown_as_the_error():
+    error = RuntimeError(
+        "Client error '404 Not Found' for url 'https://files.example/complaints.csv.zip'\n"
+        "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+    )
+    assert ops.public_error(error, []).startswith("Client error '404 Not Found'")
+
+
 def test_timed_step_logs_an_exception_then_raises_it(tmp_path: Path):
     def boom() -> int:
         raise RuntimeError("dbt build failed: 1 test")
@@ -138,7 +146,7 @@ def test_the_status_page_lists_every_step_of_the_daily_run_in_order():
     dag = (Path(__file__).parents[1] / "orchestration" / "dags" / "grumble_daily.py").read_text()
     in_dag = re.findall(r"""grumble\(f?["']([a-z]+)""", dag)
     # after promote; they never change the site's data
-    housekeeping = {"drive", "prune", "score", "summaries", "status"}
+    housekeeping = {"drive", "prune", "score", "summaries", "status", "incident"}
     assert [s for s in in_dag if s not in housekeeping] == ops.STEPS
 
 

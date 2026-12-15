@@ -1,0 +1,161 @@
+{
+ "case": "code_error",
+ "set": "tuning",
+ "cause": "code error",
+ "how": "a release with a bug in the publish step's company pages",
+ "bundle": {
+  "run_id": "fault__code_error",
+  "failed_step": "publish",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:18:14+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 4248810
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T13:18:14+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 4248980
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T13:18:14+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 4249151
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T13:18:14+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 4249319
+   },
+   {
+    "step": "check",
+    "started_at": "2026-12-15T13:18:14+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 4249489
+   },
+   {
+    "step": "enforcement",
+    "started_at": "2026-12-15T13:18:14+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 4249665
+   },
+   {
+    "step": "fdic",
+    "started_at": "2026-12-15T13:18:14+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 4249834
+   },
+   {
+    "step": "census",
+    "started_at": "2026-12-15T13:18:14+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 4250005
+   },
+   {
+    "step": "build",
+    "started_at": "2026-12-15T13:18:14+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 4250175
+   },
+   {
+    "step": "publish",
+    "started_at": "2026-12-15T13:18:18+00:00",
+    "seconds": 0.3,
+    "ok": false,
+    "error": "unsupported operand type(s) for +=: 'NoneType' and 'int'",
+    "read_bytes": 196608,
+    "written_bytes": 4096,
+    "data_bytes": 4250404
+   }
+  ],
+  "step_output": {
+   "publish": [
+    "Traceback (most recent call last):",
+    "  File \"<string>\", line 12, in <module>",
+    "    sys.exit(cli.main(['publish', '--out', '\u2026']))",
+    "             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/ops.py\", line 139, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 503, in run",
+    "    written = publish.publish(",
+    "        paths.WAREHOUSE, paths.DBT_TARGET, paths.RAW_BULK, args.out, paths.MODELS",
+    "    )",
+    "  File \"\u2026/src/grumble/publish.py\", line 275, in publish",
+    "    written.extend(companies.publish(con, out_dir, warehouse.parent / \"summaries\"))",
+    "                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/companies.py\", line 175, in publish",
+    "    listing, pages = build(con)",
+    "                     ~~~~~^^^^^",
+    "  File \"<string>\", line 9, in build",
+    "    total += row[0]",
+    "TypeError: unsupported operand type(s) for +=: 'NoneType' and 'int'",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": "2026-12-15T13:18:08.957209Z",
+  "dbt_failures": [],
+  "copies": [
+   {
+    "copy": "2026-12-09",
+    "kind": "lake, stored in full",
+    "complaints": 4,
+    "bytes": 4444
+   }
+  ],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 117.5,
+   "data_folder_gb": 7.7
+  }
+ }
+}

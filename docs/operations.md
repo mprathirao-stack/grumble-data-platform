@@ -22,6 +22,7 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | report | `grumble report --out web/.data-next` | The findings report, into the same staging folder | 1 |
 | promote | `grumble promote web/.data-next` | Swaps the staging folder in as the site's data, all at once | 1 |
 | status | `grumble status --run-id …` | Writes the status page's data: always runs, even after a failure | 0 |
+| incident | `grumble incident --run-id …` | After a failed run only: a local model drafts the likely cause for the status page, each claim citing the log lines it came from ([incident drafts](incidents.md)); skipped when no model answers, never fails the run | 0 |
 | deploy | the deploy command | Deploys the site's data (portfolio-ship's `ship-data`) | 1 |
 | score | `grumble score` | Scores the last 30 days of complaints for late-response risk and checks the inputs for drift; trains a new model version first when one is due. Stays in the data folder | 0 |
 | summaries | `grumble summaries` | Writes a summary for each company page whose facts changed (about monthly) with a local model, keeping only those whose every number is a fact; skipped when no model answers. The next publish shows them | 0 |
@@ -29,8 +30,9 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | prune | `grumble prune --keep N` | Optional: deletes downloaded zips already landed in bronze, once the archive step passed or is off | 1 |
 
 **A failed step stops the data.** The steps after it don't run, nothing is promoted, and the live
-site keeps yesterday's data. `status` and `deploy` still run, so the status page shows the failure
-(which step, and its error's last line with local folders removed).
+site keeps yesterday's data. `status`, `incident` and `deploy` still run, so the status page shows
+the failure (which step, and its error's last line with local folders removed) and a draft of its
+likely cause.
 
 **Only released code runs.** The run works in its own checkout, moved to the newest release tag
 before each run, and the deploy refuses a checkout that isn't exactly at it. Code reaches the
@@ -207,7 +209,8 @@ All in the Airflow service's environment file on the machine, never in the repo:
 ## When a run fails
 
 1. Read the status page or the Airflow UI (served on the machine's private network only) for the
-   failed step and its error.
+   failed step and its error. The status page may have a draft of the likely cause under it: check
+   its cited lines before trusting it.
 2. Fix the cause. A data test that fails is the pipeline working: find out whether the source changed
    or the code is wrong, and change one of them through a pull request.
 3. Rerun: clear the failed task in Airflow (it reruns that step and everything after it), or run

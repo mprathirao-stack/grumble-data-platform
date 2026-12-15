@@ -1,0 +1,85 @@
+{
+ "case": "empty_file",
+ "set": "tuning",
+ "cause": "short or empty file",
+ "how": "the new copy of the bulk file has its header and no rows",
+ "bundle": {
+  "run_id": "fault__empty_file",
+  "failed_step": "bronze",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:16:31+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43584
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T13:16:31+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43752
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T13:16:35+00:00",
+    "seconds": 0.2,
+    "ok": false,
+    "error": "copy of 2026-12-09 has 0 complaints, the last copy had 4: more than 1% fewer, so it was not landed (see docs/operations.md, 'When the row-count check fails')",
+    "read_bytes": 196608,
+    "written_bytes": 8192,
+    "data_bytes": 44079
+   }
+  ],
+  "step_output": {
+   "bronze": [
+    "Traceback (most recent call last):",
+    "  File \"<string>\", line 6, in <module>",
+    "    sys.exit(cli.main(['bronze']))",
+    "             ~~~~~~~~^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/ops.py\", line 139, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 317, in run",
+    "    result = bronze.load_snapshot(snapshot, paths.BRONZE, args.max_drop)",
+    "  File \"\u2026/src/grumble/ingest/bronze.py\", line 413, in load_snapshot",
+    "    raise ShrunkCopy(",
+    "    ...<3 lines>...",
+    "    )",
+    "grumble.ingest.bronze.ShrunkCopy: copy of 2026-12-09 has 0 complaints, the last copy had 4: more than 1% fewer, so it was not landed (see docs/operations.md, 'When the row-count check fails')",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": null,
+  "dbt_failures": [],
+  "copies": [
+   {
+    "copy": "2026-11-25",
+    "kind": "lake, stored in full",
+    "complaints": 4,
+    "bytes": 4457
+   }
+  ],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 117.5,
+   "data_folder_gb": 7.7
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "case": "missing_column",
+ "set": "tuning",
+ "cause": "source changed shape",
+ "how": "the new copy has no 'Timely response?' column",
+ "bundle": {
+  "run_id": "fault__missing_column",
+  "failed_step": "bronze",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:16:39+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 44382
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T13:16:39+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 44550
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T13:16:44+00:00",
+    "seconds": 0.1,
+    "ok": false,
+    "error": "bulk file is missing expected columns: ['timely_response']",
+    "read_bytes": 20480,
+    "written_bytes": 4096,
+    "data_bytes": 44777
+   }
+  ],
+  "step_output": {
+   "bronze": [
+    "Traceback (most recent call last):",
+    "  File \"<string>\", line 6, in <module>",
+    "    sys.exit(cli.main(['bronze']))",
+    "             ~~~~~~~~^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/ops.py\", line 139, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 317, in run",
+    "    result = bronze.load_snapshot(snapshot, paths.BRONZE, args.max_drop)",
+    "  File \"\u2026/src/grumble/ingest/bronze.py\", line 375, in load_snapshot",
+    "    new_columns = check_columns(headers)",
+    "  File \"\u2026/src/grumble/ingest/bronze.py\", line 69, in check_columns",
+    "    raise ValueError(f\"bulk file is missing expected columns: {missing}\")",
+    "ValueError: bulk file is missing expected columns: ['timely_response']",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": null,
+  "dbt_failures": [],
+  "copies": [
+   {
+    "copy": "2026-11-25",
+    "kind": "lake, stored in full",
+    "complaints": 4,
+    "bytes": 4457
+   }
+  ],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 117.5,
+   "data_folder_gb": 7.7
+  }
+ }
+}

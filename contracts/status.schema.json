@@ -242,6 +242,117 @@
 								"type": "null"
 							}
 						]
+					},
+					"incident": {
+						"default": null,
+						"anyOf": [
+							{
+								"type": "object",
+								"properties": {
+									"cause": {
+										"type": "string"
+									},
+									"cause_text": {
+										"type": [
+											"string",
+											"null"
+										]
+									},
+									"cause_evidence": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"id": {
+													"type": "string"
+												},
+												"text": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"id",
+												"text"
+											],
+											"additionalProperties": false
+										}
+									},
+									"claims": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"text": {
+													"type": "string"
+												},
+												"evidence": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"id": {
+																"type": "string"
+															},
+															"text": {
+																"type": "string"
+															}
+														},
+														"required": [
+															"id",
+															"text"
+														],
+														"additionalProperties": false
+													}
+												}
+											},
+											"required": [
+												"text",
+												"evidence"
+											],
+											"additionalProperties": false
+										}
+									},
+									"checks": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									},
+									"dropped_claims": {
+										"type": "integer",
+										"minimum": 0,
+										"maximum": 9007199254740991
+									},
+									"tool_calls": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									},
+									"model": {
+										"type": "string"
+									},
+									"drafted_at": {
+										"type": "string"
+									}
+								},
+								"required": [
+									"cause",
+									"cause_text",
+									"cause_evidence",
+									"claims",
+									"checks",
+									"dropped_claims",
+									"tool_calls",
+									"model",
+									"drafted_at"
+								],
+								"additionalProperties": false
+							},
+							{
+								"type": "null"
+							}
+						]
 					}
 				},
 				"required": [
@@ -251,7 +362,8 @@
 					"status",
 					"failed_step",
 					"steps",
-					"data_bytes"
+					"data_bytes",
+					"incident"
 				],
 				"additionalProperties": false
 			}

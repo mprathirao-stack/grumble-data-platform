@@ -45,13 +45,14 @@ change history, governance, and the product decisions around them.
    is committed, and the Python pipeline validates every file it publishes against it. Drift between
    the two fails CI.
 5. **Keep the history the CFPB doesn't.** The CFPB publishes only the current file, so Grumble stores
-   a copy every week, backfills older ones from the Internet Archive, and builds a type 2
-   history of every complaint from them.
+   a copy every day (after the first, as only its changes), backfills older ones from the Internet
+   Archive, and builds a type 2 history of every complaint from them.
 6. **Two sources, cross-checked.** A daily dlt pull from the CFPB's API adds the time of day and is
    reconciled against the bulk file complaint by complaint; dates that disagree fail the build.
 7. **Run it like a service.** Airflow runs the pipeline every morning from the newest *release*
    only, deploys new data only after every test passes, and publishes a status page with two
-   service-level objectives, failures included. Real incidents get a short postmortem.
+   service-level objectives, failures included. When a run fails, a local model drafts the likely
+   cause there, citing the log lines it read. Real incidents get a short postmortem.
 8. **Be honest about late data.** The CFPB publishes a complaint only once the company responds or
    15 days pass, so recent days always look low. Grumble shades them as "still arriving" instead of
    hiding them, and leaves the partial month out of long-run charts.

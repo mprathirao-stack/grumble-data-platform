@@ -1,0 +1,311 @@
+{
+ "model": "qwen-fast",
+ "totals": {
+  "tuning": {
+   "cases": 10,
+   "right_cause": 10,
+   "claims": 50,
+   "claims_kept": 47
+  },
+  "held-out": {
+   "cases": 4,
+   "right_cause": 4,
+   "claims": 20,
+   "claims_kept": 19
+  }
+ },
+ "cases": [
+  {
+   "case": "api_outage",
+   "set": "tuning",
+   "injected": "source unavailable",
+   "drafted": "source unavailable",
+   "right": true,
+   "cause_text": "The CFPB complaints search API returned HTTP 503 Service Unavailable, preventing the api step from extracting any data.",
+   "claims_kept": 5,
+   "claims_dropped": 0,
+   "tool_calls": [
+    "run_steps",
+    "step_output(api)",
+    "source_status",
+    "previous_runs",
+    "stored_copies",
+    "disk_space",
+    "dbt_failures"
+   ],
+   "seconds": 19.7,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "api_renamed_field",
+   "set": "held-out",
+   "injected": "source changed shape",
+   "drafted": "source changed shape",
+   "right": true,
+   "cause_text": "The CFPB complaints API response no longer includes a field named 'complaint_id', causing a KeyError during extraction.",
+   "claims_kept": 5,
+   "claims_dropped": 0,
+   "tool_calls": [
+    "run_steps",
+    "previous_runs",
+    "step_output(api)",
+    "source_status",
+    "dbt_failures",
+    "stored_copies",
+    "disk_space"
+   ],
+   "seconds": 14.1,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "code_error",
+   "set": "tuning",
+   "injected": "code error",
+   "drafted": "code error",
+   "right": true,
+   "cause_text": "The publish step crashed because a SQL query in companies.py returned a NULL value that was added to an integer accumulator without a None-guard, raising a TypeError.",
+   "claims_kept": 4,
+   "claims_dropped": 1,
+   "tool_calls": [
+    "run_steps",
+    "dbt_failures",
+    "previous_runs",
+    "step_output(publish)",
+    "source_status",
+    "stored_copies",
+    "disk_space"
+   ],
+   "seconds": 11.9,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "cut_off_same_day",
+   "set": "tuning",
+   "injected": "short or empty file",
+   "drafted": "short or empty file",
+   "right": true,
+   "cause_text": "The same-day check copy stored only 1 complaint (3,157 bytes) compared to the full copy from 2026-12-09 which had 4 complaints (4,444 bytes), causing the dbt test `same_day_copy_not_shrunk` to fail because the copy shrank relative to the prior snapshot.",
+   "claims_kept": 5,
+   "claims_dropped": 0,
+   "tool_calls": [
+    "run_steps",
+    "previous_runs",
+    "step_output(build)",
+    "dbt_failures",
+    "stored_copies",
+    "source_status",
+    "disk_space"
+   ],
+   "seconds": 15.9,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "disk_full",
+   "set": "tuning",
+   "injected": "out of disk",
+   "drafted": "out of disk",
+   "right": true,
+   "cause_text": "The data disk has only 3.0 GB free, well below the 15 GB the preflight check requires, so the run was refused before any work began.",
+   "claims_kept": 5,
+   "claims_dropped": 0,
+   "tool_calls": [
+    "run_steps",
+    "disk_space",
+    "stored_copies",
+    "previous_runs",
+    "source_status"
+   ],
+   "seconds": 9.4,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "duplicated_day",
+   "set": "tuning",
+   "injected": "duplicate data",
+   "drafted": "duplicate data",
+   "right": true,
+   "cause_text": "The same complaints appear more than once in the data, causing the unique_combination_stg_complaint_changes_complaint_id__snapshot_date dbt test to fail because a duplicate (complaint_id, snapshot_date) pair was found.",
+   "claims_kept": 4,
+   "claims_dropped": 1,
+   "tool_calls": [
+    "run_steps",
+    "dbt_failures",
+    "step_output(build)",
+    "stored_copies",
+    "source_status",
+    "previous_runs",
+    "disk_space"
+   ],
+   "seconds": 16.7,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "empty_file",
+   "set": "tuning",
+   "injected": "short or empty file",
+   "drafted": "short or empty file",
+   "right": true,
+   "cause_text": "The CFPB bulk file downloaded successfully (HTTP 200) but returned 0 complaints for the 2026-12-09 snapshot, which is far fewer than the 4 complaints in the last stored copy, triggering the row-count shrink guard.",
+   "claims_kept": 5,
+   "claims_dropped": 0,
+   "tool_calls": [
+    "run_steps",
+    "step_output(bronze)",
+    "stored_copies",
+    "source_status",
+    "previous_runs",
+    "dbt_failures",
+    "disk_space"
+   ],
+   "seconds": 15.8,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "enforcement_no_space",
+   "set": "held-out",
+   "injected": "out of disk",
+   "drafted": "out of disk",
+   "right": true,
+   "cause_text": "The disk holding the data folder was completely full (0.0 GB free), causing the enforcement step to fail with a 'No space left on device' error when writing to the bronze/enforcement/pages path.",
+   "claims_kept": 5,
+   "claims_dropped": 0,
+   "tool_calls": [
+    "run_steps",
+    "previous_runs",
+    "disk_space",
+    "stored_copies",
+    "source_status",
+    "dbt_failures"
+   ],
+   "seconds": 15.5,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "fetch_timeout",
+   "set": "held-out",
+   "injected": "source unavailable",
+   "drafted": "source unavailable",
+   "right": true,
+   "cause_text": "The CFPB bulk complaint file at files.consumerfinance.gov was unreachable, causing a connection timeout during the HEAD request.",
+   "claims_kept": 5,
+   "claims_dropped": 0,
+   "tool_calls": [
+    "run_steps",
+    "step_output(fetch)",
+    "source_status",
+    "stored_copies",
+    "previous_runs",
+    "disk_space",
+    "dbt_failures"
+   ],
+   "seconds": 12.3,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "killed_build",
+   "set": "tuning",
+   "injected": "out of memory",
+   "drafted": "out of memory",
+   "right": true,
+   "cause_text": "The build step was killed by the operating system (OOM killer) with exit code 137, indicating the process exhausted available memory.",
+   "claims_kept": 5,
+   "claims_dropped": 0,
+   "tool_calls": [
+    "run_steps",
+    "previous_runs",
+    "step_output(build)",
+    "disk_space",
+    "dbt_failures",
+    "source_status",
+    "stored_copies"
+   ],
+   "seconds": 12.4,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "missing_column",
+   "set": "tuning",
+   "injected": "source changed shape",
+   "drafted": "source changed shape",
+   "right": true,
+   "cause_text": "The CFPB bulk file downloaded successfully (HTTP 200) but no longer contains the column 'timely_response' that the pipeline expects.",
+   "claims_kept": 5,
+   "claims_dropped": 0,
+   "tool_calls": [
+    "run_steps",
+    "dbt_failures",
+    "source_status",
+    "stored_copies",
+    "previous_runs",
+    "disk_space",
+    "step_output(bronze)"
+   ],
+   "seconds": 11.4,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "out_of_memory",
+   "set": "tuning",
+   "injected": "out of memory",
+   "drafted": "out of memory",
+   "right": true,
+   "cause_text": "The DuckDB process hit a ~1.9 MiB memory ceiling during the dbt build step, causing all 8 models and tests to fail with out-of-memory allocation errors.",
+   "claims_kept": 4,
+   "claims_dropped": 1,
+   "tool_calls": [
+    "run_steps",
+    "dbt_failures",
+    "disk_space",
+    "previous_runs",
+    "source_status",
+    "stored_copies",
+    "step_output(build)"
+   ],
+   "seconds": 21.0,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "real_2026-12-15_bulk_404",
+   "set": "tuning",
+   "injected": "source unavailable",
+   "drafted": "source unavailable",
+   "right": true,
+   "cause_text": "The CFPB bulk complaint file at https://files.consumerfinance.gov/ccdb/complaints.csv.zip is returning HTTP 404, preventing the check step from refreshing its copy.",
+   "claims_kept": 5,
+   "claims_dropped": 0,
+   "tool_calls": [
+    "run_steps",
+    "previous_runs",
+    "step_output(check)",
+    "source_status",
+    "stored_copies",
+    "disk_space",
+    "dbt_failures",
+    "step_output(status)"
+   ],
+   "seconds": 7.6,
+   "model": "qwen-fast"
+  },
+  {
+   "case": "report_bug",
+   "set": "held-out",
+   "injected": "code error",
+   "drafted": "code error",
+   "right": true,
+   "cause_text": "The `report.export` function received a `None` value where a file path was expected, causing an `AttributeError` when it tried to call `.with_suffix('.html')` on it.",
+   "claims_kept": 4,
+   "claims_dropped": 1,
+   "tool_calls": [
+    "run_steps",
+    "previous_runs",
+    "step_output(report)",
+    "dbt_failures",
+    "stored_copies",
+    "source_status",
+    "disk_space"
+   ],
+   "seconds": 17.2,
+   "model": "qwen-fast"
+  }
+ ]
+}

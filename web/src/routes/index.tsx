@@ -141,7 +141,7 @@ function Home() {
 				<SectionHeader
 					eyebrow="Changes"
 					title="Complaints keep changing after they're published"
-					lead="The CFPB publishes only the current version of its bulk file, so earlier versions of each complaint are lost. Grumble stores a copy of the file every week, adds older copies saved by the Internet Archive, and compares them."
+					lead="The CFPB publishes only the current version of its bulk file, so earlier versions of each complaint are lost. Grumble stores a copy of the file every day, adds older copies saved by the Internet Archive, and compares them."
 				/>
 				<div className="mt-12">{data ? <HistorySection history={data.history} /> : <Placeholder />}</div>
 			</Section>

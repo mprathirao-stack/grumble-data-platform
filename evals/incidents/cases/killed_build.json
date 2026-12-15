@@ -1,0 +1,122 @@
+{
+ "case": "killed_build",
+ "set": "tuning",
+ "cause": "out of memory",
+ "how": "the build is killed from outside, as the OOM killer did",
+ "bundle": {
+  "run_id": "fault__killed_build",
+  "failed_step": "build",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:18:22+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 62628
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T13:18:22+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 62796
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T13:18:22+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 62965
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T13:18:22+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 63131
+   },
+   {
+    "step": "check",
+    "started_at": "2026-12-15T13:18:22+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 63299
+   },
+   {
+    "step": "enforcement",
+    "started_at": "2026-12-15T13:18:22+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 63473
+   },
+   {
+    "step": "fdic",
+    "started_at": "2026-12-15T13:18:22+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 63640
+   },
+   {
+    "step": "census",
+    "started_at": "2026-12-15T13:18:22+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 63809
+   }
+  ],
+  "step_output": {
+   "build": [
+    "Command exited with return code 137"
+   ]
+  },
+  "dbt_built_at": null,
+  "dbt_failures": [],
+  "copies": [
+   {
+    "copy": "2026-11-25",
+    "kind": "lake, stored in full",
+    "complaints": 4,
+    "bytes": 4457
+   },
+   {
+    "copy": "2026-12-09",
+    "kind": "lake, stored as changes",
+    "complaints": 4,
+    "bytes": 4996
+   }
+  ],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 117.5,
+   "data_folder_gb": 7.7
+  }
+ }
+}
