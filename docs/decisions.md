@@ -604,3 +604,13 @@ number only when a source gives one; otherwise the draft says a person has to se
 later needs a reason, and the document lists it. Considered: marking AI text sentence by sentence.
 Rejected because a person rarely rewrites one sentence without touching its neighbours, and the marks
 would stop meaning much ([product requirements](prd-partner.md)).
+
+## D54. AI reviewers give the first feedback, under their own label, and only as drafts (2026-12-15, accepted)
+
+#132 needs feedback before Grumble has many visitors, so AI reviewers try tasks on the live site first.
+Their findings are labelled, counted separately and never called feedback from people. Each must quote
+words from the page it names, and code checks them. Messages can contain orders to the model, so the
+model that groups them has no tools, and code writes the list of sources, refuses links and mentions, and
+opens an issue only from a draft a person approved. The first visits produced a false report caused by the
+tool itself, which is the case the approval is there for. Considered: opening issues directly with an
+"AI" label. Rejected for the same reason ([feedback](feedback.md)).

@@ -293,8 +293,10 @@ Sizes are rough estimates in working days.
   brief](morning-brief.md) lists what needs attention after each run (done,
   [#130](https://github.com/mprathirao-stack/grumble-data-platform/issues/130)). A model drafts a feature's
   [product requirements](prd-partner.md) and a person accepts or rewrites each section (built,
-  [#131](https://github.com/mprathirao-stack/grumble-data-platform/issues/131)). Planned: feedback from readers and AI reviewers
-  grouped into draft issues (#132), and tested changes proposed by a coding agent (#133).
+  [#131](https://github.com/mprathirao-stack/grumble-data-platform/issues/131)). AI reviewers
+  try the live site, and their findings are [grouped into draft issues](feedback.md) (started, the form for
+  readers is missing, [#132](https://github.com/mprathirao-stack/grumble-data-platform/issues/132)).
+  Planned: tested changes proposed by a coding agent (#133).
 
 The order follows what each step adds: first the operations gaps a reviewer would notice, then a
 first AI slice on the enforcement orders, because the orders are the richest text Grumble holds and

@@ -32,7 +32,7 @@ choices:
 |---|---|---|
 | Incident drafts | `grumble incident`, after a failed run ([incident drafts](incidents.md)) | The status page says a person checked it |
 | Product requirement drafts | `grumble prd`, one draft per section ([product requirements](prd-partner.md)) | The section is marked as accepted, or as a person's own words |
-| Draft issues | planned, #132 | |
+| Draft issues | `grumble feedback`, from AI reviewers' and readers' feedback ([feedback](feedback.md)) | `grumble feedback --create` opens the issue on GitHub |
 | Proposed code changes | planned, #133 | |
 
 The [AI quality page](https://grumble.mprathi.com/quality) shows how many drafts of each kind are waiting,
