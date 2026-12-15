@@ -7,6 +7,11 @@ macro-paths: ["macros"]
 test-paths: ["tests"]
 clean-targets: ["target", "dbt_packages"]
 
+# #32 replaced stg_complaint_versions (every complaint in every copy) with stg_complaint_changes;
+# drop the old table so a warehouse built before it doesn't keep 67 million unused rows
+on-run-start:
+  - "drop table if exists silver.stg_complaint_versions"
+
 models:
   grumble:
     staging:

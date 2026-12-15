@@ -78,7 +78,31 @@ test("the history section compares two snapshots", async ({ page }) => {
 	await expect(section.getByText("Nov 25, 2026").first()).toBeVisible();
 	await expect(section.getByText("In progress", { exact: true }).first()).toBeVisible();
 	await expect(section.getByText("Closed with explanation", { exact: true }).first()).toBeVisible();
-	await expect(section.getByText("The next weekly copy is due on Dec 16, 2026")).toBeVisible();
+	await expect(
+		section.getByText("A new copy is stored each day the CFPB publishes one", { exact: false }),
+	).toBeVisible();
+});
+
+test("with daily copies the history shows the newest and a drop-down of pairs", async ({ page }) => {
+	// #32: copies are stored daily, so the section must stay short as they pile up
+	await page.route("**/data/site.json", async (route) => {
+		const site = await (await route.fetch()).json();
+		const days = Array.from({ length: 12 }, (_, i) => `2026-12-${String(i + 1).padStart(2, "0")}`);
+		site.history.snapshots = days.map((d) => ({ snapshot_date: d, complaints: 1000, source: "cfpb" }));
+		const template = site.history.changes[0];
+		site.history.changes = days
+			.slice(1)
+			.map((d, i) => ({ ...template, from_snapshot: days[i], to_snapshot: d }));
+		await route.fulfill({ json: site });
+	});
+	await page.goto("/");
+	const section = page.locator("#changes");
+	await expect(section.getByText("The 8 newest of 12 stored copies", { exact: false })).toBeVisible();
+	await expect(section.getByRole("list", { name: "Stored snapshots" }).getByRole("listitem")).toHaveCount(8);
+	const picker = section.getByRole("combobox", { name: "Compare copies" });
+	await expect(picker).toHaveValue("10");
+	await picker.selectOption({ label: "Dec 1, 2026 → Dec 2, 2026" });
+	await expect(picker).toHaveValue("0");
 });
 
 test("the daily pull is checked against the bulk file and shows arrival times", async ({ page }) => {
@@ -99,10 +123,13 @@ test("the pipeline panel lists the lake's commits", async ({ page }) => {
 	const section = page.locator("#pipeline");
 	await expect(section.getByText("Iceberg table commits")).toBeVisible();
 	await expect(section.getByText("Apache Iceberg v2", { exact: false })).toBeVisible();
-	// the sample has two releases: today's, then an older one backfilled
+	// the sample has two releases: the first stored in full, the next as its changes (#32)
 	await expect(section.getByRole("cell", { name: /Dec 9, 2026/ })).toBeVisible();
 	await expect(section.getByRole("cell", { name: /Nov 25, 2026/ })).toBeVisible();
 	await expect(section.getByText("current", { exact: true })).toBeVisible();
+	await expect(section.getByRole("cell", { name: "Full copy", exact: true })).toBeVisible();
+	await expect(section.getByRole("cell", { name: "Changes", exact: true })).toBeVisible();
+	await expect(section.getByRole("cell", { name: "13.3 MB" })).toBeVisible();
 });
 
 test("the header links to the findings report", async ({ page }) => {

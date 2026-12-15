@@ -68,8 +68,10 @@ Ideas:
   ([#65](https://github.com/mprathirao-stack/grumble-data-platform/issues/65)).
 - The lake on S3-style storage with a catalog service
   ([#66](https://github.com/mprathirao-stack/grumble-data-platform/issues/66)).
-- Storing only the changes between copies so daily copies fit on disk
-  ([#32](https://github.com/mprathirao-stack/grumble-data-platform/issues/32)).
+- Storing only the changes between copies so daily copies fit on disk: a daily copy adds about
+  0.3 MB instead of 175 MB, every change file checked by rebuilding the copy, and the warehouse at
+  four copies is 1.5 GB instead of 4.9 GB (done; [operations](operations.md),
+  [#32](https://github.com/mprathirao-stack/grumble-data-platform/issues/32)).
 - An engine benchmark ([#33](https://github.com/mprathirao-stack/grumble-data-platform/issues/33)).
 
 ### Analytics engineering
@@ -340,8 +342,9 @@ not open source.
   snapshots become the record.
 - **Upstream changes.** The CFPB changed the dataset several times in 2026. Missing columns fail the
   load; new ones are reported.
-- **Disk space.** Each weekly copy of the bulk file is about 377 MB. Raw files stay out of git, and
-  older ones move to a cold archive on Google Drive.
+- **Disk space.** Each copy of the bulk file is a zip of up to 1.6 GB; the lake keeps only its
+  changes (about 0.3 MB a day). Raw files stay out of git, and older ones move to a cold archive on
+  Google Drive.
 - **Reading enforcement actions.** Amounts are read from page text by rules, so an unusual phrasing
   can be misread. Each amount keeps its sentence, a plausibility test flags outsized figures, and
   fixes go in a reviewed corrections table. Company matches are reviewed by a person.

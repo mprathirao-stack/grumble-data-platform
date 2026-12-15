@@ -36,10 +36,10 @@ function StatusPage() {
 					Data freshness and recent runs
 				</h1>
 				<p className="mt-5 text-lg text-muted-foreground leading-relaxed md:text-xl">
-					A scheduled run starts every day at 11:30 UTC. It pulls the last 30 days from the CFPB API, takes a
-					new copy of the bulk file once a week, rebuilds the warehouse and runs every data test. The site's
-					data changes only if every test passes. This page is rewritten at the end of every run, including
-					runs that fail.
+					A scheduled run starts every day at 11:30 UTC. It pulls the last 30 days from the CFPB API, stores
+					the day's bulk file as its changes, rebuilds the warehouse and runs every data test. The site's data
+					changes only if every test passes. This page is rewritten at the end of every run, including runs
+					that fail.
 				</p>
 			</div>
 			<div className="mt-12">

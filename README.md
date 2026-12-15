@@ -170,18 +170,22 @@ data concept (built or planned) shows up in the project.
 1. **Fetch** asks the CFPB server whether the file changed (`Last-Modified`). If it did, it streams
    the zip to disk, checks its length and records a manifest with its SHA-256.
 2. **Bronze** unzips it and writes one Parquet file per snapshot, every column as text, so nothing
-   is lost to a wrong type guess. It fails loudly if an expected column disappears. The file is then
-   registered in the Iceberg table `bronze.complaints` as one commit, without being rewritten.
+   is lost to a wrong type guess. It fails loudly if an expected column disappears. After the first
+   copy it keeps only the changes since the copy before (new, changed and removed complaints), and
+   only after checking that they rebuild the downloaded file exactly: a daily copy takes about
+   0.3 MB instead of 175 MB. The file is then registered in the Iceberg table `bronze.complaints`
+   as one commit, without being rewritten.
 3. **Backfill** (optional) adds past copies of the bulk file from the Internet Archive, dated by the
-   CFPB's own release date.
+   CFPB's own release date, while the lake holds only full copies.
 4. **API pull** (`grumble api`, dlt) reads the last 30 days from the CFPB's search API and merges
    them on complaint ID; dlt remembers where the last run got to.
 5. **Enforcement** (`grumble enforcement`, weekly) reads the CFPB's enforcement action pages into
    nested records: dates, status, products, documents, and each dollar amount with its kind and
    the sentence it came from. `grumble match` proposes which complaint companies each action names;
    a person reviews the close calls ([enforcement actions](docs/enforcement.md)).
-6. **Silver** types the newest snapshot (`stg_complaints`), every complaint in every snapshot
-   (`stg_complaint_versions`, incremental) and the API rows (`stg_api_complaints`).
+6. **Silver** types the newest snapshot (`stg_complaints`), every change to every complaint
+   (`stg_complaint_changes`, with `complaints_as_of(day)` to rebuild any copy), the list of copies
+   (`stg_copies`) and the API rows (`stg_api_complaints`).
 7. **Gold** is a star schema: `fct_complaints` with company, product and date dimensions, plus a
    monthly aggregate. Seeds map 21 CFPB product names across four taxonomy eras to stable families.
    Beside it: the type 2 history, what changed between snapshots, the API-to-file reconciliation,

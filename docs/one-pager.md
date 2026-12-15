@@ -30,7 +30,7 @@ The status page publishes the first two, including the runs that fail.
 
 ## Scope
 
-**In:** a weekly copy of the bulk file and a daily pull from the CFPB API (dlt); bronze as an Apache
+**In:** a daily copy of the bulk file, stored as its changes, and a daily pull from the CFPB API (dlt); bronze as an Apache
 Iceberg table; silver and gold built by dbt on DuckDB, with a type 2 history of every complaint;
 older copies backfilled from the Internet Archive; the API cross-check; a data contract between
 pipeline and site; a findings report (marimo); a daily Airflow run with a status page and

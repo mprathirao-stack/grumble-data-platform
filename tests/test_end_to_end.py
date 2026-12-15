@@ -218,7 +218,7 @@ def test_the_current_state_comes_from_the_same_day_copy_when_there_is_one(tmp_pa
     assert published["summary"]["snapshot_date"] == "2026-12-09"  # the headline: today's file
     assert published["summary"]["complaints"] == 4
     assert max(d["day"] for d in published["latest_days"]) == "2026-12-01"
-    # the history only holds the lake's weekly copies
+    # the history only holds the lake's copies
     assert [s["snapshot_date"] for s in published["history"]["snapshots"]] == ["2026-11-25"]
 
 

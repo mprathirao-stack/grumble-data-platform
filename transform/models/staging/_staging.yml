@@ -7,7 +7,7 @@ models:
         spec:
           grain: "One row per complaint in the newest copy of the bulk file."
           owner: Grumble maintainers
-          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest weekly copy when the run has none."
+          freshness: "Changes every day: built from that day's copy of the bulk file (the same-day copy), or the lake's newest copy when the run has none."
           used_by:
             - "site: the snapshot date in the hero"
             - "findings report: which complaints disappear"
@@ -72,28 +72,30 @@ models:
       - name: snapshot_date
         description: "{{ doc('snapshot_date') }}"
 
-  - name: stg_complaint_versions
+  - name: stg_complaint_changes
     config:
       meta:
         spec:
-          grain: "One row per complaint per stored snapshot."
+          grain: "One row per change to a complaint per stored copy: added, changed (any published column) or removed."
           owner: Grumble maintainers
-          freshness: "Gains one snapshot for each weekly copy of the bulk file."
+          freshness: "Gains the changes of each copy of the bulk file the lake stores."
           used_by:
-            - "site: Changes section (the list of snapshots)"
-            - "findings report"
+            - "site: Changes section (through the history tables)"
+            - "findings report (complaints_as_of)"
           breaking_changes: docs/table-specs.md
-    description: 'Every complaint as it looked in every stored snapshot (incremental: each run adds only
-      the snapshots not stored yet). version_hash fingerprints the fields that can change after publication.'
+    description: >
+      Every change to every complaint, copy by copy (#32): "added" when it first appears (every
+      complaint in the first copy), "changed" when any published column differs from the copy
+      before, "removed" when it is gone (then only complaint_id is set). A complaint's state in
+      any copy is its newest row up to that copy unless that row says removed; the table macro
+      silver.complaints_as_of(day) returns every complaint as of a copy. version_hash fingerprints
+      the fields that can change after publication.
     data_tests:
       - unique_combination:
           arguments:
             columns:
               - complaint_id
               - snapshot_date
-      - latest_snapshot_matches:
-          arguments:
-            compare_model: ref('stg_complaints')
     columns:
       - name: complaint_id
         description: "{{ doc('complaint_id') }}"
@@ -101,6 +103,12 @@ models:
           - not_null
       - name: snapshot_date
         description: "{{ doc('snapshot_date') }}"
+      - name: change
+        description: '"added", "changed" or "removed".'
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["added", "changed", "removed"]
       - name: product
         description: "{{ doc('product') }}"
       - name: sub_product
@@ -122,7 +130,48 @@ models:
       - name: is_timely
         description: "{{ doc('is_timely') }}"
       - name: version_hash
-        description: "{{ doc('version_hash') }}"
+        description: "{{ doc('version_hash') }} Null on a removed row."
+        data_tests:
+          - not_null:
+              config:
+                where: "change <> 'removed'"
+
+  - name: stg_copies
+    config:
+      meta:
+        spec:
+          grain: "One row per copy of the bulk file in the lake."
+          owner: Grumble maintainers
+          freshness: "Gains a row for each copy of the bulk file the lake stores."
+          used_by:
+            - "site: Changes section (the list of copies)"
+            - "data tests: bulk_copy_not_shrunk, same_day_copy_not_shrunk"
+          breaking_changes: docs/table-specs.md
+    description: >
+      Each copy of the bulk file in the lake: whether it is stored as changes or in full, how many
+      complaints it added, changed (any published column) and removed, and how many it holds.
+    data_tests:
+      - latest_snapshot_matches:
+          arguments:
+            compare_model: ref('stg_complaints')
+    columns:
+      - name: snapshot_date
+        description: "{{ doc('snapshot_date') }}"
+        data_tests:
+          - unique
+          - not_null
+      - name: previous_snapshot
+        description: The copy before it; null for the first.
+      - name: stored_as_changes
+        description: True when the lake stores the copy as its changes, false when in full.
+      - name: added
+        description: Complaints new in this copy.
+      - name: changed
+        description: Complaints with any published column different from the copy before.
+      - name: removed
+        description: Complaints in the copy before that this copy no longer has.
+      - name: complaints
+        description: Complaints in the copy.
         data_tests:
           - not_null
 

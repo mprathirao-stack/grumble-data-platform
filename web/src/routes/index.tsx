@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
 			{
 				name: "description",
 				content:
-					"An open-source data platform for the CFPB consumer complaint database: a daily API pull, a weekly copy of the bulk file, an Iceberg lake, a dbt warehouse with data tests, and this site.",
+					"An open-source data platform for the CFPB consumer complaint database: a daily API pull, a daily copy of the bulk file stored as its changes, an Iceberg lake, a dbt warehouse with data tests, and this site.",
 			},
 		],
 	}),
@@ -159,7 +159,7 @@ function Home() {
 				<SectionHeader
 					eyebrow="Pipeline"
 					title="How today's numbers were made"
-					lead="Each daily run pulls the API, and once a week takes a new copy of the CFPB file if it changed. It lands new data in the lake, rebuilds the warehouse with dbt and runs every data test. If any test fails, the site keeps the previous data."
+					lead="Each daily run pulls the API and stores the day's CFPB file as its changes since the last copy. It lands new data in the lake, rebuilds the warehouse with dbt and runs every data test. If any test fails, the site keeps the previous data."
 				/>
 				<div className="mt-12">{data ? <Pipeline data={data} /> : <Placeholder />}</div>
 			</Section>

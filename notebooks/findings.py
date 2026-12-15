@@ -118,10 +118,7 @@ def _(alt):
 def _(duckdb, paths):
     con = duckdb.connect(str(paths.WAREHOUSE), read_only=True)
     snapshots = [
-        r[0]
-        for r in con.sql(
-            "select distinct snapshot_date from silver.stg_complaint_versions order by 1"
-        ).fetchall()
+        r[0] for r in con.sql("select snapshot_date from silver.stg_copies order by 1").fetchall()
     ]
     first, latest = snapshots[0], snapshots[-1]
     total = con.sql("select count(*) from silver.stg_complaints").fetchall()[0][0]
@@ -229,13 +226,11 @@ def _(con, snapshots):
     fate = (
         con.sql(
             """
-            with v as (
-                select complaint_id, snapshot_date, company_response
-                from silver.stg_complaint_versions
-            ),
-            start as (
-                select complaint_id from v
-                where snapshot_date = $first and company_response = 'In progress'
+            -- complaints_as_of(day): every complaint as it was in that copy, rebuilt from the
+            -- stored changes (#32)
+            with start as (
+                select complaint_id from silver.complaints_as_of($first)
+                where company_response = 'In progress'
             )
             select
                 count(*) as in_progress,
@@ -247,7 +242,7 @@ def _(con, snapshots):
                       and n.company_response is distinct from 'In progress'
                 ) as closed
             from start s
-            left join (select * from v where snapshot_date = $next) n using (complaint_id)
+            left join silver.complaints_as_of($next) n using (complaint_id)
             """,
             params={"first": snapshots[0], "next": snapshots[1]},
         ).fetchall()[0]
@@ -287,36 +282,32 @@ def _(fate, mo, snapshots, stats):
 
 @app.cell
 def _(con):
+    # each removal with the response the complaint had in the copy before (its previous change)
     removals = con.sql("""
-        with v as (
-            select complaint_id, snapshot_date, company_response
-            from silver.stg_complaint_versions
-        ),
-        pairs as (
-            select snapshot_date, lead(snapshot_date) over (order by snapshot_date) as next_date
-            from (select distinct snapshot_date from v)
-        ),
-        removed as (
-            select v.*, p.next_date
-            from v join pairs p using (snapshot_date)
-            where p.next_date is not null
-              and not exists (
-                  select 1 from v later
-                  where later.complaint_id = v.complaint_id and later.snapshot_date = p.next_date
-              )
+        with events as (
+            select complaint_id, snapshot_date, change,
+                   lag(company_response) over (
+                       partition by complaint_id order by snapshot_date
+                   ) as previous_response
+            from silver.stg_complaint_changes
         )
-        select snapshot_date as from_date, next_date as to_date, count(*) as removed,
-               count(*) filter (where company_response = 'In progress') as were_in_progress
-        from removed group by all order by 1
+        select copies.previous_snapshot as from_date, events.snapshot_date as to_date,
+               count(*) as removed,
+               count(*) filter (where events.previous_response = 'In progress')
+                   as were_in_progress
+        from events join silver.stg_copies copies using (snapshot_date)
+        where events.change = 'removed'
+        group by all order by 1
     """).fetchall()
     removed_by_company = con.sql("""
-        with v as (
-            select complaint_id, snapshot_date, company, company_response
-            from silver.stg_complaint_versions
+        with bounds as (
+            select min(snapshot_date) as first, max(snapshot_date) as last
+            from silver.stg_copies
         ),
-        bounds as (select min(snapshot_date) as first, max(snapshot_date) as last from v),
-        before as (select v.* from v, bounds where snapshot_date = first),
-        after as (select complaint_id from v, bounds where snapshot_date = last),
+        before as (select * from silver.complaints_as_of((select first from bounds))),
+        after as (
+            select complaint_id from silver.complaints_as_of((select last from bounds))
+        ),
         removed as (
             select company, count(*) as removed
             from (select * from before anti join after using (complaint_id))
@@ -569,12 +560,16 @@ def _(con):
     renames = con.sql("""
         with bounds as (
             select min(snapshot_date) as first, max(snapshot_date) as last
-            from silver.stg_complaint_versions
+            from silver.stg_copies
         ),
-        a as (select complaint_id, company from silver.stg_complaint_versions, bounds
-              where snapshot_date = first),
-        b as (select complaint_id, company from silver.stg_complaint_versions, bounds
-              where snapshot_date = last)
+        a as (
+            select complaint_id, company
+            from silver.complaints_as_of((select first from bounds))
+        ),
+        b as (
+            select complaint_id, company
+            from silver.complaints_as_of((select last from bounds))
+        )
         select a.company as before, b.company as after, count(*) as complaints
         from a join b using (complaint_id)
         where a.company <> b.company

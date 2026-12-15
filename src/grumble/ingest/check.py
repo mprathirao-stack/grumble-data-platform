@@ -1,10 +1,12 @@
 """A same-day copy of the bulk file, kept only to check the API pull against.
 
-The lake keeps a full copy of the bulk file once a week (a daily one would fill the disk). The API
-pull runs daily, so comparing it with a copy up to a week old would count every complaint published
-since, and every response changed since, as a difference. So each day the newest bulk file is also
-turned into one Parquet file in data/check/, replacing the previous day's, and the download is
-deleted. It is never added to the lake or the history; only the API reconciliation reads it.
+The API pull is compared with the bulk file complaint by complaint, so the copy must be from the
+same day: against an older one, every complaint published since and every response changed since
+would count as a difference. The lake stores the newest copy only as its changes, and on some days
+it gets none (GRUMBLE_BULK_EVERY_DAYS, or a day the CFPB publishes no new file). So each day the
+newest bulk file is also kept whole as one Parquet file in data/check/, replacing the previous
+day's: written out from the lake when the lake has that day's copy, otherwise downloaded (and the
+download deleted). It is never added to the lake or the history.
 """
 
 import shutil
@@ -57,9 +59,8 @@ def refresh(
         newest = bulk.latest_manifest(raw_bulk)
         landed = bronze_dir / "complaints" / f"snapshot_date={day}" / "complaints.parquet"
         if newest and newest.last_modified == last_modified and landed.exists():
-            # a weekly-copy day: the lake already has exactly this file
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(landed, target)
+            # the lake already has exactly this file, perhaps as changes: write it out in full
+            bronze.write_copy(bronze_dir, day, target)
             how = "reused the lake's copy"
         else:
             downloads = check_dir / "raw"
@@ -67,7 +68,8 @@ def refresh(
             manifest = bulk.fetch(downloads, url=url, client=client)
             if manifest is None:  # cannot happen with an empty folder; refuse to guess
                 raise RuntimeError("the check copy was not downloaded")
-            bronze.load_snapshot(downloads / manifest.snapshot_date, check_dir)
+            # always in full: the check copy is read on its own, never as changes
+            bronze.load_snapshot(downloads / manifest.snapshot_date, check_dir, as_changes=False)
             shutil.rmtree(downloads)  # the zip is only needed to make the Parquet file
             target = parquet_for(check_dir, manifest.snapshot_date)
             day = manifest.snapshot_date

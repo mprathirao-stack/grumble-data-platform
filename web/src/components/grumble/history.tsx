@@ -21,7 +21,7 @@ export function HistorySection({ history }: { history: History }) {
 			<Timeline snapshots={history.snapshots} />
 			{!pair ? (
 				<p className="reveal rounded-3xl border bg-card p-7 text-muted-foreground">
-					Only one copy of the bulk file is stored so far. Changes appear here after the next weekly copy.
+					Only one copy of the bulk file is stored so far. Changes appear here after the next copy.
 				</p>
 			) : (
 				<>
@@ -36,25 +36,23 @@ export function HistorySection({ history }: { history: History }) {
 	);
 }
 
-// The daily run takes a new full copy of the bulk file when the newest stored one is this many days
-// old (GRUMBLE_BULK_EVERY_DAYS in the scheduler, 7 by default).
-const WEEKLY_COPY_DAYS = 7;
+// Copies are taken daily since #32, so the list shows only the newest few.
+const SHOWN_COPIES = 8;
 
-/** The date the next weekly copy is due: the newest stored copy plus WEEKLY_COPY_DAYS. */
-export function nextCopyDue(snapshots: History["snapshots"]): string | null {
-	const newest = snapshots.at(-1)?.snapshot_date;
-	if (!newest) return null;
-	const due = new Date(`${newest}T00:00:00Z`);
-	due.setUTCDate(due.getUTCDate() + WEEKLY_COPY_DAYS);
-	return due.toISOString().slice(0, 10);
+/** The copies the timeline shows: the newest SHOWN_COPIES, oldest first. */
+export function shownCopies(snapshots: History["snapshots"]): History["snapshots"] {
+	return snapshots.slice(-SHOWN_COPIES);
 }
 
+// Past this many pairs the picker is a drop-down rather than a row of buttons.
+const PAIR_BUTTONS = 6;
+
 function Timeline({ snapshots }: { snapshots: History["snapshots"] }) {
-	const due = nextCopyDue(snapshots);
+	const shown = shownCopies(snapshots);
 	return (
 		<div className="space-y-3">
 			<ol className="reveal grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Stored snapshots">
-				{snapshots.map((s, i) => {
+				{shown.map((s, i) => {
 					const archived = s.source === "internet-archive";
 					const Icon = archived ? Archive : Download;
 					return (
@@ -77,10 +75,12 @@ function Timeline({ snapshots }: { snapshots: History["snapshots"] }) {
 					);
 				})}
 			</ol>
-			{due && (
+			{snapshots.length > 0 && (
 				<p className="reveal text-[13px] text-muted-foreground">
-					These are the full copies compared below. The next weekly copy is due on {fmt.date(due)}; the
-					headline numbers use each day's file.
+					{shown.length < snapshots.length &&
+						`The ${shown.length} newest of ${fmt.full(snapshots.length)} stored copies. `}
+					A new copy is stored each day the CFPB publishes one: the first in full, later ones as only the
+					complaints that changed. Any copy can be rebuilt from them and compared below.
 				</p>
 			)}
 		</div>
@@ -96,6 +96,24 @@ function PairPicker({
 	selected: number;
 	onSelect: (i: number) => void;
 }) {
+	if (pairs.length > PAIR_BUTTONS) {
+		return (
+			<label className="reveal flex flex-wrap items-center gap-3 text-sm">
+				<span className="font-semibold">Compare copies</span>
+				<select
+					className="rounded-full border bg-card px-4 py-1.5 text-[13px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+					value={selected}
+					onChange={(e) => onSelect(Number(e.target.value))}
+				>
+					{pairs.map((p, i) => (
+						<option key={p.to_snapshot} value={i}>
+							{fmt.date(p.from_snapshot)} → {fmt.date(p.to_snapshot)}
+						</option>
+					))}
+				</select>
+			</label>
+		);
+	}
 	return (
 		<fieldset className="reveal flex flex-wrap gap-2">
 			<legend className="sr-only">Compare snapshots</legend>

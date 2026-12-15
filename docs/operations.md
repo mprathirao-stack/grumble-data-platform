@@ -12,7 +12,7 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | Step | Command | What it does | Retries |
 |---|---|---|---|
 | preflight | `grumble preflight` | Moves the run's checkout to the newest release, then checks there are 15 GB free | 1 |
-| fetch | `grumble fetch --every-days 7` | Downloads the bulk file if a weekly copy is due and the CFPB published a new one | 2 |
+| fetch | `grumble fetch --every-days 1` | Downloads the bulk file if the CFPB published a new one since the last copy | 2 |
 | bronze | `grumble bronze` | Lands a new copy as Parquet and commits it to the Iceberg table | 1 |
 | api | `grumble api` | Pulls the last 30 days from the CFPB API (dlt) | 2 |
 | check | `grumble check` | Keeps today's bulk file as one Parquet file, only to check the API against; the zip is deleted | 2 |
@@ -53,26 +53,45 @@ never rewritten. The lake is not copied: its catalog records absolute paths, so 
 same bronze files in a lake of its own and can never write into production's. Nothing in
 production is written.
 
-**Why weekly copies and daily API pulls.** Each full copy of the bulk file is a 340 MB to 1.6 GB zip
-and 140 to 175 MB of bronze Parquet, and it grows the warehouse. With four copies the warehouse is
-4.9 GB, most of it `stg_complaint_versions`: 67.7 million rows, every complaint in every copy. A daily copy would
-fill the machine's disk within weeks. The API pull is small and keeps the last 30 days current every
-day; the weekly copy keeps the history. Storing only the changes between copies (planned) would
-make daily copies affordable.
+**Daily copies, stored as their changes (#32).** Each full copy of the bulk file is a 340 MB to
+1.6 GB zip and 140 to 175 MB of bronze Parquet. Until December 2026 the lake kept a full copy weekly,
+and the warehouse kept every complaint in every copy (`stg_complaint_versions`, 67.7 million rows
+at four copies, most of a 4.9 GB warehouse): a daily copy would have filled the disk within weeks.
+Now the bronze step stores each copy after the first as a **change file**: the complaints that are
+new or differ in any column from the copy before, and one row for each complaint removed
+([bronze.py](../src/grumble/ingest/bronze.py)). Before a change file is kept, the copy is rebuilt
+from it and compared with the downloaded file, column by column; a mismatch stops the step. The
+warehouse reads the changes too (`stg_complaint_changes`, one row per change), and the macro
+`silver.complaints_as_of(day)` rebuilds any copy. Measured on the real data (decision
+[D40](decisions.md)):
+
+| | Full copy | As changes |
+|---|---|---|
+| Dec 14 copy against Dec 9 (5 days) | 175 MB, 19,852,861 complaints | 1.7 MB: 128,865 added, 67,049 changed, 15,536 removed |
+| Dec 9 copy against Oct 21 (7 weeks) | 174 MB, 19,739,532 complaints | 13.3 MB: 1,233,722 added, 544,212 changed, 55,098 removed |
+| Warehouse at four copies, built fresh | 4.9 GB (67.7 million rows of versions) | 1.5 GB (22.1 million rows of changes) |
+
+So a daily copy adds about a third of a megabyte to bronze instead of 175 MB. The four copies
+stored before this change stay as full copies: rewriting them would save about 480 MB, but would
+also break the lake's time travel to those commits. The site's lake table shows how each copy is
+stored and its size on disk. A copy older than one already stored as changes can't be added any
+more (the later change files were made against the copies before them), so `grumble bronze --all`
+backfills only into a lake of full copies. Landing a copy takes about 30 seconds, within the same
+16 GB memory cap as dbt (`GRUMBLE_DUCKDB_MEMORY`).
 
 **Why a same-day check copy.** The API pull is checked against the bulk file complaint by complaint.
-Against a copy up to a week old, every complaint published since and every response changed since
-would count as a difference. So `check` turns today's file into one Parquet file in `data/check/`
-(about 170 MB, replacing yesterday's, never added to the lake or the history) and deletes the zip;
-on a weekly-copy day it reuses the copy just landed. The reconciliation compares it with what the
+Against an older copy, every complaint published since and every response changed since would count
+as a difference. So `check` keeps today's file whole as one Parquet file in `data/check/` (about
+170 MB, replacing yesterday's, never added to the lake or the history): written out from the lake
+when the lake has that day's copy, otherwise downloaded, with the zip deleted. The reconciliation compares it with what the
 newest API pull returned, over the days that pull covers in full.
 
-**The site's headline numbers are daily, the history weekly.** The current state of every complaint
+**The headline numbers and the history are both daily.** The current state of every complaint
 (`stg_complaints`, and from it the headline numbers, the per-day chart, the monthly totals and the
-company table) is built from the same-day copy whenever it is newer than the lake's newest copy, so
-the site names that day's file. The history and change tables stay on the weekly copies. The data
-test `same_day_copy_not_shrunk` fails the build if the same-day copy has more than 1% fewer
-complaints than the newest weekly copy, the same rule as the bronze step.
+company table) is the lake's newest copy, or the same-day copy when that is newer (on a day the
+lake took no copy), so the site names that day's file. The data test `same_day_copy_not_shrunk`
+fails the build if the same-day copy has more than 1% fewer complaints than the lake's newest
+copy, the same rule as the bronze step.
 
 **Downloaded zips are deleted** once they are in bronze, keeping the newest two
 (`GRUMBLE_PRUNE_KEEP=2`): bronze keeps every row and column of the file, as text, and the manifest
@@ -142,8 +161,9 @@ between pages), the dbt build 1 to 2 minutes, everything else under a minute.
 
 **One optimisation, measured.** Two models, `agg_snapshot_changes` and `dim_complaint_history`, read
 every row of every stored copy (67.7 million rows at four copies) and took most of the build. Their
-input only changes when a weekly copy arrives, so they now keep their table when the copies they
-cover and their own SQL are unchanged (each stores a checksum of its SQL, so a code change always
+input only changes when a new copy arrives, so they now keep their table when the copies they
+cover and their own SQL are unchanged (since #32 they read the changes, 22.1 million rows, and
+`stg_complaint_changes` is reused the same way) (each stores a checksum of its SQL, so a code change always
 rebuilds it; [macros/reuse_history.sql](../transform/macros/reuse_history.sql)). On the real data, on
 a day with no new copy (dev folder, 14 December 2026):
 
@@ -180,7 +200,7 @@ All in the Airflow service's environment file on the machine, never in the repo:
 | `GRUMBLE_DRIVE_FOLDER` | the Google Drive folder for the cold archive; unset, the archive step is skipped |
 | `GRUMBLE_DRIVE_KEEP` | archived copies to keep on Drive (default 8) |
 | `GRUMBLE_PRUNE_KEEP` | delete downloaded zips already in bronze, keeping the newest N; unset, keep all |
-| `GRUMBLE_BULK_EVERY_DAYS` | days between full copies of the bulk file (default 7) |
+| `GRUMBLE_BULK_EVERY_DAYS` | days between copies of the bulk file (default 1; each stored as its changes) |
 | `GRUMBLE_ENFORCEMENT_EVERY_DAYS` | days between copies of the enforcement actions (default 7) |
 | `GRUMBLE_DUCKDB_MEMORY` | DuckDB's memory limit for dbt (default 16GB) |
 

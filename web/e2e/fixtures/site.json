@@ -133,19 +133,25 @@
         "snapshot_id": "8133484098972624617",
         "committed_at": "2026-12-10T01:37:39+00:00",
         "operation": "append",
-        "release": "2026-12-09",
+        "release": "2026-11-25",
         "added_rows": 4,
         "total_rows": 4,
-        "schema_id": 0
+        "schema_id": 0,
+        "stored_as": "full",
+        "bytes": 162938246,
+        "copy_rows": 18560908
       },
       {
         "snapshot_id": "3061636330583651287",
         "committed_at": "2026-12-10T01:37:39+00:00",
         "operation": "append",
-        "release": "2026-11-25",
+        "release": "2026-12-09",
         "added_rows": 4,
         "total_rows": 8,
-        "schema_id": 1
+        "schema_id": 1,
+        "stored_as": "changes",
+        "bytes": 13295059,
+        "copy_rows": 19739532
       }
     ]
   },
@@ -164,7 +170,7 @@
         "seconds": 0.17
       },
       {
-        "name": "stg_complaint_versions",
+        "name": "stg_complaint_changes",
         "kind": "model",
         "status": "success",
         "seconds": 0.17

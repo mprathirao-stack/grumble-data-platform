@@ -109,6 +109,11 @@ export const SiteData = z.object({
 					added_rows: z.number(),
 					total_rows: z.number(),
 					schema_id: z.number().nullable(),
+					/** How the copy is stored (#32), its file's size and the complaints it holds; null in
+					 * data published before these were recorded. */
+					stored_as: z.enum(["full", "changes"]).nullable().default(null),
+					bytes: z.number().nullable().default(null),
+					copy_rows: z.number().nullable().default(null),
 				}),
 			),
 		})

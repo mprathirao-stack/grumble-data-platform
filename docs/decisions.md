@@ -440,3 +440,16 @@ alternatives were templated sentences, which need no model and can't be wrong bu
 on every page, or a model given the raw data, which reads better but whose numbers can't be checked
 one by one. The check covers numbers, not wording, and the page says the text was written by an
 AI model ([company pages](company-pages.md)).
+
+## D40. Copies of the bulk file are stored as their changes, checked by rebuilding them (2026-12-15, accepted)
+
+Full copies made daily copies too big to keep (#32), so after the first, bronze stores each copy
+as the complaints that are new or differ in any column, plus one row per removed complaint, and the
+warehouse keeps one row per change instead of every complaint in every copy. The alternatives were
+Iceberg's own row-level deletes, which would tie the lake to engines that read them correctly,
+whereas a change file is a plain Parquet file any reader can open; and keeping full copies but
+compacting old ones, which saves less and loses time travel to those commits. A change file is kept only after the copy rebuilt from it matched the download
+column by column, so storing less can't silently lose data. The four full copies stored before
+this stay as they are, and full copies may only come before change files, which keeps the warehouse
+SQL simple; the cost is that an older copy can no longer be backfilled once change files exist.
+The history tables came out identical to the old ones on the real data ([operations](operations.md)).
