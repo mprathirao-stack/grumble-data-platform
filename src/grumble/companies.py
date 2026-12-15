@@ -155,13 +155,29 @@ def build(con: duckdb.DuckDBPyConnection) -> tuple[list[dict[str, Any]], dict[st
     return listing, pages
 
 
-def publish(con: duckdb.DuckDBPyConnection, out_dir: Path) -> list[Path]:
-    """Write companies/index.json and companies/<slug>.json; returns the paths."""
+def first_incomplete_month(con: duckdb.DuckDBPyConnection) -> str:
+    """The first day of the newest complaint's month: facts for summaries stop before it."""
+    [(newest,)] = con.sql("select max(date_received) from gold.fct_complaints").fetchall()
+    return newest.replace(day=1).isoformat()
+
+
+def publish(
+    con: duckdb.DuckDBPyConnection, out_dir: Path, summaries_dir: Path | None = None
+) -> list[Path]:
+    """Write companies/index.json and companies/<slug>.json, each page with its written summary
+    when one matches its facts (#78); returns the paths."""
+    from grumble import summaries
+
     folder = out_dir / "companies"
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.json"):
         old.unlink()  # a company that no longer has a match loses its page
     listing, pages = build(con)
+    if summaries_dir is not None:
+        summaries.attach(pages, first_incomplete_month(con), summaries_dir)
+    else:
+        for page in pages.values():
+            page["summary"] = None
     written = []
     index = folder / "index.json"
     index.write_text(json.dumps({"companies": listing}, indent=1) + "\n")

@@ -271,7 +271,8 @@ def publish(
     }
     if models is not None and forecasted is not None:
         tracking.log_forecast(models, forecasted, tracking.data_version(con, warehouse.parent))
-    written.extend(companies.publish(con, out_dir))
+    # summaries are written beside the warehouse, in the data folder (grumble summaries)
+    written.extend(companies.publish(con, out_dir, warehouse.parent / "summaries"))
     written.append(dashboard.publish(layer, out_dir))
     written.extend(tables.publish(con, dbt_target / "manifest.json", out_dir, MAX_FILE_BYTES))
     con.close()

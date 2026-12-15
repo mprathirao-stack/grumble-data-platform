@@ -24,6 +24,7 @@ from grumble import (
     restore,
     scoring,
     segments,
+    summaries,
     themes,
     tracking,
 )
@@ -165,6 +166,14 @@ def main(argv: list[str] | None = None) -> int:
     asking.add_argument(
         "--endpoint",
         default=os.environ.get("GRUMBLE_ASK_ENDPOINT", ask.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
+    )
+    summarise = sub.add_parser(
+        "summaries", help="write company page summaries with a local model, numbers checked (#78)"
+    )
+    summarise.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_SUMMARY_ENDPOINT", summaries.DEFAULT_ENDPOINT),
         help="OpenAI-compatible endpoint of the local model",
     )
     sub.add_parser(
@@ -378,6 +387,22 @@ def run(args: argparse.Namespace) -> int:
         )
     elif args.step == "ask":
         return run_ask(args)
+    elif args.step == "summaries":
+        import httpx
+
+        from grumble import companies as company_pages
+
+        with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
+            _, pages = company_pages.build(con)
+            before = company_pages.first_incomplete_month(con)
+        try:
+            with httpx.Client(base_url=args.endpoint, timeout=120) as client:
+                counts = summaries.run(pages, before, paths.SUMMARIES, client)
+        except httpx.HTTPError as error:
+            # the model is optional: without it the pages keep the summaries they have
+            print(f"summaries: skipped, no model answered ({type(error).__name__})")
+            return 0
+        print(f"summaries: {counts}; written to {paths.SUMMARIES}")
     elif args.step == "themes":
         from fastembed import TextEmbedding
 
