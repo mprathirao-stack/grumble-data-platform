@@ -878,6 +878,203 @@
 				}
 			]
 		},
+		"forecast": {
+			"default": null,
+			"anyOf": [
+				{
+					"type": "object",
+					"properties": {
+						"complete_after_days": {
+							"type": "number"
+						},
+						"complete_through": {
+							"type": "string"
+						},
+						"train_from": {
+							"type": "string"
+						},
+						"horizon_days": {
+							"type": "number"
+						},
+						"level": {
+							"type": "number"
+						},
+						"model": {
+							"type": "string"
+						},
+						"baseline": {
+							"type": "string"
+						},
+						"gap_days": {
+							"type": "number"
+						},
+						"validation": {
+							"type": "object",
+							"propertyNames": {
+								"type": "string"
+							},
+							"additionalProperties": {
+								"type": "number"
+							}
+						},
+						"test": {
+							"type": "object",
+							"properties": {
+								"from": {
+									"type": "string"
+								},
+								"to": {
+									"type": "string"
+								},
+								"starts": {
+									"type": "number"
+								},
+								"model": {
+									"type": "object",
+									"properties": {
+										"mae": {
+											"type": "number"
+										},
+										"wape": {
+											"type": "number"
+										},
+										"coverage": {
+											"type": "number"
+										},
+										"wape_day_1": {
+											"type": "number"
+										},
+										"wape_day_7": {
+											"type": "number"
+										},
+										"wape_day_28": {
+											"type": "number"
+										}
+									},
+									"required": [
+										"mae",
+										"wape",
+										"coverage",
+										"wape_day_1",
+										"wape_day_7",
+										"wape_day_28"
+									],
+									"additionalProperties": false
+								},
+								"baseline": {
+									"type": "object",
+									"properties": {
+										"mae": {
+											"type": "number"
+										},
+										"wape": {
+											"type": "number"
+										},
+										"coverage": {
+											"type": "number"
+										},
+										"wape_day_1": {
+											"type": "number"
+										},
+										"wape_day_7": {
+											"type": "number"
+										},
+										"wape_day_28": {
+											"type": "number"
+										}
+									},
+									"required": [
+										"mae",
+										"wape",
+										"coverage",
+										"wape_day_1",
+										"wape_day_7",
+										"wape_day_28"
+									],
+									"additionalProperties": false
+								}
+							},
+							"required": [
+								"from",
+								"to",
+								"starts",
+								"model",
+								"baseline"
+							],
+							"additionalProperties": false
+						},
+						"recent": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"date": {
+										"type": "string"
+									},
+									"complaints": {
+										"type": "number"
+									},
+									"complete": {
+										"type": "boolean"
+									}
+								},
+								"required": [
+									"date",
+									"complaints",
+									"complete"
+								],
+								"additionalProperties": false
+							}
+						},
+						"forecast": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"properties": {
+									"date": {
+										"type": "string"
+									},
+									"complaints": {
+										"type": "number"
+									},
+									"low": {
+										"type": "number"
+									},
+									"high": {
+										"type": "number"
+									}
+								},
+								"required": [
+									"date",
+									"complaints",
+									"low",
+									"high"
+								],
+								"additionalProperties": false
+							}
+						}
+					},
+					"required": [
+						"complete_after_days",
+						"complete_through",
+						"train_from",
+						"horizon_days",
+						"level",
+						"model",
+						"baseline",
+						"gap_days",
+						"validation",
+						"test",
+						"recent",
+						"forecast"
+					],
+					"additionalProperties": false
+				},
+				{
+					"type": "null"
+				}
+			]
+		},
 		"pipeline": {
 			"type": "object",
 			"properties": {
@@ -951,6 +1148,7 @@
 		"api",
 		"before_enforcement",
 		"fair",
+		"forecast",
 		"pipeline"
 	],
 	"additionalProperties": false

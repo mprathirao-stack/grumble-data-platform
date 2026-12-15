@@ -67,6 +67,8 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
     }
     assert all((out / f["path"]).exists() for t in tables["tables"] for f in t["files"])
     assert any(t["name"] == "agg_company_month" and t["grain"] for t in tables["tables"])
+    # the sample is far too short for a forecast, which says so rather than guessing
+    assert site["forecast"] is None
     # the dashboard: its counts meet the contract and add up to the site's summary
     cube = json.loads((out / "dashboard" / "cube.json").read_text())
     jsonschema.validate(cube, json.loads((contracts / "dashboard-cube.schema.json").read_text()))
