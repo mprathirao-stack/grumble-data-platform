@@ -48,7 +48,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Thirty-two decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Thirty-three decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -63,6 +63,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [Semantic layer](semantic-layer.md) | The metrics defined once with dbt MetricFlow, and how the site reads them |
 | [Forecast](forecast.md) | The daily complaint forecast, how it was tested and how it compares with last week's numbers |
 | [Late responses](late-response.md) | The model that predicts which complaints get a late answer, how it was tested and its limits |
+| [Model card](model-card.md) | The late-response model on one page: its use, data, scores against the baseline, limits, and how runs are tracked |
 | [Column definitions](../transform/models/columns.md) | Each column defined once, reused by the dbt docs |
 | This guide | Where everything is and how each concept appears |
 
@@ -282,7 +283,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
 | Classification with a rare outcome | Predicting yes/no when "yes" is uncommon, judged fairly | Which complaints get a late response ([late responses](late-response.md)) | Built, [#40](https://github.com/mprathirao-stack/grumble-data-platform/issues/40) | Data science |
-| Experiment tracking and model cards | A record of every training run, and a plain sheet on what a model is for | MLflow and a model card | Planned, [#59](https://github.com/mprathirao-stack/grumble-data-platform/issues/59) | ML engineering |
+| Experiment tracking and model cards | A record of every training run, and a plain sheet on what a model is for | Every run logged in MLflow; the late-response model's card ([model card](model-card.md)) | Built, [#59](https://github.com/mprathirao-stack/grumble-data-platform/issues/59) | ML engineering |
 | Model serving and drift | Scoring new data daily and noticing when it changes | Scores in the daily run, with drift checks | Planned, [#60](https://github.com/mprathirao-stack/grumble-data-platform/issues/60) | ML engineering |
 | LLM extraction with an evaluation | A language model filling fields from documents, scored against an answer key | Enforcement orders read by a local open model, checked by a second ([results](order-reading.md)) | Done, [#62](https://github.com/mprathirao-stack/grumble-data-platform/issues/62) | AI engineering |
 | Embeddings | Turning text into numbers so similar texts sit close together | Themes in enforcement actions | Planned, [#63](https://github.com/mprathirao-stack/grumble-data-platform/issues/63) | AI engineering |

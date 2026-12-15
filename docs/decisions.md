@@ -350,3 +350,15 @@ rate). The four-month recipe was chosen on validation months and then scored onc
 months, where it beat the rule (average precision 0.82 against 0.74) with more honest probabilities.
 An earlier prototype was looked at on the test months; that is recorded in the write-up rather than
 hidden ([late responses](late-response.md)).
+
+## D33. Training runs are logged to MLflow in a local file, with no tracking server (2026-12-14, accepted)
+
+Every training run (#59) needs a record of the data it saw, the code, the settings and the scores,
+so a result can be traced and a new run compared with the last. MLflow is the common tool for this.
+Its log is kept in a SQLite file and a folder beside the warehouse, so nothing new has to run or be
+hosted: `mlflow ui` reads the file when someone wants to browse it. A hosted tracking server, or
+Weights & Biases, would make the log shareable but adds a service, an account and a cost for a
+project with one person training models. The data version is the lake commit and CFPB release behind
+the warehouse, which the project already records, rather than a copy of the training rows. Each
+late-response run registers a new model version, and the
+[model card](model-card.md) describes the one that was tested.
