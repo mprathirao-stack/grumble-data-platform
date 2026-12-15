@@ -30,7 +30,7 @@ The weights add up, with a prior, to a match probability.
 
 - **u** comes from a million random pairs. Identical names are too rare to sample, so their u is
   counted over all pairs (58 pairs have the same name apart from legal form, out of 34 million).
-- **m** comes from the hand-checked pairs that are the same company, with half an extra count per
+- **m** comes from the checked pairs that are the same company, with half an extra count per
   level so that no level is impossible.
 - **One weight is set by hand:** a qualifier on one name but not the other, or two different
   ones, counts as strong evidence of two companies. The CFPB adds a qualifier when a new company's

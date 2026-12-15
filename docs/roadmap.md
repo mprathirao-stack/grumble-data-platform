@@ -142,7 +142,7 @@ Shows today:
   than it was built on. It beats the company's recent late rate (average precision 0.82 against
   0.74) (done; [late responses](late-response.md),
   [#40](https://github.com/mprathirao-stack/grumble-data-platform/issues/40)).
-- Company names linked with Splink and a match probability, checked on 185 hand-checked pairs:
+- Company names linked with Splink and a match probability, scored on 185 pairs checked by an AI assistant:
   14 of 14 links right, 14 of 18 duplicates found, cross-validated. The CFPB's list has few
   duplicates: 19 pairs among 8,265 names (done; [linking company names](company-links.md),
   [#42](https://github.com/mprathirao-stack/grumble-data-platform/issues/42)).
@@ -254,18 +254,19 @@ Sizes are rough estimates in working days.
   A daily Airflow run from released code, objectives and a status page, postmortems, a cold
   archive, table specs, a row-count check, a rerun test, dev and production data, a restore drill,
   headline numbers from each day's file, cost per run, the hosting as code. Alerts are on hold.
-- **M7, first slice: reading and searching the orders (next, about 3 days).** Reading the orders
+- **M7, first slice: reading and searching the orders (v0.18 to v0.21, done).** Reading the orders
   with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).
   The incident draft (#77) follows the alert in M3.
-- **M4, enforcement and analysis (v0.11; then about 6 days).** Done: the 386 enforcement actions
-  read into records and matched to complaint companies ([enforcement actions](enforcement.md)).
-  Next: complaints before enforcement, company pages, statistics in the report, fair comparisons, an
-  early-warning backtest.
-- **M5, BI and self-serve (about 4 days).** A semantic layer, a dashboard on it, downloads,
-  in-browser SQL.
-- **M6, data science and ML (about 7 days).** The late-response classifier with tracking, a model
-  card and daily scoring; a forecast; segmentation; probabilistic name matching.
-- **M7, AI, the rest (about 5 days).** Incident drafts, company summaries, themes, plain-English
+- **M4, enforcement and analysis (v0.11, v0.19 and v0.22 to v0.25, done; [results](milestone-results.md#m4-enforcement-and-analysis-14-december-2026)).**
+  The 386 enforcement actions read into records and matched to complaint companies
+  ([enforcement actions](enforcement.md)); complaints before enforcement, company pages,
+  statistics in the report, fair comparisons, an early-warning backtest.
+- **M5, BI and self-serve (v0.26 to v0.30, done; [results](milestone-results.md#m5-bi-and-self-serve-14-to-15-december-2026)).**
+  A semantic layer, a dashboard on it, downloads, in-browser SQL.
+- **M6, data science and ML (v0.31 to v0.36, done; [results](milestone-results.md#m6-data-science-and-ml-15-december-2026)).**
+  The late-response classifier with tracking, a model card and daily scoring; a forecast;
+  segmentation; probabilistic name matching.
+- **M7, AI, the rest (next, about 5 days).** Incident drafts, company summaries, themes, plain-English
   questions and the optional fine-tuning comparison, each with an evaluation.
 - **M8, platform at scale (about 9 days).** Spark, S3-style storage and a catalog service, lineage
   and a metadata catalog, Kafka, change-only storage, a benchmark.
