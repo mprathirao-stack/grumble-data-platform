@@ -26,6 +26,7 @@ dependencies = [
     "pyiceberg[pyarrow,sql-sqlite]>=0.12",
     "pypdf>=7.4.0",
     "scikit-learn>=1.10.0",
+    "splink>=5.0.0",
     "statsforecast>=2.1.1",
 ]
 

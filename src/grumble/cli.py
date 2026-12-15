@@ -10,6 +10,7 @@ from pathlib import Path
 import duckdb
 
 from grumble import (
+    company_links,
     devcopy,
     drive,
     lake,
@@ -80,6 +81,10 @@ def main(argv: list[str] | None = None) -> int:
         dest="track",
         action="store_false",
         help="don't log the run to the experiment log or register the model",
+    )
+    sub.add_parser(
+        "link-companies",
+        help="link complaint company names that are the same company (Splink); not scheduled",
     )
     sub.add_parser(
         "score",
@@ -269,6 +274,15 @@ def run(args: argparse.Namespace) -> int:
                 paths.MODELS, trained, data, late_response.settings()
             )
             print(f"late-response: logged run {run_id} and registered a new model version")
+    elif args.step == "link-companies":
+        with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
+            linked = company_links.run(con, paths.LINK_LABELS, paths.LINKS)
+        cv = linked["cross_validated"]
+        print(
+            f"link-companies: {linked['links']} links among {linked['names']:,} names"
+            f" ({linked['pairs_compared']:,} pairs compared); cross-validated on the hand-checked"
+            f" pairs: precision {cv['precision']}, recall {cv['recall']}; written to {paths.LINKS}"
+        )
     elif args.step == "score":
         with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
             scored = scoring.run(con, paths.MODELS, paths.DATA_DIR)

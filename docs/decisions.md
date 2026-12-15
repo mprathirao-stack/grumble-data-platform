@@ -375,3 +375,16 @@ the training data were tried first and reported false drift: the credit bureaus'
 on the cut points. The probabilities are calibrated with isotonic regression on the test months,
 checked on the last of them; it helped the top of the range and hurt one middle band, which the
 write-up reports ([late responses](late-response.md#scoring-every-day)).
+
+## D35. Company names are linked with weights from checked pairs, not unsupervised training (2026-12-14, accepted)
+
+Splink (#42) normally learns its weights without labels, by expectation maximisation. On the
+CFPB's 8,265 company names it learned nothing useful: about 30 pairs in 34 million are the same
+company, too few to find. The m weights come instead from 185 hand-checked candidate pairs, with
+the u weights from random pairs and from counting identical names over all pairs. One weight is set
+by hand and says so: a CFPB qualifier such as "(OR)" on one name and not the other marks two
+companies. The scores are cross-validated on the checked pairs (14 of 14 links right, 14 of 18
+same-company pairs found). The checking was done by an AI assistant and is labelled as such. The
+links are a proposal: nothing in the warehouse or the site merges companies on them, because the
+cost of wrongly merging two firms' complaints is higher than that of leaving a duplicate apart
+([linking company names](company-links.md)).
