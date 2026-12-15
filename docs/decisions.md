@@ -388,3 +388,14 @@ same-company pairs found). The checking was done by an AI assistant and is label
 links are a proposal: nothing in the warehouse or the site merges companies on them, because the
 cost of wrongly merging two firms' complaints is higher than that of leaving a duplicate apart
 ([linking company names](company-links.md)).
+
+## D36. Company groups are chosen by stability, and named by reading them (2026-12-14, accepted)
+
+Companies with 500 complaints or more are grouped (#61) by k-means on three equally weighted mixes:
+products, issues and responses. The number of groups is the one whose grouping changes least when
+the companies are resampled (adjusted Rand index), not the one with the best silhouette, because
+silhouette kept rising slowly while the groups beyond five were splinters of three companies.
+Five groups came back almost unchanged (0.96 on average). The groups are named by hand from their
+mixes and largest companies, and the code only describes them, since a name chosen by a rule
+("mostly debt collection") would hide the difference that matters: two collector groups that
+differ in how they close complaints ([companies grouped by their complaints](segments.md)).
