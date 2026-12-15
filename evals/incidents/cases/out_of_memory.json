@@ -1,0 +1,195 @@
+{
+ "case": "out_of_memory",
+ "set": "tuning",
+ "cause": "out of memory",
+ "how": "dbt's DuckDB memory limit is far too small for the build",
+ "bundle": {
+  "run_id": "fault__out_of_memory",
+  "failed_step": "build",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:17:52+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 62619
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T13:17:52+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 62787
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T13:17:52+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 62956
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T13:17:52+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 63122
+   },
+   {
+    "step": "check",
+    "started_at": "2026-12-15T13:17:52+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 63290
+   },
+   {
+    "step": "enforcement",
+    "started_at": "2026-12-15T13:17:52+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 63464
+   },
+   {
+    "step": "fdic",
+    "started_at": "2026-12-15T13:17:52+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 63631
+   },
+   {
+    "step": "census",
+    "started_at": "2026-12-15T13:17:52+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 63800
+   },
+   {
+    "step": "build",
+    "started_at": "2026-12-15T13:17:54+00:00",
+    "seconds": 5.3,
+    "ok": false,
+    "error": "dbt build failed: 13:17:58  Done. PASS=47 WARN=0 ERROR=8 SKIP=80 NO-OP=0 REUSED=0 TOTAL=135",
+    "read_bytes": 1019904,
+    "written_bytes": 6635520,
+    "data_bytes": 1911369
+   }
+  ],
+  "step_output": {
+   "build": [
+    "Traceback (most recent call last):",
+    "  File \"<string>\", line 6, in <module>",
+    "    sys.exit(cli.main(['build']))",
+    "             ~~~~~~~~^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/ops.py\", line 139, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 393, in run",
+    "    ops.dbt_build(",
+    "    ~~~~~~~~~~~~~^",
+    "        paths.PROJECT_ROOT / \"transform\", paths.DBT_TARGET, paths.DATA_DIR, check_copy=has_copy",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "    )",
+    "    ^",
+    "  File \"\u2026/src/grumble/ops.py\", line 326, in dbt_build",
+    "    raise RuntimeError(f\"dbt {args[0]} failed: {(failures or ['no detail'])[-1].strip()}\")",
+    "RuntimeError: dbt build failed: 13:17:58  Done. PASS=47 WARN=0 ERROR=8 SKIP=80 NO-OP=0 REUSED=0 TOTAL=135",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": "2026-12-15T13:17:58.747421Z",
+  "dbt_failures": [
+   {
+    "node": "stg_complaints",
+    "status": "error",
+    "message": "Runtime Error in model stg_complaints (models/staging/stg_complaints.sql)\n  Out of Memory Error: failed to allocate data of size 32.0 KiB (1.8 MiB/1.9 MiB used)\n  \n  Possible solutions:\n  * Reducing the number of threads (SET threads=X)\n  * Disabling insertion-order preservation (SET preserve_insert"
+   },
+   {
+    "node": "stg_complaint_changes",
+    "status": "error",
+    "message": "Runtime Error in model stg_complaint_changes (models/staging/stg_complaint_changes.sql)\n  Out of Memory Error: failed to allocate data of size 16.0 KiB (1.9 MiB/1.9 MiB used)\n  \n  Possible solutions:\n  * Reducing the number of threads (SET threads=X)\n  * Disabling insertion-order preservation (SET p"
+   },
+   {
+    "node": "stg_enforcement_products",
+    "status": "error",
+    "message": "Runtime Error in model stg_enforcement_products (models/staging/stg_enforcement_products.sql)\n  Out of Memory Error: failed to allocate data of size 2.0 KiB (1.9 MiB/1.9 MiB used)\n  \n  Possible solutions:\n  * Reducing the number of threads (SET threads=X)\n  * Disabling insertion-order preservation ("
+   },
+   {
+    "node": "unique_credit_bureaus_company",
+    "status": "error",
+    "message": "Runtime Error in test unique_credit_bureaus_company (seeds/_seeds.yml)\n  Out of Memory Error: could not allocate block of size 256.0 KiB (1.6 MiB/1.9 MiB used)\n  \n  Possible solutions:\n  * Reducing the number of threads (SET threads=X)\n  * Disabling insertion-order preservation (SET preserve_inserti"
+   },
+   {
+    "node": "unique_bank_name_aliases_company_name",
+    "status": "error",
+    "message": "Runtime Error in test unique_bank_name_aliases_company_name (seeds/_seeds.yml)\n  Out of Memory Error: could not allocate block of size 256.0 KiB (1.6 MiB/1.9 MiB used)\n  \n  Possible solutions:\n  * Reducing the number of threads (SET threads=X)\n  * Disabling insertion-order preservation (SET preserve"
+   },
+   {
+    "node": "unique_product_families_product",
+    "status": "error",
+    "message": "Runtime Error in test unique_product_families_product (seeds/_seeds.yml)\n  Out of Memory Error: could not allocate block of size 256.0 KiB (1.8 MiB/1.9 MiB used)\n  \n  Possible solutions:\n  * Reducing the number of threads (SET threads=X)\n  * Disabling insertion-order preservation (SET preserve_inser"
+   },
+   {
+    "node": "unique_us_states_state_fips",
+    "status": "error",
+    "message": "Runtime Error in test unique_us_states_state_fips (seeds/_seeds.yml)\n  Out of Memory Error: could not allocate block of size 256.0 KiB (1.6 MiB/1.9 MiB used)\n  \n  Possible solutions:\n  * Reducing the number of threads (SET threads=X)\n  * Disabling insertion-order preservation (SET preserve_insertion"
+   },
+   {
+    "node": "unique_us_states_state",
+    "status": "error",
+    "message": "Runtime Error in test unique_us_states_state (seeds/_seeds.yml)\n  Out of Memory Error: could not allocate block of size 256.0 KiB (1.6 MiB/1.9 MiB used)\n  \n  Possible solutions:\n  * Reducing the number of threads (SET threads=X)\n  * Disabling insertion-order preservation (SET preserve_insertion_orde"
+   }
+  ],
+  "copies": [
+   {
+    "copy": "2026-11-25",
+    "kind": "lake, stored in full",
+    "complaints": 4,
+    "bytes": 4457
+   },
+   {
+    "copy": "2026-12-09",
+    "kind": "lake, stored as changes",
+    "complaints": 4,
+    "bytes": 4996
+   }
+  ],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 117.5,
+   "data_folder_gb": 7.7
+  }
+ }
+}

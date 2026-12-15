@@ -1,0 +1,157 @@
+{
+ "case": "report_bug",
+ "set": "held-out",
+ "cause": "code error",
+ "how": "a release with a bug in the findings report",
+ "bundle": {
+  "run_id": "fault__report_bug",
+  "failed_step": "report",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:18:46+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 171
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T13:18:46+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 337
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T13:18:46+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 504
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T13:18:46+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 668
+   },
+   {
+    "step": "check",
+    "started_at": "2026-12-15T13:18:46+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 834
+   },
+   {
+    "step": "enforcement",
+    "started_at": "2026-12-15T13:18:46+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 1006
+   },
+   {
+    "step": "fdic",
+    "started_at": "2026-12-15T13:18:46+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 1172
+   },
+   {
+    "step": "census",
+    "started_at": "2026-12-15T13:18:46+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 1340
+   },
+   {
+    "step": "build",
+    "started_at": "2026-12-15T13:18:46+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 1507
+   },
+   {
+    "step": "publish",
+    "started_at": "2026-12-15T13:18:46+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 1676
+   },
+   {
+    "step": "report",
+    "started_at": "2026-12-15T13:18:49+00:00",
+    "seconds": 0.0,
+    "ok": false,
+    "error": "'NoneType' object has no attribute 'with_suffix'",
+    "read_bytes": 0,
+    "written_bytes": 0,
+    "data_bytes": 1885
+   }
+  ],
+  "step_output": {
+   "report": [
+    "Traceback (most recent call last):",
+    "  File \"<string>\", line 11, in <module>",
+    "    sys.exit(cli.main(['report', '--out', '\u2026']))",
+    "             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/ops.py\", line 139, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 500, in run",
+    "    page = report.export(args.out)",
+    "  File \"<string>\", line 8, in export",
+    "    return page.with_suffix('.html')",
+    "           ^^^^^^^^^^^^^^^^",
+    "AttributeError: 'NoneType' object has no attribute 'with_suffix'",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": null,
+  "dbt_failures": [],
+  "copies": [],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 117.5,
+   "data_folder_gb": 7.7
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "case": "duplicated_day",
+ "set": "tuning",
+ "cause": "duplicate data",
+ "how": "one day's complaints appear twice in the copy",
+ "bundle": {
+  "run_id": "fault__duplicated_day",
+  "failed_step": "build",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:17:18+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 42932
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T13:17:18+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43100
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T13:17:18+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43269
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T13:17:18+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43435
+   },
+   {
+    "step": "check",
+    "started_at": "2026-12-15T13:17:18+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43603
+   },
+   {
+    "step": "enforcement",
+    "started_at": "2026-12-15T13:17:18+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43777
+   },
+   {
+    "step": "fdic",
+    "started_at": "2026-12-15T13:17:18+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43944
+   },
+   {
+    "step": "census",
+    "started_at": "2026-12-15T13:17:18+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 44113
+   },
+   {
+    "step": "build",
+    "started_at": "2026-12-15T13:17:20+00:00",
+    "seconds": 8.4,
+    "ok": false,
+    "error": "dbt build failed: 13:17:28  Done. PASS=118 WARN=0 ERROR=1 SKIP=16 NO-OP=0 REUSED=0 TOTAL=135",
+    "read_bytes": 86278144,
+    "written_bytes": 9310208,
+    "data_bytes": 3988836
+   }
+  ],
+  "step_output": {
+   "build": [
+    "Traceback (most recent call last):",
+    "  File \"<string>\", line 6, in <module>",
+    "    sys.exit(cli.main(['build']))",
+    "             ~~~~~~~~^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/ops.py\", line 139, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 393, in run",
+    "    ops.dbt_build(",
+    "    ~~~~~~~~~~~~~^",
+    "        paths.PROJECT_ROOT / \"transform\", paths.DBT_TARGET, paths.DATA_DIR, check_copy=has_copy",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "    )",
+    "    ^",
+    "  File \"\u2026/src/grumble/ops.py\", line 326, in dbt_build",
+    "    raise RuntimeError(f\"dbt {args[0]} failed: {(failures or ['no detail'])[-1].strip()}\")",
+    "RuntimeError: dbt build failed: 13:17:28  Done. PASS=118 WARN=0 ERROR=1 SKIP=16 NO-OP=0 REUSED=0 TOTAL=135",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": "2026-12-15T13:17:28.066290Z",
+  "dbt_failures": [
+   {
+    "node": "unique_combination_stg_complaint_changes_complaint_id__snapshot_date",
+    "status": "fail",
+    "message": "Got 1 result, configured to fail if != 0"
+   }
+  ],
+  "copies": [
+   {
+    "copy": "2026-12-09",
+    "kind": "lake, stored in full",
+    "complaints": 5,
+    "bytes": 4844
+   }
+  ],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 117.5,
+   "data_folder_gb": 7.7
+  }
+ }
+}

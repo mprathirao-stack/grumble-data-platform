@@ -1,0 +1,58 @@
+{
+ "case": "disk_full",
+ "set": "tuning",
+ "cause": "out of disk",
+ "how": "the data folder's disk has 3 GB free, below the 15 GB minimum",
+ "bundle": {
+  "run_id": "fault__disk_full",
+  "failed_step": "preflight",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:17:49+00:00",
+    "seconds": 0.0,
+    "ok": false,
+    "error": "only 3.0 GB free on the data disk (need 15 GB): not starting",
+    "read_bytes": 0,
+    "written_bytes": 0,
+    "data_bytes": 224
+   }
+  ],
+  "step_output": {
+   "preflight": [
+    "Traceback (most recent call last):",
+    "  File \"<string>\", line 9, in <module>",
+    "    sys.exit(cli.main(['preflight', '--min-free-gb', '15']))",
+    "             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/ops.py\", line 139, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 272, in run",
+    "    free = ops.preflight(paths.DATA_DIR, args.min_free_gb)",
+    "  File \"\u2026/src/grumble/ops.py\", line 291, in preflight",
+    "    raise RuntimeError(",
+    "        f\"only {free:.1f} GB free on the data disk (need {min_free_gb:g} GB): not starting\"",
+    "    )",
+    "RuntimeError: only 3.0 GB free on the data disk (need 15 GB): not starting",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": null,
+  "dbt_failures": [],
+  "copies": [],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 3.0,
+   "data_folder_gb": 7.7
+  }
+ }
+}
