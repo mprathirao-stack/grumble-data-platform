@@ -23,6 +23,7 @@ from grumble import (
     restore,
     scoring,
     segments,
+    themes,
     tracking,
 )
 from grumble.ingest import api, archive, bronze, bulk, census, check, enforcement, fdic
@@ -89,6 +90,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub.add_parser(
         "segments", help="group large companies by their complaint profile (k-means); not scheduled"
+    )
+    sub.add_parser(
+        "themes", help="give each enforcement action a theme from a codebook; not scheduled"
     )
     sub.add_parser(
         "score",
@@ -296,6 +300,33 @@ def run(args: argparse.Namespace) -> int:
             f" (stability {chosen['stability_mean']}, silhouette {chosen['silhouette']});"
             f" written to {paths.SEGMENTS}"
         )
+    elif args.step == "themes":
+        from fastembed import TextEmbedding
+
+        from grumble.orders import search
+
+        model = TextEmbedding(search.MODEL)
+        copy = sorted(paths.ENFORCEMENT.glob("????-??-??"))[-1]
+        found = themes.run(
+            copy,
+            paths.THEMES,
+            lambda texts: [v.tolist() for v in model.passage_embed(texts)],
+            lambda texts: [v.tolist() for v in model.query_embed(texts)],
+            paths.THEME_CHECKS,
+        )
+        print(f"themes: {found['actions']} actions given one of {len(found['themes'])} themes")
+        for tag in found["tag_checks"]:
+            print(
+                f"  tagged {tag['tag']}: {tag['first']} of {tag['actions']} in"
+                f" {tag['theme']} ({tag['first_or_second']} as first or second theme)"
+            )
+        if read := found["reading_check"]:
+            print(
+                f"  read: first theme right for {read['first']} of {read['read']} held-out"
+                f" actions, first or second for {read['first_or_second']}"
+                + (f"; {read['stale']} checks are stale, read them again" if read["stale"] else "")
+            )
+        print(f"written to {paths.THEMES}")
     elif args.step == "score":
         with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
             scored = scoring.run(con, paths.MODELS, paths.DATA_DIR)

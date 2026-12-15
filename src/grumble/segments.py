@@ -119,12 +119,12 @@ def fit(x: np.ndarray, k: int, seed: int = SEED) -> np.ndarray:
     return np.asarray(model.labels_, dtype=np.int64)
 
 
-def stability(x: np.ndarray) -> list[dict[str, Any]]:
+def stability(x: np.ndarray, ks: range = KS) -> list[dict[str, Any]]:
     """For each k: silhouette, and the adjusted Rand index between the full fit and refits on
     resampled companies (mean and lowest)."""
     rng = np.random.default_rng(SEED)
     rows = []
-    for k in KS:
+    for k in ks:
         if k >= len(x):
             break
         full = fit(x, k)
