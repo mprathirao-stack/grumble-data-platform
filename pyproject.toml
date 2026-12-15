@@ -17,12 +17,14 @@ dependencies = [
     "fastembed>=0.10.0",
     "google-auth[requests]>=2.40",
     "httpx>=0.29.0",
+    "lightgbm>=4.7.0",
     "marimo>=0.26",
     "polars>=2.2.0",
     "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "pyiceberg[pyarrow,sql-sqlite]>=0.12",
     "pypdf>=7.4.0",
+    "scikit-learn>=1.10.0",
     "statsforecast>=2.1.1",
 ]
 

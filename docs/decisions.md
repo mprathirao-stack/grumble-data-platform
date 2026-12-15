@@ -340,3 +340,13 @@ half-year, but switching to it after seeing that would turn the test into a seco
 choosing. The site shows the tie as it is, and describes errors within 3% of each other as "about as
 good as". A day counts as complete 21 days after filing, measured by comparing older snapshots with
 today's data ([forecast](forecast.md)).
+
+## D32. The late-response model trains on the latest four months, and beats the recent-rate rule (2026-12-14, accepted)
+
+Late answers come in company episodes, so the model (#40) is fed each company's late rate over the
+three months ending two months before, and trained on only the four most recent months with final
+outcomes. A model trained on a whole year scored below the simple rule (each company's recent late
+rate). The four-month recipe was chosen on validation months and then scored once on later test
+months, where it beat the rule (average precision 0.82 against 0.74) with more honest probabilities.
+An earlier prototype was looked at on the test months; that is recorded in the write-up rather than
+hidden ([late responses](late-response.md)).

@@ -43,7 +43,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Analytics engineering | A star schema, 77 data tests, a type 2 history, table specs, published dbt docs, a semantic layer | |
 | Data analysis | Six findings with caveats, a reconciliation of two sources | Complaints before enforcement, statistics, fair comparisons |
 | BI | A public site with charts and a status page | Company pages, a BI dashboard, downloads, in-browser SQL |
-| Data science | An early-warning backtest, a daily volume forecast | A late-response classifier, segmentation |
+| Data science | An early-warning backtest, a daily volume forecast, a late-response model | Segmentation, name matching |
 | ML engineering | Not yet | Experiment tracking, a model card, scoring in the daily run, drift checks |
 | AI engineering | Not yet | Language-model extraction with an evaluation, semantic search, cited answers, incident drafts, themes, plain-English questions |
 | Data governance | Contracts, specs, reviewed corrections and matches, freshness, reconciliation and volume tests | Lineage, a metadata catalog |
@@ -139,10 +139,12 @@ Shows today:
   week. It ties the baseline overall and beats it a few days ahead (done;
   [forecast](forecast.md), [#41](https://github.com/mprathirao-stack/grumble-data-platform/issues/41)).
 
-Ideas:
+- A late-response model using only what is known when a complaint is sent, tested on later months
+  than it was built on. It beats the company's recent late rate (average precision 0.82 against
+  0.74) (done; [late responses](late-response.md),
+  [#40](https://github.com/mprathirao-stack/grumble-data-platform/issues/40)).
 
-- Which complaints get a late response, a rare outcome that needs care with imbalance, leakage and
-  calibration ([#40](https://github.com/mprathirao-stack/grumble-data-platform/issues/40)).
+Ideas:
 - Companies grouped by their complaint profile
   ([#61](https://github.com/mprathirao-stack/grumble-data-platform/issues/61)).
 - Probabilistic matching of company names, tested against the reviewed match table
