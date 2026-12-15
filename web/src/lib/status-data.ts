@@ -32,6 +32,22 @@ const RunStep = z.object({
 	written_bytes: z.number().int().nonnegative().nullable().default(null),
 });
 
+// A failed run's incident draft (grumble incident, #77): a local model's guess at the cause, each
+// claim with the evidence lines it cites. Unconfirmed: nobody has checked it.
+const Evidence = z.object({ id: z.string(), text: z.string() });
+const Incident = z.object({
+	cause: z.string(),
+	cause_text: z.string().nullable(),
+	cause_evidence: z.array(Evidence),
+	claims: z.array(z.object({ text: z.string(), evidence: z.array(Evidence) })),
+	checks: z.array(z.string()),
+	dropped_claims: z.number().int().nonnegative(), // statements removed for citing nothing it saw
+	tool_calls: z.array(z.string()), // the read-only tools it used, in order
+	model: z.string(),
+	drafted_at: z.string(),
+});
+export type Incident = z.infer<typeof Incident>;
+
 const Run = z.object({
 	run_id: z.string(),
 	started_at: z.string(),
@@ -41,6 +57,8 @@ const Run = z.object({
 	steps: z.array(RunStep),
 	// the data folder's size after the run (raw files, lake, warehouse, logs); null before recorded
 	data_bytes: z.number().int().nonnegative().nullable().default(null),
+	// null after a good run, and for failed runs from before drafts or with no model answering
+	incident: Incident.nullable().default(null),
 });
 export type Run = z.infer<typeof Run>;
 

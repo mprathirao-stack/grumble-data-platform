@@ -147,6 +147,24 @@ test("the status page shows the objectives and every recent run", async ({ page 
 	await expect(page.getByText("Failed at api")).toBeVisible();
 });
 
+test("a failed run's incident draft is labelled, closed at first, and shows its evidence", async ({
+	page,
+}) => {
+	await page.goto("/status");
+	const draft = page.locator("details", { hasText: "Likely cause (draft): source unavailable" });
+	await expect(draft).toBeVisible();
+	await expect(draft.getByText("Not yet confirmed by a person")).toBeHidden(); // closed by default
+	await draft.getByText("Likely cause (draft)").click();
+	await expect(draft.getByText("Drafted by a local AI model")).toBeVisible();
+	await expect(draft.getByText("Not yet confirmed by a person")).toBeVisible();
+	await expect(draft.getByText("What the logs show")).toBeVisible();
+	const evidence = draft.getByRole("list", { name: "Evidence" }).first();
+	await expect(evidence.getByText("503 Service Unavailable")).toBeVisible();
+	await expect(page.locator("details", { hasText: "Likely cause (draft)" })).toHaveCount(1); // the failed run only
+	const results = await new AxeBuilder({ page }).include("details").analyze(); // the page: see below
+	expect(results.violations).toEqual([]);
+});
+
 test("the status page shows each run's time and disk use", async ({ page }) => {
 	await page.goto("/status");
 	const card = page.locator("figure", { hasText: "Time and disk per run" });
