@@ -233,10 +233,11 @@ Ideas:
 
 ### Streaming
 
-Ideas:
+Shows today:
 
-- Each day's changes published as events to Kafka, with a streaming job whose result matches the
-  batch one ([#68](https://github.com/mprathirao-stack/grumble-data-platform/issues/68)).
+- Each copy's changes replayed as Kafka events (Redpanda), with a streaming count per company that
+  matches the batch one for every copy: 22.1 million events on the dev lake, 0 differences (done;
+  [streaming](streaming.md), [#68](https://github.com/mprathirao-stack/grumble-data-platform/issues/68)).
 
 ### Product and program
 
@@ -320,7 +321,7 @@ platform already answers every question here.
 | SageMaker / Databricks ML | scikit-learn, LightGBM, MLflow (BSD / MIT / Apache 2.0) (M6) |
 | Hosted LLM APIs | A local open-weights model with an OSI licence (M7) |
 | Pinecone / hosted vector databases | DuckDB's `vss` extension (MIT) (M7) |
-| Confluent Cloud | Redpanda or Apache Kafka (M8) |
+| Confluent Cloud | Redpanda, through the Kafka protocol ([streaming](streaming.md)) |
 | Terraform Cloud | cf's typed config file, with a recreate drill (M3); OpenTofu (MPL 2.0) if resources outgrow it |
 
 GitHub (code, issues, CI) and Cloudflare's free tier (hosting) are the two services used that are

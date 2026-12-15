@@ -3,7 +3,7 @@
 [![ci](https://github.com/mprathirao-stack/grumble-data-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/mprathirao-stack/grumble-data-platform/actions/workflows/ci.yml)
 
 Grumble turns the CFPB's public complaint database (19.7 million rows, 8,259 companies) into a tested
-lakehouse, a star-schema warehouse and a public website. The pipeline uses only open-source tools.
+lakehouse, a star-schema warehouse and a public website. The daily pipeline uses only open-source tools.
 It is built for anyone who wants to see what consumers complain about, and for the people who
 build data platforms and want to see one done in the open.
 
