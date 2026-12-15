@@ -5,6 +5,7 @@ description = "Airflow scheduling for Grumble's daily run (its own environment: 
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "apache-airflow>=3.4",
+    "apache-airflow-providers-openlineage>=2.21",
 ]
 
 [dependency-groups]
