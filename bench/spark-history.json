@@ -1,0 +1,23 @@
+{
+ "sail/lake": {
+  "changes_in": 22125642,
+  "check_s": 77.24,
+  "data": "lake",
+  "dbt_rows": 21781753,
+  "engine": "sail",
+  "export_s": 6.1,
+  "identical": true,
+  "job_rows": 21781753,
+  "job_s": 30.12,
+  "machine": {
+   "cpus": 20,
+   "memory_gb": 131
+  },
+  "measured_at": "2026-12-15T15:29:55+00:00",
+  "only_in_dbt": 0,
+  "only_in_job": 0,
+  "peak_gb": 14.04,
+  "startup_s": 0.34,
+  "version": "0.8.0"
+ }
+}

@@ -65,12 +65,45 @@ this measures computing, not reading from disk. Each engine ran with its default
 DuckDB, which was limited to 16 GB as in the pipeline. Spark has no timings here: in CI it runs on a
 different machine, so its times wouldn't be comparable.
 
+## The history as a PySpark job
+
+The second test (#65) is a whole pipeline step, not a single query. dbt builds the complaint
+history (`gold.dim_complaint_history`, one row per version of each complaint) in DuckDB.
+`src/grumble/spark_history.py` builds the same table as a PySpark job, on Sail or Spark:
+1. dbt's two inputs, the changes to each complaint in each copy and the list of copies, are
+   exported from the warehouse to Parquet (Spark can't read a DuckDB file);
+2. the job finds where each complaint's fingerprint changes, numbers the versions, works out when
+   each complaint was last seen, and writes the history as Parquet;
+3. DuckDB compares the result with dbt's table both ways (`EXCEPT ALL`): every row must appear in
+   both, as many times in each.
+
+| Where | Engine | Data | Rows built | Identical to dbt's | Job time | Engine start |
+|---|---|---|---|---|---|---|
+| This machine | Sail 0.8.0 | The lake: 22,125,642 changes over 4 copies | 21,781,753 | Yes | 30.1 s (14.0 GB peak) | 0.34 s |
+| This machine | dbt on DuckDB 2.0.1 (the model itself) | The same | 21,781,753 | (the reference) | 19.1 s (median of 15.5, 19.1, 25.4) | |
+| CI | Sail 0.8.0 | The test fixture: 2 copies, 7 rows | 7 | Yes | 0.04 s | 0.39 s |
+| CI | Spark 4.3.0, Java 21 | The same | 7 | Yes | 5.54 s | 4.93 s |
+
+On the real data the PySpark job on Sail took about 1.6 times as long as dbt's SQL on DuckDB, and
+gave exactly the same 21.8 million rows. The CI rows ran on the same machine, so Sail and Spark can
+be compared there, but only for what they show at 7 rows: Spark's fixed cost of starting Java and
+planning a job, about 10 seconds, against Sail's half second. They say nothing about either
+engine's speed on real data. The dbt time is its own log's figure for the model with
+`--full-refresh`; the Sail time is the job alone, without the export (6.1 s) or the check.
+
+dbt stays the pipeline's way to build the history (D44): the job shows the same logic runs
+unchanged on Spark's API, which is what a move to a cluster would need.
+
+    uv run --group bench python -m grumble.spark_history            # Sail; --engine spark needs Java
+
 ## Spark in CI
 
 CI's `engines` job installs Java 21 and the benchmark's packages, then runs all four queries on a
 small fixture on DuckDB, Polars, Sail and Spark, and fails unless every engine gives the same
-answers (`tests/test_engines.py`). It also fails if Spark was skipped, so Spark can't quietly drop
-out of the check.
+answers (`tests/test_engines.py`). It builds the fixture's history with dbt and runs the PySpark
+history job on Sail and on Spark, and fails unless both match dbt's table exactly
+(`tests/test_spark_history.py`); their timings go in the job's summary. It also fails if Spark was
+skipped, so Spark can't quietly drop out of the check.
 
 ## Run it
 
