@@ -22,6 +22,7 @@ from grumble import (
     metrics,
     paths,
     tables,
+    tracking,
 )
 
 MAX_FILE_BYTES = 5 * 1024 * 1024  # keep each published file a quick download
@@ -230,8 +231,11 @@ def publish_docs(
     return target
 
 
-def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) -> list[Path]:
-    """Write the site's data files and return their paths."""
+def publish(
+    warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path, models: Path | None = None
+) -> list[Path]:
+    """Write the site's data files and return their paths. With `models`, the forecast's training
+    run is logged to the experiment log there."""
     out_dir.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(warehouse), read_only=True)
     layer = metrics.SemanticLayer(dbt_target / "semantic_manifest.json", con)
@@ -260,11 +264,13 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
         "api": api_feed(con),
         "before_enforcement": before_enforcement.run(con),
         "fair": fair.run(con),
-        "forecast": forecast.run(layer),
+        "forecast": (forecasted := forecast.run(layer)),
         # the warehouse lives in the data folder, beside the lake's catalog
         "lake": lake.history(warehouse.parent),
         "pipeline": pipeline_run(dbt_target),
     }
+    if models is not None and forecasted is not None:
+        tracking.log_forecast(models, forecasted, tracking.data_version(con, warehouse.parent))
     written.extend(companies.publish(con, out_dir))
     written.append(dashboard.publish(layer, out_dir))
     written.extend(tables.publish(con, dbt_target / "manifest.json", out_dir, MAX_FILE_BYTES))

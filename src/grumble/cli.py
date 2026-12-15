@@ -9,7 +9,19 @@ from pathlib import Path
 
 import duckdb
 
-from grumble import devcopy, drive, lake, late_response, match, ops, paths, publish, report, restore
+from grumble import (
+    devcopy,
+    drive,
+    lake,
+    late_response,
+    match,
+    ops,
+    paths,
+    publish,
+    report,
+    restore,
+    tracking,
+)
 from grumble.ingest import api, archive, bronze, bulk, census, check, enforcement, fdic
 
 
@@ -62,6 +74,12 @@ def main(argv: list[str] | None = None) -> int:
         "late-response", help="train and test the late-response model against its baseline"
     )
     late.add_argument("--out", type=Path, default=paths.MODELS / "late_response.json")
+    late.add_argument(
+        "--no-track",
+        dest="track",
+        action="store_false",
+        help="don't log the run to the experiment log or register the model",
+    )
     rep = sub.add_parser("report", help="run the findings notebook and export it for the site")
     rep.add_argument("--out", type=Path, default=paths.WEB_DATA)
     pub = sub.add_parser("publish", help="write the small gold files the web app reads")
@@ -226,10 +244,12 @@ def run(args: argparse.Namespace) -> int:
         print("build: every dbt model and test passed; docs generated")
     elif args.step == "late-response":
         with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
-            result = late_response.evaluate(con)
-        if result is None:
+            trained = late_response.train_and_test(con)
+            data = tracking.data_version(con, paths.DATA_DIR)
+        if trained is None:
             print("late-response: too few months with final outcomes to test a model")
             return 0
+        result = trained.result
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(result, indent=2) + "\n")
         model, baseline = result["test"]["model"], result["test"]["baseline"]
@@ -238,11 +258,19 @@ def run(args: argparse.Namespace) -> int:
             f"{model['average_precision']} (baseline {baseline['average_precision']}); "
             f"written to {args.out}"
         )
+        if args.track:
+            run_id = tracking.log_late_response(
+                paths.MODELS, trained, data, late_response.settings()
+            )
+            print(f"late-response: logged run {run_id} and registered a new model version")
     elif args.step == "report":
         page = report.export(args.out)
         print(f"published {page.name} for /findings/ ({page.stat().st_size:,} bytes)")
     elif args.step == "publish":
-        for path in publish.publish(paths.WAREHOUSE, paths.DBT_TARGET, paths.RAW_BULK, args.out):
+        written = publish.publish(
+            paths.WAREHOUSE, paths.DBT_TARGET, paths.RAW_BULK, args.out, paths.MODELS
+        )
+        for path in written:
             print(f"published {path.relative_to(args.out)} ({path.stat().st_size:,} bytes)")
     elif args.step == "promote":
         ops.promote(args.staging, paths.WEB_DATA)
