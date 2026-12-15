@@ -45,6 +45,12 @@ const Incident = z.object({
 	tool_calls: z.array(z.string()), // the read-only tools it used, in order
 	model: z.string(),
 	drafted_at: z.string(),
+	// what a person decided about it on the approval desk (#129), with their wording if they
+	// changed it; null while it waits. A draft they sent back is not published.
+	person: z
+		.object({ decision: z.enum(["approved", "changed"]), text: z.string().nullable() })
+		.nullable()
+		.default(null),
 });
 export type Incident = z.infer<typeof Incident>;
 

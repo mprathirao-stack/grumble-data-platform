@@ -55,7 +55,15 @@ test("once the data is published no badge is shown", async ({ page }) => {
 	await page.route(/\/data\/site\.json$/, (route) => route.fulfill({ json: site }));
 	await page.route(/\/data\/((companies|tables)\/index|dashboard\/cube|quality|reviews)\.json$/, (route) =>
 		route.fulfill({
-			json: { companies: [], tables: [], not_published: [], features: [], not_scored: [], reviews: [] },
+			json: {
+				companies: [],
+				tables: [],
+				not_published: [],
+				features: [],
+				not_scored: [],
+				reviews: [],
+				kinds: [],
+			},
 		}),
 	);
 	await page.goto("/");

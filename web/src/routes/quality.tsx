@@ -3,6 +3,7 @@ import { NotYet } from "#/components/grumble/coming-soon";
 import { ReviewTabs } from "#/components/grumble/review-tabs";
 import { Eyebrow } from "#/components/site/eyebrow";
 import { Section } from "#/components/site/section";
+import { useDesk } from "#/lib/desk-data";
 import {
 	type Feature,
 	GROUP_LABELS,
@@ -77,7 +78,50 @@ function Scores({ quality }: { quality: Quality }) {
 					</ul>
 				</div>
 			)}
+			<Decisions />
 		</>
+	);
+}
+
+/** What a person decided about the drafts that would lead to an action (#129): totals only. */
+function Decisions() {
+	const state = useDesk();
+	if (state.status !== "ready") return null;
+	return (
+		<div className="mt-12">
+			<h2 className="font-medium text-2xl tracking-tight">Drafts a person decides on</h2>
+			<p className="mt-3 max-w-3xl text-muted-foreground leading-relaxed">
+				Drafts that would open an issue, set a target or change code wait for a person. Incident drafts are
+				shown on the status page first, and a person checks them afterwards.
+			</p>
+			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling table needs keyboard access */}
+			<section className="mt-5 overflow-x-auto" aria-label="Decisions on drafts" tabIndex={0}>
+				<table className="w-full max-w-3xl text-left text-sm">
+					<thead>
+						<tr className="border-b">
+							{["Kind", "Waiting", "Approved", "Approved with changes", "Sent back"].map((h) => (
+								<th key={h} className="py-2 pr-4 font-semibold">
+									{h}
+								</th>
+							))}
+						</tr>
+					</thead>
+					<tbody>
+						{state.data.kinds.map((k) => (
+							<tr key={k.kind} className="border-t">
+								<th scope="row" className="min-w-44 py-2 pr-4 font-normal">
+									{k.label}
+								</th>
+								<td className="py-2 pr-4 tabular-nums">{k.waiting}</td>
+								<td className="py-2 pr-4 tabular-nums">{k.approved}</td>
+								<td className="py-2 pr-4 tabular-nums">{k.changed}</td>
+								<td className="py-2 pr-4 tabular-nums">{k.sent_back}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</section>
+		</div>
 	);
 }
 

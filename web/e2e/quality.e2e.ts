@@ -40,3 +40,12 @@ test("on a phone the page doesn't scroll sideways", async ({ page }) => {
 	]);
 	expect(scroll).toBeLessThanOrEqual(client);
 });
+
+test("the page counts what a person decided, when there are totals", async ({ page }) => {
+	const kind = { waiting: 1, approved: 2, changed: 3, sent_back: 4 };
+	await page.route(/\/data\/desk\.json$/, (route) =>
+		route.fulfill({ json: { kinds: [{ kind: "issue", label: "Draft issues", ...kind }] } }),
+	);
+	await page.goto("/quality");
+	await expect(page.getByRole("row", { name: "Draft issues 1 2 3 4" })).toBeVisible();
+});
