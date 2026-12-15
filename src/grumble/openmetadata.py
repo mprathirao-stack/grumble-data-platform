@@ -27,6 +27,7 @@ import json
 import os
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -86,6 +87,13 @@ def _dataset_facets(facets: dict[str, Any], output: bool) -> dict[str, Any]:
     return kept
 
 
+def millis(when: str) -> str:
+    """An ISO time to milliseconds, UTC: 2026-12-15T14:29:20.820373Z -> 2026-12-15T14:29:20.820Z.
+    The server reads it into a Java date, which takes milliseconds."""
+    parsed = datetime.fromisoformat(when.replace("Z", "+00:00")).astimezone(UTC)
+    return parsed.strftime("%Y-%m-%dT%H:%M:%S.") + f"{parsed.microsecond // 1000:03d}Z"
+
+
 def trim(event: dict[str, Any]) -> dict[str, Any]:
     """An OpenLineage event cut down to the fields OpenMetadata's event schema lists. Its server
     refuses an event with any field it doesn't know ("Invalid request format"), and dbt's events
@@ -95,7 +103,7 @@ def trim(event: dict[str, Any]) -> dict[str, Any]:
     if sql := _pick((event["job"].get("facets") or {}).get("sql"), ("query",)):
         job["facets"] = {"sql": sql}
     return {
-        "eventTime": event["eventTime"],
+        "eventTime": millis(event["eventTime"]),
         "producer": event["producer"],
         "schemaURL": event["schemaURL"],
         "eventType": event["eventType"],
@@ -197,7 +205,36 @@ class OpenMetadata:
                 "/openlineage/lineage/batch", json={"events": done[i : i + size]}
             )
             replies.append({"status": reply.status_code, **reply.json()})
-        return {"sent": len(done), "replies": replies}
+        found: dict[str, Any] = {"sent": len(done), "replies": replies}
+        if any(r["status"] >= 400 for r in replies):
+            found["diagnosis"] = self.diagnose(done)
+        return found
+
+    def diagnose(self, events: list[dict[str, Any]]) -> dict[str, int]:
+        """Which part of an event the server can't read: one event with a COMPLETE output,
+        sent whole and then with parts left out; the status code for each."""
+        event = next(e for e in events if e["outputs"])
+        bare = {**event, "inputs": [], "outputs": []}
+        no_facets = {
+            **event,
+            "job": {k: v for k, v in event["job"].items() if k != "facets"},
+            "inputs": [{**d, "facets": {}} for d in event["inputs"]],
+            "outputs": [{**d, "facets": {}} for d in event["outputs"]],
+        }
+        tries = {"whole": event, "bare": bare, "no_facets": no_facets}
+        for facet in ("schema", "documentation", "ownership", "columnLineage"):
+            tries[f"only_{facet}"] = {
+                **no_facets,
+                "outputs": [
+                    {**d, "facets": {k: v for k, v in d["facets"].items() if k == facet}}
+                    for d in event["outputs"]
+                ],
+            }
+        tries["only_sql"] = {**no_facets, "job": event["job"]}
+        return {
+            name: self.http.post("/openlineage/lineage", json=body).status_code
+            for name, body in tries.items()
+        }
 
     # 3. specs
 
