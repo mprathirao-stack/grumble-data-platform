@@ -33,7 +33,7 @@ choices:
 | Incident drafts | `grumble incident`, after a failed run ([incident drafts](incidents.md)) | The status page says a person checked it |
 | Product requirement drafts | `grumble prd`, one draft per section ([product requirements](prd-partner.md)) | The section is marked as accepted, or as a person's own words |
 | Draft issues | `grumble feedback`, from AI reviewers' and readers' feedback ([feedback](feedback.md)) | `grumble feedback --create` opens the issue on GitHub |
-| Proposed code changes | planned, #133 | |
+| Proposed code changes | `grumble propose` ([coding agent](coding-agent.md)) | `grumble propose --push` opens a draft pull request |
 
 The [AI quality page](https://grumble.mprathi.com/quality) shows how many drafts of each kind are waiting,
 approved, approved with changes and sent back. Titles, texts and reasons stay on the maintainer's machine.

@@ -614,3 +614,14 @@ model that groups them has no tools, and code writes the list of sources, refuse
 opens an issue only from a draft a person approved. The first visits produced a false report caused by the
 tool itself, which is the case the approval is there for. Considered: opening issues directly with an
 "AI" label. Rejected for the same reason ([feedback](feedback.md)).
+
+## D55. The coding agent never runs code, and its tests run on GitHub (2026-12-15, accepted)
+
+#133 lets a local model propose changes. Running its code here would give it the maintainer's access to
+the data, the deploy and GitHub. A sandbox was tried first: bubblewrap is installed, but this machine's
+security settings block the network isolation it needs, and loosening those for one feature is the
+wrong trade. So the agent only reads tracked files and returns text edits, which become a diff. It can't
+touch the CI, the packages, the test sets or the approval desk. A person approves the diff before a
+branch exists, and only then do the tests run, on GitHub, where the workflows hold no secrets. The cost is
+that the agent can't see a failing test and try again, so it suits small changes
+([coding agent](coding-agent.md)).

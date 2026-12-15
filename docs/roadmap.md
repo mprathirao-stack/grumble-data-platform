@@ -296,7 +296,9 @@ Sizes are rough estimates in working days.
   [#131](https://github.com/mprathirao-stack/grumble-data-platform/issues/131)). AI reviewers
   try the live site, and their findings are [grouped into draft issues](feedback.md) (started, the form for
   readers is missing, [#132](https://github.com/mprathirao-stack/grumble-data-platform/issues/132)).
-  Planned: tested changes proposed by a coding agent (#133).
+  A [coding agent](coding-agent.md) proposes a change for an
+  issue, which a person approves before any test runs or branch exists (built,
+  [#133](https://github.com/mprathirao-stack/grumble-data-platform/issues/133)).
 
 The order follows what each step adds: first the operations gaps a reviewer would notice, then a
 first AI slice on the enforcement orders, because the orders are the richest text Grumble holds and
