@@ -413,3 +413,17 @@ are chosen, not found, and the descriptions were revised once after reading a sa
 measured on a second sample read afterwards: 39 of 60 first themes right, 48 of 60 within the
 first two. The reading was done by an AI assistant and is labelled as such
 ([themes in the enforcement actions](themes.md)).
+
+## D38. Ask Grumble fills in a query form; it never writes SQL (2026-12-15, accepted)
+
+Plain-English questions (#64) are answered by a local model that fills in a small form (metrics,
+grouping, filters, dates, order), constrained to a JSON schema built from the semantic layer's
+names. MetricFlow then writes the SQL from the same definitions the site uses. The alternative,
+letting the model write SQL against the warehouse, can answer more kinds of question, but each
+answer would need its own check that it counts complaints the way the site does, and a wrong
+join or filter would look as confident as a right one. With a form, the model can only choose
+among defined metrics, and the code can check its choices: filters that mean "any" are removed,
+and so are filters the question never names, with a note for each. The cost is reach: only four
+metrics and seven dimensions can be asked about. It was scored on 60 questions with known answers
+(written by an AI assistant). Questions 51 to 60 were written after the last change, as a
+held-out check ([Ask Grumble](ask.md)).

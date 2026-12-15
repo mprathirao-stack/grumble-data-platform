@@ -183,8 +183,10 @@ Ideas:
   conduct, since unguided clusters followed writing style; 39 of 60 held-out actions read right,
   and payments and account errors became the main theme (done; [themes](themes.md),
   [#63](https://github.com/mprathirao-stack/grumble-data-platform/issues/63)).
-- Plain-English questions answered through the semantic layer, scored on questions with known
-  answers ([#64](https://github.com/mprathirao-stack/grumble-data-platform/issues/64)).
+- Plain-English questions answered through the semantic layer: a local model fills in a query
+  form, never SQL, and the code drops filters the question doesn't name; 41 or 42 of 45
+  development questions and 5 to 7 of 9 held-out ones right over three runs (done;
+  [Ask Grumble](ask.md), [#64](https://github.com/mprathirao-stack/grumble-data-platform/issues/64)).
 
 ### Data governance
 

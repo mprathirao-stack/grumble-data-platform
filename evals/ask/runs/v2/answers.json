@@ -1,0 +1,2480 @@
+[
+ {
+  "id": 1,
+  "set": "development",
+  "question": "How many complaints has the CFPB received in total?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "start": "2011-12-01",
+   "end": "2026-12-14"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaints": 19852861
+   }
+  ],
+  "seconds": 0.85
+ },
+ {
+  "id": 2,
+  "set": "development",
+  "question": "How many complaints were received in 2023?",
+  "verdict": "wrong",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "2023"
+     ]
+    }
+   ],
+   "start": "2023-01-01",
+   "end": "2023-12-31"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "no company named like '2023'",
+  "rows": [],
+  "seconds": 1.05
+ },
+ {
+  "id": 3,
+  "set": "development",
+  "question": "How many complaints are about mortgages?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Mortgage"
+     ]
+    }
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaints": 470010
+   }
+  ],
+  "seconds": 0.94
+ },
+ {
+  "id": 4,
+  "set": "development",
+  "question": "How many complaints came from Texas?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "filters": [
+    {
+     "dimension": "state",
+     "values": [
+      "TX"
+     ]
+    }
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaints": 2791277
+   }
+  ],
+  "seconds": 0.81
+ },
+ {
+  "id": 5,
+  "set": "development",
+  "question": "How many complaints were about Wells Fargo?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "Wells Fargo"
+     ]
+    }
+   ]
+  },
+  "companies": {
+   "Wells Fargo": "WELLS FARGO & COMPANY"
+  },
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaints": 180211
+   }
+  ],
+  "seconds": 0.8
+ },
+ {
+  "id": 6,
+  "set": "development",
+  "question": "How many complaints were submitted by phone?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "submitted_via"
+   ],
+   "filters": [
+    {
+     "dimension": "submitted_via",
+     "values": [
+      "Phone"
+     ]
+    }
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaint__submitted_via": "Phone",
+    "complaints": 223496
+   }
+  ],
+  "seconds": 0.88
+ },
+ {
+  "id": 7,
+  "set": "development",
+  "question": "What share of all complaints are about the three big credit bureaus?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "credit_bureau_share"
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "credit_bureau_share": 0.7938700623552444
+   }
+  ],
+  "seconds": 0.78
+ },
+ {
+  "id": 8,
+  "set": "development",
+  "question": "What share of complaints were answered on time?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "timely_response_rate"
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "timely_response_rate": 0.9941310725945243
+   }
+  ],
+  "seconds": 0.68
+ },
+ {
+  "id": 9,
+  "set": "development",
+  "question": "How many complaints about student loans were received in 2020?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Student loans"
+     ]
+    }
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaints": 4385
+   }
+  ],
+  "seconds": 1.06
+ },
+ {
+  "id": 10,
+  "set": "development",
+  "question": "How many complaints about credit cards came from California in 2022?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Credit cards"
+     ]
+    },
+    {
+     "dimension": "state",
+     "values": [
+      "CA"
+     ]
+    }
+   ],
+   "start": "2022-01-01",
+   "end": "2022-12-31"
+  },
+  "companies": {},
+  "notes": [
+   "ignored a company filter meaning any value: ['*']",
+   "ignored a submitted_via filter meaning any value: ['*']"
+  ],
+  "error": "",
+  "rows": [
+   {
+    "complaints": 5672
+   }
+  ],
+  "seconds": 1.4
+ },
+ {
+  "id": 11,
+  "set": "development",
+  "question": "How many complaints were received each year?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "year"
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2021-01-01 00:00:00",
+    "complaints": 495940
+   },
+   {
+    "metric_time__year": "2011-01-01 00:00:00",
+    "complaints": 2536
+   },
+   {
+    "metric_time__year": "2018-01-01 00:00:00",
+    "complaints": 257130
+   },
+   {
+    "metric_time__year": "2012-01-01 00:00:00",
+    "complaints": 72368
+   },
+   {
+    "metric_time__year": "2015-01-01 00:00:00",
+    "complaints": 168272
+   },
+   {
+    "metric_time__year": "2020-01-01 00:00:00",
+    "complaints": 444212
+   },
+   {
+    "metric_time__year": "2025-01-01 00:00:00",
+    "complaints": 5442914
+   },
+   {
+    "metric_time__year": "2014-01-01 00:00:00",
+    "complaints": 152908
+   },
+   {
+    "metric_time__year": "2017-01-01 00:00:00",
+    "complaints": 242745
+   },
+   {
+    "metric_time__year": "2022-01-01 00:00:00",
+    "complaints": 800245
+   }
+  ],
+  "seconds": 0.72
+ },
+ {
+  "id": 12,
+  "set": "development",
+  "question": "How has the share of complaints answered on time changed by year?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "timely_response_rate"
+   ],
+   "group_by": [
+    "year"
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2015-01-01 00:00:00",
+    "timely_response_rate": 0.9725385090805363
+   },
+   {
+    "metric_time__year": "2020-01-01 00:00:00",
+    "timely_response_rate": 0.9897458870989527
+   },
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "timely_response_rate": 0.9971772901693041
+   },
+   {
+    "metric_time__year": "2019-01-01 00:00:00",
+    "timely_response_rate": 0.9850345730579031
+   },
+   {
+    "metric_time__year": "2013-01-01 00:00:00",
+    "timely_response_rate": 0.9883102001589443
+   },
+   {
+    "metric_time__year": "2021-01-01 00:00:00",
+    "timely_response_rate": 0.987577126265274
+   },
+   {
+    "metric_time__year": "2026-01-01 00:00:00",
+    "timely_response_rate": 0.9959604231361235
+   },
+   {
+    "metric_time__year": "2016-01-01 00:00:00",
+    "timely_response_rate": 0.9660362168830897
+   },
+   {
+    "metric_time__year": "2011-01-01 00:00:00",
+    "timely_response_rate": 0.9010252365930599
+   },
+   {
+    "metric_time__year": "2018-01-01 00:00:00",
+    "timely_response_rate": 0.9828763660405242
+   }
+  ],
+  "seconds": 0.79
+ },
+ {
+  "id": 13,
+  "set": "development",
+  "question": "What was the credit bureaus' share of complaints in each year?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "credit_bureau_share"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "start": "2011-12-01",
+   "end": "2026-12-14"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2021-01-01 00:00:00",
+    "credit_bureau_share": 0.5151873210469008
+   },
+   {
+    "metric_time__year": "2013-01-01 00:00:00",
+    "credit_bureau_share": 0.12576930896187186
+   },
+   {
+    "metric_time__year": "2025-01-01 00:00:00",
+    "credit_bureau_share": 0.858218042761653
+   },
+   {
+    "metric_time__year": "2022-01-01 00:00:00",
+    "credit_bureau_share": 0.6863135664702685
+   },
+   {
+    "metric_time__year": "2017-01-01 00:00:00",
+    "credit_bureau_share": 0.30684875074666834
+   },
+   {
+    "metric_time__year": "2014-01-01 00:00:00",
+    "credit_bureau_share": 0.1847254558296492
+   },
+   {
+    "metric_time__year": "2019-01-01 00:00:00",
+    "credit_bureau_share": 0.42128271996364147
+   },
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "credit_bureau_share": 0.8405384726791825
+   },
+   {
+    "metric_time__year": "2023-01-01 00:00:00",
+    "credit_bureau_share": 0.7575208526664402
+   },
+   {
+    "metric_time__year": "2018-01-01 00:00:00",
+    "credit_bureau_share": 0.3435188426087971
+   }
+  ],
+  "seconds": 0.95
+ },
+ {
+  "id": 14,
+  "set": "development",
+  "question": "How many complaints were received each month in 2024?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "month"
+   ],
+   "start": "2024-01-01",
+   "end": "2024-12-31"
+  },
+  "companies": {},
+  "notes": [
+   "ignored a company filter meaning any value: ['ALL']"
+  ],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__month": "2024-04-01 00:00:00",
+    "complaints": 191118
+   },
+   {
+    "metric_time__month": "2024-12-01 00:00:00",
+    "complaints": 303982
+   },
+   {
+    "metric_time__month": "2024-10-01 00:00:00",
+    "complaints": 295871
+   },
+   {
+    "metric_time__month": "2024-08-01 00:00:00",
+    "complaints": 263816
+   },
+   {
+    "metric_time__month": "2024-07-01 00:00:00",
+    "complaints": 232650
+   },
+   {
+    "metric_time__month": "2024-05-01 00:00:00",
+    "complaints": 211959
+   },
+   {
+    "metric_time__month": "2024-06-01 00:00:00",
+    "complaints": 204165
+   },
+   {
+    "metric_time__month": "2024-09-01 00:00:00",
+    "complaints": 264821
+   },
+   {
+    "metric_time__month": "2024-03-01 00:00:00",
+    "complaints": 177815
+   },
+   {
+    "metric_time__month": "2024-01-01 00:00:00",
+    "complaints": 143364
+   }
+  ],
+  "seconds": 1.1
+ },
+ {
+  "id": 15,
+  "set": "development",
+  "question": "Compare the number of mortgage complaints in 2019 and 2023.",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Mortgage"
+     ]
+    }
+   ],
+   "start": "2019-01-01",
+   "end": "2023-12-31"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2020-01-01 00:00:00",
+    "complaints": 24652
+   },
+   {
+    "metric_time__year": "2019-01-01 00:00:00",
+    "complaints": 22700
+   },
+   {
+    "metric_time__year": "2021-01-01 00:00:00",
+    "complaints": 26527
+   },
+   {
+    "metric_time__year": "2022-01-01 00:00:00",
+    "complaints": 23278
+   },
+   {
+    "metric_time__year": "2023-01-01 00:00:00",
+    "complaints": 22853
+   }
+  ],
+  "seconds": 1.0
+ },
+ {
+  "id": 16,
+  "set": "development",
+  "question": "How many complaints about Bank of America were received each year?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "Bank of America"
+     ]
+    }
+   ]
+  },
+  "companies": {
+   "Bank of America": "BANK OF AMERICA, NATIONAL ASSOCIATION"
+  },
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2011-01-01 00:00:00",
+    "complaints": 580
+   },
+   {
+    "metric_time__year": "2018-01-01 00:00:00",
+    "complaints": 8311
+   },
+   {
+    "metric_time__year": "2012-01-01 00:00:00",
+    "complaints": 16018
+   },
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "complaints": 14323
+   },
+   {
+    "metric_time__year": "2025-01-01 00:00:00",
+    "complaints": 19168
+   },
+   {
+    "metric_time__year": "2014-01-01 00:00:00",
+    "complaints": 10286
+   },
+   {
+    "metric_time__year": "2017-01-01 00:00:00",
+    "complaints": 8778
+   },
+   {
+    "metric_time__year": "2022-01-01 00:00:00",
+    "complaints": 13057
+   },
+   {
+    "metric_time__year": "2026-01-01 00:00:00",
+    "complaints": 24543
+   },
+   {
+    "metric_time__year": "2016-01-01 00:00:00",
+    "complaints": 9782
+   }
+  ],
+  "seconds": 0.93
+ },
+ {
+  "id": 17,
+  "set": "development",
+  "question": "How many complaints about debt collection were received each year since 2020?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Debt collection"
+     ]
+    }
+   ],
+   "start": "2020-01-01",
+   "end": "2026-12-14"
+  },
+  "companies": {},
+  "notes": [
+   "dropped a submitted_via filter the question does not name: ['Web']",
+   "dropped a state filter the question does not name: ['TX']"
+  ],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "complaints": 155894
+   },
+   {
+    "metric_time__year": "2025-01-01 00:00:00",
+    "complaints": 283194
+   },
+   {
+    "metric_time__year": "2022-01-01 00:00:00",
+    "complaints": 59438
+   },
+   {
+    "metric_time__year": "2026-01-01 00:00:00",
+    "complaints": 293820
+   },
+   {
+    "metric_time__year": "2020-01-01 00:00:00",
+    "complaints": 53868
+   },
+   {
+    "metric_time__year": "2021-01-01 00:00:00",
+    "complaints": 70300
+   },
+   {
+    "metric_time__year": "2023-01-01 00:00:00",
+    "complaints": 68106
+   }
+  ],
+  "seconds": 1.46
+ },
+ {
+  "id": 18,
+  "set": "development",
+  "question": "Which year had the most complaints?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "order_by": "complaints",
+   "limit": 1
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2026-01-01 00:00:00",
+    "complaints": 7170553
+   }
+  ],
+  "seconds": 0.72
+ },
+ {
+  "id": 19,
+  "set": "development",
+  "question": "In which month of 2023 did the CFPB receive the most complaints?",
+  "verdict": "wrong",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "month"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "CFPB"
+     ]
+    }
+   ],
+   "start": "2023-01-01",
+   "end": "2023-12-31",
+   "order_by": "complaints",
+   "limit": 1
+  },
+  "companies": {},
+  "notes": [],
+  "error": "no company named like 'CFPB'",
+  "rows": [],
+  "seconds": 1.1
+ },
+ {
+  "id": 20,
+  "set": "development",
+  "question": "What was Equifax's on-time response rate each year?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "timely_response_rate"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "Equifax"
+     ]
+    }
+   ],
+   "start": "2011-12-01",
+   "end": "2026-12-14"
+  },
+  "companies": {
+   "Equifax": "EQUIFAX, INC."
+  },
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2018-01-01 00:00:00",
+    "timely_response_rate": 0.9997338301836571
+   },
+   {
+    "metric_time__year": "2013-01-01 00:00:00",
+    "timely_response_rate": 1.0
+   },
+   {
+    "metric_time__year": "2015-01-01 00:00:00",
+    "timely_response_rate": 1.0
+   },
+   {
+    "metric_time__year": "2020-01-01 00:00:00",
+    "timely_response_rate": 0.9998469094852331
+   },
+   {
+    "metric_time__year": "2021-01-01 00:00:00",
+    "timely_response_rate": 0.999447934129116
+   },
+   {
+    "metric_time__year": "2019-01-01 00:00:00",
+    "timely_response_rate": 0.9967495967544846
+   },
+   {
+    "metric_time__year": "2026-01-01 00:00:00",
+    "timely_response_rate": 0.9999989794783297
+   },
+   {
+    "metric_time__year": "2016-01-01 00:00:00",
+    "timely_response_rate": 0.9999373943529707
+   },
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "timely_response_rate": 1.0
+   },
+   {
+    "metric_time__year": "2012-01-01 00:00:00",
+    "timely_response_rate": 1.0
+   }
+  ],
+  "seconds": 1.1
+ },
+ {
+  "id": 21,
+  "set": "development",
+  "question": "How many complaints are there for each product family?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "product_family"
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "product__product_family": "Student loans",
+    "complaints": 137938
+   },
+   {
+    "product__product_family": "Payday, title and personal loans",
+    "complaints": 80348
+   },
+   {
+    "product__product_family": "Other",
+    "complaints": 1056
+   },
+   {
+    "product__product_family": "Prepaid cards",
+    "complaints": 24992
+   },
+   {
+    "product__product_family": "Mortgage",
+    "complaints": 470010
+   },
+   {
+    "product__product_family": "Money transfers and virtual currency",
+    "complaints": 208017
+   },
+   {
+    "product__product_family": "Vehicle and consumer loans",
+    "complaints": 141735
+   },
+   {
+    "product__product_family": "Credit cards",
+    "complaints": 578199
+   },
+   {
+    "product__product_family": "Debt or credit management",
+    "complaints": 11298
+   },
+   {
+    "product__product_family": "Credit reporting",
+    "complaints": 16431989
+   }
+  ],
+  "seconds": 0.86
+ },
+ {
+  "id": 22,
+  "set": "development",
+  "question": "Which product family has the most complaints?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "product_family"
+   ],
+   "order_by": "complaints",
+   "limit": 1
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "product__product_family": "Credit reporting",
+    "complaints": 16431989
+   }
+  ],
+  "seconds": 0.79
+ },
+ {
+  "id": 23,
+  "set": "development",
+  "question": "Which product family has the lowest on-time response rate?",
+  "verdict": "wrong",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "timely_response_rate"
+   ],
+   "group_by": [
+    "product_family"
+   ],
+   "order_by": "timely_response_rate",
+   "limit": 1
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "product__product_family": "Credit reporting",
+    "timely_response_rate": 0.9986221388049858
+   }
+  ],
+  "seconds": 0.78
+ },
+ {
+  "id": 24,
+  "set": "development",
+  "question": "What is the on-time response rate for each product family?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "timely_response_rate"
+   ],
+   "group_by": [
+    "product_family"
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "product__product_family": "Vehicle and consumer loans",
+    "timely_response_rate": 0.9774085441140156
+   },
+   {
+    "product__product_family": "Money transfers and virtual currency",
+    "timely_response_rate": 0.9824822009739589
+   },
+   {
+    "product__product_family": "Other",
+    "timely_response_rate": 0.8958333333333334
+   },
+   {
+    "product__product_family": "Credit reporting",
+    "timely_response_rate": 0.9986221388049858
+   },
+   {
+    "product__product_family": "Payday, title and personal loans",
+    "timely_response_rate": 0.9483247871757854
+   },
+   {
+    "product__product_family": "Student loans",
+    "timely_response_rate": 0.8873406892951906
+   },
+   {
+    "product__product_family": "Credit cards",
+    "timely_response_rate": 0.9912192860935422
+   },
+   {
+    "product__product_family": "Debt or credit management",
+    "timely_response_rate": 0.9124623827226058
+   },
+   {
+    "product__product_family": "Mortgage",
+    "timely_response_rate": 0.9800493606519011
+   },
+   {
+    "product__product_family": "Debt collection",
+    "timely_response_rate": 0.9647922594881198
+   }
+  ],
+  "seconds": 0.8
+ },
+ {
+  "id": 25,
+  "set": "development",
+  "question": "How many complaints about prepaid cards were received each year?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Prepaid cards"
+     ]
+    }
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "complaints": 6323
+   },
+   {
+    "metric_time__year": "2015-01-01 00:00:00",
+    "complaints": 1784
+   },
+   {
+    "metric_time__year": "2023-01-01 00:00:00",
+    "complaints": 2262
+   },
+   {
+    "metric_time__year": "2025-01-01 00:00:00",
+    "complaints": 6502
+   },
+   {
+    "metric_time__year": "2017-01-01 00:00:00",
+    "complaints": 449
+   },
+   {
+    "metric_time__year": "2014-01-01 00:00:00",
+    "complaints": 336
+   },
+   {
+    "metric_time__year": "2026-01-01 00:00:00",
+    "complaints": 6086
+   },
+   {
+    "metric_time__year": "2016-01-01 00:00:00",
+    "complaints": 1250
+   }
+  ],
+  "seconds": 0.83
+ },
+ {
+  "id": 26,
+  "set": "development",
+  "question": "For Capital One, how many complaints are there in each product family?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "product_family"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "Capital One"
+     ]
+    }
+   ]
+  },
+  "companies": {
+   "Capital One": "CAPITAL ONE FINANCIAL CORPORATION"
+  },
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "product__product_family": "Other",
+    "complaints": 18
+   },
+   {
+    "product__product_family": "Credit cards",
+    "complaints": 73077
+   },
+   {
+    "product__product_family": "Debt or credit management",
+    "complaints": 229
+   },
+   {
+    "product__product_family": "Debt collection",
+    "complaints": 18636
+   },
+   {
+    "product__product_family": "Payday, title and personal loans",
+    "complaints": 309
+   },
+   {
+    "product__product_family": "Student loans",
+    "complaints": 19
+   },
+   {
+    "product__product_family": "Credit reporting",
+    "complaints": 55032
+   },
+   {
+    "product__product_family": "Money transfers and virtual currency",
+    "complaints": 1697
+   },
+   {
+    "product__product_family": "Vehicle and consumer loans",
+    "complaints": 6453
+   },
+   {
+    "product__product_family": "Mortgage",
+    "complaints": 1247
+   }
+  ],
+  "seconds": 0.83
+ },
+ {
+  "id": 27,
+  "set": "development",
+  "question": "Which five states have the most complaints?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "state"
+   ],
+   "order_by": "complaints",
+   "limit": 5
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaint__state": "TX",
+    "complaints": 2791277
+   },
+   {
+    "complaint__state": "FL",
+    "complaints": 2730265
+   },
+   {
+    "complaint__state": "CA",
+    "complaints": 1941230
+   },
+   {
+    "complaint__state": "GA",
+    "complaints": 1459254
+   },
+   {
+    "complaint__state": "NY",
+    "complaints": 1128176
+   }
+  ],
+  "seconds": 0.86
+ },
+ {
+  "id": 28,
+  "set": "development",
+  "question": "Which state had the most complaints in 2024?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "state"
+   ],
+   "start": "2024-01-01",
+   "end": "2024-12-31",
+   "order_by": "complaints",
+   "limit": 1
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaint__state": "FL",
+    "complaints": 391531
+   }
+  ],
+  "seconds": 0.88
+ },
+ {
+  "id": 29,
+  "set": "development",
+  "question": "How many complaints came from New York and from New Jersey?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "state"
+   ],
+   "filters": [
+    {
+     "dimension": "state",
+     "values": [
+      "NY",
+      "NJ"
+     ]
+    }
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaint__state": "NY",
+    "complaints": 1128176
+   },
+   {
+    "complaint__state": "NJ",
+    "complaints": 626485
+   }
+  ],
+  "seconds": 0.94
+ },
+ {
+  "id": 30,
+  "set": "development",
+  "question": "What share of complaints from Georgia are about the credit bureaus?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "credit_bureau_share"
+   ],
+   "filters": [
+    {
+     "dimension": "state",
+     "values": [
+      "GA"
+     ]
+    }
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "credit_bureau_share": 0.8226621273609667
+   }
+  ],
+  "seconds": 0.85
+ },
+ {
+  "id": 31,
+  "set": "development",
+  "question": "How many mortgage complaints came from Florida each year?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Mortgage"
+     ]
+    },
+    {
+     "dimension": "state",
+     "values": [
+      "FL"
+     ]
+    }
+   ],
+   "start": "2011-12-01",
+   "end": "2026-12-14"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2011-01-01 00:00:00",
+    "complaints": 105
+   },
+   {
+    "metric_time__year": "2018-01-01 00:00:00",
+    "complaints": 2451
+   },
+   {
+    "metric_time__year": "2013-01-01 00:00:00",
+    "complaints": 5553
+   },
+   {
+    "metric_time__year": "2015-01-01 00:00:00",
+    "complaints": 4643
+   },
+   {
+    "metric_time__year": "2020-01-01 00:00:00",
+    "complaints": 2452
+   },
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "complaints": 2208
+   },
+   {
+    "metric_time__year": "2014-01-01 00:00:00",
+    "complaints": 5004
+   },
+   {
+    "metric_time__year": "2017-01-01 00:00:00",
+    "complaints": 2654
+   },
+   {
+    "metric_time__year": "2025-01-01 00:00:00",
+    "complaints": 2760
+   },
+   {
+    "metric_time__year": "2022-01-01 00:00:00",
+    "complaints": 2574
+   }
+  ],
+  "seconds": 1.18
+ },
+ {
+  "id": 32,
+  "set": "development",
+  "question": "What is the on-time response rate for complaints from Illinois?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "timely_response_rate"
+   ],
+   "filters": [
+    {
+     "dimension": "state",
+     "values": [
+      "IL"
+     ]
+    }
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "timely_response_rate": 0.9949580132213686
+   }
+  ],
+  "seconds": 0.86
+ },
+ {
+  "id": 33,
+  "set": "development",
+  "question": "Which ten companies have the most complaints?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "company"
+   ],
+   "order_by": "complaints",
+   "limit": 10
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "company__company_name": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+    "complaints": 5493133
+   },
+   {
+    "company__company_name": "EQUIFAX, INC.",
+    "complaints": 5278840
+   },
+   {
+    "company__company_name": "Experian Information Solutions Inc.",
+    "complaints": 4988619
+   },
+   {
+    "company__company_name": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+    "complaints": 193853
+   },
+   {
+    "company__company_name": "JPMORGAN CHASE & CO.",
+    "complaints": 182576
+   },
+   {
+    "company__company_name": "CAPITAL ONE FINANCIAL CORPORATION",
+    "complaints": 181188
+   },
+   {
+    "company__company_name": "WELLS FARGO & COMPANY",
+    "complaints": 180211
+   },
+   {
+    "company__company_name": "CITIBANK, N.A.",
+    "complaints": 148214
+   },
+   {
+    "company__company_name": "SYNCHRONY FINANCIAL",
+    "complaints": 87819
+   },
+   {
+    "company__company_name": "LEXISNEXIS",
+    "complaints": 78195
+   }
+  ],
+  "seconds": 0.88
+ },
+ {
+  "id": 34,
+  "set": "development",
+  "question": "Which company had the most complaints in 2025?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "company"
+   ],
+   "start": "2025-01-01",
+   "end": "2025-12-31",
+   "order_by": "complaints",
+   "limit": 1
+  },
+  "companies": {},
+  "notes": [
+   "ignored a company filter meaning any value: ['*']"
+  ],
+  "error": "",
+  "rows": [
+   {
+    "company__company_name": "EQUIFAX, INC.",
+    "complaints": 1680537
+   }
+  ],
+  "seconds": 1.17
+ },
+ {
+  "id": 35,
+  "set": "development",
+  "question": "Which three companies have the most mortgage complaints?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "company"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Mortgage"
+     ]
+    }
+   ],
+   "order_by": "complaints",
+   "limit": 3
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "company__company_name": "WELLS FARGO & COMPANY",
+    "complaints": 50041
+   },
+   {
+    "company__company_name": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+    "complaints": 48595
+   },
+   {
+    "company__company_name": "Ocwen Financial Corporation",
+    "complaints": 35921
+   }
+  ],
+  "seconds": 0.91
+ },
+ {
+  "id": 36,
+  "set": "development",
+  "question": "Which company has the most student loan complaints?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "company"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Student loans"
+     ]
+    }
+   ],
+   "order_by": "complaints",
+   "limit": 1
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "company__company_name": "Navient Solutions, LLC.",
+    "complaints": 35825
+   }
+  ],
+  "seconds": 0.9
+ },
+ {
+  "id": 37,
+  "set": "development",
+  "question": "What is Navient's on-time response rate?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "timely_response_rate"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "Navient"
+     ]
+    }
+   ]
+  },
+  "companies": {
+   "Navient": "Navient Solutions, LLC."
+  },
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "timely_response_rate": 0.9999315584148929
+   }
+  ],
+  "seconds": 0.95
+ },
+ {
+  "id": 38,
+  "set": "development",
+  "question": "How many complaints did Experian, Equifax and TransUnion each get?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "company"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "Experian",
+      "Equifax",
+      "TransUnion"
+     ]
+    }
+   ]
+  },
+  "companies": {
+   "Experian": "Experian Information Solutions Inc.",
+   "Equifax": "EQUIFAX, INC.",
+   "TransUnion": "TRANSUNION INTERMEDIATE HOLDINGS, INC."
+  },
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "company__company_name": "Experian Information Solutions Inc.",
+    "complaints": 4988619
+   },
+   {
+    "company__company_name": "EQUIFAX, INC.",
+    "complaints": 5278840
+   },
+   {
+    "company__company_name": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+    "complaints": 5493133
+   }
+  ],
+  "seconds": 0.96
+ },
+ {
+  "id": 39,
+  "set": "development",
+  "question": "How many complaints about Coinbase were received each year?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "Coinbase"
+     ]
+    }
+   ],
+   "start": "2011-12-01",
+   "end": "2026-12-14"
+  },
+  "companies": {
+   "Coinbase": "Coinbase, Inc."
+  },
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2018-01-01 00:00:00",
+    "complaints": 1694
+   },
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "complaints": 1060
+   },
+   {
+    "metric_time__year": "2026-01-01 00:00:00",
+    "complaints": 986
+   },
+   {
+    "metric_time__year": "2016-01-01 00:00:00",
+    "complaints": 6
+   },
+   {
+    "metric_time__year": "2020-01-01 00:00:00",
+    "complaints": 321
+   },
+   {
+    "metric_time__year": "2015-01-01 00:00:00",
+    "complaints": 7
+   },
+   {
+    "metric_time__year": "2025-01-01 00:00:00",
+    "complaints": 1380
+   },
+   {
+    "metric_time__year": "2022-01-01 00:00:00",
+    "complaints": 851
+   },
+   {
+    "metric_time__year": "2017-01-01 00:00:00",
+    "complaints": 1082
+   },
+   {
+    "metric_time__year": "2014-01-01 00:00:00",
+    "complaints": 1
+   }
+  ],
+  "seconds": 1.07
+ },
+ {
+  "id": 40,
+  "set": "development",
+  "question": "How many complaints about Citibank came from each of the five states with the most?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "state"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "Citibank"
+     ]
+    }
+   ],
+   "order_by": "complaints",
+   "limit": 5
+  },
+  "companies": {
+   "Citibank": "CITIBANK, N.A."
+  },
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaint__state": "CA",
+    "complaints": 24707
+   },
+   {
+    "complaint__state": "NY",
+    "complaints": 17296
+   },
+   {
+    "complaint__state": "FL",
+    "complaints": 14086
+   },
+   {
+    "complaint__state": "TX",
+    "complaints": 11110
+   },
+   {
+    "complaint__state": "IL",
+    "complaints": 6484
+   }
+  ],
+  "seconds": 0.89
+ },
+ {
+  "id": 41,
+  "set": "development",
+  "question": "Which company has the most money transfer and virtual currency complaints?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "company"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Money transfers and virtual currency"
+     ]
+    }
+   ],
+   "order_by": "complaints",
+   "limit": 1
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "company__company_name": "Block, Inc.",
+    "complaints": 59240
+   }
+  ],
+  "seconds": 0.9
+ },
+ {
+  "id": 42,
+  "set": "development",
+  "question": "How many complaints arrived by each channel?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "submitted_via"
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaint__submitted_via": "Phone",
+    "complaints": 223496
+   },
+   {
+    "complaint__submitted_via": "Referral",
+    "complaints": 282034
+   },
+   {
+    "complaint__submitted_via": "Email",
+    "complaints": 423
+   },
+   {
+    "complaint__submitted_via": "Fax",
+    "complaints": 25644
+   },
+   {
+    "complaint__submitted_via": "Web",
+    "complaints": 19209315
+   },
+   {
+    "complaint__submitted_via": "Postal mail",
+    "complaints": 111949
+   }
+  ],
+  "seconds": 0.74
+ },
+ {
+  "id": 43,
+  "set": "development",
+  "question": "What share of complaints submitted on the web were answered on time?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "timely_response_rate"
+   ],
+   "filters": [
+    {
+     "dimension": "submitted_via",
+     "values": [
+      "Web"
+     ]
+    }
+   ],
+   "start": "2011-12-01",
+   "end": "2026-12-14"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "timely_response_rate": 0.9945251040966323
+   }
+  ],
+  "seconds": 1.06
+ },
+ {
+  "id": 44,
+  "set": "development",
+  "question": "How many complaints and how many about the credit bureaus were received in 2021?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints",
+    "credit_bureau_complaints"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-12-31"
+  },
+  "companies": {},
+  "notes": [
+   "dropped a company filter the question does not name: ['Equifax', 'Experian', 'TransUnion']"
+  ],
+  "error": "",
+  "rows": [
+   {
+    "complaints": 495940,
+    "credit_bureau_complaints": 255502
+   }
+  ],
+  "seconds": 1.15
+ },
+ {
+  "id": 45,
+  "set": "development",
+  "question": "For each year since 2022, how many complaints were there and what share was answered on time?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints",
+    "timely_response_rate"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "start": "2022-01-01",
+   "end": "2026-12-14"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2025-01-01 00:00:00",
+    "complaints": 5442914,
+    "timely_response_rate": 0.9954987346851337
+   },
+   {
+    "metric_time__year": "2022-01-01 00:00:00",
+    "complaints": 800245,
+    "timely_response_rate": 0.9936082074864573
+   },
+   {
+    "metric_time__year": "2023-01-01 00:00:00",
+    "complaints": 1292041,
+    "timely_response_rate": 0.995733107540705
+   },
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "complaints": 2734252,
+    "timely_response_rate": 0.9971772901693041
+   },
+   {
+    "metric_time__year": "2026-01-01 00:00:00",
+    "complaints": 7170553,
+    "timely_response_rate": 0.9959604231361235
+   }
+  ],
+  "seconds": 0.95
+ },
+ {
+  "id": 46,
+  "set": "development",
+  "question": "How much money did consumers lose in complaints about Wells Fargo?",
+  "verdict": "rightly_refused",
+  "form": {
+   "answerable": false,
+   "reason": "The available metrics (complaints count, timely response rate, credit bureau complaints, credit bureau share) do not include a dollar amount or monetary loss metric. The CFPB complaint data does not track how much money consumers lost."
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [],
+  "seconds": 0.73
+ },
+ {
+  "id": 47,
+  "set": "development",
+  "question": "How old are the people who complain about debt collectors?",
+  "verdict": "rightly_refused",
+  "form": {
+   "answerable": false,
+   "reason": "The CFPB complaint data does not include consumer ages or demographic information such as age. The available dimensions are year, month, state, product_family, product, company, and submitted_via \u2014 none of which capture the age of the complainant."
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [],
+  "seconds": 0.84
+ },
+ {
+  "id": 48,
+  "set": "development",
+  "question": "Why did complaints about credit reporting rise in 2022?",
+  "verdict": "rightly_refused",
+  "form": {
+   "answerable": false,
+   "reason": "The question asks why complaints rose, which requires understanding the content of complaints or external causes. The available metrics (complaint counts, timely response rates, credit bureau metrics) and dimensions cannot explain the reasons behind changes in complaint volume."
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [],
+  "seconds": 0.8
+ },
+ {
+  "id": 49,
+  "set": "development",
+  "question": "How many complaints will the CFPB receive next year?",
+  "verdict": "rightly_refused",
+  "form": {
+   "answerable": false,
+   "reason": "The question asks for a prediction of future complaints, which is not possible with the available data. The dataset only contains historical complaints received from 2011-12-01 to 2026-12-14, and forecasting future values is beyond the scope of the available metrics and dimensions."
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [],
+  "seconds": 1.05
+ },
+ {
+  "id": 50,
+  "set": "development",
+  "question": "Which bank treats its customers best?",
+  "verdict": "rightly_refused",
+  "form": {
+   "answerable": false,
+   "reason": "The question asks which bank 'treats its customers best,' which is a subjective judgment that cannot be answered by complaint counts, timely response rates, or credit bureau metrics alone. The available data does not capture overall customer treatment quality."
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [],
+  "seconds": 0.79
+ },
+ {
+  "id": 51,
+  "set": "held-out",
+  "question": "How many complaints about vehicle loans were received in 2018?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Vehicle and consumer loans"
+     ]
+    }
+   ],
+   "start": "2018-01-01",
+   "end": "2018-12-31"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaints": 5884
+   }
+  ],
+  "seconds": 1.07
+ },
+ {
+  "id": 52,
+  "set": "held-out",
+  "question": "Which state had the fewest complaints about payday loans?",
+  "verdict": "wrong",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "state"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Payday, title and personal loans"
+     ]
+    }
+   ],
+   "order_by": "complaints",
+   "limit": 1
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "complaint__state": "CA",
+    "complaints": 9299
+   }
+  ],
+  "seconds": 0.87
+ },
+ {
+  "id": 53,
+  "set": "held-out",
+  "question": "What was the on-time response rate for complaints from Ohio each year since 2021?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "timely_response_rate"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "filters": [
+    {
+     "dimension": "state",
+     "values": [
+      "OH"
+     ]
+    }
+   ],
+   "start": "2021-01-01",
+   "end": "2026-12-14"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2022-01-01 00:00:00",
+    "timely_response_rate": 0.9928748614556394
+   },
+   {
+    "metric_time__year": "2025-01-01 00:00:00",
+    "timely_response_rate": 0.99386630532972
+   },
+   {
+    "metric_time__year": "2021-01-01 00:00:00",
+    "timely_response_rate": 0.9899584748961873
+   },
+   {
+    "metric_time__year": "2026-01-01 00:00:00",
+    "timely_response_rate": 0.9938681814644774
+   },
+   {
+    "metric_time__year": "2023-01-01 00:00:00",
+    "timely_response_rate": 0.9946967302356619
+   },
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "timely_response_rate": 0.996678941391059
+   }
+  ],
+  "seconds": 1.02
+ },
+ {
+  "id": 54,
+  "set": "held-out",
+  "question": "How many complaints about Synchrony came in by email?",
+  "verdict": "wrong",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "Synchrony Bank"
+     ]
+    },
+    {
+     "dimension": "submitted_via",
+     "values": [
+      "Email"
+     ]
+    }
+   ]
+  },
+  "companies": {},
+  "notes": [],
+  "error": "no company named like 'Synchrony Bank'",
+  "rows": [],
+  "seconds": 0.82
+ },
+ {
+  "id": 55,
+  "set": "held-out",
+  "question": "Which four companies have the most complaints about bank accounts?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "company"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Bank accounts"
+     ]
+    }
+   ],
+   "order_by": "complaints",
+   "limit": 4
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "company__company_name": "WELLS FARGO & COMPANY",
+    "complaints": 64321
+   },
+   {
+    "company__company_name": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+    "complaints": 62746
+   },
+   {
+    "company__company_name": "JPMORGAN CHASE & CO.",
+    "complaints": 60119
+   },
+   {
+    "company__company_name": "CITIBANK, N.A.",
+    "complaints": 25955
+   }
+  ],
+  "seconds": 0.86
+ },
+ {
+  "id": 56,
+  "set": "held-out",
+  "question": "What share of complaints in 2019 were about the credit bureaus?",
+  "verdict": "wrong",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "credit_bureau_share"
+   ],
+   "filters": [
+    {
+     "dimension": "product_family",
+     "values": [
+      "Credit reporting"
+     ]
+    }
+   ],
+   "start": "2019-01-01",
+   "end": "2019-12-31"
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "credit_bureau_share": 0.8158073270013568
+   }
+  ],
+  "seconds": 1.17
+ },
+ {
+  "id": 57,
+  "set": "held-out",
+  "question": "How many complaints did Ocwen get each year?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "year"
+   ],
+   "filters": [
+    {
+     "dimension": "company",
+     "values": [
+      "Ocwen"
+     ]
+    }
+   ]
+  },
+  "companies": {
+   "Ocwen": "Ocwen Financial Corporation"
+  },
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__year": "2013-01-01 00:00:00",
+    "complaints": 4811
+   },
+   {
+    "metric_time__year": "2024-01-01 00:00:00",
+    "complaints": 1100
+   },
+   {
+    "metric_time__year": "2014-01-01 00:00:00",
+    "complaints": 6272
+   },
+   {
+    "metric_time__year": "2017-01-01 00:00:00",
+    "complaints": 2458
+   },
+   {
+    "metric_time__year": "2025-01-01 00:00:00",
+    "complaints": 1263
+   },
+   {
+    "metric_time__year": "2022-01-01 00:00:00",
+    "complaints": 1333
+   },
+   {
+    "metric_time__year": "2018-01-01 00:00:00",
+    "complaints": 1597
+   },
+   {
+    "metric_time__year": "2011-01-01 00:00:00",
+    "complaints": 52
+   },
+   {
+    "metric_time__year": "2012-01-01 00:00:00",
+    "complaints": 3743
+   },
+   {
+    "metric_time__year": "2015-01-01 00:00:00",
+    "complaints": 4904
+   }
+  ],
+  "seconds": 0.88
+ },
+ {
+  "id": 58,
+  "set": "held-out",
+  "question": "How many complaints were received each month in 2025 from Washington?",
+  "verdict": "wrong",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "month"
+   ],
+   "filters": [
+    {
+     "dimension": "state",
+     "values": [
+      "WA"
+     ]
+    },
+    {
+     "dimension": "company",
+     "values": [
+      "Washington"
+     ]
+    }
+   ],
+   "start": "2025-01-01",
+   "end": "2025-12-31"
+  },
+  "companies": {
+   "Washington": "Washington Trust Bank Financial Corporation"
+  },
+  "notes": [],
+  "error": "",
+  "rows": [
+   {
+    "metric_time__month": "2025-07-01 00:00:00",
+    "complaints": 1
+   },
+   {
+    "metric_time__month": "2025-05-01 00:00:00",
+    "complaints": 1
+   }
+  ],
+  "seconds": 1.18
+ },
+ {
+  "id": 59,
+  "set": "held-out",
+  "question": "What is the typical amount of a disputed credit card charge?",
+  "verdict": "rightly_refused",
+  "form": {
+   "answerable": false,
+   "reason": "The CFPB complaint data does not include the dollar amount of disputed charges or any monetary values. The available metrics are limited to complaint counts, timely response rates, credit bureau complaint counts, and credit bureau share. The typical amount of a disputed charge cannot be determined from this data."
+  },
+  "companies": {},
+  "notes": [],
+  "error": "",
+  "rows": [],
+  "seconds": 0.78
+ },
+ {
+  "id": 60,
+  "set": "held-out",
+  "question": "For each product family, how many complaints came from Arizona in 2023?",
+  "verdict": "right",
+  "form": {
+   "answerable": true,
+   "metrics": [
+    "complaints"
+   ],
+   "group_by": [
+    "product_family"
+   ],
+   "filters": [
+    {
+     "dimension": "state",
+     "values": [
+      "AZ"
+     ]
+    }
+   ],
+   "start": "2023-01-01",
+   "end": "2023-12-31"
+  },
+  "companies": {},
+  "notes": [
+   "ignored a product_family filter meaning any value: ['all']"
+  ],
+  "error": "",
+  "rows": [
+   {
+    "product__product_family": "Prepaid cards",
+    "complaints": 63
+   },
+   {
+    "product__product_family": "Debt collection",
+    "complaints": 1368
+   },
+   {
+    "product__product_family": "Student loans",
+    "complaints": 218
+   },
+   {
+    "product__product_family": "Payday, title and personal loans",
+    "complaints": 178
+   },
+   {
+    "product__product_family": "Mortgage",
+    "complaints": 464
+   },
+   {
+    "product__product_family": "Credit cards",
+    "complaints": 1176
+   },
+   {
+    "product__product_family": "Debt or credit management",
+    "complaints": 16
+   },
+   {
+    "product__product_family": "Credit reporting",
+    "complaints": 16820
+   },
+   {
+    "product__product_family": "Vehicle and consumer loans",
+    "complaints": 247
+   },
+   {
+    "product__product_family": "Money transfers and virtual currency",
+    "complaints": 277
+   }
+  ],
+  "seconds": 1.12
+ }
+]

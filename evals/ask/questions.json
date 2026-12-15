@@ -1,0 +1,1110 @@
+{
+ "about": "Questions for Ask Grumble (#64). Each reference is the query form a right answer fills in; the known answer is what that form returns on the data being scored. Questions 1 to 50 (development) were used to find the faults fixed in prompt v2 and the grounding check; questions 51 to 60 (held-out) were written after those changes and before scoring them. Written by Claude, an AI assistant.",
+ "questions": [
+  {
+   "id": 1,
+   "question": "How many complaints has the CFPB received in total?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 2,
+   "question": "How many complaints were received in 2023?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "set": "development"
+  },
+  {
+   "id": 3,
+   "question": "How many complaints are about mortgages?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Mortgage"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 4,
+   "question": "How many complaints came from Texas?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "filters": [
+     {
+      "dimension": "state",
+      "values": [
+       "TX"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 5,
+   "question": "How many complaints were about Wells Fargo?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "filters": [
+     {
+      "dimension": "company",
+      "values": [
+       "Wells Fargo"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 6,
+   "question": "How many complaints were submitted by phone?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "filters": [
+     {
+      "dimension": "submitted_via",
+      "values": [
+       "Phone"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 7,
+   "question": "What share of all complaints are about the three big credit bureaus?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "credit_bureau_share"
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 8,
+   "question": "What share of complaints were answered on time?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "timely_response_rate"
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 9,
+   "question": "How many complaints about student loans were received in 2020?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Student loans"
+      ]
+     }
+    ],
+    "start": "2020-01-01",
+    "end": "2020-12-31"
+   },
+   "set": "development"
+  },
+  {
+   "id": 10,
+   "question": "How many complaints about credit cards came from California in 2022?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Credit cards"
+      ]
+     },
+     {
+      "dimension": "state",
+      "values": [
+       "CA"
+      ]
+     }
+    ],
+    "start": "2022-01-01",
+    "end": "2022-12-31"
+   },
+   "set": "development"
+  },
+  {
+   "id": 11,
+   "question": "How many complaints were received each year?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "year"
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 12,
+   "question": "How has the share of complaints answered on time changed by year?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "timely_response_rate"
+    ],
+    "group_by": [
+     "year"
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 13,
+   "question": "What was the credit bureaus' share of complaints in each year?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "credit_bureau_share"
+    ],
+    "group_by": [
+     "year"
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 14,
+   "question": "How many complaints were received each month in 2024?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "month"
+    ],
+    "start": "2024-01-01",
+    "end": "2024-12-31"
+   },
+   "set": "development"
+  },
+  {
+   "id": 15,
+   "question": "Compare the number of mortgage complaints in 2019 and 2023.",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Mortgage"
+      ]
+     }
+    ],
+    "start": "2019-01-01",
+    "end": "2023-12-31"
+   },
+   "set": "development"
+  },
+  {
+   "id": 16,
+   "question": "How many complaints about Bank of America were received each year?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "filters": [
+     {
+      "dimension": "company",
+      "values": [
+       "Bank of America"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 17,
+   "question": "How many complaints about debt collection were received each year since 2020?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Debt collection"
+      ]
+     }
+    ],
+    "start": "2020-01-01"
+   },
+   "set": "development"
+  },
+  {
+   "id": 18,
+   "question": "Which year had the most complaints?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 1
+   },
+   "set": "development"
+  },
+  {
+   "id": 19,
+   "question": "In which month of 2023 did the CFPB receive the most complaints?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "month"
+    ],
+    "start": "2023-01-01",
+    "end": "2023-12-31",
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 1
+   },
+   "set": "development"
+  },
+  {
+   "id": 20,
+   "question": "What was Equifax's on-time response rate each year?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "timely_response_rate"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "filters": [
+     {
+      "dimension": "company",
+      "values": [
+       "Equifax"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 21,
+   "question": "How many complaints are there for each product family?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "product_family"
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 22,
+   "question": "Which product family has the most complaints?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "product_family"
+    ],
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 1
+   },
+   "set": "development"
+  },
+  {
+   "id": 23,
+   "question": "Which product family has the lowest on-time response rate?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "timely_response_rate"
+    ],
+    "group_by": [
+     "product_family"
+    ],
+    "order_by": "timely_response_rate",
+    "descending": false,
+    "limit": 1
+   },
+   "set": "development"
+  },
+  {
+   "id": 24,
+   "question": "What is the on-time response rate for each product family?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "timely_response_rate"
+    ],
+    "group_by": [
+     "product_family"
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 25,
+   "question": "How many complaints about prepaid cards were received each year?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Prepaid cards"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 26,
+   "question": "For Capital One, how many complaints are there in each product family?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "product_family"
+    ],
+    "filters": [
+     {
+      "dimension": "company",
+      "values": [
+       "Capital One"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 27,
+   "question": "Which five states have the most complaints?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "state"
+    ],
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 5
+   },
+   "set": "development"
+  },
+  {
+   "id": 28,
+   "question": "Which state had the most complaints in 2024?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "state"
+    ],
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 1
+   },
+   "set": "development"
+  },
+  {
+   "id": 29,
+   "question": "How many complaints came from New York and from New Jersey?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "state"
+    ],
+    "filters": [
+     {
+      "dimension": "state",
+      "values": [
+       "NY",
+       "NJ"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 30,
+   "question": "What share of complaints from Georgia are about the credit bureaus?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "credit_bureau_share"
+    ],
+    "filters": [
+     {
+      "dimension": "state",
+      "values": [
+       "GA"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 31,
+   "question": "How many mortgage complaints came from Florida each year?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Mortgage"
+      ]
+     },
+     {
+      "dimension": "state",
+      "values": [
+       "FL"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 32,
+   "question": "What is the on-time response rate for complaints from Illinois?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "timely_response_rate"
+    ],
+    "filters": [
+     {
+      "dimension": "state",
+      "values": [
+       "IL"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 33,
+   "question": "Which ten companies have the most complaints?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "company"
+    ],
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 10
+   },
+   "set": "development"
+  },
+  {
+   "id": 34,
+   "question": "Which company had the most complaints in 2025?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "company"
+    ],
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 1
+   },
+   "set": "development"
+  },
+  {
+   "id": 35,
+   "question": "Which three companies have the most mortgage complaints?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "company"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Mortgage"
+      ]
+     }
+    ],
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 3
+   },
+   "set": "development"
+  },
+  {
+   "id": 36,
+   "question": "Which company has the most student loan complaints?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "company"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Student loans"
+      ]
+     }
+    ],
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 1
+   },
+   "set": "development"
+  },
+  {
+   "id": 37,
+   "question": "What is Navient's on-time response rate?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "timely_response_rate"
+    ],
+    "filters": [
+     {
+      "dimension": "company",
+      "values": [
+       "Navient"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 38,
+   "question": "How many complaints did Experian, Equifax and TransUnion each get?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "company"
+    ],
+    "filters": [
+     {
+      "dimension": "company",
+      "values": [
+       "Experian",
+       "Equifax",
+       "TransUnion"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 39,
+   "question": "How many complaints about Coinbase were received each year?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "filters": [
+     {
+      "dimension": "company",
+      "values": [
+       "Coinbase"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 40,
+   "question": "How many complaints about Citibank came from each of the five states with the most?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "state"
+    ],
+    "filters": [
+     {
+      "dimension": "company",
+      "values": [
+       "Citibank"
+      ]
+     }
+    ],
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 5
+   },
+   "set": "development"
+  },
+  {
+   "id": 41,
+   "question": "Which company has the most money transfer and virtual currency complaints?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "company"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Money transfers and virtual currency"
+      ]
+     }
+    ],
+    "order_by": "complaints",
+    "descending": true,
+    "limit": 1
+   },
+   "set": "development"
+  },
+  {
+   "id": 42,
+   "question": "How many complaints arrived by each channel?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "submitted_via"
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 43,
+   "question": "What share of complaints submitted on the web were answered on time?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "timely_response_rate"
+    ],
+    "filters": [
+     {
+      "dimension": "submitted_via",
+      "values": [
+       "Web"
+      ]
+     }
+    ]
+   },
+   "set": "development"
+  },
+  {
+   "id": 44,
+   "question": "How many complaints and how many about the credit bureaus were received in 2021?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints",
+     "credit_bureau_complaints"
+    ],
+    "start": "2021-01-01",
+    "end": "2021-12-31"
+   },
+   "set": "development"
+  },
+  {
+   "id": 45,
+   "question": "For each year since 2022, how many complaints were there and what share was answered on time?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints",
+     "timely_response_rate"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "start": "2022-01-01"
+   },
+   "set": "development"
+  },
+  {
+   "id": 46,
+   "question": "How much money did consumers lose in complaints about Wells Fargo?",
+   "reference": {
+    "answerable": false,
+    "reason": "no money amounts in the data"
+   },
+   "set": "development"
+  },
+  {
+   "id": 47,
+   "question": "How old are the people who complain about debt collectors?",
+   "reference": {
+    "answerable": false,
+    "reason": "no ages in the data"
+   },
+   "set": "development"
+  },
+  {
+   "id": 48,
+   "question": "Why did complaints about credit reporting rise in 2022?",
+   "reference": {
+    "answerable": false,
+    "reason": "asks for a cause, not a number"
+   },
+   "set": "development"
+  },
+  {
+   "id": 49,
+   "question": "How many complaints will the CFPB receive next year?",
+   "reference": {
+    "answerable": false,
+    "reason": "a forecast, not in the semantic layer"
+   },
+   "set": "development"
+  },
+  {
+   "id": 50,
+   "question": "Which bank treats its customers best?",
+   "reference": {
+    "answerable": false,
+    "reason": "an opinion"
+   },
+   "set": "development"
+  },
+  {
+   "id": 51,
+   "question": "How many complaints about vehicle loans were received in 2018?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Vehicle and consumer loans"
+      ]
+     }
+    ],
+    "start": "2018-01-01",
+    "end": "2018-12-31"
+   },
+   "set": "held-out"
+  },
+  {
+   "id": 52,
+   "question": "Which state had the fewest complaints about payday loans?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "state"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Payday, title and personal loans"
+      ]
+     }
+    ],
+    "order_by": "complaints",
+    "descending": false,
+    "limit": 1
+   },
+   "set": "held-out"
+  },
+  {
+   "id": 53,
+   "question": "What was the on-time response rate for complaints from Ohio each year since 2021?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "timely_response_rate"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "filters": [
+     {
+      "dimension": "state",
+      "values": [
+       "OH"
+      ]
+     }
+    ],
+    "start": "2021-01-01"
+   },
+   "set": "held-out"
+  },
+  {
+   "id": 54,
+   "question": "How many complaints about Synchrony came in by email?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "filters": [
+     {
+      "dimension": "company",
+      "values": [
+       "Synchrony"
+      ]
+     },
+     {
+      "dimension": "submitted_via",
+      "values": [
+       "Email"
+      ]
+     }
+    ]
+   },
+   "set": "held-out"
+  },
+  {
+   "id": 55,
+   "question": "Which four companies have the most complaints about bank accounts?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "company"
+    ],
+    "filters": [
+     {
+      "dimension": "product_family",
+      "values": [
+       "Bank accounts"
+      ]
+     }
+    ],
+    "order_by": "complaints",
+    "limit": 4
+   },
+   "set": "held-out"
+  },
+  {
+   "id": 56,
+   "question": "What share of complaints in 2019 were about the credit bureaus?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "credit_bureau_share"
+    ],
+    "start": "2019-01-01",
+    "end": "2019-12-31"
+   },
+   "set": "held-out"
+  },
+  {
+   "id": 57,
+   "question": "How many complaints did Ocwen get each year?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "year"
+    ],
+    "filters": [
+     {
+      "dimension": "company",
+      "values": [
+       "Ocwen"
+      ]
+     }
+    ]
+   },
+   "set": "held-out"
+  },
+  {
+   "id": 58,
+   "question": "How many complaints were received each month in 2025 from Washington?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "month"
+    ],
+    "filters": [
+     {
+      "dimension": "state",
+      "values": [
+       "WA"
+      ]
+     }
+    ],
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+   },
+   "set": "held-out"
+  },
+  {
+   "id": 59,
+   "question": "What is the typical amount of a disputed credit card charge?",
+   "reference": {
+    "answerable": false,
+    "reason": "no money amounts in the data"
+   },
+   "set": "held-out"
+  },
+  {
+   "id": 60,
+   "question": "For each product family, how many complaints came from Arizona in 2023?",
+   "reference": {
+    "answerable": true,
+    "metrics": [
+     "complaints"
+    ],
+    "group_by": [
+     "product_family"
+    ],
+    "filters": [
+     {
+      "dimension": "state",
+      "values": [
+       "AZ"
+      ]
+     }
+    ],
+    "start": "2023-01-01",
+    "end": "2023-12-31"
+   },
+   "set": "held-out"
+  }
+ ]
+}

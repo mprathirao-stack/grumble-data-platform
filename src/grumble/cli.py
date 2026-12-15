@@ -10,6 +10,7 @@ from pathlib import Path
 import duckdb
 
 from grumble import (
+    ask,
     company_links,
     devcopy,
     drive,
@@ -27,6 +28,68 @@ from grumble import (
     tracking,
 )
 from grumble.ingest import api, archive, bronze, bulk, census, check, enforcement, fdic
+
+ASK_EVALS = paths.PROJECT_ROOT / "evals" / "ask"
+
+
+def run_ask(args: argparse.Namespace) -> int:
+    """One question, or the evaluation questions with their score appended to results.jsonl."""
+    import hashlib
+    from datetime import UTC, datetime
+
+    import httpx
+
+    from grumble import metrics
+
+    template = (ASK_EVALS / "prompts" / f"{args.prompt}.md").read_text()
+    with (
+        duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con,
+        httpx.Client(base_url=args.endpoint, timeout=120) as client,
+    ):
+        layer = metrics.SemanticLayer(paths.DBT_TARGET / "semantic_manifest.json", con)
+        system = ask.prompt(template, con)
+        try:
+            model = client.get("/models").raise_for_status().json()["data"][0]["id"]
+        except httpx.HTTPError as error:
+            print(f"ask: no model answers at {args.endpoint} ({error})")
+            return 1
+        if args.score:
+            summary, details = ask.score_all(
+                layer, con, client, model, system, ask.load_questions(ASK_EVALS / "questions.json")
+            )
+            record = {
+                "scored_at": datetime.now(UTC).isoformat(timespec="seconds"),
+                "prompt": args.prompt,
+                "prompt_sha256": hashlib.sha256(template.encode()).hexdigest()[:12],
+                "model": model,
+                "form_checks": list(ask.FORM_CHECKS),
+                **summary,
+            }
+            runs = ASK_EVALS / "runs" / args.prompt
+            runs.mkdir(parents=True, exist_ok=True)
+            (runs / "answers.json").write_text(json.dumps(details, indent=1) + "\n")
+            with (ASK_EVALS / "results.jsonl").open("a") as f:
+                f.write(json.dumps(record) + "\n")
+            print(json.dumps(record, indent=2))
+            return 0
+        if not args.question:
+            print("ask: give a question, or --score")
+            return 2
+        answer = ask.ask(layer, con, client, model, system, args.question)
+    print(json.dumps(answer.query.model_dump(mode="json", exclude_defaults=True), indent=2))
+    for note in answer.notes:
+        print(f"note: {note}")
+    for named, found in answer.companies.items():
+        print(f"company {named!r} is {found!r}")
+    if not answer.query.answerable:
+        print(f"not answerable: {answer.query.reason}")
+    elif answer.error:
+        print(f"could not run it: {answer.error}")
+    else:
+        for row in answer.rows:
+            print(row)
+        print(answer.sql)
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -90,6 +153,19 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub.add_parser(
         "segments", help="group large companies by their complaint profile (k-means); not scheduled"
+    )
+    asking = sub.add_parser(
+        "ask", help="answer a question through the semantic layer, with a local model (#64)"
+    )
+    asking.add_argument("question", nargs="?", help="the question, in plain English")
+    asking.add_argument(
+        "--score", action="store_true", help="ask the evaluation questions and record the score"
+    )
+    asking.add_argument("--prompt", default="v1", help="prompt version in evals/ask/prompts")
+    asking.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_ASK_ENDPOINT", ask.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
     )
     sub.add_parser(
         "themes", help="give each enforcement action a theme from a codebook; not scheduled"
@@ -300,6 +376,8 @@ def run(args: argparse.Namespace) -> int:
             f" (stability {chosen['stability_mean']}, silhouette {chosen['silhouette']});"
             f" written to {paths.SEGMENTS}"
         )
+    elif args.step == "ask":
+        return run_ask(args)
     elif args.step == "themes":
         from fastembed import TextEmbedding
 
