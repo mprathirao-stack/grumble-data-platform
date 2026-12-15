@@ -593,3 +593,14 @@ about 3% of weeks; real days are not independent, so it may happen more often. T
 deploy to check that the live site has the new data. Airflow judges a run by its last steps, so a second
 last step, `deployed`, keeps a failed deploy from being marked as a good run
 ([morning brief](morning-brief.md)).
+
+## D53. A product requirement draft is accepted section by section, and the model sets no targets (2026-12-15, accepted)
+
+#131 drafts a feature's requirements from its issue, the one-pager, the roadmap and this log. Each
+section is a separate draft on the approval desk, because accepting a whole page at once would mark text
+as read that nobody read. Every statement quotes its source word for word, which code checks, or is
+labelled as the model's suggestion, and a suggestion with a number in it is dropped. A target gets a
+number only when a source gives one; otherwise the draft says a person has to set it. Changing a target
+later needs a reason, and the document lists it. Considered: marking AI text sentence by sentence.
+Rejected because a person rarely rewrites one sentence without touching its neighbours, and the marks
+would stop meaning much ([product requirements](prd-partner.md)).

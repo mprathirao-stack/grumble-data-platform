@@ -22,6 +22,7 @@ choices:
   waits again.
 - If the draft changes while the page is open, the decision is refused and the new text has to be read first.
 - `desk.approved()` is the only way for other code to get an approved text. It checks the hash each time.
+- A draft already decided can be opened again and changed, with a reason. The earlier decision stays in the log.
 - Decisions are added to `data/desk/decisions.jsonl` and never rewritten. A fix keeps the text from before.
 - Drafts can quote text from outside, so the page shows them as plain text and never as HTML.
 
@@ -30,7 +31,7 @@ choices:
 | Kind | Where it comes from | What approval does |
 |---|---|---|
 | Incident drafts | `grumble incident`, after a failed run ([incident drafts](incidents.md)) | The status page says a person checked it |
-| Product requirement drafts | planned, #131 | |
+| Product requirement drafts | `grumble prd`, one draft per section ([product requirements](prd-partner.md)) | The section is marked as accepted, or as a person's own words |
 | Draft issues | planned, #132 | |
 | Proposed code changes | planned, #133 | |
 

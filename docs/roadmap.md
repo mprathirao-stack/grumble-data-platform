@@ -291,7 +291,9 @@ Sizes are rough estimates in working days.
   on a private [approval desk](approval-desk.md) for a person's decision (done,
   [#129](https://github.com/mprathirao-stack/grumble-data-platform/issues/129)). A private [morning
   brief](morning-brief.md) lists what needs attention after each run (done,
-  [#130](https://github.com/mprathirao-stack/grumble-data-platform/issues/130)). Planned: PRD drafts (#131), feedback from readers and AI reviewers
+  [#130](https://github.com/mprathirao-stack/grumble-data-platform/issues/130)). A model drafts a feature's
+  [product requirements](prd-partner.md) and a person accepts or rewrites each section (built,
+  [#131](https://github.com/mprathirao-stack/grumble-data-platform/issues/131)). Planned: feedback from readers and AI reviewers
   grouped into draft issues (#132), and tested changes proposed by a coding agent (#133).
 
 The order follows what each step adds: first the operations gaps a reviewer would notice, then a
