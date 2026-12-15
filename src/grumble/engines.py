@@ -200,38 +200,41 @@ def pyspark_query(spark: Any, query: str, older: str, newer: str) -> Rows:
     return [tuple(row) for row in out.collect()]
 
 
-def sail_engine() -> tuple[Callable[[str, str, str], Rows], Callable[[], None]]:
-    from pysail.spark import SparkConnectServer
+def spark_session(engine: str) -> tuple[Any, Callable[[], None]]:
+    """A PySpark session on Sail (a server in this process, reached by Spark Connect) or on a
+    local Spark (needs Java 17+), and how to stop it. One per process: after speaking to Sail, a
+    process can't start a local Spark session."""
     from pyspark.sql import SparkSession
 
-    server = SparkConnectServer(ip="127.0.0.1", port=0)
-    server.start()
-    address = server.listening_address
-    if address is None:
-        raise RuntimeError("the Sail server did not start")
-    _, port = address
-    spark = SparkSession.builder.remote(f"sc://127.0.0.1:{port}").getOrCreate()
+    if engine == "sail":
+        from pysail.spark import SparkConnectServer
 
-    def stop() -> None:
-        spark.stop()
-        server.stop()
+        server = SparkConnectServer(ip="127.0.0.1", port=0)
+        server.start()
+        address = server.listening_address
+        if address is None:
+            raise RuntimeError("the Sail server did not start")
+        _, port = address
+        sail = SparkSession.builder.remote(f"sc://127.0.0.1:{port}").getOrCreate()
 
-    return (lambda q, o, n: pyspark_query(spark, q, o, n)), stop
+        def stop() -> None:
+            sail.stop()
+            server.stop()
 
-
-def spark_engine() -> tuple[Callable[[str, str, str], Rows], Callable[[], None]]:
-    from pyspark.sql import SparkSession
-
-    spark = (
-        SparkSession.builder.master("local[*]")
-        .appName("grumble-engine-benchmark")
-        .config("spark.ui.enabled", "false")
-        .config("spark.driver.memory", os.environ.get("GRUMBLE_SPARK_MEMORY", "16g"))
-        .config("spark.sql.shuffle.partitions", str(os.cpu_count() or 8))
-        .getOrCreate()
-    )
-    spark.sparkContext.setLogLevel("ERROR")
-    return (lambda q, o, n: pyspark_query(spark, q, o, n)), spark.stop
+        return sail, stop
+    if engine == "spark":
+        spark = (
+            SparkSession.builder.master("local[*]")
+            .appName("grumble")
+            .config("spark.ui.enabled", "false")
+            .config("spark.driver.memory", os.environ.get("GRUMBLE_SPARK_MEMORY", "16g"))
+            .config("spark.sql.shuffle.partitions", str(os.cpu_count() or 8))
+            .config("spark.sql.session.timeZone", "UTC")
+            .getOrCreate()
+        )
+        spark.sparkContext.setLogLevel("ERROR")
+        return spark, spark.stop
+    raise ValueError(f"{engine!r} is not a PySpark engine")
 
 
 def start(engine: str) -> tuple[Callable[[str, str, str], Rows], Callable[[], None]]:
@@ -240,10 +243,9 @@ def start(engine: str) -> tuple[Callable[[str, str, str], Rows], Callable[[], No
         return duckdb_engine(), lambda: None
     if engine == "polars":
         return polars_engine(), lambda: None
-    if engine == "sail":
-        return sail_engine()
-    if engine == "spark":
-        return spark_engine()
+    if engine in ("sail", "spark"):
+        session, stop = spark_session(engine)
+        return (lambda q, o, n: pyspark_query(session, q, o, n)), stop
     raise ValueError(f"no engine {engine!r}")
 
 
