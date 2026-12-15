@@ -29,7 +29,8 @@ VISIT = {
 def data(tmp_path: Path) -> Path:
     (tmp_path / "feedback" / "ai").mkdir(parents=True)
     (tmp_path / "feedback" / "ai" / "visit.json").write_text(json.dumps(VISIT))
-    reader = {"page": "/sql", "text": "Where do I start?"}
+    reader = {"id": 1, "day": "2026-12-15", "page": "/sql", "useful": 0}
+    reader |= {"comment": "Where do I start?"}
     (tmp_path / "feedback" / "readers.jsonl").write_text(json.dumps(reader) + "\n")
     return tmp_path
 
@@ -135,3 +136,24 @@ def test_only_ai_findings_are_counted_as_theirs(data: Path, decision, extra, cou
     decide(data, decision, **extra)
     totals = feedback.ai_totals(data)
     assert totals[counted] == 1 and sum(totals.values()) == 1
+
+
+def test_only_new_answers_are_fetched_and_only_comments_become_messages(data: Path):
+    asked: list[tuple[str, ...]] = []
+
+    def ask(*args: str) -> Any:
+        asked.append(args)
+        if args[0] == "list":
+            return [{"name": "other", "uuid": "a"}, {"name": feedback.DATABASE, "uuid": "b"}]
+        rows = [
+            {"id": 2, "day": "2026-12-16", "page": "/", "useful": 1, "comment": None},
+            {"id": 3, "day": "2026-12-16", "page": "/", "useful": 0, "comment": "Too much text"},
+        ]
+        return [{"results": rows}]
+
+    before = len(feedback.load(data))
+    assert feedback.fetch(data, ask) == 2
+    assert asked[1][:2] == ("query", "b") and "id > 1 " in asked[1][3]
+    assert len(feedback.load(data)) == before + 1
+    feedback.fetch(data, ask)
+    assert "id > 3 " in asked[3][3]

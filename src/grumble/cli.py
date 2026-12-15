@@ -147,6 +147,8 @@ def run_feedback(args: argparse.Namespace) -> int:
         for url in feedback.create(paths.DATA_DIR):
             print(f"feedback: opened {url}")
         return 0
+    if args.fetch:
+        print(f"feedback: {feedback.fetch(paths.DATA_DIR)} new answers from readers")
     if args.visit:
         kept = feedback.folder(paths.DATA_DIR) / "ai"
         kept.mkdir(parents=True, exist_ok=True)
@@ -384,6 +386,7 @@ def main(argv: list[str] | None = None) -> int:
     said = sub.add_parser(
         "feedback", help="group feedback into draft issues for a person to approve (#132)"
     )
+    said.add_argument("--fetch", action="store_true", help="fetch readers' new answers first")
     said.add_argument("--visit", type=Path, help="add a visit by web/scripts/ai-review.ts first")
     said.add_argument(
         "--create", action="store_true", help="open the approved drafts as GitHub issues"

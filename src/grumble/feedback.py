@@ -22,11 +22,12 @@ from typing import Any
 
 import httpx
 
-from grumble import desk
+from grumble import desk, paths
 from grumble.review import numbers
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:8009/v1"
 REPO = "mprathirao-stack/grumble-data-platform"
+DATABASE = "grumble-feedback"  # web/cloudflare.config.ts
 AI, READER = "ai", "reader"
 LONGEST = 600  # characters of one message shown to the model
 
@@ -89,17 +90,50 @@ def _message(source: str, who: str, page: str, text: str) -> dict[str, str]:
     return {"id": f"{source}-{key}", "from": source, "who": who, "page": page, "text": text}
 
 
+def answers(data_dir: Path) -> list[dict[str, Any]]:
+    """Readers' answers to "Was this page useful?" fetched so far."""
+    path = folder(data_dir) / "readers.jsonl"
+    return [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
+
+
 def load(data_dir: Path) -> list[dict[str, str]]:
-    """Every message: AI reviewers' visits, and readers' messages once the site has a form."""
+    """Every message: AI reviewers' findings, and readers' answers that have a comment."""
     found = []
     for path in sorted((folder(data_dir) / "ai").glob("*.json")):
         found += from_visit(json.loads(path.read_text()))
-    readers = folder(data_dir) / "readers.jsonl"
-    if readers.exists():
-        for line in readers.read_text().splitlines():
-            said = json.loads(line)
-            found.append(_message(READER, "Reader", said["page"], said["text"]))
+    found += [
+        _message(READER, "Reader", a["page"], a["comment"])
+        for a in answers(data_dir)
+        if a["comment"]
+    ]
     return list({m["id"]: m for m in found}.values())
+
+
+def cloudflare(*args: str) -> Any:
+    """Ask Cloudflare with its own CLI, signed in as the maintainer."""
+    done = subprocess.run(
+        ["bunx", "cf", "d1", *args],
+        cwd=paths.PROJECT_ROOT / "web",
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return json.loads(done.stdout)
+
+
+def fetch(data_dir: Path, ask: Callable[..., Any] = cloudflare) -> int:
+    """Add the answers readers have sent since the last time. The database is only read."""
+    last = max((a["id"] for a in answers(data_dir)), default=0)
+    database = next(d["uuid"] for d in ask("list") if d["name"] == DATABASE)
+    query = (
+        "SELECT id, day, page, useful, comment FROM feedback"
+        f" WHERE id > {int(last)} ORDER BY id LIMIT 1000"
+    )
+    [reply] = ask("query", database, "--sql", query)
+    folder(data_dir).mkdir(parents=True, exist_ok=True)
+    with (folder(data_dir) / "readers.jsonl").open("a") as f:
+        f.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in reply["results"])
+    return len(reply["results"])
 
 
 UNSAFE = re.compile(r"https?:|www\.|@\w|<[a-z!/]|\]\(|#\d", re.IGNORECASE)
