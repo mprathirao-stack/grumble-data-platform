@@ -91,7 +91,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: astral-sh/setup-uv@v10.4.2
-      - name: Install (with the bench group: PySpark and Sail)
+      - name: Install, with the bench group (PySpark and Sail)
         run: uv sync --locked --group bench
       - name: Types, with PySpark installed
         run: uv run --group bench ty check
