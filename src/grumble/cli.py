@@ -25,6 +25,7 @@ from grumble import (
     ops,
     paths,
     prd,
+    propose,
     publish,
     report,
     restore,
@@ -156,6 +157,27 @@ def run_feedback(args: argparse.Namespace) -> int:
     print(f"feedback: {done['messages']} new messages, {done['drafts']} drafts on the desk")
     for problem in done["dropped"]:
         print(f"feedback: dropped a draft ({problem})")
+    return 0
+
+
+def run_propose(args: argparse.Namespace) -> int:
+    """Let the coding agent work on an issue, or open pull requests for the approved changes."""
+    import httpx
+
+    if args.push:
+        for url in propose.push(paths.DATA_DIR, args.base):
+            print(f"propose: opened {url}")
+        return 0
+    if args.issue is None:
+        print("propose: give an issue's number, or --push")
+        return 2
+    asked = prd.issue(args.issue)  # only issues the repository's owner opened
+    with httpx.Client(base_url=args.endpoint, timeout=300) as client:
+        done = propose.run(args.issue, asked, args.base, paths.DATA_DIR, client, datetime.now(UTC))
+    if done["summary"] and done["diff"]:
+        print(f"propose: {done['files']} files, {done['lines']} lines; decide with `grumble desk`")
+    else:
+        print(f"propose: no change ({done['summary'] or 'ran out of steps'})")
     return 0
 
 
@@ -345,6 +367,19 @@ def main(argv: list[str] | None = None) -> int:
     desk_page.add_argument("--port", type=int, default=2719)
     desk_page.add_argument(
         "--host", default="127.0.0.1", help="another private address of this machine to open it on"
+    )
+    change = sub.add_parser(
+        "propose", help="let a coding agent propose a change for an issue, never running it (#133)"
+    )
+    change.add_argument("issue", type=int, nargs="?", help="the GitHub issue's number")
+    change.add_argument("--base", default="origin/main", help="the commit to start from")
+    change.add_argument(
+        "--push", action="store_true", help="open a draft pull request for each approved change"
+    )
+    change.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_PROPOSE_ENDPOINT", propose.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
     )
     said = sub.add_parser(
         "feedback", help="group feedback into draft issues for a person to approve (#132)"
@@ -654,6 +689,8 @@ def run(args: argparse.Namespace) -> int:
         return run_ask(args)
     elif args.step == "incident":
         return run_incident(args)
+    elif args.step == "propose":
+        return run_propose(args)
     elif args.step == "feedback":
         return run_feedback(args)
     elif args.step == "prd":
