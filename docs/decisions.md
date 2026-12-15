@@ -477,3 +477,15 @@ file has been missing. After 7 days the steps fail again, so a lasting change ca
 The alternatives were failing every run, as before, which keeps the whole site a day behind for
 every short outage, or skipping the file with no limit, which would let the histories stop quietly.
 Other errors, such as a 403, still fail at once ([operations](operations.md#when-the-cfpb-bulk-file-is-missing)).
+
+## D43. Spark runs in CI only; locally the PySpark code runs on Sail (2026-12-15, accepted)
+
+The engine benchmark (#33) needs Spark, and Spark needs Java 17 or later, which the machine that
+runs Grumble doesn't have. Rather than install Java there, the PySpark code runs locally on Sail, a
+Rust engine that accepts the same program through Spark Connect, and on Spark only in CI, where
+GitHub's runners install Java in seconds. CI fails unless Spark actually ran and gave the same
+answers as DuckDB, Polars and Sail. The alternatives were installing a Java runtime on the machine,
+which adds a large dependency for one benchmark, or a Java bundled as a Python package, which
+didn't work: it leaves out a module Spark 4.3 asks for. The cost is that Spark has no timings
+comparable with the others, only a check that it gives the same answers
+([engine benchmark](engine-benchmark.md)).

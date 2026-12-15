@@ -1,0 +1,199 @@
+{
+ "measured_at": "2026-12-15T14:56:41+00:00",
+ "machine": {
+  "cpus": 20,
+  "memory_gb": 131
+ },
+ "inputs": {
+  "older": {
+   "copy": "2026-10-21",
+   "complaints": 18560908
+  },
+  "newer": {
+   "copy": "2026-12-09",
+   "complaints": 19739532
+  }
+ },
+ "engines": [
+  "duckdb",
+  "polars",
+  "sail"
+ ],
+ "versions": {
+  "duckdb": "2.0.1",
+  "polars": "2.2.0",
+  "sail": "0.8.0"
+ },
+ "repeats": 3,
+ "duckdb_memory_limit": "16GB",
+ "results": [
+  {
+   "query": "by_product_year",
+   "engine": "duckdb",
+   "query_s": 0.11,
+   "startup_s": 0.14,
+   "peak_gb": 0.13,
+   "runs": [
+    0.16,
+    0.11,
+    0.09
+   ],
+   "result_rows": 163,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "by_product_year",
+   "engine": "polars",
+   "query_s": 0.15,
+   "startup_s": 0.06,
+   "peak_gb": 0.41,
+   "runs": [
+    0.17,
+    0.13,
+    0.15
+   ],
+   "result_rows": 163,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "by_product_year",
+   "engine": "sail",
+   "query_s": 0.29,
+   "startup_s": 0.48,
+   "peak_gb": 0.66,
+   "runs": [
+    0.16,
+    0.29,
+    0.42
+   ],
+   "result_rows": 163,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "company_on_time",
+   "engine": "duckdb",
+   "query_s": 0.1,
+   "startup_s": 0.08,
+   "peak_gb": 0.17,
+   "runs": [
+    0.1,
+    0.54,
+    0.05
+   ],
+   "result_rows": 25,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "company_on_time",
+   "engine": "polars",
+   "query_s": 0.16,
+   "startup_s": 0.11,
+   "peak_gb": 0.36,
+   "runs": [
+    0.16,
+    0.16,
+    0.23
+   ],
+   "result_rows": 25,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "company_on_time",
+   "engine": "sail",
+   "query_s": 0.17,
+   "startup_s": 0.29,
+   "peak_gb": 0.86,
+   "runs": [
+    0.37,
+    0.17,
+    0.14
+   ],
+   "result_rows": 25,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "big_company_states",
+   "engine": "duckdb",
+   "query_s": 0.38,
+   "startup_s": 0.07,
+   "peak_gb": 1.24,
+   "runs": [
+    0.83,
+    0.3,
+    0.38
+   ],
+   "result_rows": 64,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "big_company_states",
+   "engine": "polars",
+   "query_s": 0.26,
+   "startup_s": 0.11,
+   "peak_gb": 0.59,
+   "runs": [
+    0.28,
+    0.26,
+    0.25
+   ],
+   "result_rows": 64,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "big_company_states",
+   "engine": "sail",
+   "query_s": 0.29,
+   "startup_s": 0.42,
+   "peak_gb": 1.04,
+   "runs": [
+    0.28,
+    0.29,
+    0.32
+   ],
+   "result_rows": 64,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "latest_per_complaint",
+   "engine": "duckdb",
+   "query_s": 1.31,
+   "startup_s": 0.08,
+   "peak_gb": 5.48,
+   "runs": [
+    1.31,
+    1.24,
+    1.47
+   ],
+   "result_rows": 9,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "latest_per_complaint",
+   "engine": "polars",
+   "query_s": 3.1,
+   "startup_s": 0.14,
+   "peak_gb": 2.52,
+   "runs": [
+    3.1,
+    4.4,
+    2.18
+   ],
+   "result_rows": 9,
+   "agrees_with_first_engine": true
+  },
+  {
+   "query": "latest_per_complaint",
+   "engine": "sail",
+   "query_s": 5.53,
+   "startup_s": 0.38,
+   "peak_gb": 4.37,
+   "runs": [
+    7.93,
+    5.0,
+    5.53
+   ],
+   "result_rows": 9,
+   "agrees_with_first_engine": true
+  }
+ ]
+}

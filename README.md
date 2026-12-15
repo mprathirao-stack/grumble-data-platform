@@ -36,8 +36,8 @@ change history, governance, and the product decisions around them.
    CFPB release; silver types and cleans it, gold is a star schema. Any number on the site can be
    traced back to a specific downloaded file, and the warehouse rebuilt from any past commit.
 2. **Rust-first engines, no JVM by default.** DuckDB and Polars do the work on one machine in
-   seconds; Spark-style code is planned on Sail, with real Spark only in CI. Smaller, faster and
-   cheaper, while still showing the Spark API.
+   seconds. The same PySpark code runs on Sail locally and on real Spark only in CI; on 19 million
+   complaints, the [engine benchmark](docs/engine-benchmark.md) found one machine enough.
 3. **Tests that refuse to publish.** dbt runs 77 data tests, including reconciliation checks that row
    counts and totals match between layers, and a type 2 history check. If one fails, nothing reaches
    the website.

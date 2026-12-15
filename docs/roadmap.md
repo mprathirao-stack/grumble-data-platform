@@ -72,7 +72,9 @@ Ideas:
   0.3 MB instead of 175 MB, every change file checked by rebuilding the copy, and the warehouse at
   four copies is 1.5 GB instead of 4.9 GB (done; [operations](operations.md),
   [#32](https://github.com/mprathirao-stack/grumble-data-platform/issues/32)).
-- An engine benchmark ([#33](https://github.com/mprathirao-stack/grumble-data-platform/issues/33)).
+- An engine benchmark: the same four queries on DuckDB, Polars and Sail on 19 million complaints,
+  and on Spark in CI; every engine gives the same answers (done; [engine benchmark](engine-benchmark.md),
+  [#33](https://github.com/mprathirao-stack/grumble-data-platform/issues/33)).
 
 ### Analytics engineering
 
@@ -295,7 +297,7 @@ platform already answers every question here.
 | Clean (silver) | Types, product taxonomy across four eras, one row per complaint per snapshot (done) | **dbt-core** + dbt-duckdb, **DuckDB** (MIT) |
 | Warehouse (gold) | Star schema, type 2 complaint history, change and transition aggregates, enforcement actions (done) | dbt |
 | Data quality | dbt tests, reconciliation between layers, source freshness, a data contract with the site, table specs (done) | dbt, JSON Schema, zod |
-| Batch engines | Single-machine DuckDB and Polars (done); one PySpark job on Sail (Rust) and Spark in CI (planned) | Polars (MIT), Sail (Apache 2.0) |
+| Batch engines | Single-machine DuckDB and Polars (done); the benchmark's PySpark queries on Sail (Rust) locally and on Spark in CI (done); one PySpark pipeline job (planned) | Polars (MIT), Sail (Apache 2.0) |
 | Orchestration | One DAG: ingest → lake → transform → test → publish, scheduled daily (done) | **Airflow** (Apache 2.0) |
 | Documents | Enforcement actions as nested records (lists of products, documents and amounts) (done) | DuckDB nested types; a document database was not needed ([D15](decisions.md)) |
 | Serving | Small published files on a static site (done) | Cloudflare Workers (free tier) |
