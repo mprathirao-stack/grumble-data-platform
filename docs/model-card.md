@@ -90,9 +90,10 @@ and the company itself 5%.
   same company in the same month get nearly the same risk.
 - **It misses the start of a new episode.** The recent rate is two months old, so the first weeks of
   a company falling behind look normal.
-- **It is too confident at the top.** Above 50% it predicts 88% on average and 78% were late.
-  Calibration on a held-out month is planned with the daily scoring
-  ([#60](https://github.com/mprathirao-stack/grumble-data-platform/issues/60)).
+- **It is too confident at the top.** Above 50% it predicts 88% on average and 78% were late. In
+  daily use its probabilities pass through a correction fitted on the test months. Checked on a
+  held-out month, the correction brought the top band to 79% predicted against 74% actual, but
+  made the 5% to 20% band worse ([scoring every day](late-response.md#scoring-every-day)).
 - **It must be retrained.** It was tested as retrained on the four months just before; a version
   left unchanged for longer will do worse as companies catch up or fall behind.
 - **Outcomes arrive late.** The newest test month ends about three months before the run, so the
@@ -108,12 +109,20 @@ and the company itself 5%.
 - **State is an input.** It adds little, but a model that uses where a complaint came from should be
   checked before any use that could treat people differently by place.
 
+## In use
+
+The daily run scores the last 30 days of complaints with the newest registered version, and trains
+a new one when a newer month's outcomes are final
+([#60](https://github.com/mprathirao-stack/grumble-data-platform/issues/60)). A drift check
+compares each input, and the risks, with what the model was built on, and warns when one moves
+(PSI over 0.25). The scores are kept in the data folder, not published.
+
 ## Tracking and reproducing it
 
 Every run of `uv run grumble late-response` is logged to MLflow in the data folder's
 `models/mlflow.db`. The log records the data version and the git commit, every setting, the
-validation score, the test scores beside the baseline's, and the full result. The trees (`model.txt`) and the category
-codes (`encoder.json`) are saved with the run and registered as a new version of `late-response`;
+validation score, the test scores beside the baseline's, and the full result. The trees (`model.txt`), the category
+codes (`encoder.json`), the calibration and the drift reference are saved with the run and registered as a new version of `late-response`;
 the logged files give the same predictions as the model that was scored (a test checks this).
 Training is deterministic: the same data and code give the same model.
 

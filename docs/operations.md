@@ -23,6 +23,7 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | promote | `grumble promote web/.data-next` | Swaps the staging folder in as the site's data, all at once | 1 |
 | status | `grumble status --run-id …` | Writes the status page's data: always runs, even after a failure | 0 |
 | deploy | the deploy command | Deploys the site's data (portfolio-ship's `ship-data`) | 1 |
+| score | `grumble score` | Scores the last 30 days of complaints for late-response risk and checks the inputs for drift; trains a new model version first when one is due. Stays in the data folder | 0 |
 | drive | `grumble drive --keep 8` | Optional: copies downloaded zips to the Google Drive cold archive, keeps the newest 8 | 2 |
 | prune | `grumble prune --keep N` | Optional: deletes downloaded zips already landed in bronze, once the archive step passed or is off | 1 |
 
