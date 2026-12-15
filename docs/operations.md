@@ -203,6 +203,7 @@ All in the Airflow service's environment file on the machine, never in the repo:
 | `GRUMBLE_DRIVE_KEEP` | archived copies to keep on Drive (default 8) |
 | `GRUMBLE_PRUNE_KEEP` | delete downloaded zips already in bronze, keeping the newest N; unset, keep all |
 | `GRUMBLE_BULK_EVERY_DAYS` | days between copies of the bulk file (default 1; each stored as its changes) |
+| `GRUMBLE_BULK_GRACE_DAYS` | how long runs go on while the CFPB's bulk file is missing (default 7) |
 | `GRUMBLE_ENFORCEMENT_EVERY_DAYS` | days between copies of the enforcement actions (default 7) |
 | `GRUMBLE_DUCKDB_MEMORY` | DuckDB's memory limit for dbt (default 16GB) |
 
@@ -236,6 +237,26 @@ the lake or the site, which keeps the last good data.
    with `grumble bronze --max-drop <share>`, then rerun the rest of the day's steps, and write down
    why in a postmortem. The data test `bulk_copy_not_shrunk` then warns on the status page, so the
    drop stays visible.
+
+### When the CFPB bulk file is missing
+
+On 15 December 2026 the CFPB's bulk file answered 404 for a few hours. The scheduled run failed,
+even though the CFPB's page still linked the file. It answered again by 14:30 UTC, with a new copy
+dated that morning. Since then (D42), when the file answers 404, 410, 429 or a server error, or
+doesn't answer at all, `fetch` and `check` print a warning and let the run go on:
+- the lake keeps its newest copy, and the check copy stays the last one downloaded;
+- the API step still brings in each day's new complaints;
+- the status page says since when the file has been missing, and until when runs will go on.
+
+The outage is recorded in `data/runs/bulk_outage.json` and removed the first time the file answers.
+If it is still missing after `GRUMBLE_BULK_GRACE_DAYS` (7), `fetch` and `check` fail again. Then:
+1. Check the [CFPB's data page](https://www.consumerfinance.gov/data-research/consumer-complaints/)
+   for a new link or a notice.
+2. If the file moved, change `BULK_URL` in `src/grumble/ingest/bulk.py` through a pull request.
+3. If it is gone for good, raise the grace period while deciding what the site should say: the
+   complaint histories stop at the last copy.
+
+A 403 still fails the run at once: that means the CFPB refused this machine, which is ours to fix.
 
 ## Postmortems
 

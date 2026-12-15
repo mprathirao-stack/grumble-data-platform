@@ -1,6 +1,7 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { type BrowserContext, expect, test } from "@playwright/test";
+import { placeFolder } from "./place";
 
 // The SQL page loads DuckDB from the jsDelivr CDN. These tests answer the CDN's requests with the
 // same files from the installed package, so they never depend on the network, and they can hold the
@@ -11,11 +12,10 @@ const DIST = new URL("../node_modules/@duckdb/duckdb-wasm/dist/", import.meta.ur
 const TYPES: Record<string, string> = { wasm: "application/wasm", js: "text/javascript" };
 
 test.beforeAll(() => {
-	const folder = new URL("../public/data/tables/", import.meta.url);
-	if (existsSync(new URL("index.json", folder))) return;
-	mkdirSync(folder, { recursive: true });
-	const fixtures = new URL("./fixtures/tables/", import.meta.url);
-	for (const name of readdirSync(fixtures)) copyFileSync(new URL(name, fixtures), new URL(name, folder));
+	placeFolder(
+		new URL("./fixtures/tables/", import.meta.url),
+		new URL("../public/data/tables/", import.meta.url),
+	);
 });
 
 /** Serve the engine from the package; `gate` holds the download back until it resolves. */

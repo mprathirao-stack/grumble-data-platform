@@ -48,9 +48,7 @@ def refresh(
         headers={"User-Agent": bulk.USER_AGENT}, follow_redirects=True, timeout=120
     )
     try:
-        head = client.head(url)
-        head.raise_for_status()
-        last_modified = head.headers["last-modified"]
+        last_modified = bulk.head(client, url).headers["last-modified"]
         day = bulk.snapshot_date_from_http(last_modified)
         target = parquet_for(check_dir, day)
         if target.exists():

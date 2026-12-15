@@ -80,6 +80,17 @@ export const StatusData = z.object({
 			met: z.boolean(),
 		}),
 	}),
+	// the CFPB's bulk file is missing and runs go on without it until grace_days have passed (D42);
+	// null when it answers, and missing in files from before this was recorded
+	bulk_outage: z
+		.object({
+			since: z.string(),
+			last_checked: z.string(),
+			error: z.string(),
+			grace_days: z.number().int().positive(),
+		})
+		.nullable()
+		.default(null),
 	runs: z.array(Run),
 });
 export type StatusData = z.infer<typeof StatusData>;

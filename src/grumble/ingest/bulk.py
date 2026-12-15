@@ -74,6 +74,22 @@ def write_manifest(target_dir: Path, manifest: Manifest) -> None:
     (target_dir / "manifest.json").write_text(json.dumps(asdict(manifest), indent=2) + "\n")
 
 
+class Unavailable(RuntimeError):
+    """The CFPB's bulk file can't be reached: it answers 404, 410, 429 or a server error, or
+    doesn't answer at all. The run can go on without it for a while (outage.py)."""
+
+
+def head(client: httpx.Client, url: str) -> httpx.Response:
+    """The bulk file's headers, or Unavailable if the CFPB isn't serving it."""
+    try:
+        response = client.head(url)
+    except httpx.TransportError as error:
+        raise Unavailable(f"no answer from {url} ({type(error).__name__})") from error
+    if response.status_code in (404, 410, 429) or response.status_code >= 500:
+        raise Unavailable(f"HTTP {response.status_code} from {url}")
+    return response.raise_for_status()
+
+
 def fetch(
     raw_dir: Path, url: str = BULK_URL, client: httpx.Client | None = None
 ) -> Manifest | None:
@@ -86,19 +102,20 @@ def fetch(
         headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=120
     )
     try:
-        head = client.head(url)
-        head.raise_for_status()
-        last_modified = head.headers["last-modified"]
+        found = head(client, url)
+        last_modified = found.headers["last-modified"]
         previous = latest_manifest(raw_dir)
         if previous and previous.last_modified == last_modified:
             return None
 
         snapshot = snapshot_date_from_http(last_modified)
-        size, sha256 = download(client, url, raw_dir / snapshot, head.headers.get("content-length"))
+        size, sha256 = download(
+            client, url, raw_dir / snapshot, found.headers.get("content-length")
+        )
         manifest = Manifest(
             url=url,
             last_modified=last_modified,
-            etag=head.headers.get("etag"),
+            etag=found.headers.get("etag"),
             snapshot_date=snapshot,
             bytes=size,
             sha256=sha256,

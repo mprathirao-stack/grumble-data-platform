@@ -1,16 +1,15 @@
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { placeFolder } from "./place";
 
 // The company pages use the synthetic fixtures (Ada Lending, Rex Servicing) unless real published company
 // files are already there (local runs after `grumble publish`).
 test.beforeAll(() => {
-	const folder = new URL("../public/data/companies/", import.meta.url);
-	if (existsSync(new URL("index.json", folder))) return;
-	mkdirSync(folder, { recursive: true });
-	for (const name of ["index.json", "ada-lending.json"]) {
-		copyFileSync(new URL(`./fixtures/companies/${name}`, import.meta.url), new URL(name, folder));
-	}
+	placeFolder(
+		new URL("./fixtures/companies/", import.meta.url),
+		new URL("../public/data/companies/", import.meta.url),
+		["index.json", "ada-lending.json"],
+	);
 });
 
 test("the company list filters by name and links to a company's page", async ({ page }) => {

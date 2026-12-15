@@ -72,6 +72,7 @@ function Status({ data }: { data: StatusData }) {
 	const { freshness, success_rate: rate } = data.objectives;
 	return (
 		<div className="space-y-10">
+			{data.bulk_outage && <BulkOutage outage={data.bulk_outage} />}
 			<div className="grid gap-5 md:grid-cols-2">
 				<Objective
 					met={freshness.met}
@@ -170,6 +171,26 @@ function Runs({ runs }: { runs: Run[] }) {
 				<Key className="bg-chart-1">step passed</Key>
 				<Key className="bg-destructive">step failed</Key>
 				<Key className="border bg-muted">did not run</Key>
+			</p>
+		</div>
+	);
+}
+
+/** The CFPB's bulk file is missing: what the runs do meanwhile, and until when. */
+function BulkOutage({ outage }: { outage: NonNullable<StatusData["bulk_outage"]> }) {
+	const since = new Date(outage.since);
+	const until = new Date(since.getTime() + outage.grace_days * 86_400_000);
+	return (
+		<div role="status" className="rounded-3xl border border-chart-3/40 bg-card p-7 text-sm leading-relaxed">
+			<p className="flex items-center gap-2 font-medium text-base">
+				<CircleAlert className="size-5 text-chart-3" aria-hidden="true" />
+				The CFPB's bulk file has been unavailable since {fmt.date(outage.since)}
+			</p>
+			<p className="mt-2 text-muted-foreground">
+				Runs go on without it: new complaints still arrive each day from the CFPB's API, and the complaint
+				histories keep the last copy that was downloaded. If the file is still missing after{" "}
+				{fmt.date(until.toISOString())}, runs will fail, so the data can't go stale without anyone noticing.
+				Last checked {fmt.date(outage.last_checked)} at {time(outage.last_checked)} UTC: {outage.error}.
 			</p>
 		</div>
 	);

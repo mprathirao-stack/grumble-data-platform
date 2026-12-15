@@ -466,3 +466,14 @@ patterns with rules, which is exact on known failures and silent on new ones. Th
 status page rather than into an alert issue (alerts are parked, #47), marked as unconfirmed, and the
 step never fails the run. Scored on 14 failed runs, 13 of them injected faults
 ([incident drafts](incidents.md)).
+
+## D42. A missing bulk file doesn't stop the run for a week (2026-12-15, accepted)
+
+On 15 December the CFPB's bulk file answered 404 for a few hours, and the daily run failed at its
+check copy, though nothing else was wrong and the API still worked. Now `fetch` and `check` let the
+run go on when the file answers 404, 410, 429 or a server error, or doesn't answer: the API keeps
+adding new complaints, the histories keep the last copy, and the status page says since when the
+file has been missing. After 7 days the steps fail again, so a lasting change can't go unnoticed.
+The alternatives were failing every run, as before, which keeps the whole site a day behind for
+every short outage, or skipping the file with no limit, which would let the histories stop quietly.
+Other errors, such as a 403, still fail at once ([operations](operations.md#when-the-cfpb-bulk-file-is-missing)).
