@@ -15,7 +15,7 @@ from typing import Any
 
 import httpx
 
-from grumble import lake
+from grumble import lake, lakehouse
 from grumble.ingest import api, bronze
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -61,7 +61,7 @@ def dbt_build(
             "--log-path", str(logs),
             *(["--vars", dbt_vars] if dbt_vars else []),
         ],
-        env={**os.environ, "CFPB_DATA_DIR": str(data)},
+        env={**os.environ, **lakehouse.dbt_env(), "CFPB_DATA_DIR": str(data)},
         capture_output=True,
         text=True,
         check=False,

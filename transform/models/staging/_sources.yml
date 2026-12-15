@@ -9,10 +9,17 @@ sources:
           An Apache Iceberg table (one commit per CFPB release), read through DuckDB. Pass
           --vars '{lake_snapshot_id: <id>}' to build from an earlier commit (`grumble lake` lists them).
         meta:
+          # in files, read from the table's folder; in the lakehouse, through the REST catalog
+          # (as a subquery: dbt-duckdb quotes a location that looks like a plain name)
           external_location: >-
+            {%- if target.name == 'lakehouse' -%}
+            (select * from lake.bronze.complaints
+            {%- if var('lake_snapshot_id', none) %} AT (VERSION => {{ var('lake_snapshot_id') }}){% endif %})
+            {%- else -%}
             iceberg_scan('{{ env_var('CFPB_DATA_DIR', 'data-dev') }}/bronze/complaints',
             version_name_format = '%s%s.metadata.json'
             {%- if var('lake_snapshot_id', none) %}, snapshot_from_id = {{ var('lake_snapshot_id') }}{% endif %})
+            {%- endif %}
         loaded_at_field: _snapshot_date::timestamp
         freshness:
           # the CFPB "generally updates daily"; it marks its own data stale after 5 business days

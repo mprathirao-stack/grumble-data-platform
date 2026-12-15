@@ -1,7 +1,8 @@
 grumble:
-  target: local
+  # the lake in plain files (local), or in S3 behind an Iceberg REST catalog (lakehouse, #66)
+  target: "{{ 'lakehouse' if env_var('GRUMBLE_CATALOG', 'file') == 'rest' else 'local' }}"
   outputs:
-    local:
+    local: &local
       type: duckdb
       path: "{{ env_var('CFPB_DATA_DIR', 'data-dev') }}/warehouse.duckdb"
       threads: 8
@@ -14,3 +15,23 @@ grumble:
         # DuckDB's default is 80% of the machine's memory, which ignores everything else running
         # on it; with a fixed limit, big queries spill to disk instead of being killed.
         memory_limit: "{{ env_var('GRUMBLE_DUCKDB_MEMORY', '16GB') }}"
+    lakehouse:
+      <<: *local
+      # set by grumble.lakehouse.dbt_env(): the lakehouse's S3 keys and catalog address
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('GRUMBLE_S3_KEY', '') }}"
+          secret: "{{ env_var('GRUMBLE_S3_SECRET', '') }}"
+          endpoint: "{{ env_var('GRUMBLE_S3_ENDPOINT', '') }}"
+          url_style: path
+          use_ssl: false
+          region: us-east-1
+      attach:
+        - path: grumble  # the warehouse's name in the catalog
+          alias: lake
+          type: iceberg
+          options:
+            endpoint: "{{ env_var('GRUMBLE_CATALOG_URI', '') }}"
+            authorization_type: none
+            # DuckDB uses the key above, not temporary credentials from the catalog
+            access_delegation_mode: none
