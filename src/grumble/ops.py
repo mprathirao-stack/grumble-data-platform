@@ -54,7 +54,13 @@ def _run_file(data_dir: Path, run_id: str) -> Path:
 
 def public_error(error: BaseException | str, folders: list[Path]) -> str:
     """The last line of an error, shortened, with local folders taken out: the page is public."""
-    text = str(error).strip().splitlines()[-1] if str(error).strip() else type(error).__name__
+    lines = [
+        line
+        for line in str(error).strip().splitlines()
+        # httpx adds a line pointing to MDN's page on the status code; the line before says more
+        if line.strip() and not line.startswith("For more information check:")
+    ]
+    text = lines[-1] if lines else type(error).__name__
     for folder in sorted({str(f) for f in folders}, key=len, reverse=True):
         text = text.replace(folder, "…")
     return text[:200]
@@ -230,22 +236,47 @@ def _with_disk_fields(run: dict[str, Any]) -> dict[str, Any]:
     return run
 
 
+def incident_file(data_dir: Path, run_id: str) -> Path:
+    """Where a failed run's incident draft is kept (grumble incident, #77)."""
+    return _run_file(data_dir, run_id).with_suffix(".incident.json")
+
+
+def _history(data_dir: Path) -> list[dict[str, Any]]:
+    history_file = runs_dir(data_dir) / "history.jsonl"
+    if not history_file.exists():
+        return []
+    return [_with_disk_fields(json.loads(x)) for x in history_file.read_text().splitlines()]
+
+
 def write_status(data_dir: Path, out_dir: Path, run_id: str, now: datetime) -> dict[str, Any]:
     """Close a run: add it to the history (once) and write status.json for the site."""
     run = summarize(data_dir, run_id, now)
+    history = [r for r in _history(data_dir) if r["run_id"] != run_id] + [run]
     history_file = runs_dir(data_dir) / "history.jsonl"
-    history = (
-        [json.loads(x) for x in history_file.read_text().splitlines()]
-        if history_file.exists()
-        else []
-    )
-    history = [_with_disk_fields(r) for r in history if r["run_id"] != run_id] + [run]
     history_file.parent.mkdir(parents=True, exist_ok=True)
     history_file.write_text("".join(json.dumps(r) + "\n" for r in history))
+    return render_status(data_dir, out_dir, now)
+
+
+def render_status(data_dir: Path, out_dir: Path, now: datetime) -> dict[str, Any]:
+    """Write status.json from the run history, each failed run with its incident draft if one
+    was written (an unconfirmed draft by an AI model, #77)."""
+    history = _history(data_dir)
+    runs = []
+    for run in list(reversed(history))[:SHOW_RUNS]:
+        drafted = incident_file(data_dir, run["run_id"])
+        runs.append(
+            {
+                **run,
+                "incident": json.loads(drafted.read_text())
+                if run["status"] == "failed" and drafted.exists()
+                else None,
+            }
+        )
     status = {
         "generated_at": now.isoformat(timespec="seconds"),
         "objectives": objectives(history, now),
-        "runs": list(reversed(history))[:SHOW_RUNS],
+        "runs": runs,
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "status.json").write_text(json.dumps(status, indent=1) + "\n")
