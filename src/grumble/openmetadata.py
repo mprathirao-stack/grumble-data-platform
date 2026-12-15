@@ -105,10 +105,11 @@ def millis(when: str) -> str:
 
 
 def source_columns(manifest: dict[str, Any], warehouse: Path) -> Columns:
-    """Each dbt source's columns, by the name the events give it (database.schema.table), read
-    from the warehouse the way dbt reads the source. dbt's events carry no columns for sources, and
-    OpenMetadata creates a table only from an event that lists them. A source the build never
-    filled (the fixture has no API pull) is left out."""
+    """Each dbt source's columns, by the name the events give it (database.schema.table). dbt's
+    events carry no columns for sources, and OpenMetadata creates a table only from an event that
+    lists them. They come from the source's declared columns in _sources.yml, or else from the
+    warehouse, read the way dbt reads the source (the bronze lake table, whose columns are the
+    bulk file's). A source with neither is left out."""
     import duckdb
 
     found: Columns = {}
@@ -116,6 +117,13 @@ def source_columns(manifest: dict[str, Any], warehouse: Path) -> Columns:
         con.execute("LOAD iceberg")
         for source in manifest["sources"].values():
             name = f"{source['database']}.{source['schema']}.{source['name']}"
+            declared = source.get("columns") or {}
+            if declared:
+                found[name] = [
+                    {"name": c["name"], "type": (c.get("data_type") or "unknown").upper()}
+                    for c in declared.values()
+                ]
+                continue
             try:
                 # nosec: relation_name is dbt's own rendering of the source, from its manifest
                 rows = con.execute(f"DESCRIBE SELECT * FROM {source['relation_name']}").fetchall()
@@ -227,48 +235,40 @@ class OpenMetadata:
 
     # 2. lineage
 
-    def send(self, events: list[Any], sources: Columns, size: int = 50) -> dict[str, Any]:
-        """COMPLETE events, in batches; what OpenMetadata made of them (it reports each failure)."""
+    def send(self, events: list[Any], sources: Columns) -> dict[str, Any]:
+        """The COMPLETE events of dbt's models, one at a time, and what OpenMetadata made of each.
+
+        The other COMPLETE events are dbt's test results: they name no output table, so the
+        lineage endpoint has nothing to build from them and skips them. They aren't sent. Each
+        event goes alone to the batch endpoint, whose reply says what became of it."""
         done = [
             trim(lineage.to_json(e), sources)
             for e in events
             if str(e.eventType).endswith("COMPLETE")
         ]
-        replies = []
-        for i in range(0, len(done), size):
-            reply = self.http.post(
-                "/openlineage/lineage/batch", json={"events": done[i : i + size]}
+        models = [e for e in done if e["outputs"]]
+        tables: dict[str, dict[str, Any]] = {}
+        for event in models:
+            reply = self.http.post("/openlineage/lineage/batch", json={"events": [event]})
+            body = reply.json()
+            summary = body.get("summary") or {}
+            outcome = next(
+                (k for k in ("successful", "partial", "failed", "skipped") if summary.get(k)),
+                f"http {reply.status_code}",
             )
-            replies.append({**reply.json(), "http": reply.status_code})
-        found: dict[str, Any] = {"sent": len(done), "replies": replies}
-        if any(r["http"] >= 400 for r in replies):
-            found["diagnosis"] = self.diagnose(done)
-        return found
-
-    def diagnose(self, events: list[dict[str, Any]]) -> dict[str, int]:
-        """Which part of an event the server can't read: one event with a COMPLETE output,
-        sent whole and then with parts left out; the status code for each."""
-        event = next(e for e in events if e["outputs"])
-        bare = {**event, "inputs": [], "outputs": []}
-        no_facets = {
-            **event,
-            "job": {k: v for k, v in event["job"].items() if k != "facets"},
-            "inputs": [{**d, "facets": {}} for d in event["inputs"]],
-            "outputs": [{**d, "facets": {}} for d in event["outputs"]],
-        }
-        tries = {"whole": event, "bare": bare, "no_facets": no_facets}
-        for facet in ("schema", "documentation", "ownership", "columnLineage"):
-            tries[f"only_{facet}"] = {
-                **no_facets,
-                "outputs": [
-                    {**d, "facets": {k: v for k, v in d["facets"].items() if k == facet}}
-                    for d in event["outputs"]
-                ],
-            }
-        tries["only_sql"] = {**no_facets, "job": event["job"]}
+            table = event["outputs"][0]["name"]
+            tables[table] = {"outcome": outcome, "edges": body.get("lineageEdgesCreated", 0)}
+            reasons = [f["reason"] for f in body.get("failedEvents") or []]
+            unresolved = [d["name"] for d in body.get("unresolvedDatasets") or []]
+            if reasons or unresolved:
+                tables[table] |= {"reasons": reasons, "unresolved": unresolved}
+        outcomes = [t["outcome"] for t in tables.values()]
         return {
-            name: self.http.post("/openlineage/lineage", json=body).status_code
-            for name, body in tries.items()
+            "model_events": len(models),
+            "test_events_not_sent": len(done) - len(models),
+            "outcomes": {o: outcomes.count(o) for o in sorted(set(outcomes))},
+            "edges": sum(t["edges"] for t in tables.values()),
+            "tables": tables,
         }
 
     # 3. specs
@@ -345,7 +345,7 @@ class OpenMetadata:
             "tables_with_owner": owned,
             "tables_with_column_lineage": len(with_columns),
             "column_lineage_entries": column_edges,
-            "example": with_columns[:5],
+            "with_column_lineage": sorted(with_columns),
         }
 
 
@@ -410,9 +410,11 @@ def main(argv: list[str] | None = None) -> int:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(result, indent=1) + "\n")
     catalog = result["catalog"]
+    # every model in the catalog with its owner, every model's lineage accepted, some column lineage
     ok = (
         catalog["tables_in_catalog"] == catalog["models"]
-        and catalog["tables_with_owner"] > 0
+        and catalog["tables_with_owner"] == catalog["models"]
+        and result["sent"]["outcomes"] == {"successful": catalog["models"]}
         and catalog["tables_with_column_lineage"] > 0
     )
     return 0 if ok else 1

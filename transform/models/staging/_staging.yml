@@ -230,6 +230,16 @@ models:
           - not_null
 
   - name: stg_enforcement_actions
+    config:
+      meta:
+        spec:
+          grain: "One row per CFPB enforcement action."
+          owner: Grumble maintainers
+          freshness: "Changes every week, with the weekly copy of the enforcement pages (`grumble enforcement`)."
+          used_by:
+            - "models: bridge_enforcement_companies, fct_enforcement_actions"
+            - "`grumble match` (company matching)"
+          breaking_changes: docs/table-specs.md
     description: >
       One row per CFPB enforcement action, from the newest weekly copy of consumerfinance.gov. The
       dollar columns sum the amounts read from the action's own text, by kind; an action whose
@@ -280,6 +290,15 @@ models:
         description: When the page was fetched.
 
   - name: stg_enforcement_amounts
+    config:
+      meta:
+        spec:
+          grain: "One row per dollar amount stated in an enforcement action's text."
+          owner: Grumble maintainers
+          freshness: "Changes every week, with stg_enforcement_actions."
+          used_by:
+            - "models: stg_enforcement_actions (the dollar columns)"
+          breaking_changes: docs/table-specs.md
     description: >
       One row per dollar amount stated in an enforcement action's text: its kind (civil penalty,
       redress, disgorgement or other, such as a bank's assets), whether it was suspended, and the
@@ -315,6 +334,15 @@ models:
         description: The sentence the amount came from, so every figure can be checked by eye.
 
   - name: stg_enforcement_products
+    config:
+      meta:
+        spec:
+          grain: "One row per enforcement action and product category it names."
+          owner: Grumble maintainers
+          freshness: "Changes every week, with stg_enforcement_actions."
+          used_by:
+            - "no model or page yet; there for SQL on the warehouse"
+          breaking_changes: docs/table-specs.md
     description: One row per enforcement action and product category it names.
     columns:
       - name: action_id
@@ -331,6 +359,15 @@ models:
           - not_null
 
   - name: stg_state_population
+    config:
+      meta:
+        spec:
+          grain: "One row per state (with DC and Puerto Rico) and year."
+          owner: Grumble maintainers
+          freshness: "Changes once a year, when the Census Bureau publishes a new vintage (`grumble census`)."
+          used_by:
+            - "models: agg_state_year (complaints per 100,000 people)"
+          breaking_changes: docs/table-specs.md
     description: >
       Each state's population on July 1 of each year (50 states, DC and Puerto Rico), from the
       Census Bureau's newest vintage, with its postal code. Empty until the first `grumble census` run.

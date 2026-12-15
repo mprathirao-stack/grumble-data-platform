@@ -56,6 +56,16 @@ models:
         description: "{{ doc('complaints_all_time') }}"
 
   - name: dim_date
+    config:
+      meta:
+        spec:
+          grain: "One row per calendar day, from the first complaint to the snapshot date."
+          owner: Grumble maintainers
+          freshness: "Changes every day, with fct_complaints (it ends on the snapshot date)."
+          used_by:
+            - "models: agg_company_month, agg_monthly_by_family"
+            - "semantic layer: the calendar MetricFlow fills and rolls up days from"
+          breaking_changes: docs/table-specs.md
     description: One row per calendar day, from the first complaint to the snapshot date.
     # the semantic layer's calendar (MetricFlow fills and rolls up days from it)
     time_spine:
@@ -233,6 +243,16 @@ models:
         description: "{{ doc('closed_with_relief') }}"
 
   - name: dim_complaint_history
+    config:
+      meta:
+        spec:
+          grain: "One row per version of a complaint, from the copy that first showed it to the copy that showed something else."
+          owner: Grumble maintainers
+          freshness: "Gains rows with each copy of the bulk file the lake stores."
+          used_by:
+            - "downloads page: listed, not published (too big)"
+            - "checks: the PySpark rebuild in spark_history.py"
+          breaking_changes: docs/table-specs.md
     description: 'Type 2 slowly changing dimension: one row per version of a complaint, valid from the
       first snapshot that showed it until the snapshot that showed something else. is_removed marks complaints
       missing from the newest file.'

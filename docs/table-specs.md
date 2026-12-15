@@ -1,8 +1,8 @@
 # Table specs
 
-Every table that the website or the findings report reads has a spec. The spec says what the table
-promises to the code that uses it, so a change that would break the site is caught in review rather
-than on the live site.
+Every table in the warehouse has a spec, including every table the website or the findings
+report reads. The spec says what the table promises to the code that uses it, so a change that
+would break the site is caught in review rather than on the live site.
 
 ## Where the specs live
 
@@ -19,7 +19,7 @@ A spec has five fields:
 | `grain`            | What one row is. Tests in the same file check it.                  |
 | `owner`            | Who answers questions and approves changes.                        |
 | `freshness`        | How often the table changes, and how old its data may be.          |
-| `used_by`          | Each part of the site or the findings report that reads the table. |
+| `used_by`          | Each part of the site, report or warehouse that reads the table.   |
 | `breaking_changes` | A link to the rules below.                                         |
 
 The column definitions and the data tests are in the same files, so they are not repeated in the spec.
@@ -45,3 +45,5 @@ most readers that were missed.
 `tests/test_table_specs.py` finds every `silver.` and `gold.` table named in the publish step
 (`src/grumble/publish.py`) and the findings report (`notebooks/findings.py`). It fails if any of them
 has no spec, or a spec with an empty field. A new table therefore cannot reach the site without one.
+The same test also requires a complete spec on every dbt model, including the ones only other models
+read, so every table in the data catalog has an owner ([lineage](lineage.md)).

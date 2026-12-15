@@ -46,6 +46,37 @@ def owners(target_path: Path) -> dict[str, str]:
     return found
 
 
+def relation(node: dict[str, Any]) -> str:
+    """A dbt node's table as the events name it: database.schema.table."""
+    return f"{node['database']}.{node['schema']}.{node.get('alias') or node['name']}"
+
+
+def seed_inputs(project_dir: Path, target_path: Path) -> dict[str, list[tuple[str, list[str]]]]:
+    """For each model that reads seeds: each seed's table and its columns ("name type"). The
+    dbt integration leaves seeds out of a model's inputs, so a model built only from a seed
+    (dim_product) would have no lineage. The columns come from dbt's catalog (docs generate)
+    when there is one, else from the seed file's header."""
+    manifest = json.loads((target_path / "manifest.json").read_text())
+    catalog_file = target_path / "catalog.json"
+    catalog = json.loads(catalog_file.read_text())["nodes"] if catalog_file.is_file() else {}
+    seeds = {uid: n for uid, n in manifest["nodes"].items() if n["resource_type"] == "seed"}
+
+    def columns(uid: str) -> list[str]:
+        if uid in catalog:
+            return [f"{c['name']} {c['type']}" for c in catalog[uid]["columns"].values()]
+        header = (project_dir / seeds[uid]["original_file_path"]).open().readline()
+        return [name.strip() for name in header.strip().split(",")]
+
+    found: dict[str, list[tuple[str, list[str]]]] = {}
+    for node in manifest["nodes"].values():
+        if node["resource_type"] != "model":
+            continue
+        read = [uid for uid in node["depends_on"]["nodes"] if uid in seeds]
+        if read:
+            found[relation(node)] = [(relation(seeds[uid]), columns(uid)) for uid in read]
+    return found
+
+
 def dbt_events(project_dir: Path, target_path: Path, data_dir: Path) -> list[Any]:
     """START and COMPLETE (or FAIL) events for every model, seed and test result of the last dbt
     build whose artifacts are in target_path. The data folder's path, which the compiled SQL of
@@ -63,11 +94,36 @@ def dbt_events(project_dir: Path, target_path: Path, data_dir: Path) -> list[Any
     processor.dbt_command_line = ["dbt", "build"]
     parsed = processor.parse()
     events = [*parsed.starts, *parsed.completes, *parsed.fails]
-    from openlineage.client.facet_v2 import ownership_dataset
+    from openlineage.client.event_v2 import InputDataset
+    from openlineage.client.facet_v2 import ownership_dataset, schema_dataset
 
     folder = str(data_dir.resolve())
     owned = owners(target_path)
+    seeded = seed_inputs(project_dir, target_path)
     for event in events:
+        output = (event.outputs or [None])[0]
+        if output is not None and output.name in seeded:
+            known = {d.name for d in event.inputs or []}
+            added = [
+                InputDataset(
+                    namespace=NAMESPACE,
+                    name=name,
+                    facets={
+                        "schema": schema_dataset.SchemaDatasetFacet(
+                            fields=[
+                                schema_dataset.SchemaDatasetFacetFields(
+                                    name=c.split(" ", 1)[0],
+                                    type=c.split(" ", 1)[1] if " " in c else None,
+                                )
+                                for c in cols
+                            ]
+                        )
+                    },
+                )
+                for name, cols in seeded[output.name]
+                if name not in known
+            ]
+            object.__setattr__(event, "inputs", [*(event.inputs or []), *added])
         sql: Any = (event.job.facets or {}).get("sql")
         if sql is not None and folder in sql.query:
             object.__setattr__(sql, "query", sql.query.replace(folder, "<data>"))
