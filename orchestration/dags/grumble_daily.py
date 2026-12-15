@@ -14,7 +14,8 @@ Settings come from the service's environment, never from this file:
   GRUMBLE_DRIVE_KEEP        archived copies to keep on Drive (default 8)
   GRUMBLE_PRUNE_KEEP        delete downloaded zips already in bronze but the newest N;
                             unset: keep them all
-  GRUMBLE_BULK_EVERY_DAYS   how often to take a full copy of the bulk file (default 7)
+  GRUMBLE_BULK_EVERY_DAYS   how often to take a copy of the bulk file (default 1: daily, stored as
+                            its changes since #32)
 """
 
 from datetime import datetime, timedelta
@@ -70,7 +71,7 @@ with DAG(
     fetch = BashOperator(
         task_id="fetch",
         doc_md="Download the bulk file if a copy is due and the CFPB published a new one.",
-        bash_command=grumble("fetch --every-days ${GRUMBLE_BULK_EVERY_DAYS:-7}"),
+        bash_command=grumble("fetch --every-days ${GRUMBLE_BULK_EVERY_DAYS:-1}"),
         retries=2,
     )
     bronze = BashOperator(
