@@ -204,9 +204,9 @@ class OpenMetadata:
             reply = self.http.post(
                 "/openlineage/lineage/batch", json={"events": done[i : i + size]}
             )
-            replies.append({"status": reply.status_code, **reply.json()})
+            replies.append({**reply.json(), "http": reply.status_code})
         found: dict[str, Any] = {"sent": len(done), "replies": replies}
-        if any(r["status"] >= 400 for r in replies):
+        if any(r["http"] >= 400 for r in replies):
             found["diagnosis"] = self.diagnose(done)
         return found
 
