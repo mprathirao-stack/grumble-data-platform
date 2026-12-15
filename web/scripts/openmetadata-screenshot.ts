@@ -35,21 +35,12 @@ try {
 	await page.waitForTimeout(3_000);
 	await page.screenshot({ path: join(out, "openmetadata-lineage.png") });
 
-	// the same, column by column: OpenMetadata's column-level layer
-	await page.getByText("Data Asset Level").click();
-	const columns = page.getByText("Column Level", { exact: true });
-	const shown = await columns.waitFor({ timeout: 5_000 }).then(
-		() => true,
-		() => false,
-	);
-	if (shown) {
-		await columns.click();
-		await page.keyboard.press("Escape");
-		await page.waitForTimeout(3_000);
-		await page.screenshot({ path: join(out, "openmetadata-columns.png") });
-	} else {
-		console.log("no Column Level layer in this version: column screenshot skipped");
-	}
+	// the same, column by column: OpenMetadata's column layer (the test ids its own tests use)
+	await page.getByTestId("lineage-layer-btn").click();
+	await page.getByTestId("lineage-layer-column-btn").click();
+	await page.mouse.click(800, 500); // close the layer menu by clicking the empty canvas
+	await page.waitForTimeout(3_000);
+	await page.screenshot({ path: join(out, "openmetadata-columns.png") });
 } catch (error) {
 	await page.screenshot({ path: join(out, "failed.png") });
 	throw error;
