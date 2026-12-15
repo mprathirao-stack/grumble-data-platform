@@ -453,3 +453,16 @@ column by column, so storing less can't silently lose data. The four full copies
 this stay as they are, and full copies may only come before change files, which keeps the warehouse
 SQL simple; the cost is that an older copy can no longer be backfilled once change files exist.
 The history tables came out identical to the old ones on the real data ([operations](operations.md)).
+
+## D41. Incident drafts come from a model with read-only tools and must cite what they saw (2026-12-15, accepted)
+
+When a run fails, a local model drafts the likely cause for the status page (#77). It investigates
+through seven tools that can only read (the run log, a step's output, dbt's failures, the stored
+copies, earlier runs, the sources, the disk), and every claim it makes must cite the ids of the lines
+it was shown; a claim citing anything else, or with a number not in its lines, is removed before
+publishing. The alternatives were giving the model the whole log in one prompt, which is simpler but
+leaves nothing to check a claim against and overflows on a long traceback, or matching error
+patterns with rules, which is exact on known failures and silent on new ones. The draft goes on the
+status page rather than into an alert issue (alerts are parked, #47), marked as unconfirmed, and the
+step never fails the run. Scored on 14 failed runs, 13 of them injected faults
+([incident drafts](incidents.md)).

@@ -175,8 +175,9 @@ Ideas:
 - Questions about the orders answered from the paragraphs the search returns, with citations,
   scored on whether answers are supported and on saying "not in the orders" when they aren't
   (done; [results](order-answers.md), [#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76)).
-- A draft incident summary when a check fires, from an agent with read-only tools, tested on faults
-  injected on purpose ([#77](https://github.com/mprathirao-stack/grumble-data-platform/issues/77)).
+- A draft incident summary when a run fails, from an agent with read-only tools, shown on the
+  status page; the right cause in 10 of 10 tuning cases and 4 of 4 held-out faults (done;
+  [incident drafts](incidents.md), [#77](https://github.com/mprathirao-stack/grumble-data-platform/issues/77)).
 - A written summary on each company page by a local model, every number checked against the
   page's facts before it is kept and again when the site is built; 170 of 172 passed in the first
   run (done; [company pages](company-pages.md#the-written-summary),
@@ -264,7 +265,7 @@ Sizes are rough estimates in working days.
   headline numbers from each day's file, cost per run, the hosting as code. Alerts are on hold.
 - **M7, first slice: reading and searching the orders (v0.18 to v0.21, done).** Reading the orders
   with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).
-  The incident draft (#77) follows the alert in M3.
+  The incident draft (#77) came later and goes on the status page, since the alert (#47) is parked.
 - **M4, enforcement and analysis (v0.11, v0.19 and v0.22 to v0.25, done; [results](milestone-results.md#m4-enforcement-and-analysis-14-december-2026)).**
   The 386 enforcement actions read into records and matched to complaint companies
   ([enforcement actions](enforcement.md)); complaints before enforcement, company pages,
