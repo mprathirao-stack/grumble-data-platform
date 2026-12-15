@@ -20,7 +20,7 @@ compared on:
 Each level of each comparison gets a weight from two chances: how often it happens between two
 names of the same company (m) and between two random names (u). The u chances come from a million
 random pairs, except for identical cleaned names, too rare to sample, whose chance is counted
-over all pairs. The m chances come from the hand-checked pairs in
+over all pairs. The m chances come from the checked pairs (checked by an AI assistant) in
 `evals/company-links/labels.csv` that are the same company, with half an extra count per level so
 that no level is impossible. Splink's
 usual unsupervised training (expectation maximisation) was tried first and learned nothing useful:
@@ -53,7 +53,7 @@ LINK_ABOVE = 0.5  # a pair at or above this is a link, and linked names form a g
 PSEUDO_COUNT = 0.5  # added to each level's count of same-company pairs, so none is impossible
 # Set by hand, not learned: the share of same-company pairs where one name has a qualifier the
 # other lacks, or a different one. The CFPB adds a qualifier when a new company's name is taken,
-# and all 12 decided such pairs in the hand-checked sample were different companies.
+# and all 12 decided such pairs in the checked sample were different companies.
 QUALIFIER_DIFFERS_M = 0.001
 RANDOM_PAIRS = 1_000_000
 SEED = 7

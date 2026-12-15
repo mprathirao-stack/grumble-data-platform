@@ -380,7 +380,7 @@ write-up reports ([late responses](late-response.md#scoring-every-day)).
 
 Splink (#42) normally learns its weights without labels, by expectation maximisation. On the
 CFPB's 8,265 company names it learned nothing useful: about 30 pairs in 34 million are the same
-company, too few to find. The m weights come instead from 185 hand-checked candidate pairs, with
+company, too few to find. The m weights come instead from 185 checked candidate pairs, with
 the u weights from random pairs and from counting identical names over all pairs. One weight is set
 by hand and says so: a CFPB qualifier such as "(OR)" on one name and not the other marks two
 companies. The scores are cross-validated on the checked pairs (14 of 14 links right, 14 of 18
@@ -395,7 +395,7 @@ Companies with 500 complaints or more are grouped (#61) by k-means on three equa
 products, issues and responses. The number of groups is the one whose grouping changes least when
 the companies are resampled (adjusted Rand index), not the one with the best silhouette, because
 silhouette kept rising slowly while the groups beyond five were splinters of three companies.
-Five groups came back almost unchanged (0.96 on average). The groups are named by hand from their
+Five groups came back almost unchanged (0.96 on average). The groups are named by reading their
 mixes and largest companies, and the code only describes them, since a name chosen by a rule
 ("mostly debt collection") would hide the difference that matters: two collector groups that
 differ in how they close complaints ([companies grouped by their complaints](segments.md)).
