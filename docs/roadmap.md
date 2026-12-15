@@ -175,8 +175,10 @@ Ideas:
   (done; [results](order-answers.md), [#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76)).
 - A draft incident summary when a check fires, from an agent with read-only tools, tested on faults
   injected on purpose ([#77](https://github.com/mprathirao-stack/grumble-data-platform/issues/77)).
-- A written summary on each company page, with a check that every number in it matches the
-  warehouse ([#78](https://github.com/mprathirao-stack/grumble-data-platform/issues/78)).
+- A written summary on each company page by a local model, every number checked against the
+  page's facts before it is kept and again when the site is built; 170 of 172 passed in the first
+  run (done; [company pages](company-pages.md#the-written-summary),
+  [#78](https://github.com/mprathirao-stack/grumble-data-platform/issues/78)).
 - Optional: a small model fine-tuned with LoRA against prompting alone, on the same held-out
   orders ([#79](https://github.com/mprathirao-stack/grumble-data-platform/issues/79)).
 - Themes in the enforcement actions: each action matched by sentence embeddings to a codebook of

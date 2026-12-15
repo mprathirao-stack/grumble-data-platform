@@ -59,6 +59,22 @@ function CompanyBody({ company }: { company: Company }) {
 						` Complaints filed under ${company.other_names.length === 1 ? "another name" : "other names"} are included: ${company.other_names.join("; ")}.`}
 				</p>
 			</div>
+			{company.summary && (
+				<section
+					aria-labelledby="summary-heading"
+					className="mt-8 max-w-3xl rounded-3xl border bg-card p-6 shadow-sm"
+				>
+					<h2 id="summary-heading" className="font-semibold text-base">
+						Summary
+					</h2>
+					<p className="mt-2 text-base leading-relaxed">{company.summary.text}</p>
+					<p className="mt-3 text-[13px] text-muted-foreground leading-relaxed">
+						Written by a local AI model from this page's numbers through {company.summary.through}. Every
+						number in it was checked against them before it was published. Complaints are not proof that a
+						company did anything wrong.
+					</p>
+				</section>
+			)}
 			<div className="mt-10">
 				<CompanyTimeline company={company} />
 			</div>

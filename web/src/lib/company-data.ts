@@ -42,6 +42,17 @@ export const Company = z.object({
 			redress_usd: z.number().nullable(),
 		}),
 	),
+	/** A short written summary by a local AI model (#78), every number checked against the page's; null when
+	 * none. Optional: files published before summaries existed don't have it, and the page must still read them. */
+	summary: z
+		.object({
+			text: z.string(),
+			/** The last month its numbers cover, such as "November 2026". */
+			through: z.string(),
+			model: z.string(),
+		})
+		.nullable()
+		.optional(),
 });
 export type Company = z.infer<typeof Company>;
 
