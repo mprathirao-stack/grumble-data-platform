@@ -18,11 +18,11 @@ export const Answer = z.object({
 });
 export type Answer = z.infer<typeof Answer>;
 
-/** Blank out email addresses and long numbers (phones, accounts): the form doesn't ask for them. */
+/** Blank out email addresses and numbers of 9 digits or more (phones, accounts; a date has 8): the form doesn't ask for them. */
 export function withoutContacts(text: string) {
 	return text
 		.replace(/[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+/g, "[removed]")
-		.replace(/\+?\d(?:[\s().-]*\d){6,}/g, "[removed]");
+		.replace(/\+?\d(?:[\s()./–-]*\d){8,}/g, "[removed]");
 }
 
 /** The part of Cloudflare's D1 this uses, so a test can run the same SQL on SQLite. */

@@ -85,8 +85,9 @@ def from_visit(visit: dict[str, Any]) -> list[dict[str, str]]:
     ]
 
 
-def _message(source: str, who: str, page: str, text: str) -> dict[str, str]:
-    key = hashlib.sha256(json.dumps([source, who, page, text]).encode()).hexdigest()[:8]
+def _message(source: str, who: str, page: str, text: str, row: int = 0) -> dict[str, str]:
+    """row: an answer's number, so two readers who write the same thing count as two."""
+    key = hashlib.sha256(json.dumps([source, who, page, text, row]).encode()).hexdigest()[:8]
     return {"id": f"{source}-{key}", "from": source, "who": who, "page": page, "text": text}
 
 
@@ -102,7 +103,7 @@ def load(data_dir: Path) -> list[dict[str, str]]:
     for path in sorted((folder(data_dir) / "ai").glob("*.json")):
         found += from_visit(json.loads(path.read_text()))
     found += [
-        _message(READER, "Reader", a["page"], a["comment"])
+        _message(READER, "Reader", a["page"], a["comment"], a["id"])
         for a in answers(data_dir)
         if a["comment"]
     ]
@@ -201,8 +202,8 @@ def count(n: int, one: str) -> str:
 
 def issue_text(body: str, members: Sequence[dict[str, str]]) -> str:
     """The issue's text. Code writes who it came from, so a message can't change that."""
-    ai = sum(m["from"] == AI for m in members)
-    people = len(members) - ai
+    ai = len({m["who"] for m in members if m["from"] == AI})  # one reviewer can report twice
+    people = sum(m["from"] == READER for m in members)
     source = " and ".join(
         part for n, part in ((people, count(people, "reader")), (ai, count(ai, "AI reviewer"))) if n
     )

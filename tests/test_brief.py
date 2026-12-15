@@ -136,3 +136,10 @@ def test_an_old_brief_says_it_is_old(quiet: Path):
 def test_data_published_before_the_site_had_a_forecast_is_not_an_error(quiet: Path):
     (quiet / "site" / "site.json").write_text("{}")  # a failed run keeps the older files
     assert "there is no forecast" in made(quiet)["notes"][0]
+
+
+def test_a_step_that_failed_after_the_data_was_published_is_listed(quiet: Path):
+    ops.record_step(quiet, "good", "drive", NOW, 1.0, "RuntimeError: no sign-in")
+    assert "a later step failed: drive" in texts(quiet)
+    ops.record_step(quiet, "good", "drive", NOW, 1.0, None)  # the retry worked
+    assert texts(quiet) == ""

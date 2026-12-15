@@ -47,6 +47,8 @@ test("email addresses and long numbers are blanked, ordinary numbers stay", () =
 	expect(withoutContacts("Write to ada@example.com or +1 (555) 010-9999.")).toBe(
 		"Write to [removed] or [removed].",
 	);
+	expect(withoutContacts("From 2026-12-15, or 2023 2024")).toBe("From 2026-12-15, or 2023 2024");
+	expect(withoutContacts("555/010/9999")).toBe("[removed]");
 	expect(withoutContacts("The 2026 chart shows 182,408 complaints")).toBe(
 		"The 2026 chart shows 182,408 complaints",
 	);

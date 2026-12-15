@@ -157,3 +157,13 @@ def test_only_new_answers_are_fetched_and_only_comments_become_messages(data: Pa
     assert len(feedback.load(data)) == before + 1
     feedback.fetch(data, ask)
     assert "id > 3 " in asked[3][3]
+
+
+def test_sources_are_counted_as_reviewers_and_readers_not_as_messages(tmp_path: Path):
+    (tmp_path / "feedback" / "ai").mkdir(parents=True)
+    (tmp_path / "feedback" / "ai" / "visit.json").write_text(json.dumps(VISIT))
+    same = [{"id": n, "day": "d", "page": "/", "useful": 0, "comment": "Too slow"} for n in (1, 2)]
+    (tmp_path / "feedback" / "readers.jsonl").write_text("\n".join(map(json.dumps, same)))
+    messages = feedback.load(tmp_path)
+    assert len(messages) == 4  # one reviewer's two findings, two readers with the same words
+    assert "Source: 2 readers and 1 AI reviewer." in feedback.issue_text("x", messages)

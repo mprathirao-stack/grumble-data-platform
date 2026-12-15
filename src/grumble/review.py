@@ -83,6 +83,8 @@ def run_facts(week: date, history: Sequence[dict[str, Any]]) -> tuple[list[dict]
         f"{good} of {plural(len(runs), 'pipeline run')} succeeded from {span(week)}, "
         f"and {len(failed)} failed."
     )
+    if not runs:
+        text = f"No pipeline run finished from {span(week)}."
     facts = [_fact("runs", text, "/status")]
     for n, (at, r) in enumerate(failed, 1):
         step = r["failed_step"]
@@ -415,10 +417,25 @@ def draft(built: dict[str, Any], client: httpx.Client, model: str) -> dict[str, 
 
 
 def due(history: Sequence[dict[str, Any]], folder: Path, today: date) -> list[date]:
-    """The finished weeks with at least one run and no review yet, oldest first."""
-    weeks = {monday(datetime.fromisoformat(r["finished_at"]).date()) for r in history}
-    return sorted(
-        w for w in weeks if w + WEEK <= today and not (folder / f"{w.isoformat()}.json").exists()
+    """The finished weeks since the first run that have no review yet, oldest first. A week in which
+    nothing ran is one of them: that is when a reader most needs to be told."""
+    if not history:
+        return []
+    week = monday(min(datetime.fromisoformat(r["finished_at"]).date() for r in history))
+    found = []
+    while week + WEEK <= today:
+        if not (folder / f"{week.isoformat()}.json").exists():
+            found.append(week)
+        week += WEEK
+    return found
+
+
+def warehouse_ready(history: Sequence[dict[str, Any]]) -> bool:
+    """Whether the warehouse holds tested data: dbt builds in place, so after a run whose build
+    failed it can hold rows that failed a test. Such a run is followed by a good one or a wait."""
+    tested = ops.STEPS[ops.STEPS.index("build") + 1 :]
+    return bool(history) and (
+        history[-1]["status"] == "succeeded" or history[-1]["failed_step"] in tested
     )
 
 

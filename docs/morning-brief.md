@@ -13,7 +13,7 @@ uv run grumble brief --site https://grumble.mprathi.com  # also check that the l
 
 | Item | Rule |
 |---|---|
-| Failed run | The newest run failed; the step is named |
+| Failed run | The newest run failed; the step is named. Steps after the data is published, such as the copy to the archive, are listed separately |
 | Old data | No successful run in the last 30 hours (the [freshness objective](operations.md)) |
 | Live site | Its status file can't be read, or is older than the one just made |
 | Missing source | The CFPB's bulk file is unavailable |

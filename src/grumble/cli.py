@@ -98,6 +98,9 @@ def run_review(args: argparse.Namespace) -> int:
         print(f"review: correction added to the week of {week}")
     history = ops._history(paths.DATA_DIR)
     weeks = review.due(history, paths.REVIEWS, now.date())
+    if weeks and not review.warehouse_ready(history):
+        print("review: waiting for a run whose data passed its tests")
+        weeks = []
     try:
         if weeks:
             with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
@@ -110,7 +113,8 @@ def run_review(args: argparse.Namespace) -> int:
                     done = review.write(week, built, paths.REVIEWS, client, model, now)
                     detail = "; ".join(done["problems"]) or f"attempt {done['attempts']}"
                     print(f"review: week of {week}: {done['status']} ({detail})")
-    except (httpx.HTTPError, duckdb.Error, OSError) as error:
+    except (httpx.HTTPError, duckdb.Error, OSError, ValueError, LookupError) as error:
+        # ValueError, LookupError: an answer that isn't what the model's server normally sends
         print(f"review: no new review ({type(error).__name__}); trying again next run")
     review.render(paths.REVIEWS, args.out)
     return 0

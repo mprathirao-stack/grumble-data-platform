@@ -39,7 +39,7 @@ can't say whether anyone wants a feature.
 
 The form sends the page, yes or no, and a comment of up to 500 characters. The site saves those and the day,
 in a Cloudflare D1 database on the free plan. It doesn't save an IP address, a time or anything about the
-browser, and it blanks out email addresses and long numbers before saving. The form asks people to leave out
+browser, and it blanks out email addresses and numbers of nine digits or more before saving. The form asks people to leave out
 names, but can't recognise one.
 
 At most 200 answers a day are kept, because the free plan has one daily allowance for the whole account. After

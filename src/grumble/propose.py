@@ -16,7 +16,9 @@ and opens a draft pull request. A person still reviews and merges it like any ot
 
 import ast
 import difflib
+import hashlib
 import json
+import re
 import subprocess
 import tempfile
 from collections.abc import Callable
@@ -31,7 +33,12 @@ from grumble import desk, paths
 DEFAULT_ENDPOINT = "http://127.0.0.1:8009/v1"
 EDITABLE = ("src/", "tests/", "notebooks/", "docs/", "web/src/", "web/e2e/")
 # the limits themselves, and what decides whether a person's approval counts
-LOCKED = ("src/grumble/propose.py", "src/grumble/desk.py", "notebooks/desk.py", "docs/decisions.md")
+LOCKED = (
+    "src/grumble/propose.py",
+    "src/grumble/desk.py",
+    "src/grumble/desk_server.py",
+    "docs/decisions.md",
+)
 MAX_STEPS = 30
 MAX_FILES = 5
 MAX_LINES = 200
@@ -73,6 +80,17 @@ def git(*args: str, cwd: Path = paths.PROJECT_ROOT, text: str | None = None) -> 
     if done.returncode != 0:
         raise RuntimeError(f"git {args[0]} failed: {done.stderr.strip()[-500:]}")
     return done.stdout
+
+
+def allowed(path: str) -> bool:
+    """Whether a change may touch this path. The characters matter too: a line break in a name could
+    add another file to the diff."""
+    return (
+        re.fullmatch(r"[\w.$@-]+(/[\w.$@-]+)+", path) is not None
+        and ".." not in path.split("/")
+        and path.startswith(EDITABLE)
+        and path not in LOCKED
+    )
 
 
 class Workspace:
@@ -126,7 +144,7 @@ class Workspace:
         return f"{path}, {len(lines)} lines\n{numbered}"
 
     def replace(self, path: str, old: str, new: str) -> str:
-        if ".." in path.split("/") or not path.startswith(EDITABLE) or path in LOCKED:
+        if not allowed(path):
             raise ValueError(f"{path} can't be changed; editable folders: {', '.join(EDITABLE)}")
         if old:
             current = self.content(path)
@@ -276,16 +294,21 @@ def open_pull_request(
     number: int, title: str, diff: str, base: str, root: Path = paths.PROJECT_ROOT
 ) -> str:
     """Commit an approved diff on its own branch and open a draft pull request."""
-    branch = f"proposal-{number}"
+    # named after the diff, so a second change for the same issue gets its own branch
+    branch = f"proposal-{number}-{hashlib.sha256(diff.encode()).hexdigest()[:8]}"
     with tempfile.TemporaryDirectory() as temporary:
         tree = Path(temporary) / "tree"
         # a separate worktree, so the maintainer's own files are never touched
         git("worktree", "add", "--detach", str(tree), base, cwd=root)
         try:
-            git("switch", "-c", branch, cwd=tree)
+            git("switch", "-C", branch, cwd=tree)  # -C: a retry after a failed push starts again
             git("apply", "--index", "-", cwd=tree, text=diff)
+            # what git really changed, not what the diff's text seems to say
+            changed = git("diff", "--cached", "--no-renames", "--name-only", "-z", cwd=tree)
+            if outside := [p for p in changed.split("\0") if p and not allowed(p)]:
+                raise ValueError(f"the diff touches files it may not change: {', '.join(outside)}")
             git("commit", "-m", title, cwd=tree)
-            git("push", "-u", "origin", branch, cwd=tree)
+            git("push", "--force", "-u", "origin", branch, cwd=tree)  # only ever this branch
         finally:
             git("worktree", "remove", "--force", str(tree), cwd=root)
     body = (
@@ -310,16 +333,18 @@ def push(
 ) -> list[str]:
     """Open a pull request for every approved change that has none yet."""
     log = desk.folder(data_dir) / "pushed.jsonl"
-    done = {json.loads(x)["draft"] for x in log.read_text().splitlines()} if log.exists() else set()
+    lines = log.read_text().splitlines() if log.exists() else []
+    done = {(x["draft"], x["sha"]) for x in map(json.loads, lines)}
     opened = []
     for draft in desk.drafts(data_dir):
-        if draft["kind"] != "change" or draft["id"] in done:
+        this = (draft["id"], desk.sha(draft["title"], draft["text"]))
+        if draft["kind"] != "change" or this in done:
             continue
         if (approved := desk.approved(data_dir, draft["id"])) is None:
             continue
         number = int(draft["id"].removeprefix("change-"))
         url = opener(number, approved["title"], approved["text"], base)
         with log.open("a") as f:
-            f.write(json.dumps({"draft": draft["id"], "url": url}) + "\n")
+            f.write(json.dumps({"draft": this[0], "sha": this[1], "url": url}) + "\n")
         opened.append(url)
     return opened

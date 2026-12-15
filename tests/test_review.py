@@ -1,6 +1,7 @@
 """The weekly review: facts worked out by code, a draft checked against them, held back if wrong."""
 
 import argparse
+import contextlib
 import json
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -187,3 +188,47 @@ def test_the_step_never_fails_the_run_without_a_warehouse_or_a_model(
     assert cli.run_review(args) == 0
     assert "trying again next run" in capsys.readouterr().out
     assert json.loads((tmp_path / "site" / "reviews.json").read_text()) == {"reviews": []}
+
+
+def test_a_week_without_any_run_is_reviewed_too():
+    history = [r for r in runs() if r["finished_at"] < "2026-12-01"]  # only Monday 30 November
+    assert review.due(history, Path("none"), NOW.date()) == [date(2026, 11, 30), WEEK]
+    week = built(history)
+    assert text_of(week, "runs") == "No pipeline run finished from December 7 to December 13."
+    assert week["main"] == "freshness"
+
+
+@pytest.mark.parametrize(
+    ("status", "step", "ready"),
+    [
+        ("succeeded", None, True),
+        ("failed", "publish", True),
+        ("failed", "build", False),  # dbt builds in place: failed rows are in the warehouse
+        ("failed", "fetch", False),  # the run before may have failed at build
+    ],
+)
+def test_numbers_come_only_from_data_that_passed_its_tests(status, step, ready):
+    assert review.warehouse_ready([{"status": status, "failed_step": step}]) is ready
+    assert not review.warehouse_ready([])
+
+
+def test_a_strange_answer_from_the_model_leaves_the_week_for_the_next_run(
+    tmp_path: Path, monkeypatch, capsys
+):
+    (tmp_path / "runs").mkdir()
+    lines = [json.dumps({"run_id": str(n), "steps": [], **r}) for n, r in enumerate(runs())]
+    (tmp_path / "runs" / "history.jsonl").write_text("\n".join(lines) + "\n")
+    monkeypatch.setattr(paths, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(paths, "REVIEWS", tmp_path / "reviews")
+    monkeypatch.setattr(
+        cli.duckdb, "connect", lambda *_, **__: contextlib.nullcontext()
+    )  # never queried
+    monkeypatch.setattr("grumble.metrics.SemanticLayer", lambda *_: None)
+    monkeypatch.setattr(review, "from_warehouse", lambda *_: (*counts(), []))
+    odd = httpx.MockTransport(lambda _: httpx.Response(200, json={"data": []}))
+    client = httpx.Client(base_url="http://model.test/v1", transport=odd)
+    monkeypatch.setattr(httpx, "Client", lambda **_: client)
+    args = argparse.Namespace(endpoint="http://model.test/v1", out=tmp_path / "s", correct=None)
+    assert cli.run_review(args) == 0
+    assert "trying again next run" in capsys.readouterr().out
+    assert (tmp_path / "s" / "reviews.json").exists()

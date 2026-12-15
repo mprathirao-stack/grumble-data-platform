@@ -175,11 +175,44 @@ def test_an_approved_change_goes_to_its_own_branch_and_a_draft_pull_request(
     space = propose.Workspace("HEAD", repo)
     propose.take(space, FIX)
     assert propose.open_pull_request(7, "Say hello (#7)", space.diff(), "HEAD", repo) == "url"
-    shown = propose.git("show", "proposal-7:src/app.py", cwd=origin)
+    branch = propose.git("branch", "--format=%(refname:short)", cwd=origin).strip()
+    assert branch.startswith("proposal-7-")
+    shown = propose.git("show", f"{branch}:src/app.py", cwd=origin)
     assert '"hello"' in shown
-    assert propose.git("branch", "--format=%(refname:short)", cwd=origin) == "proposal-7\n"
     assert "--draft" in (tmp_path / "asked").read_text()
     assert "Proposed by an AI model for #7" in (tmp_path / "body").read_text()
     # the maintainer's own checkout is as it was
     assert propose.git("rev-parse", "HEAD", "--abbrev-ref", "HEAD", cwd=repo) == before
     assert propose.git("status", "--porcelain", cwd=repo) == ""
+
+
+SNEAKY = (
+    "docs/x.md b/docs/x.md\nnew file mode 100644\n\n--- /dev/null\n+++ b/.github/workflows/e.yml"
+)
+
+
+@pytest.mark.parametrize("path", [SNEAKY, "docs/a b.md", "docs/\tx.md", "docs//x.md", "docs/"])
+def test_a_path_cannot_smuggle_another_file_into_the_diff(space, path: str):
+    assert "can't be changed" in propose.take(space, step("replace", path, "", "x\n"))
+    assert space.diff() == ""
+
+
+def test_the_push_checks_the_files_git_really_changes(repo: Path):
+    space = propose.Workspace("HEAD", repo)
+    space.edits["pyproject.toml"] = "[project]\nname = 'x'\n"  # as if the first check had missed it
+    with pytest.raises(ValueError, match=r"may not change: pyproject\.toml"):
+        propose.open_pull_request(7, "t", space.diff(), "HEAD", repo)
+
+
+def test_a_second_change_for_the_same_issue_is_pushed_too(tmp_path: Path):
+    pushed: list[str] = []
+
+    def opener(number: int, title: str, diff: str, base: str) -> str:
+        pushed.append(diff)
+        return "url"
+
+    for diff in ("first\n", "second\n"):
+        desk.add(tmp_path, "change", "change-7", "t", diff, [], "m", NOW)
+        desk.decide(tmp_path, "change-7", desk.sha("t", diff), desk.APPROVED, NOW)
+        propose.push(tmp_path, "main", opener)
+    assert pushed == ["first\n", "second\n"]

@@ -23,8 +23,9 @@ newest week that is at least 21 days old, when counts are 98% to 100% complete
 ([forecast](forecast.md)), and names its dates. A count is unusual when it is more than 20% away from the
 average of the 12 weeks before. That limit is a judgement, not a statistical test.
 
-The `review` step runs after `incident`, also when a run has failed. If no model answers, the week waits
-for the next run. Each review is one file in `data/reviews/`.
+The `review` step runs after `incident`, also when a run has failed. If no model answers, or
+the newest run failed before its data passed the tests, the week waits for the next run. A week in which
+nothing ran is reviewed too, once runs start again. Each review is one file in `data/reviews/`.
 
 ## Corrections
 

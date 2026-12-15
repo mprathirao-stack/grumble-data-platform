@@ -182,3 +182,21 @@ def test_the_page_opens_on_this_machine_only_and_needs_a_token(monkeypatch):
     assert cli.main(["desk"]) == 0
     assert "--token" in ran[0] and "--no-token" not in ran[0]
     assert ran[0][ran[0].index("--host") + 1] == "127.0.0.1"
+
+
+def test_approving_a_persons_own_wording_again_keeps_it_theirs(tmp_path: Path):
+    put(tmp_path)
+    decide(tmp_path, desk.CHANGED, title="A filter", text="Add two.", reason="One isn't enough")
+    decide(tmp_path, desk.APPROVED)
+    [draft] = desk.drafts(tmp_path)
+    assert draft["state"] == desk.CHANGED and draft["text"] == "Add two."
+
+
+def test_a_corrected_diff_keeps_its_last_line_break(tmp_path: Path):
+    diff = "--- a/x\n+++ b/x\n@@ -1,2 +1,2 @@\n-a\n+b\n \n"
+    desk.add(tmp_path, "change", "change-1", "t", diff, [], "m", NOW)
+    edited = diff.replace("+b", "+c").rstrip("\n")
+    desk.decide(
+        tmp_path, "change-1", seen(tmp_path, "change-1"), desk.CHANGED, NOW, "why", "t", edited
+    )
+    assert desk.drafts(tmp_path)[0]["text"].endswith("\n")

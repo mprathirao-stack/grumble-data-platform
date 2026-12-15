@@ -101,6 +101,8 @@ def drafts(data_dir: Path) -> list[dict[str, Any]]:
         draft = json.loads(path.read_text())
         stands = by_text.get((draft["id"], sha(draft["title"], draft["text"])))
         state = stands["decision"] if stands else WAITING
+        if state == APPROVED and stands and stands["sha"] != draft["drafted_sha"]:
+            state = CHANGED  # approving a person's own wording again doesn't make it the model's
         found.append({**draft, "state": state, "decision": stands})
     return sorted(found, key=lambda d: (d["drafted_at"], d["id"]))
 
@@ -150,8 +152,10 @@ def decide(
     if decision == SENT_BACK:
         record["wrong"] = wrong
     if decision == CHANGED:
-        new = {"title": (title or "").strip(), "text": (text or "").strip()}
-        if not all(new.values()):
+        new = {"title": (title or "").strip(), "text": text or ""}
+        if draft["kind"] == "change" and not new["text"].endswith("\n"):
+            new["text"] += "\n"  # a diff without its last line break can't be applied
+        if not all(v.strip() for v in new.values()):
             raise ValueError("A fixed draft needs a title and a text.")
         if sha(**new) == seen:
             raise ValueError("Nothing was changed. Approve the draft instead.")

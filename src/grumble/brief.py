@@ -78,6 +78,13 @@ def build(
     last = history[-1] if history else None
     if last and last["status"] == "failed":
         item(f"The last run failed at the {last['failed_step']} step.", "The status page")
+    elif last:
+        # the steps after the data is published: they fail the run, but not its data
+        latest = {line["step"]: line for line in ops.read_run(data_dir, last["run_id"])}
+        if failed := [s for s, line in latest.items() if not line["ok"] and s != "brief"]:
+            item(
+                f"The data was published, but a later step failed: {', '.join(failed)}.", "Airflow"
+            )
     fresh = ops.objectives(history, now)["freshness"]
     if not fresh["met"]:
         age = fresh["hours_since"]
