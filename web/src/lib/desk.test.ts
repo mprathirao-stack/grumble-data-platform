@@ -1,0 +1,67 @@
+import { expect, test } from "bun:test";
+import { type Decision, type Draft, exampleDesk } from "./desk";
+
+function memory(start: Record<string, string> = {}) {
+	const kept = new Map(Object.entries(start));
+	return {
+		getItem: (k: string) => kept.get(k) ?? null,
+		setItem: (k: string, v: string) => void kept.set(k, v),
+	};
+}
+const on = (d: Draft, decision: Decision["decision"], more: Partial<Decision> = {}): Decision => ({
+	id: d.id,
+	seen: d.seen,
+	decision,
+	title: d.title,
+	text: d.text,
+	reason: "",
+	wrong: false,
+	...more,
+});
+const first = async (desk: ReturnType<typeof exampleDesk>) => (await desk.load())[0] as Draft;
+
+test("a decision is kept in this browser and can be reset", async () => {
+	const store = memory();
+	const desk = exampleDesk(store);
+	await desk.decide(on(await first(desk), "approved"));
+	expect((await first(exampleDesk(store))).state).toBe("approved");
+	desk.reset();
+	expect((await first(exampleDesk(store))).state).toBe("waiting");
+});
+
+test("a fix replaces the wording and needs a change and a reason", async () => {
+	const desk = exampleDesk(memory());
+	const draft = await first(desk);
+	expect(desk.decide(on(draft, "changed", { reason: "x" }))).rejects.toThrow("Nothing was changed");
+	expect(desk.decide(on(draft, "changed", { text: "New" }))).rejects.toThrow("Give a reason");
+	expect(desk.decide(on(draft, "changed", { text: " ", reason: "x" }))).rejects.toThrow("needs a title");
+	await desk.decide(on(draft, "changed", { text: "New", reason: "The log says otherwise" }));
+	expect(await first(desk)).toMatchObject({
+		text: "New",
+		state: "changed",
+		reason: "The log says otherwise",
+	});
+});
+
+test("an edited draft can't be approved as it was, and sending back needs a reason", async () => {
+	const desk = exampleDesk(memory());
+	const draft = await first(desk);
+	expect(desk.decide(on(draft, "approved", { text: "New" }))).rejects.toThrow("Save your fix");
+	expect(desk.decide(on(draft, "sent back"))).rejects.toThrow("Give a reason");
+	expect((await first(desk)).state).toBe("waiting");
+});
+
+test("unreadable or blocked storage starts from the examples", async () => {
+	expect((await first(exampleDesk(memory({ "desk-examples": "{" })))).state).toBe("waiting");
+	const blocked = {
+		getItem: () => {
+			throw new Error("blocked");
+		},
+		setItem: () => {
+			throw new Error("blocked");
+		},
+	};
+	const desk = exampleDesk(blocked);
+	await desk.decide(on(await first(desk), "approved"));
+	expect((await first(desk)).state).toBe("approved");
+});
