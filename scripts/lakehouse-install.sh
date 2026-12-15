@@ -4,11 +4,12 @@
 #
 #   SeaweedFS 4.58   object storage with an S3 API          Apache 2.0, one Go binary
 #   Lakekeeper 0.15.3 Iceberg REST catalog                  Apache 2.0, one Rust binary
-#   PostgreSQL 16    Lakekeeper's own database               PostgreSQL licence
+#   PostgreSQL 15+   Lakekeeper's own database               PostgreSQL licence
 #
 # SeaweedFS and Lakekeeper come from their GitHub releases, checked against pinned SHA-256 sums.
-# Postgres: an installed one is used if found (CI's Ubuntu image has 16); otherwise Ubuntu's own
-# package is downloaded with apt-get download and unpacked here with dpkg -x, not installed.
+# Postgres: an installed 15 or later is used if found (CI's Ubuntu image has one); otherwise
+# Ubuntu's own 16 package is downloaded with apt-get download and unpacked here with dpkg -x, not
+# installed.
 set -euo pipefail
 
 HOME_DIR="${GRUMBLE_LAKEHOUSE_HOME:-$HOME/.local/share/grumble/lakehouse}"
@@ -47,11 +48,13 @@ fetch() {
 fetch "https://github.com/seaweedfs/seaweedfs/releases/download/4.58/$WEED_ASSET" "$WEED_SHA" weed
 fetch "https://github.com/lakekeeper/lakekeeper/releases/download/v0.15.3/$LK_ASSET" "$LK_SHA" lakekeeper
 
-# Postgres 16: an installed copy, else Ubuntu's package unpacked here
+# Postgres: an installed 15 or later, else Ubuntu's 16 package unpacked here
+installed=$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1 || true)
 if [[ -x "${GRUMBLE_PG_BIN:-}/pg_ctl" ]]; then
   echo "postgres: using $GRUMBLE_PG_BIN"
-elif [[ -x /usr/lib/postgresql/16/bin/pg_ctl ]]; then
-  echo "postgres: using the installed 16"
+elif [[ -n "$installed" && -x "$installed/pg_ctl" ]] \
+  && (( $(basename "$(dirname "$installed")") >= 15 )); then
+  echo "postgres: using the installed $(basename "$(dirname "$installed")")"
 elif [[ -x "$HOME_DIR/postgres/usr/lib/postgresql/16/bin/pg_ctl" ]]; then
   echo "postgres: already unpacked"
 else

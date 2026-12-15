@@ -16,15 +16,16 @@ build the same tables.
 |---|---|---|
 | [SeaweedFS](https://github.com/seaweedfs/seaweedfs) 4.58 | Object storage with an S3 API; the lake's files are in bucket `lake` | Apache 2.0 |
 | [Lakekeeper](https://github.com/lakekeeper/lakekeeper) 0.15.3 | The Iceberg REST catalog; warehouse `grumble` on that bucket | Apache 2.0 |
-| PostgreSQL 16 | Lakekeeper's own database, the only one it supports | PostgreSQL |
+| PostgreSQL 15 or later (16 here) | Lakekeeper's own database, the only one it supports | PostgreSQL |
 
 All three run as ordinary processes for one user, listening on 127.0.0.1 only. They need no
 Docker, no root and nothing installed system-wide:
 
 - SeaweedFS and Lakekeeper are single binaries from their GitHub releases. The install script
   checks each download against a pinned SHA-256 sum.
-- Postgres is an installed one if there is one (CI's Ubuntu image has 16). Otherwise it's Ubuntu's
-  own package, downloaded with `apt-get download` and unpacked into the folder, not installed.
+- Postgres is an installed one, 15 or later, if there is one (CI's Ubuntu image has one).
+  Otherwise it's Ubuntu's own 16 package, downloaded with `apt-get download` and unpacked into
+  the folder, not installed.
 - Everything they store (bucket, database, logs, keys) lives in `~/.local/share/grumble/lakehouse`,
   or `$GRUMBLE_LAKEHOUSE_HOME`. Deleting that folder removes all of it.
 - The S3 key and Lakekeeper's encryption key are made at random on the first start. They're kept

@@ -7,7 +7,7 @@ instead of in plain files with a SQLite catalog:
 
 - **SeaweedFS** (`weed mini`): object storage with an S3 API, bucket `lake`.
 - **Lakekeeper**: the Iceberg REST catalog, warehouse `grumble` in that bucket.
-- **Postgres 16**: Lakekeeper's own database (it supports no other).
+- **Postgres** (15 or later): Lakekeeper's own database (it supports no other).
 
 All three listen on 127.0.0.1 only, and their data and logs live in $GRUMBLE_LAKEHOUSE_HOME.
 `scripts/lakehouse-install.sh` installs them there; `grumble lakehouse up` starts them (setting
@@ -162,16 +162,16 @@ def _bin(name: str) -> Path:
 
 
 def postgres_bin() -> Path:
-    """An installed Postgres 16 (GRUMBLE_PG_BIN, or Ubuntu's usual place), else the one
-    scripts/lakehouse-install.sh unpacked."""
-    for candidate in (
-        os.environ.get("GRUMBLE_PG_BIN"),
-        "/usr/lib/postgresql/16/bin",
-        str(home() / "postgres" / "usr" / "lib" / "postgresql" / "16" / "bin"),
-    ):
-        if candidate and (Path(candidate) / "pg_ctl").exists():
-            return Path(candidate)
-    raise FileNotFoundError("no Postgres 16: run scripts/lakehouse-install.sh")
+    """Postgres 15 or later (Lakekeeper's minimum): GRUMBLE_PG_BIN, else the newest installed in
+    Debian and Ubuntu's usual place, else the one scripts/lakehouse-install.sh unpacked."""
+    if os.environ.get("GRUMBLE_PG_BIN"):
+        return Path(os.environ["GRUMBLE_PG_BIN"])
+    for root in (Path("/usr/lib/postgresql"), home() / "postgres" / "usr" / "lib" / "postgresql"):
+        versions = [d for d in root.glob("*") if d.name.isdigit() and int(d.name) >= 15]
+        for version in sorted(versions, key=lambda d: int(d.name), reverse=True):
+            if (version / "bin" / "pg_ctl").exists():
+                return version / "bin"
+    raise FileNotFoundError("no Postgres 15 or later: run scripts/lakehouse-install.sh")
 
 
 def _postgres_env() -> dict[str, str]:
