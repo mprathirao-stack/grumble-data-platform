@@ -64,8 +64,9 @@ Shows today:
 
 Ideas:
 
-- One PySpark job run on Spark and on Sail
-  ([#65](https://github.com/mprathirao-stack/grumble-data-platform/issues/65)).
+- The complaint history as a PySpark job, on Sail and on Spark in CI, identical to dbt's table
+  (done; [engine benchmark](engine-benchmark.md#the-history-as-a-pyspark-job),
+  [#65](https://github.com/mprathirao-stack/grumble-data-platform/issues/65)).
 - The lake on S3-style storage with a catalog service
   ([#66](https://github.com/mprathirao-stack/grumble-data-platform/issues/66)).
 - Storing only the changes between copies so daily copies fit on disk: a daily copy adds about
@@ -297,7 +298,7 @@ platform already answers every question here.
 | Clean (silver) | Types, product taxonomy across four eras, one row per complaint per snapshot (done) | **dbt-core** + dbt-duckdb, **DuckDB** (MIT) |
 | Warehouse (gold) | Star schema, type 2 complaint history, change and transition aggregates, enforcement actions (done) | dbt |
 | Data quality | dbt tests, reconciliation between layers, source freshness, a data contract with the site, table specs (done) | dbt, JSON Schema, zod |
-| Batch engines | Single-machine DuckDB and Polars (done); the benchmark's PySpark queries on Sail (Rust) locally and on Spark in CI (done); one PySpark pipeline job (planned) | Polars (MIT), Sail (Apache 2.0) |
+| Batch engines | Single-machine DuckDB and Polars (done); the benchmark's PySpark queries and the complaint history as a PySpark job, on Sail (Rust) locally and on Spark in CI (done) | Polars (MIT), Sail (Apache 2.0) |
 | Orchestration | One DAG: ingest → lake → transform → test → publish, scheduled daily (done) | **Airflow** (Apache 2.0) |
 | Documents | Enforcement actions as nested records (lists of products, documents and amounts) (done) | DuckDB nested types; a document database was not needed ([D15](decisions.md)) |
 | Serving | Small published files on a static site (done) | Cloudflare Workers (free tier) |

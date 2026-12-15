@@ -489,3 +489,14 @@ which adds a large dependency for one benchmark, or a Java bundled as a Python p
 didn't work: it leaves out a module Spark 4.3 asks for. The cost is that Spark has no timings
 comparable with the others, only a check that it gives the same answers
 ([engine benchmark](engine-benchmark.md)).
+
+## D44. The PySpark history job is a check of portability; dbt stays the way the history is built (2026-12-15, accepted)
+
+The complaint history now also builds as a PySpark job (#65), on Sail here and on Spark in CI, and
+matches dbt's table row for row. It doesn't replace the dbt model: on the real data dbt's SQL on
+DuckDB took 19 seconds and the job on Sail 30, and running both daily would mean two versions of
+the same logic to keep in step. The alternatives were moving the history to PySpark for good, which
+would add an export step and a second engine to the daily run for no gain at this size, or keeping
+the PySpark version as documentation only, which would drift from the model unnoticed. As a CI test
+it can't drift: a change to the dbt model that the job doesn't follow fails the build
+([engine benchmark](engine-benchmark.md#the-history-as-a-pyspark-job)).
