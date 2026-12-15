@@ -18,7 +18,7 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | check | `grumble check` | Keeps today's bulk file as one Parquet file, only to check the API against; the zip is deleted | 2 |
 | enforcement | `grumble enforcement --every-days 7` | Fetches the CFPB's enforcement actions if a weekly copy is due (one page every 1.5 seconds), then loads the newest copy | 2 |
 | build | `grumble build` | `dbt build`: every model and every data test; then the dbt docs | 0 |
-| publish | `grumble publish --out web/.data-next` | The site's data files, validated against the contract, into a staging folder | 1 |
+| publish | `grumble publish --out web/.data-next` | The site's data files, validated against the contract, into a staging folder; the forecast's training run is logged to MLflow in `models/` | 1 |
 | report | `grumble report --out web/.data-next` | The findings report, into the same staging folder | 1 |
 | promote | `grumble promote web/.data-next` | Swaps the staging folder in as the site's data, all at once | 1 |
 | status | `grumble status --run-id …` | Writes the status page's data: always runs, even after a failure | 0 |

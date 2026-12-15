@@ -209,6 +209,8 @@ data concept (built or planned) shows up in the project.
   breaking change.
 - [Operations](docs/operations.md): the daily run, its objectives, settings, what to do when it
   fails, and [postmortems](docs/postmortems/).
+- [Model card](docs/model-card.md): the late-response model's use, data, scores against its
+  baseline and limits. Every training run is logged to MLflow.
 - [Findings](notebooks/findings.py): a marimo notebook over the warehouse, exported with the site
   (code hidden) to `/data/findings/`. It runs in CI on the synthetic sample.
 - Warehouse docs (dbt): every table and column, its tests, its SQL and the lineage graph, published with

@@ -4,7 +4,8 @@ A company has 15 days to answer a complaint, and the CFPB records whether it did
 in 200 gets a late answer. This model estimates, when the CFPB sends a complaint to a company, how
 likely the answer is to be late. The code is in
 [`src/grumble/late_response.py`](../src/grumble/late_response.py); run it with
-`uv run grumble late-response`.
+`uv run grumble late-response`; each run is logged to MLflow and registered as a new model version.
+The [model card](model-card.md) sums it up on one page.
 
 ## What it may use
 

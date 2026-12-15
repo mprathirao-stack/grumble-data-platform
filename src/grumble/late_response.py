@@ -67,6 +67,20 @@ EARLY_STOP = 50
 RISK_BANDS = (0.0, 0.001, 0.005, 0.02, 0.05, 0.2, 0.5, 1.0)
 
 
+def settings() -> dict[str, Any]:
+    """Every setting a run depends on, for the experiment log."""
+    return {
+        **{f"lgb.{k}": v for k, v in PARAMS.items()},
+        "months": MONTHS,
+        "final_below": FINAL_BELOW,
+        "smoothing": SMOOTHING,
+        "min_category": f"company {MIN_CATEGORY['company']}, others {DEFAULT_MIN}",
+        "max_trees": MAX_TREES,
+        "early_stop": EARLY_STOP,
+        "inputs": ", ".join([*CATEGORIES, *NUMBERS, "recent_rate", "recent_n"]),
+    }
+
+
 def add_months(d: date, n: int) -> date:
     m = d.year * 12 + d.month - 1 + n
     return date(m // 12, m % 12 + 1, 1)
@@ -157,6 +171,10 @@ class Encoder:
             keep = counts.filter(pl.col("len") >= MIN_CATEGORY.get(column, DEFAULT_MIN))
             self.codes[column] = {v: i for i, v in enumerate(sorted(keep[column].to_list()))}
 
+    def state(self) -> dict[str, Any]:
+        """What scoring new complaints needs besides the trees: the codes and the overall rate."""
+        return {"overall": self.overall, "smoothing": SMOOTHING, "codes": self.codes}
+
     @property
     def names(self) -> list[str]:
         return [*CATEGORIES, *NUMBERS, "recent_rate", "recent_n"]
@@ -186,8 +204,8 @@ def dataset(encoder: Encoder, frame: pl.DataFrame, reference: lgb.Dataset | None
     )
 
 
-def choose_trees(train: pl.DataFrame, validation: pl.DataFrame) -> int:
-    """The number of trees with the best validation average precision."""
+def choose_trees(train: pl.DataFrame, validation: pl.DataFrame) -> tuple[int, float]:
+    """The number of trees with the best validation average precision, and that precision."""
     encoder = Encoder(train)
     fitted = dataset(encoder, train)
     model = lgb.train(
@@ -197,7 +215,8 @@ def choose_trees(train: pl.DataFrame, validation: pl.DataFrame) -> int:
         valid_sets=[dataset(encoder, validation, reference=fitted)],
         callbacks=[lgb.early_stopping(EARLY_STOP, verbose=False)],
     )
-    return max(int(model.best_iteration), 1)
+    best = float(model.best_score["valid_0"]["average_precision"])
+    return max(int(model.best_iteration), 1), round(best, 4)
 
 
 def fit(train: pl.DataFrame, trees: int) -> tuple[lgb.Booster, Encoder]:
@@ -241,7 +260,20 @@ def iso(period: tuple[date, date]) -> dict[str, str]:
     return {"from": period[0].isoformat()[:7], "to": add_months(period[1], -1).isoformat()[:7]}
 
 
+@dataclass(frozen=True)
+class Trained:
+    result: dict[str, Any]  # the periods, settings and scores, as written to late_response.json
+    model: lgb.Booster  # trained on the validation months, as scored on the test months
+    encoder: Encoder
+
+
 def evaluate(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
+    """The periods and test scores of `train_and_test`, or None (the sample)."""
+    trained = train_and_test(con)
+    return None if trained is None else trained.result
+
+
+def train_and_test(con: duckdb.DuckDBPyConnection) -> Trained | None:
     """Choose the trees on validation, retrain on the months before the test, score the test
     months against the baseline. None when there are too few final months (the sample)."""
     last = last_final_month(con)
@@ -253,7 +285,7 @@ def evaluate(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
     }
     if any(f.height == 0 or f["late"].sum() == 0 for f in frames.values()):
         return None
-    trees = choose_trees(frames["train"], frames["validation"])
+    trees, validation_ap = choose_trees(frames["train"], frames["validation"])
     model, encoder = fit(frames["validation"], trees)
     test = frames["test"]
     late = test["late"].to_numpy()
@@ -261,9 +293,10 @@ def evaluate(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
     baseline = recent_rate(test, encoder.overall)
     gain = dict(zip(encoder.names, model.feature_importance("gain"), strict=True))
     total = sum(gain.values()) or 1.0
-    return {
+    result = {
         "periods": {name: iso(getattr(periods, name)) for name in ("train", "validation", "test")},
         "trees": trees,
+        "validation_average_precision": validation_ap,
         "test": {
             "complaints": len(late),
             "late": int(late.sum()),
@@ -278,3 +311,4 @@ def evaluate(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
             k: round(float(v / total), 3) for k, v in sorted(gain.items(), key=lambda kv: -kv[1])
         },
     }
+    return Trained(result, model, encoder)
