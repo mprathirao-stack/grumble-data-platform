@@ -548,3 +548,13 @@ neither a failed publish nor a stopped job can make the counts wrong. The daily 
 nothing reads a live stream of Grumble's data, and the broker would be one more process that has to
 be running at 11:30 ([streaming](streaming.md)).
 
+## D48. Every scored run of an AI feature is published, with its misses (2026-12-15, accepted)
+
+#127 puts the AI features' scores on [one page](https://grumble.mprathi.com/quality). The page reads
+them from the results files in `evals/`, so a score can't be typed in or go stale, and a missing file
+fails the build. It shows every run, not the latest: three identical runs of the plain-English
+questions got 7, 7 and 5 of 9 held-out questions right, and any one of them alone would mislead.
+Held-out scores come first, counts carry a 95% interval, and each feature shows examples it got
+wrong. Considered: one overall score per feature. Rejected because the features are measured on
+different things, and a single number hides how small some of the test sets are. Company summaries
+have no test of their own, and the page says so.

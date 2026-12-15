@@ -282,6 +282,12 @@ Sizes are rough estimates in working days.
   questions and the optional fine-tuning comparison, each with an evaluation.
 - **M8, platform at scale (about 9 days).** Spark, S3-style storage and a catalog service, lineage
   and a metadata catalog, Kafka, change-only storage, a benchmark.
+- **M9, product desk (started).** The product work around the AI. The
+  [AI quality page](https://grumble.mprathi.com/quality) shows every AI feature's scores and misses
+  (done, [#127](https://github.com/mprathirao-stack/grumble-data-platform/issues/127)). Planned: a
+  weekly review written from Grumble's own numbers (#128), an approval desk for drafts that lead to an
+  action (#129), a morning brief (#130), PRD drafts (#131), feedback from readers and AI reviewers
+  grouped into draft issues (#132), and tested changes proposed by a coding agent (#133).
 
 The order follows what each step adds: first the operations gaps a reviewer would notice, then a
 first AI slice on the enforcement orders, because the orders are the richest text Grumble holds and
