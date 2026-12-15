@@ -23,6 +23,7 @@ from grumble import (
     match,
     ops,
     paths,
+    prd,
     publish,
     report,
     restore,
@@ -110,6 +111,28 @@ def run_review(args: argparse.Namespace) -> int:
     except (httpx.HTTPError, duckdb.Error, OSError) as error:
         print(f"review: no new review ({type(error).__name__}); trying again next run")
     review.render(paths.REVIEWS, args.out)
+    return 0
+
+
+def run_prd(args: argparse.Namespace) -> int:
+    """Draft an issue's requirements onto the approval desk, or write the document as it stands."""
+    import httpx
+
+    asked = prd.issue(args.issue)
+    if args.render:
+        prd.OUT.mkdir(parents=True, exist_ok=True)
+        target = prd.OUT / f"{args.issue}.md"
+        target.write_text(prd.render(args.issue, asked["title"], paths.DATA_DIR))
+        print(f"prd: wrote {target}")
+        return 0
+    docs, now = paths.PROJECT_ROOT / "docs", datetime.now(UTC)
+    with httpx.Client(base_url=args.endpoint, timeout=180) as client:
+        done = prd.run(args.issue, asked, docs, paths.DATA_DIR, client, now)
+    print(f"prd: drafted {', '.join(done['drafted']) or 'nothing new'}; decide with `grumble desk`")
+    for section, problems in done["dropped"].items():
+        print(f"prd: {section}: dropped {len(problems)} ({'; '.join(problems)})")
+    for section in done["empty"]:
+        print(f"prd: {section}: no usable draft; a person has to write it")
     return 0
 
 
@@ -297,6 +320,21 @@ def main(argv: list[str] | None = None) -> int:
     morning.add_argument("--site", help="the live site, to check that the last deploy reached it")
     desk_page = sub.add_parser("desk", help="open the approval desk, on this machine only (#129)")
     desk_page.add_argument("--port", type=int, default=2719)
+    desk_page.add_argument(
+        "--host", default="127.0.0.1", help="another private address of this machine to open it on"
+    )
+    requirements = sub.add_parser(
+        "prd", help="draft an issue's requirements for a person to accept or rewrite (#131)"
+    )
+    requirements.add_argument("issue", type=int, help="the GitHub issue's number")
+    requirements.add_argument(
+        "--render", action="store_true", help="write docs/prds/<issue>.md from the desk"
+    )
+    requirements.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_PRD_ENDPOINT", prd.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
+    )
     weekly = sub.add_parser(
         "review", help="write the weekly review with a local model, every number checked (#128)"
     )
@@ -581,16 +619,18 @@ def run(args: argparse.Namespace) -> int:
         return run_ask(args)
     elif args.step == "incident":
         return run_incident(args)
+    elif args.step == "prd":
+        return run_prd(args)
     elif args.step == "brief":
         now = datetime.now(UTC)
         made = brief.build(paths.DATA_DIR, paths.WEB_DATA, now, args.site)
         brief.save(paths.DATA_DIR, made)
         print(brief.text(paths.DATA_DIR, now))
     elif args.step == "desk":
-        # this machine only, and only with the token in the printed link: `marimo run` has no token
-        # unless asked, and another account on the machine could then approve drafts
+        # this machine only unless --host says otherwise, and only with the token in the printed
+        # link: `marimo run` has no token unless asked, and then anyone who can reach it can decide
         command = [str(Path(sys.executable).parent / "marimo"), "run", "--headless", "--token"]
-        command += ["--host", "127.0.0.1", "--port", str(args.port)]
+        command += ["--host", args.host, "--port", str(args.port)]
         command.append(str(paths.PROJECT_ROOT / "notebooks" / "desk.py"))
         return subprocess.run(command, check=False).returncode
     elif args.step == "review":

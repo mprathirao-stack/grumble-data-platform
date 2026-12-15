@@ -412,7 +412,12 @@ NOT_SCORED = [
         "reason": "Every number is checked against the page's own facts before a summary is "
         "published. How well the summaries read, and whether they pick the right point, has not "
         "been scored.",
-    }
+    },
+    {
+        "name": "Product requirement drafts",
+        "reason": "Code checks that each quote is in its source, and a person accepts, rewrites or "
+        "sends back every section. The counts of those decisions are below.",
+    },
 ]
 
 

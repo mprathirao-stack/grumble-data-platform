@@ -23,15 +23,22 @@ def _(mo):
 
 
 @app.cell
-def _(UTC, brief, datetime, desk, message, mo, paths, version):
+def _(mo):
+    decided = mo.ui.checkbox(label="Also show drafts already decided, to change one")
+    return (decided,)
+
+
+@app.cell
+def _(UTC, brief, datetime, decided, desk, message, mo, paths, version):
     version()
     desk.add_incidents(paths.DATA_DIR)
-    waiting = {
-        f"{desk.KINDS[d['kind']]}: {d['title']} ({d['id']})": d
-        for d in desk.waiting(paths.DATA_DIR)
+    waiting = desk.waiting(paths.DATA_DIR)
+    shown = {
+        f"{desk.KINDS[d['kind']]}, {d['state']}: {d['title']} ({d['id']})": d
+        for d in (desk.drafts(paths.DATA_DIR) if decided.value else waiting)
     }
     pick = mo.ui.dropdown(
-        options=waiting, value=next(iter(waiting), None), label="Draft", full_width=True
+        options=shown, value=next(iter(shown), None), label="Draft", full_width=True
     )
     mo.vstack(
         [
@@ -41,7 +48,8 @@ def _(UTC, brief, datetime, desk, message, mo, paths, version):
                 f"{len(waiting)} waiting. Nothing a model drafts here is acted on until you decide."
             ),
             mo.plain_text(message()),
-            pick if waiting else mo.md("No drafts need a decision."),
+            decided,
+            pick if shown else mo.md("No drafts need a decision."),
         ]
     )
     return (pick,)
