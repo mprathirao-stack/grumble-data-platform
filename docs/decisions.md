@@ -518,3 +518,16 @@ silver and gold tables built through the catalog were identical to the build fro
 checks the same on the fixture every time. Production stays on files with its SQLite catalog: on
 one machine the services add two more things that must be running for the 11:30 run, and nothing
 that run needs ([lakehouse](lakehouse.md)).
+
+## D46. OpenMetadata runs in CI only; the daily run's Airflow lineage stays off (2026-12-15, accepted)
+
+#67 sends Grumble's lineage to a metadata catalog, OpenMetadata (Apache 2.0, the catalog the M8
+plan named). It accepts OpenLineage events directly and shows owners, descriptions and column
+lineage on one page. Its quickstart runs as containers: the Java server, Postgres, Elasticsearch
+and a migration step. This machine has no Docker for the pipeline's account and no local Java (the
+same reason Spark runs in CI only, D43). So the `openmetadata` workflow
+starts it from OpenMetadata's own Compose file on GitHub's runner, loads the fixture build, checks
+that every model, owner and column lineage arrived, and keeps the screenshots. The lineage events
+themselves are made locally and on every CI run, and written to a file (`grumble lineage`). The
+daily run's Airflow has the OpenLineage provider but no transport: with no catalog running next to
+it, there is nowhere to send events. Turning it on is two settings ([lineage](lineage.md)).
