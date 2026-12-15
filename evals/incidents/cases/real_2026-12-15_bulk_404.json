@@ -1,0 +1,248 @@
+{
+ "case": "real_2026-12-15_bulk_404",
+ "set": "tuning",
+ "cause": "source unavailable",
+ "how": "the real scheduled run of 15 Dec 2026: the CFPB's bulk file URL answered 404",
+ "bundle": {
+  "run_id": "scheduled__2026-12-15T11:30:00+00:00",
+  "failed_step": "check",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T11:30:11+00:00",
+    "seconds": 0.0,
+    "ok": true,
+    "error": null,
+    "read_bytes": 8192,
+    "written_bytes": 0,
+    "data_bytes": 7684781060
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T11:30:18+00:00",
+    "seconds": 0.0,
+    "ok": true,
+    "error": null,
+    "read_bytes": 4096,
+    "written_bytes": 0,
+    "data_bytes": 7684781230
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T11:30:23+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": 8851456,
+    "written_bytes": 77824,
+    "data_bytes": 7684781408
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T11:30:28+00:00",
+    "seconds": 781.2,
+    "ok": false,
+    "error": "In processing pipe `complaints`: extraction of resource `complaints` in `generator` `complaints` caused an exception: The read operation timed out",
+    "read_bytes": 39264256,
+    "written_bytes": 6909952,
+    "data_bytes": 7691583733
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T11:53:38+00:00",
+    "seconds": 119.6,
+    "ok": false,
+    "error": "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+    "read_bytes": 32079872,
+    "written_bytes": 6840320,
+    "data_bytes": 7698373145
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T12:05:59+00:00",
+    "seconds": 692.9,
+    "ok": true,
+    "error": null,
+    "read_bytes": 76886016,
+    "written_bytes": 120393728,
+    "data_bytes": 7718091086
+   },
+   {
+    "step": "check",
+    "started_at": "2026-12-15T12:17:43+00:00",
+    "seconds": 0.7,
+    "ok": false,
+    "error": "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+    "read_bytes": 839680,
+    "written_bytes": 0,
+    "data_bytes": 7718091345
+   },
+   {
+    "step": "check",
+    "started_at": "2026-12-15T12:27:48+00:00",
+    "seconds": 0.2,
+    "ok": false,
+    "error": "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+    "read_bytes": 0,
+    "written_bytes": 0,
+    "data_bytes": 7718091599
+   },
+   {
+    "step": "check",
+    "started_at": "2026-12-15T12:37:59+00:00",
+    "seconds": 0.4,
+    "ok": false,
+    "error": "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+    "read_bytes": 0,
+    "written_bytes": 0,
+    "data_bytes": 7718091853
+   },
+   {
+    "step": "status",
+    "started_at": "2026-12-15T12:38:21+00:00",
+    "seconds": 0.0,
+    "ok": false,
+    "error": "exited with code 1",
+    "read_bytes": 139264,
+    "written_bytes": 28672,
+    "data_bytes": 7718097065
+   }
+  ],
+  "step_output": {
+   "preflight": [
+    "checkout: v0.39.0",
+    "warning: `VIRTUAL_ENV=orchestration/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+    "preflight: 145.8 GB free on the data disk",
+    "Command exited with return code 0"
+   ],
+   "fetch": [
+    "warning: `VIRTUAL_ENV=orchestration/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+    "bulk copy of 2026-12-09 is recent enough; not fetching",
+    "Command exited with return code 0"
+   ],
+   "bronze": [
+    "warning: `VIRTUAL_ENV=orchestration/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+    "bronze: every snapshot is already loaded",
+    "Command exited with return code 0"
+   ],
+   "api": [
+    "warning: `VIRTUAL_ENV=orchestration/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+    "Pipeline cfpb_api load step finished in 2 minutes and 8.82 seconds",
+    "1 load package(s) were loaded to destination duckdb and into dataset bronze_api",
+    "The duckdb destination used duckdb:///~/Career/Portfolio/grumble-data-platform/data/warehouse.duckdb location to store data",
+    "Load package 1797336359.3326745 is LOADED and contains no failed jobs",
+    "Command exited with return code 0"
+   ],
+   "check": [
+    "warning: `VIRTUAL_ENV=orchestration/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+    "Traceback (most recent call last):",
+    "  File \"~/.local/share/grumble/checkout/.venv/bin/grumble\", line 10, in <module>",
+    "    sys.exit(main())",
+    "             ~~~~^^",
+    "  File \"\u2026\u2026/src/grumble/cli.py\", line 218, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026\u2026/src/grumble/ops.py\", line 133, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026\u2026/src/grumble/cli.py\", line 218, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026\u2026/src/grumble/cli.py\", line 341, in run",
+    "    copy = check.refresh(paths.RAW_BULK, paths.BRONZE, paths.CHECK)",
+    "  File \"\u2026\u2026/src/grumble/ingest/check.py\", line 50, in refresh",
+    "    head.raise_for_status()",
+    "    ~~~~~~~~~~~~~~~~~~~~~^^",
+    "  File \"\u2026\u2026/site-packages/httpx/_models.py\", line 829, in raise_for_status",
+    "    raise HTTPStatusError(message, request=request, response=self)",
+    "httpx.HTTPStatusError: Client error '404 Not Found' for url 'https://files.consumerfinance.gov/ccdb/complaints.csv.zip'",
+    "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+    "Command exited with return code 1"
+   ],
+   "status": [
+    "warning: `VIRTUAL_ENV=orchestration/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+    "status: run failed at check",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": "2026-12-14T17:58:42.744290Z",
+  "dbt_failures": [],
+  "copies": [
+   {
+    "copy": "2025-12-07",
+    "complaints": 12311715,
+    "bytes": 183475434,
+    "kind": "lake, stored in full"
+   },
+   {
+    "copy": "2026-08-15",
+    "complaints": 17119590,
+    "bytes": 150498390,
+    "kind": "lake, stored in full"
+   },
+   {
+    "copy": "2026-10-21",
+    "complaints": 18560908,
+    "bytes": 162938246,
+    "kind": "lake, stored in full"
+   },
+   {
+    "copy": "2026-12-09",
+    "complaints": 19739532,
+    "bytes": 173999632,
+    "kind": "lake, stored in full"
+   }
+  ],
+  "previous_runs": [
+   {
+    "run_id": "manual__2026-12-10T15:12:58.770150+00:00",
+    "finished_at": "2026-12-10T15:26:15+00:00",
+    "status": "succeeded",
+    "failed_step": null
+   },
+   {
+    "run_id": "manual__2026-12-10T15:45:23.286013+00:00",
+    "finished_at": "2026-12-10T15:49:46+00:00",
+    "status": "succeeded",
+    "failed_step": null
+   },
+   {
+    "run_id": "scheduled__2026-12-11T11:30:00+00:00",
+    "finished_at": "2026-12-11T11:38:01+00:00",
+    "status": "succeeded",
+    "failed_step": null
+   },
+   {
+    "run_id": "scheduled__2026-12-12T11:30:00+00:00",
+    "finished_at": "2026-12-12T11:38:52+00:00",
+    "status": "succeeded",
+    "failed_step": null
+   },
+   {
+    "run_id": "scheduled__2026-12-13T11:30:00+00:00",
+    "finished_at": "2026-12-13T11:44:39+00:00",
+    "status": "succeeded",
+    "failed_step": null
+   },
+   {
+    "run_id": "scheduled__2026-12-14T11:30:00+00:00",
+    "finished_at": "2026-12-14T11:39:15+00:00",
+    "status": "succeeded",
+    "failed_step": null
+   },
+   {
+    "run_id": "manual__2026-12-14T17:38:45.763609+00:00",
+    "finished_at": "2026-12-14T17:59:00+00:00",
+    "status": "succeeded",
+    "failed_step": null
+   }
+  ],
+  "sources": {
+   "bulk_file": "HTTP 404 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 117.5,
+   "data_folder_gb": 7.7
+  }
+ }
+}

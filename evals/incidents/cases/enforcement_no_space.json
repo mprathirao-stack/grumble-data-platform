@@ -1,0 +1,113 @@
+{
+ "case": "enforcement_no_space",
+ "set": "held-out",
+ "cause": "out of disk",
+ "how": "the disk fills while the enforcement step saves pages",
+ "bundle": {
+  "run_id": "fault__enforcement_no_space",
+  "failed_step": "enforcement",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:18:40+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 42214
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T13:18:40+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 42382
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T13:18:40+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 42551
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T13:18:40+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 42717
+   },
+   {
+    "step": "check",
+    "started_at": "2026-12-15T13:18:40+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 42885
+   },
+   {
+    "step": "enforcement",
+    "started_at": "2026-12-15T13:18:44+00:00",
+    "seconds": 0.0,
+    "ok": false,
+    "error": "[Errno 28] No space left on device: '\u2026/bronze/enforcement/pages'",
+    "read_bytes": 0,
+    "written_bytes": 0,
+    "data_bytes": 43121
+   }
+  ],
+  "step_output": {
+   "enforcement": [
+    "Traceback (most recent call last):",
+    "  File \"<string>\", line 11, in <module>",
+    "    sys.exit(cli.main(['enforcement']))",
+    "             ~~~~~~~~^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/ops.py\", line 139, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 345, in run",
+    "    got = enforcement.fetch(paths.ENFORCEMENT, http, every_days=args.every_days)",
+    "  File \"<string>\", line 8, in fetch",
+    "    raise OSError(errno.ENOSPC, os.strerror(errno.ENOSPC), str(folder / 'pages'))",
+    "OSError: [Errno 28] No space left on device: '\u2026'",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": null,
+  "dbt_failures": [],
+  "copies": [
+   {
+    "copy": "2026-12-09",
+    "kind": "lake, stored in full",
+    "complaints": 4,
+    "bytes": 4444
+   }
+  ],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 0.0,
+   "data_folder_gb": 7.9
+  }
+ }
+}

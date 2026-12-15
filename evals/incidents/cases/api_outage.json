@@ -1,0 +1,135 @@
+{
+ "case": "api_outage",
+ "set": "tuning",
+ "cause": "source unavailable",
+ "how": "the CFPB API answers every request with HTTP 503",
+ "bundle": {
+  "run_id": "fault__api_outage",
+  "failed_step": "api",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:16:55+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43119
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T13:16:55+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43287
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T13:16:55+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43456
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T13:16:59+00:00",
+    "seconds": 0.3,
+    "ok": false,
+    "error": "In processing pipe `complaints`: extraction of resource `complaints` in `generator` `complaints` caused an exception: Server error '503 Service Unavailable' for url 'https://www.consumerfinance.gov/da",
+    "read_bytes": 4313088,
+    "written_bytes": 49152,
+    "data_bytes": 73709
+   }
+  ],
+  "step_output": {
+   "api": [
+    "    for pipe_item in pipes:",
+    "                     ^^^^^",
+    "  File \"\u2026/site-packages/dlt/extract/pipe_iterator.py\", line 158, in __next__",
+    "    pipe_item = self._get_source_item()",
+    "  File \"\u2026/site-packages/dlt/extract/pipe_iterator.py\", line 315, in _get_source_item",
+    "    raise ResourceExtractionError(pipe.name, gen, str(ex), \"generator\") from ex",
+    "dlt.extract.exceptions.ResourceExtractionError: In processing pipe `complaints`: extraction of resource `complaints` in `generator` `complaints` caused an exception: Server error '503 Service Unavailable' for url 'https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=10000&date_received_min=2026-11-15&sort=created_date_desc&no_aggs=true'",
+    "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+    "",
+    "The above exception was the direct cause of the following exception:",
+    "",
+    "Traceback (most recent call last):",
+    "  File \"<string>\", line 9, in <module>",
+    "    sys.exit(cli.main(['api']))",
+    "             ~~~~~~~~^^^^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/ops.py\", line 139, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 336, in run",
+    "    info = api.run(paths.WAREHOUSE, paths.DLT_STATE)",
+    "  File \"\u2026/src/grumble/ingest/api.py\", line 160, in run",
+    "    return pipeline.run(source(client, today, pause))",
+    "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 242, in _wrap",
+    "    step_info = f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 290, in _wrap",
+    "    return f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 835, in run",
+    "    self.extract(",
+    "    ~~~~~~~~~~~~^",
+    "        data,",
+    "        ^^^^^",
+    "    ...<8 lines>...",
+    "        loader_file_format=loader_file_format,",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "    )",
+    "    ^",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 242, in _wrap",
+    "    step_info = f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 181, in _wrap",
+    "    return f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 195, in _wrap",
+    "    rv = f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 290, in _wrap",
+    "    return f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 536, in extract",
+    "    raise PipelineStepFailed(",
+    "    ...<5 lines>...",
+    "    ) from exc",
+    "dlt.pipeline.exceptions.PipelineStepFailed: Pipeline execution failed at `step=extract` when processing package with `load_id=1797340620.004482` with exception:",
+    "",
+    "<class 'dlt.extract.exceptions.ResourceExtractionError'>",
+    "In processing pipe `complaints`: extraction of resource `complaints` in `generator` `complaints` caused an exception: Server error '503 Service Unavailable' for url 'https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=10000&date_received_min=2026-11-15&sort=created_date_desc&no_aggs=true'",
+    "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": null,
+  "dbt_failures": [],
+  "copies": [
+   {
+    "copy": "2026-11-25",
+    "kind": "lake, stored in full",
+    "complaints": 4,
+    "bytes": 4457
+   }
+  ],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 503 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 117.5,
+   "data_folder_gb": 7.7
+  }
+ }
+}

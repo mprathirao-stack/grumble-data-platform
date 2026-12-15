@@ -1,0 +1,135 @@
+{
+ "case": "api_renamed_field",
+ "set": "held-out",
+ "cause": "source changed shape",
+ "how": "the API sends complaintId instead of complaint_id",
+ "bundle": {
+  "run_id": "fault__api_renamed_field",
+  "failed_step": "api",
+  "run_lines": [
+   {
+    "step": "preflight",
+    "started_at": "2026-12-15T13:18:35+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43115
+   },
+   {
+    "step": "fetch",
+    "started_at": "2026-12-15T13:18:35+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43283
+   },
+   {
+    "step": "bronze",
+    "started_at": "2026-12-15T13:18:35+00:00",
+    "seconds": 0.1,
+    "ok": true,
+    "error": null,
+    "read_bytes": null,
+    "written_bytes": null,
+    "data_bytes": 43452
+   },
+   {
+    "step": "api",
+    "started_at": "2026-12-15T13:18:38+00:00",
+    "seconds": 0.1,
+    "ok": false,
+    "error": "In processing pipe `complaints`: extraction of resource `complaints` in `generator` `complaints` caused an exception: 'complaint_id'",
+    "read_bytes": 0,
+    "written_bytes": 49152,
+    "data_bytes": 72324
+   }
+  ],
+  "step_output": {
+   "api": [
+    "    ^",
+    "  File \"\u2026/site-packages/dlt/extract/extract.py\", line 610, in _extract_single_source",
+    "    for pipe_item in pipes:",
+    "                     ^^^^^",
+    "  File \"\u2026/site-packages/dlt/extract/pipe_iterator.py\", line 158, in __next__",
+    "    pipe_item = self._get_source_item()",
+    "  File \"\u2026/site-packages/dlt/extract/pipe_iterator.py\", line 315, in _get_source_item",
+    "    raise ResourceExtractionError(pipe.name, gen, str(ex), \"generator\") from ex",
+    "dlt.extract.exceptions.ResourceExtractionError: In processing pipe `complaints`: extraction of resource `complaints` in `generator` `complaints` caused an exception: 'complaint_id'",
+    "",
+    "The above exception was the direct cause of the following exception:",
+    "",
+    "Traceback (most recent call last):",
+    "  File \"<string>\", line 11, in <module>",
+    "    sys.exit(cli.main(['api']))",
+    "             ~~~~~~~~^^^^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in main",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/src/grumble/ops.py\", line 139, in timed_step",
+    "    code = fn()",
+    "  File \"\u2026/src/grumble/cli.py\", line 266, in <lambda>",
+    "    return ops.timed_step(paths.DATA_DIR, run_id, args.step, folders, lambda: run(args))",
+    "                                                                              ~~~^^^^^^",
+    "  File \"\u2026/src/grumble/cli.py\", line 336, in run",
+    "    info = api.run(paths.WAREHOUSE, paths.DLT_STATE)",
+    "  File \"\u2026/src/grumble/ingest/api.py\", line 160, in run",
+    "    return pipeline.run(source(client, today, pause))",
+    "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 242, in _wrap",
+    "    step_info = f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 290, in _wrap",
+    "    return f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 835, in run",
+    "    self.extract(",
+    "    ~~~~~~~~~~~~^",
+    "        data,",
+    "        ^^^^^",
+    "    ...<8 lines>...",
+    "        loader_file_format=loader_file_format,",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "    )",
+    "    ^",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 242, in _wrap",
+    "    step_info = f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 181, in _wrap",
+    "    return f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 195, in _wrap",
+    "    rv = f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 290, in _wrap",
+    "    return f(self, *args, **kwargs)",
+    "  File \"\u2026/site-packages/dlt/pipeline/pipeline.py\", line 536, in extract",
+    "    raise PipelineStepFailed(",
+    "    ...<5 lines>...",
+    "    ) from exc",
+    "dlt.pipeline.exceptions.PipelineStepFailed: Pipeline execution failed at `step=extract` when processing package with `load_id=1797340718.1700554` with exception:",
+    "",
+    "<class 'dlt.extract.exceptions.ResourceExtractionError'>",
+    "In processing pipe `complaints`: extraction of resource `complaints` in `generator` `complaints` caused an exception: 'complaint_id'",
+    "Command exited with return code 1"
+   ]
+  },
+  "dbt_built_at": null,
+  "dbt_failures": [],
+  "copies": [
+   {
+    "copy": "2026-11-25",
+    "kind": "lake, stored in full",
+    "complaints": 4,
+    "bytes": 4457
+   }
+  ],
+  "previous_runs": [],
+  "sources": {
+   "bulk_file": "HTTP 200 from https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+   "api": "HTTP 200 from https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
+  },
+  "disk": {
+   "free_gb": 117.5,
+   "data_folder_gb": 7.7
+  }
+ }
+}
