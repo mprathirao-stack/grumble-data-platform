@@ -110,3 +110,31 @@ def test_a_rebuild_that_differs_from_bronze_fails(data: Path):
     Path(f"{path}.new").replace(path)
     with pytest.raises(restore.RestoreError, match="differs from bronze"):
         restore.drill(data, archive_of(data), "Grumble archive", DAY)
+
+
+def test_the_drill_checks_a_copy_stored_as_changes(tmp_path: Path):
+    """#32: the archived zip is compared with the copy rebuilt from the lake's change file."""
+    data = tmp_path / "data"
+    earlier = data / "raw" / "bulk" / "2026-11-25"
+    earlier.mkdir(parents=True)
+    with zipfile.ZipFile(earlier / "complaints.csv.zip", "w") as zf:
+        zf.write(FIXTURE.with_name("complaints_sample_earlier.csv"), "complaints.csv")
+    (earlier / "manifest.json").write_text(
+        json.dumps({"snapshot_date": "2026-11-25", "sha256": "0" * 64})
+    )
+    (data / "bronze").mkdir()
+    bronze.load_snapshot(earlier, data / "bronze")
+
+    raw = data / "raw" / "bulk" / DAY
+    raw.mkdir(parents=True)
+    with zipfile.ZipFile(raw / "complaints.csv.zip", "w") as zf:
+        zf.write(FIXTURE, "complaints.csv")
+    zipped = (raw / "complaints.csv.zip").read_bytes()
+    (raw / "manifest.json").write_text(
+        json.dumps({"snapshot_date": DAY, "sha256": hashlib.sha256(zipped).hexdigest()})
+    )
+    assert bronze.load_snapshot(raw, data / "bronze").changes is not None
+    (raw / "complaints.csv.zip").unlink()
+
+    archive = FakeArchive({f"complaints-{DAY}.csv.zip": zipped})
+    assert restore.drill(data, archive, "Grumble archive", DAY).rows == 4

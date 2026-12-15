@@ -274,7 +274,7 @@ def dbt_build(project_dir: Path, target: Path, data_dir: Path, check_copy: bool 
     """dbt build (every model and test), then the docs into a separate folder so the build's
     run_results.json, which the site reports, is never overwritten. dbt reads and writes data_dir.
     check_copy: the same-day copy in data/check exists, so the current state of every complaint
-    (the site's headline numbers, the API reconciliation) comes from it, not the weekly copy."""
+    (the headline numbers, the API reconciliation) comes from it, not the lake's newest copy."""
     dbt = Path(sys.executable).parent / "dbt"
     common = ["--project-dir", str(project_dir), "--profiles-dir", str(project_dir)]
     if check_copy:

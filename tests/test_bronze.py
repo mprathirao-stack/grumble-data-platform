@@ -105,3 +105,74 @@ def test_the_drop_check_ignores_an_older_copy_being_backfilled(tmp_path):
     # an old copy is expected to be smaller than today's
     older = make_snapshot(tmp_path, first_rows(1), "2026-11-25")
     assert bronze.load_snapshot(older, bronze_dir).rows == 1
+
+
+EARLIER = Path(__file__).parent / "fixtures" / "complaints_sample_earlier.csv"
+
+
+def test_a_later_copy_is_stored_as_its_changes_and_rebuilds_exactly(tmp_path):
+    """#32: after the first copy, bronze keeps only the rows that are new, changed or removed."""
+    bronze_dir = tmp_path / "bronze"
+    bronze_dir.mkdir()
+    first = bronze.load_snapshot(
+        make_snapshot(tmp_path, EARLIER.read_text(), "2026-11-25"), bronze_dir
+    )
+    assert first.changes is None  # the first copy is stored in full
+    later = bronze.load_snapshot(
+        make_snapshot(tmp_path, FIXTURE.read_text(), "2026-12-09"), bronze_dir
+    )
+
+    # 1001 is new; 1002 and 1003 changed; 1004 is the same in every column the new file has
+    # (the older file's extra columns don't count); 1005 is gone
+    assert later.rows == 4
+    assert later.changes == {"added": 1, "changed": 2, "removed": 1}
+    con = duckdb.connect()
+    stored = con.execute(
+        f"SELECT complaint_id, _change, product IS NULL FROM {bronze.READ} ORDER BY 1",
+        [str(later.path)],
+    ).fetchall()
+    assert stored == [
+        ("1001", "added", False),
+        ("1002", "changed", False),
+        ("1003", "changed", False),
+        ("1005", "removed", True),  # a removal keeps only the complaint's ID
+    ]
+    assert bronze.copy_rows(later.path) == 4
+    assert [(c.date, c.changes) for c in bronze.copies(bronze_dir)] == [
+        ("2026-11-25", False),
+        ("2026-12-09", True),
+    ]
+
+    # rebuilt from the changes, the copy is exactly what a full load of the same file gives
+    full_dir = tmp_path / "full"
+    full_dir.mkdir()
+    full = bronze.load_snapshot(make_snapshot(tmp_path / "again", FIXTURE.read_text()), full_dir)
+    whole: tuple[str, list[object]] = (f"SELECT * FROM {bronze.READ}", [str(full.path)])
+    assert bronze.fingerprint(con, *bronze.rebuilt_sql(bronze_dir, "2026-12-09")) == (
+        bronze.fingerprint(con, *whole)
+    )
+    written = tmp_path / "check" / "complaints.parquet"
+    bronze.write_copy(bronze_dir, "2026-12-09", written)
+    assert bronze.fingerprint(con, f"SELECT * FROM {bronze.READ}", [str(written)]) == (
+        bronze.fingerprint(con, *whole)
+    )
+
+
+def test_the_drop_check_counts_the_complaints_a_change_file_stands_for(tmp_path):
+    bronze_dir = tmp_path / "bronze"
+    bronze_dir.mkdir()
+    bronze.load_snapshot(make_snapshot(tmp_path, EARLIER.read_text(), "2026-11-25"), bronze_dir)
+    bronze.load_snapshot(make_snapshot(tmp_path, FIXTURE.read_text(), "2026-12-09"), bronze_dir)
+    # the change file holds 4 rows of changes, but stands for a copy of 4 complaints
+    with pytest.raises(bronze.ShrunkCopy, match="2 complaints, the last copy had 4"):
+        bronze.load_snapshot(make_snapshot(tmp_path, first_rows(2), "2026-12-10"), bronze_dir)
+
+
+def test_an_older_copy_is_refused_once_later_ones_are_stored_as_changes(tmp_path):
+    bronze_dir = tmp_path / "bronze"
+    bronze_dir.mkdir()
+    bronze.load_snapshot(make_snapshot(tmp_path, EARLIER.read_text(), "2026-11-25"), bronze_dir)
+    bronze.load_snapshot(make_snapshot(tmp_path, FIXTURE.read_text(), "2026-12-09"), bronze_dir)
+    with pytest.raises(bronze.BackfillRefused):
+        bronze.load_snapshot(make_snapshot(tmp_path, FIXTURE.read_text(), "2026-12-01"), bronze_dir)
+    assert not (bronze_dir / "complaints" / "snapshot_date=2026-12-01").exists()

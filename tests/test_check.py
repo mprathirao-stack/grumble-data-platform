@@ -8,7 +8,7 @@ import duckdb
 import httpx
 
 from grumble.ingest import check
-from grumble.sample import TODAY, land
+from grumble.sample import EARLIER, TODAY, land
 
 MONDAY = "Mon, 14 Dec 2026 10:14:52 GMT"
 TUESDAY = "Tue, 15 Dec 2026 10:20:00 GMT"
@@ -79,3 +79,34 @@ def test_on_a_weekly_copy_day_the_lake_copy_is_reused_not_downloaded(tmp_path: P
     assert rows(copy.path) == rows(
         data / "bronze/complaints/snapshot_date=2026-12-09/complaints.parquet"
     )
+
+
+def test_a_lake_copy_stored_as_changes_is_written_out_in_full(tmp_path: Path):
+    """#32: the lake may hold the copy only as its changes; the check copy is whole."""
+    data = tmp_path / "data"
+    land(data, EARLIER, "2026-11-25")
+    land(data, TODAY, "2026-12-09")  # stored as changes against Nov 25
+    client, calls = fake_cfpb("Wed, 09 Dec 2026 10:14:52 GMT")
+    copy = check.refresh(
+        data / "raw" / "bulk",
+        data / "bronze",
+        data / "check",
+        url="https://cfpb.test/c.zip",
+        client=client,
+    )
+    assert copy.how == "reused the lake's copy"
+    assert calls["get"] == 0
+    with duckdb.connect() as con:
+        ids = con.execute(
+            "select complaint_id from read_parquet(?, hive_partitioning = false) order by 1",
+            [str(copy.path)],
+        ).fetchall()
+        columns = [
+            c[0]
+            for c in con.execute(
+                "describe select * from read_parquet(?, hive_partitioning = false)",
+                [str(copy.path)],
+            ).fetchall()
+        ]
+    assert ids == [("1001",), ("1002",), ("1003",), ("1004",)]
+    assert "_change" not in columns

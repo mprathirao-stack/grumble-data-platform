@@ -26,8 +26,6 @@ import duckdb
 from grumble import drive
 from grumble.ingest import bronze
 
-LOAD_TIME_COLUMN = "_loaded_at"  # the one column a rebuild changes
-
 
 class Archive(Protocol):
     """What the drill needs from the archive: read only (drive.Drive provides it)."""
@@ -89,7 +87,14 @@ def drill(data_dir: Path, archive: Archive, folder_name: str, snapshot: str) -> 
         report.rows = rebuilt.rows
 
         with _timed(report, "compare"):
-            if _fingerprint(rebuilt.path) != _fingerprint(lake_file):
+            with duckdb.connect() as con:
+                restored_print = bronze.fingerprint(
+                    con, f"SELECT * FROM {bronze.READ}", [str(rebuilt.path)]
+                )
+                lake_print = bronze.fingerprint(
+                    con, *bronze.rebuilt_sql(data_dir / "bronze", snapshot)
+                )
+            if restored_print != lake_print:
                 raise RestoreError(
                     f"the bronze rebuilt from {name} differs from bronze in the lake"
                 )
@@ -114,21 +119,3 @@ def _sha256(path: Path) -> str:
     for chunk in drive.chunks(path):
         digest.update(chunk)
     return digest.hexdigest()
-
-
-def _fingerprint(parquet: Path) -> list[tuple]:
-    """The row count, and per column a count of values and a sum of their hashes: equal
-    fingerprints mean the same values in every column (bar a hash collision)."""
-    with duckdb.connect() as con:
-        columns = [
-            c[0]
-            for c in con.sql(
-                "DESCRIBE SELECT * FROM read_parquet(?)", params=[str(parquet)]
-            ).fetchall()
-            if c[0] != LOAD_TIME_COLUMN
-        ]
-        # column names come from the file's own schema, quoted; the path is a parameter
-        parts = ", ".join(f'count("{c}"), sum(hash("{c}"))' for c in columns)  # nosec: see above
-        return con.sql(
-            f"SELECT count(*), {parts} FROM read_parquet(?)", params=[str(parquet)]
-        ).fetchall()

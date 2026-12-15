@@ -14,6 +14,9 @@ plus metadata that records which files make up each version of the table.
   commit.
 - Time travel: dbt can rebuild the warehouse from any past commit
   (`dbt build --vars '{lake_snapshot_id: <id>}'`).
+- Changes, not full copies (#32): after the first, a copy's file holds only its changes, with a
+  _change column (bronze.py). The table always has that column, so models can read it before the
+  first change file arrives; in a full copy it is null.
 """
 
 from dataclasses import dataclass
@@ -25,6 +28,8 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from pyiceberg.catalog.sql import SqlCatalog
 from pyiceberg.table import Table
+
+from grumble.ingest import bronze
 
 NAMESPACE = "bronze"
 TABLE = f"{NAMESPACE}.complaints"
@@ -59,7 +64,10 @@ def _table(cat: SqlCatalog, first_file: Path) -> Table:
     if cat.table_exists(TABLE):
         return cat.load_table(TABLE)
     cat.create_namespace_if_not_exists(NAMESPACE)
-    table = cat.create_table(TABLE, schema=bronze_schema(first_file))
+    schema = bronze_schema(first_file)
+    if bronze.CHANGE_COLUMN not in schema.names:
+        schema = schema.append(pa.field(bronze.CHANGE_COLUMN, pa.string()))
+    table = cat.create_table(TABLE, schema=schema)
     with table.update_spec() as spec:
         spec.add_identity(PARTITION_COLUMN)
     return table
@@ -88,6 +96,9 @@ def register(data_dir: Path) -> list[Registered]:
         return []
     cat = catalog(data_dir)
     table = _table(cat, files[0])
+    if bronze.CHANGE_COLUMN not in table.schema().column_names:  # a lake from before #32
+        with table.update_schema() as update:
+            update.union_by_name(pa.schema([pa.field(bronze.CHANGE_COLUMN, pa.string())]))
     known = (
         set(table.inspect.files().column("file_path").to_pylist()) if table.snapshots() else set()
     )
@@ -117,9 +128,11 @@ def history(data_dir: Path) -> dict[str, Any] | None:
     current = table.current_snapshot()
     if current is None:
         return None
+    stored = {c.date: c for c in bronze.copies(data_dir / "bronze")}
     commits = []
     for snap in table.snapshots():
         props = snap.summary.additional_properties if snap.summary else {}
+        copy = stored.get(props.get(RELEASE_PROPERTY, ""))
         commits.append(
             {
                 "snapshot_id": str(snap.snapshot_id),  # 64-bit: a string, so JavaScript keeps it
@@ -131,6 +144,10 @@ def history(data_dir: Path) -> dict[str, Any] | None:
                 "added_rows": int(props.get("added-records", 0)),
                 "total_rows": int(props.get("total-records", 0)),
                 "schema_id": snap.schema_id,
+                # how the copy is stored, its size on disk and the complaints it holds (#32)
+                "stored_as": ("changes" if copy.changes else "full") if copy else None,
+                "bytes": copy.path.stat().st_size if copy else None,
+                "copy_rows": bronze.copy_rows(copy.path) if copy else None,
             }
         )
     return {
