@@ -48,7 +48,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Forty-four decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Forty-five decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -205,7 +205,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Time travel | Reading a table as it was at an earlier commit | `uv run grumble lake`, then build with `lake_snapshot_id` | Built, v0.4 | Data engineering |
 | Nested data | A list inside a row (an action's many amounts) | `bronze_enforcement.actions` uses DuckDB lists and structs ([D15](decisions.md)) | Built, v0.11 | Data engineering |
 | Cold archive | Old raw files moved to cheaper storage | Google Drive, checked by MD5 ([drive.py](../src/grumble/drive.py), [D10](decisions.md)) | Built, v0.7 | Platform |
-| Object storage (S3 API) | The storage cloud lakehouses use | SeaweedFS with an Iceberg REST catalog | Planned, [#66](https://github.com/mprathirao-stack/grumble-data-platform/issues/66) | Platform |
+| Object storage (S3 API) | The storage cloud lakehouses use | The dev lake on SeaweedFS behind a Lakekeeper REST catalog, identical builds to the file lake ([lakehouse](lakehouse.md)) | Built, v0.45 | Platform |
 | Storing only changes | Keeping differences instead of whole copies | Each copy after the first stored as its changes, checked by rebuilding it; `complaints_as_of(day)` rebuilds any copy ([operations](operations.md), [D40](decisions.md)) | Built, [#32](https://github.com/mprathirao-stack/grumble-data-platform/issues/32) | Data engineering |
 
 ### Shaping it

@@ -4,6 +4,9 @@
 #   engines:  the engine benchmark's queries on DuckDB, Polars, Sail and Spark (Java 21), which must
 #             all give the same answers on the fixture, and the PySpark history job, which must build
 #             exactly dbt's table on Sail and Spark; Spark runs only here, never locally.
+#   lakehouse: the lake on S3 storage (SeaweedFS) behind an Iceberg REST catalog (Lakekeeper, on
+#             Postgres), started from scripts/lakehouse-install.sh; the fixture must build
+#             exactly the same tables as from the lake in files.
 #   orchestration: the Airflow DAG (its own environment): it loads, and runs the steps in order.
 #   web:      the site (Biome, types, unit tests, production build, browser and accessibility tests).
 #   secrets:  every push, the whole history is scanned for keys and tokens with gitleaks (MIT).
@@ -31,6 +34,7 @@ jobs:
             pipeline:
               - 'src/**'
               - 'tests/**'
+              - 'scripts/**'
               - 'transform/**'
               - 'contracts/**'
               - 'pyproject.toml'
@@ -122,6 +126,21 @@ jobs:
         run: uv run ty check
       - name: DAG tests
         run: AIRFLOW_HOME="$RUNNER_TEMP/airflow" uv run pytest
+
+  lakehouse:
+    needs: changes
+    if: needs.changes.outputs.pipeline == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install
+        run: uv sync --locked
+      - name: SeaweedFS and Lakekeeper (pinned, checksums checked), and the image's own Postgres
+        run: scripts/lakehouse-install.sh
+      - name: The fixture through S3 and the REST catalog, identical to the file lake's build
+        run: GRUMBLE_REQUIRE_LAKEHOUSE=1 uv run pytest tests/test_lakehouse.py -rs
 
   web:
     needs: changes

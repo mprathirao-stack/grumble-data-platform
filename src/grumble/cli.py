@@ -161,6 +161,10 @@ def main(argv: list[str] | None = None) -> int:
         "--all", action="store_true", help="every snapshot not yet in bronze (default: newest)"
     )
     sub.add_parser("lake", help="register bronze files in the Iceberg table and list its commits")
+    house = sub.add_parser(
+        "lakehouse", help="start or stop local S3 storage and the Iceberg REST catalog (#66)"
+    )
+    house.add_argument("action", choices=("up", "down", "status"))
     sub.add_parser("api", help="pull the last 30 days of complaints from the CFPB API (dlt)")
     enf = sub.add_parser(
         "enforcement", help="fetch the CFPB's enforcement actions (when due) and load them"
@@ -336,6 +340,17 @@ def run(args: argparse.Namespace) -> int:
             if result.new_columns:
                 print(f"note: columns beyond today's 15: {result.new_columns}", file=sys.stderr)
         print_registered(lake.register(paths.DATA_DIR))
+    elif args.step == "lakehouse":
+        from grumble import lakehouse
+
+        if args.action == "up":
+            print(json.dumps(lakehouse.up(), indent=1))
+            print("the lake uses it when GRUMBLE_CATALOG=rest")
+        elif args.action == "down":
+            lakehouse.down()
+            print("lakehouse: stopped")
+        else:
+            print(json.dumps(lakehouse.status(), indent=1))
     elif args.step == "lake":
         print_registered(lake.register(paths.DATA_DIR))
         info = lake.history(paths.DATA_DIR)

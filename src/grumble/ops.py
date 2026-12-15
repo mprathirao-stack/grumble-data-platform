@@ -19,6 +19,8 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from grumble import lakehouse
+
 # The steps of a daily run, in order. The status page lists them all, so a step that never ran
 # (because an earlier one failed) shows as "not run" instead of disappearing.
 STEPS = [
@@ -323,7 +325,7 @@ def dbt_build(project_dir: Path, target: Path, data_dir: Path, check_copy: bool 
             capture_output=True,
             text=True,
             check=False,
-            env={**os.environ, "CFPB_DATA_DIR": str(data_dir)},
+            env={**os.environ, **lakehouse.dbt_env(), "CFPB_DATA_DIR": str(data_dir)},
         )
         if result.returncode != 0:
             failures = [x for x in result.stdout.splitlines() if "ERROR" in x or "FAIL" in x]
