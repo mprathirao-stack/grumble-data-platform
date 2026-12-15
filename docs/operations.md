@@ -23,6 +23,7 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | promote | `grumble promote web/.data-next` | Swaps the staging folder in as the site's data, all at once | 1 |
 | status | `grumble status --run-id …` | Writes the status page's data: always runs, even after a failure | 0 |
 | incident | `grumble incident --run-id …` | After a failed run only: a local model drafts the likely cause for the status page, each claim citing the log lines it came from ([incident drafts](incidents.md)); skipped when no model answers, never fails the run | 0 |
+| review | `grumble review` | Once a week is over: a local model writes its review from facts worked out by code, held back if a number doesn't match ([weekly review](weekly-review.md)); waits for the next run when no model answers, never fails the run | 0 |
 | deploy | the deploy command | Deploys the site's data (portfolio-ship's `ship-data`) | 1 |
 | score | `grumble score` | Scores the last 30 days of complaints for late-response risk and checks the inputs for drift; trains a new model version first when one is due. Stays in the data folder | 0 |
 | summaries | `grumble summaries` | Writes a summary for each company page whose facts changed (about monthly) with a local model, keeping only those whose every number is a fact; skipped when no model answers. The next publish shows them | 0 |
@@ -30,7 +31,7 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | prune | `grumble prune --keep N` | Optional: deletes downloaded zips already landed in bronze, once the archive step passed or is off | 1 |
 
 **A failed step stops the data.** The steps after it don't run, nothing is promoted, and the live
-site keeps yesterday's data. `status`, `incident` and `deploy` still run, so the status page shows
+site keeps yesterday's data. `status`, `incident`, `review` and `deploy` still run, so the status page shows
 the failure (which step, and its error's last line with local folders removed) and a draft of its
 likely cause.
 

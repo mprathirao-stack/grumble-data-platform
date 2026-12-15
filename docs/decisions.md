@@ -558,3 +558,14 @@ Held-out scores come first, counts carry a 95% interval, and each feature shows 
 wrong. Considered: one overall score per feature. Rejected because the features are measured on
 different things, and a single number hides how small some of the test sets are. Company summaries
 have no test of their own, and the page says so.
+
+## D50. The weekly review is published without a person reading it, and code decides what it is about (2026-12-15, accepted)
+
+#128 publishes a review of each week written by a local model. The plan first had a person approve each
+one. They are automatic instead: a review changes nothing, and a weekly approval would mostly delay it.
+What replaces the approval is a set of checks: every sentence cites facts worked out by code, every
+number must be in those facts, and a review that fails three times is held back with a note on the page.
+Corrections are added to a review, never written over it. Drafts that lead to an action, such as a
+GitHub issue, will still need a person's approval (#129). The model chose the main point at first and
+got 6 of 8 held-out weeks right. The order is a fixed rule, so code applies it now and the model only
+writes ([weekly review](weekly-review.md)).

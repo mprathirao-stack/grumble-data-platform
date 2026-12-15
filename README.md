@@ -11,6 +11,7 @@ build data platforms and want to see one done in the open.
 
 **Live site:** [grumble.mprathi.com](https://grumble.mprathi.com) (Cloudflare Workers, free tier) ·
 **[Findings report](https://grumble.mprathi.com/data/findings/)**: what the data shows, every number computed ·
+**[Weekly review](https://grumble.mprathi.com/reviews)**: what happened each week, every number checked ·
 **[AI quality](https://grumble.mprathi.com/quality)**: how every AI feature scores, misses included ·
 **[Status](https://grumble.mprathi.com/status)**: the daily run, its objectives and every recent run ·
 **[Dashboard](https://grumble.mprathi.com/dashboard)**: the metrics filtered by year, product, state and company ·

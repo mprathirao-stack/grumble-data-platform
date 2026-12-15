@@ -284,8 +284,10 @@ Sizes are rough estimates in working days.
   and a metadata catalog, Kafka, change-only storage, a benchmark.
 - **M9, product desk (started).** The product work around the AI. The
   [AI quality page](https://grumble.mprathi.com/quality) shows every AI feature's scores and misses
-  (done, [#127](https://github.com/mprathirao-stack/grumble-data-platform/issues/127)). Planned: a
-  weekly review written from Grumble's own numbers (#128), an approval desk for drafts that lead to an
+  (done, [#127](https://github.com/mprathirao-stack/grumble-data-platform/issues/127)). The
+  [weekly review](https://grumble.mprathi.com/reviews) is written from Grumble's own numbers and checked
+  by code before it is published (done, [weekly review](weekly-review.md),
+  [#128](https://github.com/mprathirao-stack/grumble-data-platform/issues/128)). Planned: an approval desk for drafts that lead to an
   action (#129), a morning brief (#130), PRD drafts (#131), feedback from readers and AI reviewers
   grouped into draft issues (#132), and tested changes proposed by a coding agent (#133).
 
