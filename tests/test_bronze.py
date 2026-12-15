@@ -176,3 +176,14 @@ def test_an_older_copy_is_refused_once_later_ones_are_stored_as_changes(tmp_path
     with pytest.raises(bronze.BackfillRefused):
         bronze.load_snapshot(make_snapshot(tmp_path, FIXTURE.read_text(), "2026-12-01"), bronze_dir)
     assert not (bronze_dir / "complaints" / "snapshot_date=2026-12-01").exists()
+
+
+def test_a_copy_with_repeated_complaint_ids_is_refused_by_name(tmp_path):
+    bronze_dir = tmp_path / "bronze"
+    bronze_dir.mkdir()
+    bronze.load_snapshot(make_snapshot(tmp_path, EARLIER.read_text(), "2026-11-25"), bronze_dir)
+    text = FIXTURE.read_text()
+    doubled = text + text.splitlines()[1] + "\n"  # complaint 1001 twice
+    with pytest.raises(bronze.DuplicateComplaints, match="1 complaint IDs more than once"):
+        bronze.load_snapshot(make_snapshot(tmp_path, doubled, "2026-12-09"), bronze_dir)
+    assert not (bronze_dir / "complaints" / "snapshot_date=2026-12-09").exists()

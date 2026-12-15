@@ -93,6 +93,10 @@ class BackfillRefused(RuntimeError):
     """An older copy can't be added once later copies are stored as changes against each other."""
 
 
+class DuplicateComplaints(RuntimeError):
+    """The copy has the same complaint ID more than once, so it can't be stored as changes."""
+
+
 class ChangesMismatch(RuntimeError):
     """A change file did not rebuild the copy exactly, so it was not kept."""
 
@@ -245,6 +249,16 @@ def write_changes(full: Path, previous: list[Copy], out: Path) -> dict[str, int]
             [str(full)],
         ).fetchall()
         rows = copy_rows(full)
+        repeated = con.execute(
+            f"SELECT {KEY}, count(*) FROM {READ} GROUP BY 1 HAVING count(*) > 1 ORDER BY 2 DESC, 1",
+            [str(full)],
+        ).fetchall()
+        if repeated:
+            examples = ", ".join(f"{k} ({n} times)" for k, n in repeated[:3])
+            raise DuplicateComplaints(
+                f"the copy of {date} has {len(repeated):,} complaint IDs more than once"
+                f" (e.g. {examples}); it was not landed"
+            )
         new_cols = ", ".join(f"n.{quote(c)}" for c in columns)
         old_cols = ", ".join(f"p.{quote(c)}" for c in columns)
         con.execute(
@@ -402,8 +416,12 @@ def load_snapshot(
                 " (see docs/operations.md, 'When the row-count check fails')"
             )
         if earlier and not later:
-            changes = write_changes(part_path, chain(stored, earlier[-1].date), out_path)
-            part_path.unlink()
+            try:
+                changes = write_changes(part_path, chain(stored, earlier[-1].date), out_path)
+            finally:  # kept or refused, the full copy is not: nothing left looks finished
+                part_path.unlink(missing_ok=True)
+                if not out_path.exists():
+                    shutil.rmtree(out_dir, ignore_errors=True)
             return BronzeResult(out_path, rows, new_columns, changes)
         part_path.rename(out_path)
 
