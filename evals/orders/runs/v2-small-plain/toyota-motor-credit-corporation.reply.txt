@@ -1,0 +1,20 @@
+{
+  "laws": [
+    "ECOA"
+  ],
+  "conduct": [
+    "discrimination"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "consumer_remediation",
+    "consumer_notices",
+    "reporting_to_cfpb",
+    "recordkeeping"
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": "Respondent shall deposit into an interest-bearing escrow account nineteen million, nine hundred thousand dollars ($19,900,000) for the purpose of providing redress to Affected Consumers who were overcharged during the Relevant Period as required by this Section. === page 16",
+  "disgorgement_usd": "distribution of any and all remaining money shall be subject to Court approval in accordance with paragraphs 22-23 of any Consent Order entered by the United States District Court for the Central District of California in the civil action styled United States of America v. Toyota Motor Credit Corporation, filed on or about February 2, 2016, and if still remaining, deposited in the U.S. Treasury as disgorgement. === page 20",
+  "term_years": "This Consent Order will terminate three (3) years from the Effective Date, unless Respondent conducts a portfolio-wide analysis... in which case the Consent Order shall terminate two (2) years after the Effective Date. === page 27"
+}

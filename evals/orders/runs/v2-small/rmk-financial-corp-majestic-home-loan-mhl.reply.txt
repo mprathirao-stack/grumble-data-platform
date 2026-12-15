@@ -1,0 +1,191 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau finds the following: Respondent is a California corporation with its principal place of business in Ontario, California. Respondent is a nonbank that is licensed as a mortgage broker or lender in at least 30 states and Puerto Rico. Throughout the Relevant Period, Respondent has been a \"covered person\" under the CFPA, 12 U.S.C. § 5481(6), because it is a person that engages in offering and providing residential mortgage loans, which are \"consumer financial product[s] or service[s]\" under the CFPA. 12 U.S.C. § 5481(5), (6), (15)(A)(i).",
+      "page": 6,
+      "value": "CFPA"
+    },
+    {
+      "quote": "The Bureau finds the following: Respondent is a California corporation with its principal place of business in Ontario, California. Respondent is a nonbank that is licensed as a mortgage broker or lender in at least 30 states and Puerto Rico. Throughout the Relevant Period, Respondent has been subject to Regulation N because it is a person over which the Federal Trade Commission has jurisdiction under the Federal Trade Commission Act, 15 U.S.C. §§ 41‒58. 12 C.F.R. § 1014.1. Regulation N is a Federal consumer financial law. 12 U.S.C. § 5481(14).",
+      "page": 7,
+      "value": "Regulation N"
+    },
+    {
+      "quote": "The Bureau finds the following: Respondent is a California corporation with its principal place of business in Ontario, California. Respondent is a nonbank that is licensed as a mortgage broker or lender in at least 30 states and Puerto Rico. Throughout the Relevant Period, Respondent has been a \"covered person\" under the CFPA, 12 U.S.C. § 5481(6), because it is a person that engages in offering and providing residential mortgage loans, which are \"consumer financial product[s] or service[s]\" under the CFPA. 12 U.S.C. § 5481(5), (6), (15)(A)(i).",
+      "page": 6,
+      "value": "CFPA"
+    },
+    {
+      "quote": "The Bureau finds the following: Respondent is a California corporation with its principal place of business in Ontario, California. Respondent is a nonbank that is licensed as a mortgage broker or lender in at least 30 states and Puerto Rico. Throughout the Relevant Period, Respondent has been a \"covered person\" under the CFPA, 12 U.S.C. § 5481(6), because it is a person that engages in offering and providing residential mortgage loans, which are \"consumer financial product[s] or service[s]\" under the CFPA. 12 U.S.C. § 5481(5), (6), (15)(A)(i).",
+      "page": 6,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Under § 1036(a)(1)(A) of the CFPA, it is unlawful for covered persons, such as Respondent, to \"offer or provide to a consumer any financial product or service not in conformity with Federal consumer financial law, or otherwise commit any act or omission in violation of a Federal consumer financial law.\" 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 28,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Under the CFPA, it is unlawful for any covered person or service provider to engage in a deceptive act or practice in connection with any transaction with a consumer for a consumer financial product or service, or the offering of a consumer financial product or service. 12 U.S.C. §§ 5531(a), 5536(a)(1)(B).",
+      "page": 31,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Regulation N and Regulation Z are Federal consumer financial laws.",
+      "page": 36,
+      "value": "Regulation N"
+    },
+    {
+      "quote": "Under 12 C.F.R. § 1026.24(f)(2)(i), if a mortgage advertisement: states a simple annual rate of interest and more than one simple annual rate of interest will apply over the term of the advertised loan, the advertisement shall disclose, in a clear and conspicuous manner: (A) Each simple annual rate of interest that will apply. In variable-rate transactions, a rate determined by adding an index and margin shall be disclosed based on a reasonably current index and margin; (B) The period of time during which each simple annual rate of interest will apply. . . .",
+      "page": 41,
+      "value": "Regulation Z"
+    },
+    {
+      "quote": "Under 12 C.F.R. § 1026.24(f)(3)(i), a direct-mail mortgage advertisement that \"states the amount of any payment\" must disclose in a clear and conspicuous manner: (A) The amount of each payment that will apply over the term of the loan, including any balloon payment. In variable-rate transactions, payments that will be determined based on the application of the sum of an index and margin shall be disclosed based on a reasonably current index and margin; (B) The period of time during which each payment will apply; and (C) In an advertisement for credit secured by a first lien on a dwelling, the fact that the payments do not include amounts for taxes and insurance premiums, if applicable, and that the actual payment obligation will be greater.",
+      "page": 42,
+      "value": "Regulation Z"
+    },
+    {
+      "quote": "Under 12 C.F.R. § 1026.24(c): If an advertisement states a rate of finance charge, it shall state the rate as an \"annual percentage rate,\" using that term. If the annual percentage rate may be increased after consummation, the advertisement shall state that fact.… If an advertisement is for credit secured by a dwelling, the advertisement shall not state any other rate [other than the APR], except that a simple annual rate that is applied to an unpaid balance may be stated in conjunction with, but not more conspicuously than, the [APR].",
+      "page": 41,
+      "value": "Regulation Z"
+    },
+    {
+      "quote": "Under 12 C.F.R. § 1014.3(c), it is a violation for any person subject to Regulation N to make any misrepresentation, directly or indirectly, expressly or by implication, in any commercial communication, about \"the existence, nature, or amount of fees or costs to the consumer associated with the mortgage credit product, including but not limited to misrepresentations that no fees are charged.\"",
+      "page": 37,
+      "value": "Regulation N"
+    },
+    {
+      "quote": "Under 12 C.F.R. § 1014.3(j), it is a violation for any person subject to Regulation N to make any misrepresentation, directly or indirectly, expressly or by implication, in any commercial communication, about \"the existence, nature, or amount of cash or credit available to the consumer in connection with the mortgage credit product, including but not limited to misrepresentations that the consumer will receive a certain amount of cash or credit as part of a mortgage credit transaction.\"",
+      "page": 37,
+      "value": "Regulation N"
+    },
+    {
+      "quote": "Under 12 C.F.R. § 1014.3(n), it is a violation for any person subject to Regulation N to make any misrepresentation, directly or indirectly, expressly or by implication, in any commercial communication, about the association of the mortgage credit product or any provider of such product with any other person or program, including but not limited to misrepresentations that: (1) The provider is, or is affiliated with, any governmental entity or other organization.",
+      "page": 38,
+      "value": "Regulation N"
+    },
+    {
+      "quote": "Under 12 C.F.R. § 1014.3(q), it is a violation for any person subject to Regulation N to make any misrepresentation, directly or indirectly, expressly or by implication, in any commercial communication, about \"the consumer’s ability or likelihood to obtain any mortgage credit product or term, including but not limited to misrepresentations concerning whether the consumer has been preapproved or guaranteed for any such product or term.\"",
+      "page": 39,
+      "value": "Regulation N"
+    },
+    {
+      "quote": "Under 12 C.F.R. § 1014.3(r), it is a violation for any person subject to Regulation N to make any misrepresentation, directly or indirectly, expressly or by implication, in any commercial communication, about \"the consumer’s ability or likelihood to obtain a refinancing or modification of any mortgage credit product or term, including but not limited to misrepresentations concerning whether the consumer has been preapproved or guaranteed for any such refinancing or modification.\"",
+      "page": 40,
+      "value": "Regulation N"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The Bureau found that Respondent had disseminated numerous advertisements for mortgages that contained deceptive representations in violation of the CFPA and Regulation N, including advertisements sent to U.S. military servicemembers and veterans that used the names and logos of the VA and FHA in a way that falsely implied that the advertisements were sent by the VA or FHA and advertisements that misrepresented the loan’s interest rates and monthly payments.",
+      "page": 2,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "The Bureau found that Respondent had disseminated numerous advertisements for mortgages that failed to include certain disclosures about the advertised interest rates and payments that Regulation Z requires to prevent consumers from being misled.",
+      "page": 2,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent violated each of the prohibitions of the 2015 Consent Order numerous times after it went into effect. False and Misleading Representations About Government Affiliation or Involvement",
+      "page": 9,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated the CFPA’s prohibition against deceptive acts or practices, 12 U.S.C. §§ 5531 and 5536, and Regulation N, 12 C.F.R. § 1014.3.",
+      "page": 10,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(3). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24, and from misrepresenting the \"fixed or variable nature of . . . the monthly payments associated with\" its loans or \"any other fact material to consumers concerning mortgage credit products.\"",
+      "page": 15,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R. § 1026.24.",
+      "page": 20,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The Bureau found that these advertisements violated Regulation Z, 12 C.F.R. § 1026.24(f)(2). Accordingly, the 2015 Consent Order prohibited Respondent from violating Regulation Z, 12 C.F.R

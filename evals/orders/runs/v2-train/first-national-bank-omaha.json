@@ -1,0 +1,84 @@
+{
+  "laws": [
+    {
+      "quote": "has identified unfair and deceptive acts or practices in violation of sections 1031 and 1036(a)(1)(B) of the Consumer Financial Protection Act of 2010 (CFPA)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent engaged in deceptive acts or practices to enroll its Cardholders into its Debt Cancellation Products, unfairly obstructed Cardholders from obtaining benefits from Debt Cancellation Products, or unfairly billed Cardholders for Credit Monitoring Products.",
+      "page": 6,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "In these circumstances, Cardholders were billed the full fee for Credit Monitoring Products even when they were not receiving the credit monitoring or credit report retrieval benefits of the product.",
+      "page": 14,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Respondent and its Service Providers enrolled some Cardholders in Debt Cancellation Products without adequately informing the Cardholders that they were purchasing the product",
+      "page": 8,
+      "value": "unauthorized_accounts"
+    },
+    {
+      "quote": "Respondent did not disclose many of these exclusions and requirements to consumers prior to their enrollment.",
+      "page": 13,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent administered the Debt Cancellation Products in such a way that it prevented the vast majority of Cardholders from obtaining several of the promised benefits.",
+      "page": 11,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate, including by taking reasonable measures to ensure that its Service Providers, affiliates, and other agents do not violate, sections 1031 and 1036 of the CFPA",
+      "page": 15,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Any Add-On Product Compliance Plan must be a comprehensive compliance plan designed to ensure that Respondent’s marketing, sales, and administration of Add-On products comply with all applicable Federal consumer financial laws",
+      "page": 16,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "for closed or open accounts with a balance, Respondent must provide a credit posted to the account",
+      "page": 27,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "The Redress Plan must include the form of the letter to be sent notifying Affected Consumers of the redress and the form of the envelope that will contain the letter.",
+      "page": 28,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Respondent must submit an Action Plan to the Regional Director within 120 days of the Effective Date, and quarterly progress reports thereafter, that have been approved by the Board",
+      "page": 34,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must create, or if already created, must retain for at least 5 years from the Effective Date, the following business records",
+      "page": 36,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $4,500,000 to the Bureau.",
+    "page": 31,
+    "value": 4500000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $27,750,000for the purpose of providing redress to approximately 257,000 Affected Consumers",
+    "page": 26,
+    "value": 27750000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of",
+    "page": 40,
+    "value": 5
+  }
+}

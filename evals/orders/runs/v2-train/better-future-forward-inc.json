@@ -1,0 +1,70 @@
+{
+  "laws": [
+    {
+      "quote": "BFF offered or provided a consumer-financial product or service not in conformity with “Federal consumer financial law,” in violation of § 1036(a)(1)(A) of the CFPA, 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 2,
+      "value": "CFPA"
+    },
+    {
+      "quote": "BFF, in implementing its Payment Cap mechanism, imposed prepayment penalties on private education loans, in violation of the Truth in Lending Act (TILA), 12 U.S.C. § 1650(e)",
+      "page": 2,
+      "value": "TILA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "BFF represents that its ISAs are not loans and do not create debt. These representations are explicit and implicit",
+      "page": 8,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Better Future Forward Opportunity ISA Fund (CP1), LLC and Better Future Forward Opportunity ISA Fund (CH1), LLC did not provide consumers with the disclosures listed in ¶ 27.",
+      "page": 11,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "This therefore constitutes a fee or penalty on a borrower for early repayment or prepayment of a private education loan as defined by TILA.",
+      "page": 13,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate: a. 12 U.S.C. §§ 5531(a) or 5536(a)(1)(B) by deceiving consumers about whether their ISAs are loans or create debt",
+      "page": 14,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondents must submit to the Enforcement Director for review and determination of non-objection a comprehensive compliance plan designed to ensure that Respondents’ student-financing-origination activities comply",
+      "page": 16,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "BFF must contact in writing each consumer who has an outstanding ISA and Clearly and Prominently: a. inform the consumer of this Consent Order",
+      "page": 15,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "For each student with an Opportunity ISA, BFF must recalculate the Total Payment Cap consistent with this Consent Order’s elimination of the prepayment penalty.",
+      "page": 15,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Respondents must submit to the Enforcement Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board, sworn to under penalty of perjury",
+      "page": 20,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "this Consent Order does not impose a civil money penalty.",
+    "page": 3,
+    "value": 0
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five years from the Effective Date or five years from the most recent date that the Bureau initiates an action alleging any violation of the Consent Order",
+    "page": 26,
+    "value": 5
+  }
+}

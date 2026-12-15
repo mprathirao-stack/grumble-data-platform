@@ -1,0 +1,22 @@
+{
+  "laws": [
+    "MLA",
+    "EFTA",
+    "CFPA"
+  ],
+  "conduct": [
+    "deceptive_marketing",
+    "unauthorized_accounts"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "consumer_notices",
+    "reporting_to_cfpb",
+    "independent_review"
+  ],
+  "civil_penalty_usd": "The civil money penalty paid under this Consent Order will be deposited in the Civil Penalty Fund of the Bureau as required by § 1017(d) of the CFPA, 12 U.S.C. § 5497(d). Omni must pay a civil money penalty of $2,175,000 to the Bureau. (page 14)",
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": 5
+}

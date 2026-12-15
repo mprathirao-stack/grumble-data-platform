@@ -1,0 +1,57 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of the Equal Credit Opportunity Act (ECOA), 15 U.S.C. §§ 1691-1691f; Regulation B, 12 C.F.R. part 1002; and the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. § 5536(a)(1)(A), in connection with DKMC’s mortgage lending...",
+      "page": 1,
+      "value": "ECOA"
+    },
+    {
+      "quote": "IT IS ORDERED that: DKMC, and its officers, agents, servants, employees, and attorneys, and all other persons in active concert or participation with them who receive actual notice of this Order, whether acting directly or indirectly, are permanently restrained and enjoined from engaging in any act or practice that discriminates on the basis of race, color, or national origin in violation of the Equal Credit Opportunity Act, 15 U.S.C. § 1691-1691f; Regulation B, 12 C.F.R. part 1002; or the Consumer Financial Protection Act of 2010, 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 4,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The Bureau alleges that DKMC unlawfully discriminated by redlining Majority-Black and Hispanic Census Tracts in the Chicago and Boston MSAs in its residential mortgage lending.",
+      "page": 1,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "DKMC, whether acting directly or indirectly, shall not engage or Assist Others in any residential mortgage lending activities, including advertising, marketing, promoting, offering, providing, originating, administering, servicing, selling, or assigning mortgage loans, or otherwise participating in or receiving remuneration from any residential mortgage lending activities for a period of 5 years from the Effective Date.",
+      "page": 4,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "DKMC’s Board has the ultimate responsibility for ensuring that DKMC complies with this Order.",
+      "page": 7,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "DKMC must notify the Bureau of any development that may affect compliance obligations arising under this Order, including but not limited to a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company;",
+      "page": 7,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 7 days of the Effective Date, DKMC must designate at least one telephone number and email, physical, and postal address as points of contact, which the Bureau may use to communicate with DKMC;",
+      "page": 7,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "DKMC must create, or if already created, must retain all documents and records necessary to demonstrate full compliance with this Order, including all submissions to the Bureau.",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 14 days of receipt of a written request from the Bureau, DKMC must submit any requested information related to compliance with this Order, which must be made under penalty of perjury; provide sworn testimony; or produce documents.",
+      "page": 10,
+      "value": "independent_review"
+    }
+  ],
+  "civil_penalty_usd": 1500000,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "Ally's specific policy and practice are not justified by legitimate business need and constitute discrimination against applicants with respect to credit transactions on the basis of race and national origin in violation of the ECOA",
+      "page": 8,
+      "value": "ECOA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The higher markups that were charged to African-American, Hispanic, and Asian/Pacific Islander borrowers are a result of Ally's specific policy and practice of allowing dealers to mark up a consumer's interest rate",
+      "page": 7,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondents shall cease and desist from engaging in any act or practice that discriminates on the basis of race or national origin in any aspect of the pricing of automobile loans",
+      "page": 8,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "the Compliance Committee shall submit a Compliance Plan to the CFPB and the DOJ for review and determination of non-objection",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "For each of African Americans, Hispanics, and Asians/Pacific Islanders, remuneration of affected consumers by March 1 of each calendar year until the termination of this Consent Order",
+      "page": 10,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Respondents shall submit to the CFPB and the DOJ a true and accurate written Compliance Progress Report",
+      "page": 13,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondents shall pay a civil money penalty of eighteen million dollars ($ 18,000,000.00) to the CFPB",
+    "page": 20,
+    "value": 18000000
+  },
+  "redress_usd": {
+    "quote": "Respondents shall deposit into an interest­bearing escrow account eighty million dollars ($80,000,000.00), which represents the amount of total consumer monetary and other damages",
+    "page": 15,
+    "value": 80000000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

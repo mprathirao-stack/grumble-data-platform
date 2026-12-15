@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent’s assessment of Authorized-Positive Overdraft Fees constituted unfair acts or practices in violation of Sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531(a) and (c)(1), and 5536(a)(1)(B).",
+      "page": 15,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "During the Relevant Period, Respondent assessed overdraft fees on transactions where consumers had sufficient funds when they executed the transactions.",
+      "page": 14,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "by assessing an overdraft fee on a transaction when the balance used to assess an overdraft fee was sufficient at the time the Bank authorized the transaction.",
+      "page": 16,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "the Board will have the ultimate responsibility for proper and sound management of Respondent and for ensuring that Respondent complies with the laws that the Bureau enforces",
+      "page": 17,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board, sworn to under penalty of perjury",
+      "page": 25,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must redress all Affected Consumers for all unreimbursed Authorized-Positive Overdraft Fees",
+      "page": 18,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Specify that Respondent will provide a notification explaining that Respondent’s redress payment is in accordance with the terms of this Consent Order and provide an exemplar of this notification.",
+      "page": 20,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law described in Section V of this Consent Order, Respondent must pay a civil money penalty of $50,000,000 to the Bureau.",
+    "page": 21,
+    "value": 50000000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account not less than $141,000,000 for the purpose of providing redress to Affected Consumers as required by this Section.",
+    "page": 17,
+    "value": 141000000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

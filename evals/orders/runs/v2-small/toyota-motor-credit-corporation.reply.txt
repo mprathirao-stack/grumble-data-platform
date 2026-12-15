@@ -1,0 +1,72 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau finds the following: Respondent violated the ECOA and Regulation B by permitting dealers to charge higher interest rates to consumer auto loan borrowers on the basis of race and national origin.",
+      "page": 1,
+      "value": "ECOA"
+    },
+    {
+      "quote": "The Bureau and the DOJ initiated a joint investigation of Respondent's pricing of automobile loans or retail installment contracts.",
+      "page": 4,
+      "value": "ECOA"
+    },
+    {
+      "quote": "Respondent's specific policy and practice of allowing dealers to mark up a consumer's interest rate above Respondent's established buy rate and then compensating dealers from that increased interest revenue without adequate controls and monitoring is not justified by legitimate business need and constitutes discrimination against applicants with respect to credit transactions on the basis of race and national origin in violation of the ECOA, 15 U.S.C. § 1691(a)(1), and Regulation B, 12 C.F.R. §§ 1002-4(a), 1002.6(a), 1002.6(b)(9).",
+      "page": 8,
+      "value": "ECOA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent violated the ECOA and Regulation B by permitting dealers to charge higher interest rates to consumer auto loan borrowers on the basis of race and national origin.",
+      "page": 1,
+      "value": "discrimination"
+    },
+    {
+      "quote": "Respondent's specific policy and practice of allowing dealers to mark up a consumer's interest rate above Respondent's established buy rate and then compensating dealers from that increased interest revenue without adequate controls and monitoring is not justified by legitimate business need and constitutes discrimination against applicants with respect to credit transactions on the basis of race and national origin in violation of the ECOA, 15 U.S.C. § 1691(a)(1), and Regulation B, 12 C.F.R. §§ 1002-4(a), 1002.6(a), 1002.6(b)(9).",
+      "page": 8,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent shall implement a dealer compensation policy conforming with one (1) of the three (3) options detailed below.",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent shall submit data on its indirect auto lending portfolio to the Fair Lending Director and the DOJ, at their request, no less often than semiannually for analysis and monitoring.",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must notify the Fair Lending Director and DOJ of any development that may affect compliance obligations arising under this Consent Order, including but not limited to, a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company; the creation or dissolution of a subsidiary, parent, or affiliate that engages in any acts or practices subject to this Consent Order; the filing of any bankruptcy or insolvency proceeding by or against Respondent; or a change in Respondent's name or address.",
+      "page": 22,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within one hundred and eighty (180) days of the Effective Date, and every one hundred and eighty (180) days thereafter until the termination of this Consent Order, Respondent must submit to the Fair Lending Director and the DOJ an accurate written Compliance Progress Report, which has been approved by the Board or the Compliance Oversight Committee.",
+      "page": 22,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must create, or if already created, must retain until the termination of this Consent Order the following business records: All documents and records necessary to demonstrate full compliance with each provision of this Consent Order, including but not limited to, reports submitted to the Fair Lending Director and the DOJ and all documents and records pertaining to redress, as set forth in Section VIII above;",
+      "page": 24,
+      "value": "recordkeeping"
+    },
+    {
+      "quote": "Respondent must deliver a copy of this Consent Order to each of its Board members and Executive Officers.",
+      "page": 23,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Until the termination of this Consent Order, Respondent must deliver a copy of this Consent Order to any business entity resulting from any change in structure referred to in Section X and any future Board Members and Executive Officers within thirty (30) days after they assume their responsibilities.",
+      "page": 23,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": 19900000,
+  "disgorgement_usd": null,
+  "term_years": null
+}

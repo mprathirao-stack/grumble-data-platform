@@ -1,0 +1,60 @@
+{
+  "laws": [
+    {
+      "quote": "constitutes a deceptive act or practice in violation of the CFPA 12 U.S.C. §§ 5531, 5536(a)(1)(B)",
+      "page": 5,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Respondent violated EFfA and the Remittance Transfer Rule when providing international bill-pay services to consumers",
+      "page": 9,
+      "value": "EFTA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent provided the consumer sending the remittance with a disclosure form containing the deceptive statement: that Respondent would not be responsible for errors made by payment agents",
+      "page": 5,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "did not provide consumers of these services with all of the consumer disclosures or protections these laws require",
+      "page": 9,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent failed to properly report the results of error investigations and failed to notify consumers of their rights after an investigation of error",
+      "page": 7,
+      "value": "payments_and_transfers"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are prohibited from misrepresenting, or assisting others in misrepresenting, expressly or impliedly, Respondent's liability for errors related to remittance transfers",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "maintain a compliance-management system that is reasonably designed to ensure that Respondent's operations comply with the Remittance Transfer Rule",
+      "page": 10,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 30 days of the Effective Date, Respondent must submit to the Regional Director for review and non-objection a comprehensive written plan (",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $500,000 to the Bureau",
+    "page": 12,
+    "value": 500000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five years from the Effective Date",
+    "page": 19,
+    "value": 5
+  }
+}

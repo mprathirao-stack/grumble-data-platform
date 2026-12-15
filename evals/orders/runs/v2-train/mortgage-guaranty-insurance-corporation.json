@@ -1,0 +1,45 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges that defendant Mortgage Guaranty Insurance Corporation ... has violated Section 8 of the Real Estate Settlement Procedures Act",
+      "page": 1,
+      "value": "RESPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Giving any thing of value to any person pursuant to an agreement that mortgage such person to MGIC, in violation of Section 8 of RESPA, 12 U.S.C. 5 2607, and its implementing regulations.",
+      "page": 6,
+      "value": "mortgage_origination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are hereby permanently restrained and enjoined from: A. Except as otherwise expressly provided herein, participating in any Captive Mortgage Reinsurance Arrangement",
+      "page": 5,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "For a period of four (4) years from the date of entry of this Order, MGIC shall notify the CFPB of any changes in corporate structure that may affect compliance obligations arising under this Order",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "for a period of six (6) years from the date of entry of this Order, MGIC and its successors and assigns shall retain all records and documents necessary to demonstrate full compliance with this Order",
+      "page": 14,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "MGIC shall pay a total civil money penalty of $2,650,000 to the CFPB within thirty (30) days after the date of entry of this Order",
+    "page": 8,
+    "value": 2650000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "participating in any Captive Mortgage Reinsurance Arrangement (''Arrangement'') for a period of ten years from the date of entry of this Order",
+    "page": 5,
+    "value": 10
+  }
+}

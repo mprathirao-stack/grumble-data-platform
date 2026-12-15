@@ -1,0 +1,46 @@
+{
+  "laws": [
+    {
+      "quote": "or any service provider 'to engage in any unfair, deceptive, or abusive act or practice.'",
+      "page": 25,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "From December 2015 through August 2021, USASF billed consumers at least 34,000 times in error for CPI by charging them twice, totaling an estimated $1.9 million.",
+      "page": 7,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "the erroneously billed CPI fee was included in the amount USASF reported to credit-reporting agencies",
+      "page": 8,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "some consumers became delinquent because of the billing error and as a result had their cars repossessed and were subjected to erroneous debt-collection efforts",
+      "page": 8,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "Thousands of times, however, USASF wrongfully applied extra payments first to late fees or CPI fees instead of accrued interest.",
+      "page": 8,
+      "value": "payments_and_transfers"
+    },
+    {
+      "quote": "In total, USASF admitted to the Bureau that it wrongfully repossessed vehicles 78 times.",
+      "page": 12,
+      "value": "other"
+    },
+    {
+      "quote": "it wrongfully repossessed at least four vehicles where the consumer was active-duty military",
+      "page": 12,
+      "value": "servicemembers"
+    }
+  ],
+  "changes": [],
+  "civil_penalty_usd": null,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

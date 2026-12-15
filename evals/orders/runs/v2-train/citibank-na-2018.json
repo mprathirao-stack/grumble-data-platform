@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "has identified the following law violations: (1) violations of the Truth in Lending Act (TILA), as implemented in Regulation Z",
+      "page": 1,
+      "value": "TILA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent failed to appropriately reduce consumers’ APRs and imposed interest charges on an estimated 1.75 million consumer accounts in excess of $335 million of what should have been imposed.",
+      "page": 9,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate section 148 of TILA, 15 U.S.C. § 1665c, and sections 1026.59(a) and 1026.59(b) of its implementing Regulation Z",
+      "page": 10,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must implement and maintain reasonable written policies and procedures for conducting APR reevaluations",
+      "page": 10,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent must submit to the Regional Director for review and determination of non-objection a comprehensive written compliance plan",
+      "page": 11,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must mail a bank check or issue an account credit to each Affected Consumer who maintains with Respondent the credit card account",
+      "page": 14,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "The form letter (Redress Notification Letter) to be sent notifying Affected Consumers of the redress",
+      "page": 16,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $335 million, for the purpose of providing restitution to the approximately 1.75 million affected consumer accounts",
+    "page": 13,
+    "value": 335000000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date.",
+    "page": 24,
+    "value": 5
+  }
+}

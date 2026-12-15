@@ -1,0 +1,58 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent violated the ECOA and Regulation B by permitting dealers to charge higher interest rates to consumer auto loan borrowers on the basis of race and national origin.",
+      "page": 1,
+      "value": "ECOA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "constitutes discrimination against applicants with respect to credit transactions on the basis of race and national origin in violation of the ECOA",
+      "page": 8,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "by engaging in any act or practice that discriminates on the basis of race or national origin in any aspect of Dealer Discretion in the pricing of automobile loans.",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent will maintain general compliance management systems reasonably designed to assure compliance with all relevant federal consumer financial laws, including the ECOA.",
+      "page": 10,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must submit to the Fair Lending Director and the DOJ an accurate written Compliance Progress Report, which has been approved by the Board.",
+      "page": 22,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must create and/or retain for at least three (3) years from the Effective Date the following business records",
+      "page": 23,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "For any violation of this Consent Order, the Bureau may impose the maximum amount of civil money penalties allowed under section 1055(c) of the CFPA",
+    "page": 26,
+    "value": 0
+  },
+  "redress_usd": {
+    "quote": "Respondent is required to pay eighteen million dollars ($18,000,000.00) in redress to Affected Consumers who were overcharged.",
+    "page": 15,
+    "value": 18000000
+  },
+  "disgorgement_usd": {
+    "quote": "if still remaining, deposited in the U.S. Treasury as disgorgement.",
+    "page": 20,
+    "value": 0
+  },
+  "term_years": {
+    "quote": "This Consent Order will terminate three (3) years from the Effective Date.",
+    "page": 26,
+    "value": 3
+  }
+}

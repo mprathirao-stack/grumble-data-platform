@@ -1,0 +1,79 @@
+{
+  "laws": [
+    {
+      "quote": "deceptive practices related to marketing and advertising, in violation of§§ 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531 and 5536",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "inaccurate credit disclosures in loan contracts and failure to include APR disclosures in advertisements, in violation of the Truth in Lending Act (TILA), 15 U.S.C. § 1601 et seq., and Regulation Z",
+      "page": 1,
+      "value": "TILA"
+    },
+    {
+      "quote": "By failing to have any written policies or procedures regarding the accuracy and integrity of the information relating to consumers that it furnished until at least April 2015, Respondent violated the FCRA and Regulation V.",
+      "page": 10,
+      "value": "FCRA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent's misrepresentations were likely to mislead consumers acting reasonably under the circumstances to borrow from Respondent, and constitute deceptive acts or practices under the CFP A.",
+      "page": 9,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondent's practice of charging unauthorized and undisclosed fees to consumers in default was unfair.",
+      "page": 9,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "From its inception until April 2015, however, Respondent had no ,,vritten policies or procedures related to credit reporting.",
+      "page": 7,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent failed to include the portion of the expedited-funding fees that it retained, resulting in inaccurate finance-charge disclosures in violation of TILA and Regulation Z.",
+      "page": 10,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent and its officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, may not violate§§ 1031 and 1036 of the CFPA",
+      "page": 12,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Regularly review all of its marketing materials and website content, including advertisements, to ensure Respondent is not misleading consumers",
+      "page": 13,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must reserve or deposit into a segregated deposit account at least $1,830,000 for the purpose of providing redress to Affected Consumers as required by this Section.",
+      "page": 14,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director an accurate written compliance progress report (Compliance Report)",
+      "page": 19,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $1,800,000 to the Bureau.",
+    "page": 16,
+    "value": 1800000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account at least $1,830,000 for the purpose of providing redress to Affected Consumers",
+    "page": 14,
+    "value": 1830000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of the Consent Order by Respondent.",
+    "page": 24,
+    "value": 5
+  }
+}

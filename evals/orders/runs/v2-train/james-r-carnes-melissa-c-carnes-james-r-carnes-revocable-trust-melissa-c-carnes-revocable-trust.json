@@ -1,0 +1,32 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of the Federal Debt Collection Procedures Act, 28 U.S.C. §§ 3001-3308, through fraudulent transfers made to avoid the Bureau’s judgment against James R. Carnes.",
+      "page": 1,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "commenced this civil action on April 5, 2023 to avoid fraudulent transfers of over $12 million from the James R. Carnes Trust (JRC Trust) to the Melissa C. Carnes Trust (MCC Trust)",
+      "page": 1,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendant James R. Carnes must submit to the Bureau his signed and filed annual federal and state income tax returns and all supporting schedules, whether individually or jointly filed, within 14 days of filing.",
+      "page": 7,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Defendant James R. Carnes must cooperate fully to help the Bureau determine the identity and location of, and the amount of injury sustained by, each consumer who borrowed money from Integrity Advance, LLC",
+      "page": 11,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

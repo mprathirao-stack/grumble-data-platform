@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "in violation of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1)(B)",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Respondent engaged in deceptive telemarketing practices in violation of the Telemarketing Sales Rule (TSR), 16 C.F.R. § 310.3(a)(2)(iii) and (a)(2)(x)",
+      "page": 1,
+      "value": "TSR"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent’s marketing during the Relevant Period implied that it was endorsed, sponsored, or affiliated with the United States Department of Education.",
+      "page": 7,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondent violated the TSR during the Relevant Period by requesting or receiving unlawful Advance Fees, 16 C.F.R. § 310.4(a)(5).",
+      "page": 10,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536 or the TSR, 16 C.F.R. pt. 310",
+      "page": 11,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent shall permanently cease all operations, including all operations by which Respondent markets, offers, provides, administers, or sells Debt Relief Services",
+      "page": 11,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order",
+      "page": 17,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $400,000 to the Bureau.",
+    "page": 12,
+    "value": 400000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "all other provisions of this Consent Order will terminate on the later of 5 years from the Effective Date",
+    "page": 23,
+    "value": 5
+  }
+}

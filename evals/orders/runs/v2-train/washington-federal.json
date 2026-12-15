@@ -1,0 +1,46 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent's HMDA data submissions for the calendar year of 2011 violated HMDA, 12 U.S.C. § 2803, and Regulation C, 12 C.F.R. § 1003.4.",
+      "page": 4,
+      "value": "HMDA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "the 38% sample error rate of Respondent' s 20 II HMDA data exceeds the CFPB resubmission threshold",
+      "page": 4,
+      "value": "data_reporting"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent and its officers, agents, representatives, and employees shall cease and desist, and that Respondent shall ensure that its Service Providers or other agents cease and desist, from violating HMDA and Regulation C.",
+      "page": 4,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "a comprehensive written compliance plan designed to ensure that Respondent is in compliance with HMDA, has in place a compliance management system that ensures the accuracy of HMDA data",
+      "page": 4,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and quarterly thereafter for one year, Respondent shall submit to the Regional Director a true and accurate written Compliance Progress Report, which has been approved by the Board",
+      "page": 5,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent shall submit to the Regional Director written evidence confirming that Respondent has reviewed, fully corrected, and resubmitted its 2011 HMDA data to the Board of Governors ofthe Federal Reserve System",
+      "page": 4,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent shall pay a civil money penalty of $34,000.00 to the CFPB, as directed by the CFPB and as set forth herein.",
+    "page": 9,
+    "value": 34000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

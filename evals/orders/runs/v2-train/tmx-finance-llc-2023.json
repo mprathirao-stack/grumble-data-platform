@@ -1,0 +1,94 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent’s acts or practices violated the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531 and 5536",
+      "page": 2,
+      "value": "CFPA"
+    },
+    {
+      "quote": "the Truth in Lending Act (TILA), 15 U.S.C. § 1601 et seq., and its implementing regulation, Regulation Z, 12 C.F.R. part 1026",
+      "page": 2,
+      "value": "TILA"
+    },
+    {
+      "quote": "the Military Lending Act, 10 U.S.C. § 987, and its implementing regulation, 32 C.F.R. part 232, (collectively, the MLA)",
+      "page": 2,
+      "value": "MLA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "During the Relevant Period, Respondent charged borrowers non-file-insurance fees on 15,386 loans when it had already recorded its liens.",
+      "page": 8,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "By impermissibly excluding the non-file-insurance fees from the Finance Charge on these loans, Respondent understated and inaccurately disclosed the Finance Charge on 15,468 loans.",
+      "page": 12,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "extending and servicing prohibited title loans to active-duty servicemembers or their dependents",
+      "page": 1,
+      "value": "servicemembers"
+    },
+    {
+      "quote": "Respondent made 2,670 loans to Covered Borrowers through agreements that require the borrowers to submit to arbitration in the case of a dispute.",
+      "page": 17,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531, 5536, the Truth in Lending Act",
+      "page": 19,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Implement and maintain policies and procedures to prevent and detect MLA, TILA, and CFPA violations, including ensuring no credit is extended to a Covered Borrower in an unlawful manner",
+      "page": 20,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent agrees to retain an independent third-party consulting firm (Consultant), and Respondent must, with the Consultant, develop and execute the Redress Plan",
+      "page": 29,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Respondent must mail a redress check and the Redress Notice to every Affected Consumer, or their authorized representative, entitled to redress",
+      "page": 33,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Include the form of the letters (Redress Notices) and envelope (Redress Envelope) to be sent to Non-File-Insurance Affected Consumers and Affected Covered Borrowers notifying them of their right to redress",
+      "page": 31,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Compliance Committee must submit to the Bureau an accurate written compliance progress report (Compliance Report) that has been approved by the Compliance Committee",
+      "page": 43,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must create and retain the following business records: a. all documents and records necessary to demonstrate full compliance with each provision of this Consent Order",
+      "page": 45,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law described in Section IV of this Consent Order, Respondent must pay a civil money penalty of $10,000,000 to the Bureau.",
+    "page": 39,
+    "value": 10000000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $5,050,000, for the purpose of providing redress to Non-File-Insurance Affected Consumers",
+    "page": 28,
+    "value": 5050000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 51,
+    "value": 5
+  }
+}

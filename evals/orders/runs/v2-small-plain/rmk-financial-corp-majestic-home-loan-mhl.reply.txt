@@ -1,0 +1,26 @@
+{
+  "laws": [
+    "CFPA",
+    "TILA",
+    "REGULATION Z",
+    "REGULATION N"
+  ],
+  "conduct": [
+    "deceptive_marketing",
+    "unlawful_fees",
+    "missing_disclosures",
+    "discrimination",
+    "payments_and_transfers"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "independent_review",
+    "consumer_notices",
+    "reporting_to_cfpb"
+  ],
+  "civil_penalty_usd": "The civil money penalty paid under this Consent Order will be deposited in the Civil Penalty Fund of the Bureau as required by § 1017(d) of the CFPA, 12 U.S.C. § 5497(d).",
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

@@ -1,0 +1,40 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent's conduct violated § 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. § 5536.",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent recklessly sold consumer information to WNY that WNY then used to perpetrate its fraud on consumers.",
+      "page": 6,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent shall be permanently banned from offering or providing any “consumer financial product or service,” as that term is defined in 12 U.S.C. § 1002(5)",
+      "page": 7,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "For 5 years from the Effective date, Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Order",
+      "page": 8,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": null,
+  "disgorgement_usd": {
+    "quote": "Respondent is ordered to disgorge $21,151 within 60 calendar days of the Effective Date",
+    "page": 6,
+    "value": 21151
+  },
+  "term_years": {
+    "quote": "This Order will terminate 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of the Order",
+    "page": 11,
+    "value": 5
+  }
+}

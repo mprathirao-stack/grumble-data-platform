@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "The Amended Complaint alleges violations of sections 1031(a) and 1036(a) of the Consumer Financial Protection Act of 2010 (“CFPA”), 12 U.S.C. §§ 5531(a) and 5536(a)(1)(A)",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "§§ 1015.3(c) and 1015.5(a) (2011), against CFLA and Lehman in connection with their offering, advertising, marketing, and selling of purported financial-advisory and mortgage-assistance-relief services",
+      "page": 2,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "in connection with their offering, advertising, marketing, and selling of purported financial-advisory and mortgage-assistance-relief services",
+      "page": 2,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendants CFLA and Lehman, whether acting directly or indirectly, are permanently restrained from: a. providing, advertising, marketing, promoting, offering for sale, selling, or producing any Mortgage Assistance Relief Services or Financial Advisory Services",
+      "page": 6,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "a. disclose, use, or benefit from customer information, including the name, address, telephone number, email address, Social Security number, other identifying information, or any data that enables access to a customer’s account",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "both Defendant CFLA and Lehman must each submit to the Enforcement Director an accurate written compliance progress report sworn to under penalty of perjury (Compliance Report)",
+      "page": 14,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "must each create, for at least 5 years from the Effective Date, the following business records: All documents and records necessary to demonstrate full compliance with each provision of this Order",
+      "page": 15,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "must pay a civil money penalty of $40,000 to the Bureau",
+    "page": 9,
+    "value": 40000
+  },
+  "redress_usd": {
+    "quote": "in the amount of $3 million for the purpose of providing redress to Affected Consumers; however, full payment of this judgment will be suspended upon satisfaction of the obligations in Section VI",
+    "page": 7,
+    "value": 0
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

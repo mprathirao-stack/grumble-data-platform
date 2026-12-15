@@ -1,0 +1,75 @@
+{
+  "laws": [
+    {
+      "quote": "in deceptive acts and practices in violation of sections 1031 and 1036 of the CFP Act (together ·'Section I 036'), 12 U.S.C. §§ 553 1, 5536",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Discover has engaged in deceptive acts and practices in or affecting commerce, in violation of section 5 of the Federal Trade Commission Act",
+      "page": 1,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Discover's inbound and outbound telemarketing scripts contained material misrepresentations and omissions related to the Products.",
+      "page": 3,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Discover's telemarketing scripts for the Payment Protection Product also typically failed to disclose material terms and conditions of the Payment Protection Product.",
+      "page": 5,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "IT IS HEREBY ORDERED that Discover cease and desist from the following violations of law and regulations",
+      "page": 5,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Discover shall review, revise, and/or develop as necessary a risk-based compliance management system, including a comprehensive written compliance program",
+      "page": 13,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Discover shall hire an independent auditor that is acceptable to the FDIC Regional Director, the CFPB Assistant Director of the Office of Enforcement, and the CFPB Regional Director",
+      "page": 27,
+      "value": "independent_review"
+    },
+    {
+      "quote": "for any open Account, Discover shall provide a credit posted to the Account for the Restitution Amount, regardless of whether such action results in a credit balance",
+      "page": 24,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Discover shall submit ... the proposed text of the letters that will be sent to Eligible Consumers regarding Restitution Amounts in the form of account credits or restitution checks",
+      "page": 25,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Discover shall furnish to the FDIC Regional Director, the CFPB Assistant Director of the Office of Enforcement, and the CFPB Regional Director, written progress reports addressing each provision of this JOINT CONSENT ORDER",
+      "page": 18,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "For a period of at least two years from the date a Cardmember is no longer enrolled in a Product program, Discover must retain the following records",
+      "page": 19,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "a civil money penalty ofFOURTEEN MILLION UNITED STATES DOLLARS ($14,000,000.00) is assessed against Discover",
+    "page": 28,
+    "value": 14000000
+  },
+  "redress_usd": {
+    "quote": "In the event that the aggregate Restitution Amounts provided to all Eligible Consumers pursuant to Paragraph 12( d) equal an amount less than $200,000,000",
+    "page": 24,
+    "value": 200000000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

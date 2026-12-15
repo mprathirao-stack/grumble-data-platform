@@ -1,0 +1,21 @@
+{
+  "laws": [
+    "CFPA: Consumer Financial Protection Act of 2010, including unfair, deceptive or abusive acts or practices (12 U.S.C. 5531, 5536)",
+    "TILA: Truth in Lending Act, Regulation Z"
+  ],
+  "conduct": [
+    "deceptive_marketing",
+    "missing_disclosures",
+    "unlawful_fees"
+  ],
+  "changes": [
+    "stop_conduct",
+    "consumer_remediation",
+    "reporting_to_cfpb",
+    "compliance_program"
+  ],
+  "civil_penalty_usd": "one dollar",
+  "redress_usd": "1,522,298",
+  "disgorgement_usd": null,
+  "term_years": 5
+}

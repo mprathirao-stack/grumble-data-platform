@@ -1,0 +1,67 @@
+{
+  "laws": [
+    {
+      "quote": "violations of the Telemarketing Sales Rule (TSR), 16 C.F.R. pt. 310, deceptive and abusive acts in violation of sections 1031(a) and 1036(a)(1) of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1), and violations of the Florida Deceptive and Unfair Trade Practices Act (FDUTPA), Chapter 501, Part II, Florida Statutes (2013)",
+      "page": 1,
+      "value": "TSR"
+    },
+    {
+      "quote": "violations of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1)",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "violations of the Florida Deceptive and Unfair Trade Practices Act (FDUTPA), Chapter 501, Part II, Florida Statutes (2013)",
+      "page": 1,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Defendants are permanently restrained and enjoined from offering, marketing, selling, or providing any Debt-Relief Service, whether directly or indirectly",
+      "page": 5,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Defendants, their officers, agents, servants, employees, and attorneys, and all other persons in active concert or participation with them who have actual notice of this Order, whether acting directly or indirectly or by assisting others, are permanently enjoined and restrained from misrepresenting any material aspect of the product or service",
+      "page": 6,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "may not disclose, use, or benefit from consumer information, including the name, address, telephone number, email address, social security number, other identifying information, or any data that enables access to a consumer’s account",
+      "page": 9,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "IT IS ORDERED that Defendants are permanently restrained and enjoined from (1) offering, marketing, selling, or providing any Debt-Relief Service, whether directly or indirectly, (2) assisting any person offering, marketing, selling, or providing any Debt-Relief Service, including by consulting, brokering, planning, investing, or advising, and (3) receiving any monies or consideration from, holding any ownership interest in, providing services to, or working in any capacity for any person engaged in or assisting in the offering, marketing, selling, or providing of any Debt-Relief Service",
+      "page": 5,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "For 10 years from the Effective Date, Defendants must notify the Bureau of any development that may affect compliance obligations arising under this Order",
+      "page": 9,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again one year after the Effective Date, Defendants must submit to the Enforcement Director an accurate written compliance progress report (Compliance Report)",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Each Defendant must create, for at least 5 years from the Effective Date, all documents and records necessary to demonstrate full compliance with each provision of this Order",
+      "page": 12,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Defendants must preserve consumer records and cooperate fully to help the Bureau determine the identity and location of, and the amount of injury sustained by, each Affected Consumer",
+      "page": 14,
+      "value": "consumer_remediation"
+    }
+  ],
+  "civil_penalty_usd": 25000,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

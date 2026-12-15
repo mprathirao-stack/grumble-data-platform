@@ -1,0 +1,74 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent failed to respond within 30 days to consumer disputes about the information Respondent furnished to consumer reporting agencies, in violation of Section 623(a)(8) of the Fair Credit Reporting Act",
+      "page": 1,
+      "value": "FCRA"
+    },
+    {
+      "quote": "the acts or practices described in paragraphs 17- 25 constitute a violation of Section 809 ofthe FDCPA, 15 U.S.C. § 1692g(a).",
+      "page": 7,
+      "value": "FDCPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Because Respondent's policies and procedures set no deadline for responding to Direct Disputes, in most instances Respondent did not respond to Direct Disputes within the 30-day timeframe required by the FCRA.",
+      "page": 5,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent did not send the Debt Validation Notice within five days of its initial communication with the consumer in connection with the collection of a debt for 10,858 accounts",
+      "page": 6,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "Respondent's failure to send the Debt Validation Notices to consumers on these accounts could have harmed consumers by, among other things, not informing consumers of their legal right to request that Respondent validate their debt",
+      "page": 7,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "shall cease and desist from any further violations of Section 623(a)(8) of the FCRA, 15 U.S.C. § 1681s-2(a)(8), and Subpart E of Regulation V",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Provide sufficient staffing, facilities, systems, and information necessary to timely and accurately respond to Direct Disputes",
+      "page": 8,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "For each Affected Consumer for whom Respondent failed to timely respond to a Direct Dispute, Respondent must, Vlrithin 30 days of the Effective Date: 1. Update the information it has furnished to the CRAs",
+      "page": 8,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Send a notice to each Affected Consumer stating that it has updated the information it has furnished to the CRA for the Affected Consumer",
+      "page": 8,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent must submit to the Enforcement Director for review and determination of non-objection a comprehensive compliance plan",
+      "page": 9,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $5oo,ooo to the Bureau.",
+    "page": 14,
+    "value": 500000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit $5,130,213.94 into a segregated deposit account for the purpose of providing redress to Affected Consumers",
+    "page": 12,
+    "value": 5130213
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order v.rill terminate 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 21,
+    "value": 5
+  }
+}

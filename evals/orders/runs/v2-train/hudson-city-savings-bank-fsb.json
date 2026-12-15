@@ -1,0 +1,56 @@
+{
+  "laws": [
+    {
+      "quote": "engaged in a pattern or practice of conduct in violation of the Equal Credit Opportunity Act (“ECOA”), 15 U.S.C. § l691-1691f",
+      "page": 1,
+      "value": "ECOA"
+    },
+    {
+      "quote": "and the Fair Housing Act (“FHA”), 42 U.S.C. § 3601- 36 19",
+      "page": 1,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Plaintiffs allege that Defendant unlawfully discriminated by redlining majority-Black-and- Hispanic neighborhoods, as defined below, in its residential mortgage lending",
+      "page": 1,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "is hereby enjoined from engaging in any act or practice in the Affected MSAs that discriminates on the basis of race, color, or national origin",
+      "page": 4,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Defendant will submit a written compliance plan (“Compliance Plan”) to Plaintiffs, subject to Non-objection by Plaintiffs",
+      "page": 6,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Defendant must identify an independent third-party compliance-management-system consultant (“CMS Consultant”), subject to Plaintiffs’ Non-objection",
+      "page": 5,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Defendant will submit an Annual Report to Plaintiffs on its progress in fulfilling the requirements of this Order",
+      "page": 19,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Defendant will invest $25,000,000 in a Loan Subsidy Program to increase the credit that Defendant extends in majority-Black-and-Hispanic neighborhoods",
+      "page": 12,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Defendant must pay a civil money penalty of $5,500,000 to the Bureau",
+    "page": 18,
+    "value": 5500000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

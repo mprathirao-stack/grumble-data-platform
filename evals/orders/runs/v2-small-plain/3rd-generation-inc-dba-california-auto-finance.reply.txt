@@ -1,0 +1,20 @@
+{
+  "laws": [
+    "CFPA"
+  ],
+  "conduct": [
+    "unlawful_fees"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "consumer_remediation",
+    "consumer_notices",
+    "reporting_to_cfpb",
+    "independent_review"
+  ],
+  "civil_penalty_usd": "50000",
+  "redress_usd": "168162",
+  "disgorgement_usd": null,
+  "term_years": 5
+}

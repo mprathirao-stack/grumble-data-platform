@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent engaged in unfair acts or practices by failing to send transaction disputes to Goldman Sachs Bank USA (Goldman), in violation of sections 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "By making material representations that reasonably misled consumers about enrollment in ACMI, Respondent engaged in deceptive acts or practices.",
+      "page": 14,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "when consumers did not complete and submit the additional form, Respondent failed to send tens of thousands of Billing Error Notices to Goldman for resolution",
+      "page": 10,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "in connection with marketing or servicing Apple Card, may not violate sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536, and is prohibited from",
+      "page": 16,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must create and implement a comprehensive compliance plan designed to ensure that Respondent’s marketing and servicing of Apple Card complies with all applicable laws",
+      "page": 18,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "One year after the Effective Date Respondent must submit to the Enforcement Director an accurate written compliance progress report (Compliance Report)",
+      "page": 19,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Display a prominent disclosure in iPhone buy-flows on the Apple online store explaining that a cellular carrier selection is required to obtain financing with ACMI",
+      "page": 17,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law described in Section V of this Consent Order, Respondent must pay a civil money penalty of $25 million to the Bureau.",
+    "page": 20,
+    "value": 25000000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of the Consent Order",
+    "page": 31,
+    "value": 5
+  }
+}

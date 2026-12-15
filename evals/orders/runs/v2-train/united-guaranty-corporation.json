@@ -1,0 +1,45 @@
+{
+  "laws": [
+    {
+      "quote": "has violated Section 8 of the Real Estate Settlement Procedures Act",
+      "page": 1,
+      "value": "RESPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Giving any thing of value to any person pursuant to an agreement that mortgage insurance business shall be referred by such person to United Guaranty, in violation of Section 8 of RESPA",
+      "page": 5,
+      "value": "mortgage_origination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are hereby permanently restrained and enjoined from: A. Except as otherwise expressly provided herein, participating in any Captive Mortgage Reinsurance Arrangement",
+      "page": 4,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "United Guaranty shall provide a written report to the CFPB, sworn to under penalty of perjury, setting forth in detail the manner and form in which it has complied and is complying with this Order",
+      "page": 9,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "for a period of six (6) years from the date of entry of this Order, United Guaranty and its successors and assigns shall retain a1l records and documents necessary to demonstrate full compliance with this Order",
+      "page": 11,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "United Guaranty shall pay a total civil money penalty of $4,500,000 to the CFPB within thirty (30) days after the date of entry of this Order",
+    "page": 6,
+    "value": 4500000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "participating in any Captive Mortgage Reinsurance Arrangement (çtArrangemenf') for a period of ten years from the date of entry of this Order",
+    "page": 4,
+    "value": 10
+  }
+}

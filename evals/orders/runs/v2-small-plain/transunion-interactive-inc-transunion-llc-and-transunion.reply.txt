@@ -1,0 +1,20 @@
+{
+  "laws": [
+    "CFPA"
+  ],
+  "conduct": [
+    "deceptive_marketing",
+    "missing_disclosures"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "consumer_remediation",
+    "consumer_notices",
+    "reporting_to_cfpb"
+  ],
+  "civil_penalty_usd": "3000000",
+  "redress_usd": "13930000",
+  "disgorgement_usd": "13930000",
+  "term_years": null
+}

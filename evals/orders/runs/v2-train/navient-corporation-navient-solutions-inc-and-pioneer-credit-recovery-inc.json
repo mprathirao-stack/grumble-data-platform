@@ -1,0 +1,85 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of sections 1031(a) and 1036(a)(1) of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1)",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "section 1022-42(a) of Regulation V, the implementing regulation of the Fair Credit Reporting Act (FCRA), 12 C.F.R. § 1022.42(a)",
+      "page": 1,
+      "value": "FCRA"
+    },
+    {
+      "quote": "and section 807 of the Fair Debt Collection Practices Act (FDCPA), 15 U.S.C. § 1692e, in connection with Defendants' student loan servicing and debt collection practices",
+      "page": 1,
+      "value": "FDCPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "in connection with Defendants' student loan servicing and debt collection practices",
+      "page": 1,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "Crediting of Payments. Promptly and accurately credit payments to the borrower's account not later than the date a mailed payment is received by Navient or by its contractor.",
+      "page": 11,
+      "value": "payments_and_transfers"
+    },
+    {
+      "quote": "to not charge the following fees: fees to enter a Forbearance status; late fees assessed on a per-loan basis at a fixed-dollar amount; multiple fees for a single late payment; or fees to process payments",
+      "page": 14,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Mandatory Billing Statement Notices. Include on every billing statement that Navient sends to a borrower or cosigner, at a minimum, the following information.",
+      "page": 15,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Private Student Loan Alternative Repayment Arrangements. Navient shall not misrepresent the availability of, or requirements or qualifications for, private student loan alternative repayment arrangements.",
+      "page": 31,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Navient, whether acting directly or indirectly, is permanently restrained from: a. Engaging in, or participating in, or Assisting Others in the servicing of any Direct Loan",
+      "page": 9,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "may not violate sections 1031 or 1036(a) of the CFPA, 12 U.S.C. §§ 5531, 5536(a); section 1022,42(a) of Regulation V, 12 C.F.R. § 1022.42",
+      "page": 11,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Navient must create and implement a comprehensive compliance plan designed to ensure that Navient's student loan servicing activities comply with all applicable laws",
+      "page": 39,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Navient shall develop a notice and distribute it at least annually to all borrowers who have loan types that do not qualify for PSLF",
+      "page": 25,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "One year after the Effective Date, Defendants must submit to the Supervision Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 40,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law alleged in the Complaint, Defendants must pay a civil money penalty of $20 million to the Bureau.",
+    "page": 42,
+    "value": 20000000
+  },
+  "redress_usd": {
+    "quote": "A judgment for monetary relief and redress is entered in favor of the Bureau and against the Defendants, jointly and severally, in the amount of $100 million.",
+    "page": 41,
+    "value": 100000000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

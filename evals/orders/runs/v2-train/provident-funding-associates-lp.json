@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "has engaged in a pattern or practice of lending discrimination in violation of the Fair Housing Act, 42 U.S.C. §§ 3601-3619 (“FHA”), and the Equal Credit Opportunity Act, 15 U.S.C. §§ 1691-1691f (“ECOA”)",
+      "page": 7,
+      "value": "ECOA"
+    },
+    {
+      "quote": "has engaged in a pattern or practice of lending discrimination in violation of the Fair Housing Act, 42 U.S.C. §§ 3601-3619 (“FHA”), and the Equal Credit Opportunity Act, 15 U.S.C. §§ 1691-1691f (“ECOA”)",
+      "page": 7,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Provident, through wholesale mortgage brokers, charged thousands of African-American and Hispanic wholesale borrowers higher total broker fees than white borrowers for home mortgage loans",
+      "page": 9,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "is hereby enjoined from engaging in any act or practice that discriminates against residential mortgagors on the basis of race or national origin in any aspect of the assessment of total broker fees",
+      "page": 10,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Provident shall continue to have a Compliance Officer or Compliance Committee to be responsible for monitoring and coordinating Provident’s adherence to the provisions of this Consent Order",
+      "page": 11,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Provident’s broker compensation policy shall continue to require brokers to make the following disclosures to mortgage loan applicants",
+      "page": 13,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Provident shall submit a report to Plaintiffs within six months of the effective date of this Order regarding its progress in establishing and implementing each of the remedial items specified in this Order",
+      "page": 21,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "quote": "Provident shall deposit in an interest-bearing escrow account the total sum of $9 million to compensate for direct and indirect damages that aggrieved borrowers may have suffered",
+    "page": 17,
+    "value": 9000000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "The Court shall retain jurisdiction over the Consent Order for its duration, four years and ninety days, to enforce the terms of the Order",
+    "page": 5,
+    "value": 4
+  }
+}

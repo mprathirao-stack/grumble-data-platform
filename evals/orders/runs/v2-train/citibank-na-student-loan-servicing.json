@@ -1,0 +1,79 @@
+{
+  "laws": [
+    {
+      "quote": "in violation of Sections 1031(a) and 1036(a) of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a) and 5536(a)",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "violation of Sections 615(a)(2)(A)-(B) and 615(a)(3)(A)-(B) of the Fair Credit Reporting Act (FCRA), 15 U.S.C. §§ 1681m(a)(2)(A)-(B) and 1681m(a)(3)(A)-(B)",
+      "page": 2,
+      "value": "FCRA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent or its affiliate has represented, expressly or impliedly that borrowers had not paid qualified interest or that the borrowers were not eligible for a qualified interest tax deduction",
+      "page": 10,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondent did not refund erroneous interest capitalization or all erroneously charged late fees to more than 20,000 borrowers relating to in-school deferments",
+      "page": 15,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Respondent sent notices of denial of a co-signor release to more than 300 borrowers that did not contain the borrowers' credit scores, the phone number of the credit reporting agency",
+      "page": 18,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent, whether acting directly or indirectly, is permanently restrained from: i. Sending to private student loan borrowers adverse action notices of the denial of a co-signor application",
+      "page": 19,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent must submit to the Regional Director for review and determination of non-objection a comprehensive compliance plan",
+      "page": 21,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent or its service provider must issue an account credit to each Affected Consumer whose student loan account is still being serviced by Respondent and mail a Redress Notification Letter",
+      "page": 24,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "The form letter (“Redress Notification Letter”) to be sent notifying Affected Consumers of the redress",
+      "page": 24,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again one year after the Effective Date, Respondent must submit to the Regional Director an accurate written compliance progress report",
+      "page": 31,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must create, or if already created, must retain for at least 5 years from the Effective Date, the following business records",
+      "page": 33,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $2.75 million to the Bureau.",
+    "page": 29,
+    "value": 2750000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $3.75 million (Payment Floor), for the purpose of providing redress to Affected Consumers",
+    "page": 23,
+    "value": 3750000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 37,
+    "value": 5
+  }
+}

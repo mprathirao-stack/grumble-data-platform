@@ -1,0 +1,82 @@
+{
+  "laws": [
+    {
+      "quote": "This conduct was unfair, deceptive, and abusive in violation of sections 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536.",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Section 1036(a)(1)(B) of the CFPA prohibits \"unfair, deceptive, or abusive\" acts or practices.",
+      "page": 7,
+      "value": "CFPA"
+    },
+    {
+      "quote": "An act or practice is unfair if it \"causes or is likely to cause substantial injury to consumers\" that \"is not reasonably avoidable by consumers[] and . . . is not outweighed by countervailing benefits to consumers or to competition.\" 12 U.S.C. § 5531(c)(1).",
+      "page": 7,
+      "value": "CFPA"
+    },
+    {
+      "quote": "An act or practice is deceptive if there is a misrepresentation or omission of information that is likely to mislead consumers acting reasonably under the circumstances and that information is material to consumers.",
+      "page": 7,
+      "value": "CFPA"
+    },
+    {
+      "quote": "An act or practice is abusive if it \"takes unreasonable advantage of[] (A) a lack of understanding on the part of the consumer of the material risks, costs, or conditions of the product or service; [or] (B) the inability of the consumer to protect the interests of the consumer in selecting or using a consumer financial product or service.\" 12 U.S.C. § 5531(d)(2).",
+      "page": 8,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondents routinely charged various monthly fees against excess allotment funds that had accumulated in Servicemembers’ accounts. Respondents charged such fees – totaling millions of dollars – without adequately disclosing the existence of the fees before charging them, or notifying Servicemembers when they incurred the fees.",
+      "page": 1,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Respondents did not notify the Servicemembers of those charges. Respondents sent monthly letters to Servicemembers who had accumulated Residual Balances, informing them of the amounts of the Residual Balances and providing instructions on how to retrieve the funds. But, until April 2014, the letters did not state the amounts or types of Residual-Balance Fees to which Servicemembers would be subject.",
+      "page": 6,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondents took unreasonable advantage of Servicemembers’ lack of understanding of the material risks, costs, or conditions of Respondents’ allotment product or service. Some Servicemembers may not have understood that they would be charged Residual-Balance Fees if they accrued a Residual Balance because Respondents did not adequately disclose specific fees and did not notify Servicemembers when they had incurred specific fees.",
+      "page": 8,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondents took unreasonable advantage of Servicemembers’ inability to protect their interests in selecting or using Respondents’ allotment product or service. Many Servicemembers were unable to take steps to avoid Residual-Balance Fees because Respondents did not adequately disclose the circumstances under which such fees were charged and did not notify Servicemembers when they incurred such fees.",
+      "page": 8,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondents, and their officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, in connection with the advertising, marketing, promotion, offering, or performance of allotment-processing, payment-processing, or bill-payment services to consumers are restrained and enjoined from: i. Misrepresenting, or assisting others in misrepresenting, expressly or impliedly, the types or amounts of any fees or costs associated with any such services; or ii. Representing, in any manner, expressly or impliedly, the benefits or costs of any such services without disclosing clearly and prominently, and in proximity to the representation, all material terms, conditions, obligations, fees, and costs relating to the use of such services, including all fees and costs to which a consumer may be subject; or iii. Failing to notify consumers of fees or charges against their accounts.",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondents must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order, including but not limited to, a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company; the creation or dissolution of a subsidiary, parent, or affiliate that engages in any acts or practices subject to this Consent Order; the filing of any bankruptcy or insolvency proceeding by or against Respondents; or a change in Respondents’ names or address.",
+      "page": 11,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondents must deliver a copy of this Consent Order to each of its board members and executive officers, as well as to any managers, employees, or other agents and representatives who have responsibilities related to the subject matter of the Consent Order.",
+      "page": 12,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Respondents must create, for at least 5 years from the Effective Date, all documents and records necessary to demonstrate full compliance with each provision of this Consent Order, including all submissions to the Bureau.",
+      "page": 13,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 30 days of the entry of a final judgment, consent order, or settlement in a Related Consumer Action, Respondents must notify the Enforcement Director of the final judgment, consent order, or settlement in writing. That notification must indicate the amount of redress, if any, that Respondents paid or are required to pay to consumers and describe the consumers or classes of consumers to whom that redress has been or will be paid.",
+      "page": 11,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": 3065149,
+  "disgorgement_usd": 3065149,
+  "term_years": 5
+}

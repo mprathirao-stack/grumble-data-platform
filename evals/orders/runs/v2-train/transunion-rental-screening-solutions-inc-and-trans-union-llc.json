@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint charges that Defendants violated the FCRA, 15 U.S.C. §§ 1681-1681x, in the sale of Consumer Reports by TransUnion Rental Screening Solutions, Inc.",
+      "page": 2,
+      "value": "FCRA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Failing to maintain reasonable procedures to assure maximum possible accuracy of the information concerning the individual about whom a Background Screening Report relates",
+      "page": 7,
+      "value": "credit_reporting"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "in connection with the provision of Background Screening Reports are hereby permanently restrained and enjoined from",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Develop, implement, and follow written procedures reasonably designed to prevent the inclusion in Background Screening Reports of any of the following",
+      "page": 8,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Require Defendants to compensate by check each Affected Consumer on a pro rata basis",
+      "page": 11,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Provide that Defendants will send each Affected Consumer an explanatory letter that includes a statement that redress is being provided in accordance with the terms of this Order",
+      "page": 11,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "One year after entry of this Order, each Defendant must submit a compliance report to the FTC and Bureau, sworn under penalty of perjury",
+      "page": 17,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law alleged in the Complaint, Defendants must pay a civil money penalty of Four Million Dollars ($4,000,000) to the Bureau",
+    "page": 13,
+    "value": 4000000
+  },
+  "redress_usd": {
+    "quote": "Defendants must reserve or deposit into a segregated deposit account Eleven Million Dollars ($11,000,000) for the purpose of providing redress to Affected Consumers",
+    "page": 10,
+    "value": 11000000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

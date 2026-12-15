@@ -1,0 +1,18 @@
+{
+  "laws": [
+    "Equal Credit Opportunity Act, 15 U.S.C. §§ 1691-1691f; Regulation B, 12 C.F.R. part 1002"
+  ],
+  "conduct": [
+    "discrimination"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "reporting_to_cfpb",
+    "consumer_notices"
+  ],
+  "civil_penalty_usd": "1,500,000",
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

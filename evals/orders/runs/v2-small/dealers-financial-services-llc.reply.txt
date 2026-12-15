@@ -1,0 +1,87 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau finds the following: 18. The Bureau has jurisdiction over this matter pursuant to sections 1053 and 1055 of the CFPA, 12 U.S.C. §§ 5563 and 5565. 19. U.S. Bank is a \"covered person\" as that term is defined by section 1002(6) of the CFPA, 12 U.S.C. § 5481(6). 20. DFS is a \"service provider\" to U.S. Bank under section 1002 of the CFPA because DFS \"participates in designing, operating, or maintaining\" the MILES Program, which offers and provides MILES automobile loans, which are \"consumer financial products or services\" as that term is defined by section 1002(5) of the CFPA, 12 U.S.C. § 5481(5). 12 U.S.C. § 5481(26)(A)(i). In particular, DFS recruits and trains the MILES dealers, operates the MILES website, and is responsible for the marketing aimed at selling MILES Program loans and add-on products.",
+      "page": 5,
+      "value": "CFPA"
+    },
+    {
+      "quote": "The Bureau has concluded that the mandatory use of military pay allotments resulted in violations of TILA.",
+      "page": 3,
+      "value": "TILA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "DFS made deceptive statements regarding the cost of the add-on products and the scope of coverage of the Vehicle Service Contract, which violated the CFPA’s prohibition on deceptive acts and practices, 12 U.S.C. §§ 5531, 5536(a)(1)(B).",
+      "page": 6,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "The MILES Program VSC brochure contained a statement that purchasing the Vehicle Service Contract would add \"just a few dollars to your monthly payment.\"",
+      "page": 4,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "The DFS call script included statements that the \"service contract covers mechanical breakdowns\" and that \"[i]f you visit any MILES dealership for a repair of a covered mechanical breakdown, you will pay $0,\" but did not prominently disclose the parts excluded from coverage.",
+      "page": 5,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The MILES Program brochure listed covered parts, but did not prominently disclose the parts excluded from coverage, beyond: including the statements \"Comprehensive coverage – includes most major components of the vehicle\" and \"[t]he MILES Program Vehicle Service Contract provides you with comprehensive coverage for almost every part of your vehicle;\" including a list of \"the major vehicle components\" covered; and, in a six-point-font footnote at the bottom of the page, stating that \"For detailed coverage information, please refer to the Vehicle Service Contract for full coverages and exclusions.\" Only the VSC contract executed by the servicemembers described the exclusions from coverage.",
+      "page": 5,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "DFS shall cease and desist from any further violations of sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536 with respect to Auto Loan Programs Directed to Servicemembers.",
+      "page": 8,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, DFS shall not require the establishment of military pay allotments in connection with Auto Loan Programs Directed to Servicemembers and shall not process lender applications where military pay allotments are a required condition of credit to servicemembers.",
+      "page": 8,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "DFS, when offering or providing any add-on product in connection with Auto Loan Programs Directed to Servicemembers, shall not, and within 60 days of the Effective Date shall require and take reasonable steps to ensure that MILES dealers do not, misrepresent: (a) the monthly cost and total price of such add-on products; (b) the scope of coverage of such add-on products and the exclusions from coverage; or (c) any other material terms of such add-on products.",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 30 days of the Effective Date, DFS shall submit to the Regional Director for non-objection a Disclosure Form or forms that clearly and prominently (a) discloses the total cash price of such add-on products; (b) states that all add-on products are optional; (c) states that the consumer is not required to finance add-on products; (d) states that a difference in cost exists for paying cash for add-on products versus financing add-on products; (e) states that the product is cancellable, and (f) clearly and conspicuously informs servicemembers of the existence and nature of exclusions from the coverage provided by VSCs.",
+      "page": 9,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 15 days of the Effective Date, DFS shall submit to the Regional Director for review and determination of non-objection the name of a proposed qualified independent consultant (\"Compliance Plan Consultant\") to assist in the development, revision, review, and implementation of DFS’s compliance plan, as set forth below.",
+      "page": 10,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 90 days of the Regional Director’s non-objection to the Compliance Plan Consultant, DFS shall review, revise, and/or develop a risk-based compliance management system and submit to the Regional Director for review and determination of non-objection a comprehensive written compliance plan designed to ensure that DFS, including when offering or providing Auto Loan Programs Directed to Servicemembers or offering or providing add-on products in connection with such programs, complies with all applicable federal consumer financial laws and the terms of this Consent Order (\"Compliance Plan\").",
+      "page": 10,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "DFS shall notify the Bureau of any change in DFS that may affect compliance obligations arising under this Consent Order, including but not limited to, a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company; the creation or dissolution of a subsidiary, parent, or affiliate that engages in any acts or practices subject to this Consent Order; the proposed filing of any bankruptcy or insolvency proceeding by or against DFS; or a change in the name or address of DFS.",
+      "page": 14,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again prior to one year after the Effective Date, DFS shall submit to the Regional Director a true and accurate written compliance progress report (\"Compliance Report\"), which has been approved by the Board, which, at a minimum: (a) describes in detail the manner and form in which DFS has complied with this Consent Order and ensured compliance by the Board members and DFS’s executive officers, as well as its managers or employees who will have responsibilities to carry out the subject matter of this Consent Order; and (b) attaches a copy of each Consent Order Acknowledgment obtained pursuant to Paragraph 60 of this Consent Order, unless previously submitted to the Bureau.",
+      "page": 14,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "DFS shall deliver a copy of this Consent Order to each of its board members and executive officers, as well as to any managers, employees, or other agents and representatives who will have responsibilities to carry out the requirements of the Consent Order.",
+      "page": 15,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": 3300000,
+  "disgorgement_usd": null,
+  "term_years": 5
+}

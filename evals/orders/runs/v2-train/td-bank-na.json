@@ -1,0 +1,89 @@
+{
+  "laws": [
+    {
+      "quote": "in violation of the Electronic Fund Transfer Act (EFTA), 15 U.S.C. § 1693 et seq., and its implementing Regulation E, 12 C.F.R. § 1005.17(b)(1)(iii)",
+      "page": 1,
+      "value": "EFTA"
+    },
+    {
+      "quote": "abusive acts or practices while offering DCA to consumers in person, in violation of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(d)(1), 5536(a)(1)(B)",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "in violation of the Fair Credit Reporting Act (FCRA), 15 U.S.C. § 1681 et seq., and its implementing Regulation V, 12 C.F.R. § 1022.42(a) & (b)",
+      "page": 2,
+      "value": "FCRA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent charged Covered Overdraft Fees without obtaining consumers' affirmative consent to enroll in DCA, in violation of EFTA",
+      "page": 12,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "When Respondent's employees failed to bring the DCA Form to offsite account-opening events, Respondent still opened consumer-checking accounts and enrolled new customers in DCA following those events.",
+      "page": 13,
+      "value": "unauthorized_accounts"
+    },
+    {
+      "quote": "in connection with the marketing, promoting, offering for sale, or sale of DCA, in numerous instances, Respondent represented, expressly or impliedly, that: (1) DCA is a “free” service or benefit",
+      "page": 20,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Under Respondent's store procedures, through December 31, 2018, new customers did not receive written disclosures about Respondent's overdraft services before receiving the DCA Form at the end of the account-opening process.",
+      "page": 10,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent also failed to complete its investigations, reviews, and reports, including reporting the results of its investigation to an NSCRA, stemming from indirect disputes concerning consumer information Respondent had furnished to one NSCRA within 30 days or 45 days.",
+      "page": 28,
+      "value": "credit_reporting"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate Regulation E, 12 C.F.R. § 1005.17(b)(1), and the CFPA, 12 U.S.C. §§ 5531(a) & (d)(1), 5536(a)(1)(B)",
+      "page": 29,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent must submit to the Regional Director for review and determination of non-objection a comprehensive compliance plan",
+      "page": 34,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 10 days of the Effective Date, Respondent must reserve or deposit into a segregated deposit account $97 million, as restitution, for the purpose of providing redress to Affected Consumers",
+      "page": 36,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Respondent must send a letter, by United States Postal Service first-class mail, address-correction service requested, to Affected Consumers",
+      "page": 30,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again one year after the Effective Date, Respondent must submit to the Regional Director an accurate written compliance progress report (Compliance Report)",
+      "page": 45,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $25 million to the Bureau.",
+    "page": 41,
+    "value": 25000000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account $97 million, as restitution, for the purpose of providing redress to Affected Consumers",
+    "page": 36,
+    "value": 97000000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five years from the Effective Date.",
+    "page": 52,
+    "value": 5
+  }
+}

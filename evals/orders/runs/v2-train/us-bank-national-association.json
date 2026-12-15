@@ -1,0 +1,90 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent’s acts or practices violated the Truth in Lending Act (TILA), 15 U.S.C. § 1601 et seq., and its implementing regulation, Regulation Z, 12 C.F.R. part 1026",
+      "page": 2,
+      "value": "TILA"
+    },
+    {
+      "quote": "By using or obtaining consumer reports without a permissible purpose, Respondent violated § 604(f) of FCRA, 15 U.S.C. § 1681b(f).",
+      "page": 9,
+      "value": "FCRA"
+    },
+    {
+      "quote": "By opening deposit accounts without consumer authorization and, in the process, failing to provide the required disclosures to the account-holder",
+      "page": 9,
+      "value": "TISA"
+    },
+    {
+      "quote": "By violating TILA, FCRA, and TISA, Respondent committed acts or omissions in violation of Federal consumer financial laws. Accordingly, Respondent violated § 1036(a)(1)(A) of the CFPA.",
+      "page": 10,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent employees opened deposit accounts, submitted applications for and issued credit cards, and opened lines of credit linked to deposit accounts without consumers’ knowledge and consent.",
+      "page": 6,
+      "value": "unauthorized_accounts"
+    },
+    {
+      "quote": "Respondent used or obtained consumer reports without a permissible purpose in connection with unauthorized applications for credit cards.",
+      "page": 8,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent’s acts or practices described herein harmed Affected Consumers including through fees charged on unauthorized accounts",
+      "page": 7,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "By opening deposit accounts without consumer authorization and, in the process, failing to provide the required disclosures to the account-holder",
+      "page": 9,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "including by: engaging in Improper Sales Acts or Practices or setting performance-management and sales goals for its employees that foster Improper Sales Acts or Practices.",
+      "page": 11,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must maintain policies and procedures to prevent and detect Improper Sales Acts or Practices that ensure that Respondent (i) devotes sufficient personnel and resources to monitor those practices",
+      "page": 11,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent agrees to retain or continue the retention of an unaffiliated third-party consulting firm (Consultant)",
+      "page": 14,
+      "value": "independent_review"
+    },
+    {
+      "quote": "The Redress Plan must include and describe procedures to provide, or confirm the prior provision of, redress to Affected Consumers.",
+      "page": 16,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "The Redress Plan must include the form of the letter or notice that will be sent to Affected Consumers notifying them of any redress",
+      "page": 17,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 30 days of the Effective Date, Respondent must submit to the Regional Director for review a comprehensive compliance plan",
+      "page": 12,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law described in Section IV of this Consent Order, Respondent must pay a civil money penalty of $37,500,000 to the Bureau.",
+    "page": 18,
+    "value": 37500000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date",
+    "page": 29,
+    "value": 5
+  }
+}

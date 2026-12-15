@@ -1,0 +1,111 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau has jurisdiction over this matter under §§ 1053 and 1055 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5563, 5565.",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Respondent engaged in unfair acts or practices during the Rate-Lock Relevant Period, in violation of §§ 1031(c) and 1036(a)(1)(B) of the CFPA. 12 U.S.C. §§ 5531(c), 5536(a)(1)(B).",
+      "page": 8,
+      "value": "CFPA"
+    },
+    {
+      "quote": "From July 21, 2011, through September 30, 2016, Respondent engaged in unfair acts or practices, in violation of §§ 1031(c) and 1036(a)(1)(B) of the CFPA. 12 U.S.C. §§ 5531(c), 5536(a)(1)(B).",
+      "page": 11,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent unfairly failed to follow the mortgage-interest-rate-lock process it explained to some prospective borrowers;",
+      "page": 1,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Respondent operated its Force-Placed Insurance program in an unfair manner.",
+      "page": 1,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Respondent inappropriately charged borrowers rate-lock-extension fees that should have been absorbed by Respondent under its policy.",
+      "page": 6,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Respondent caused hundreds of thousands of consumers to be charged substantial premiums—typically just over $1,000 a policy—for unnecessary or duplicative Force-Placed Insurance.",
+      "page": 11,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Respondent did not sufficiently monitor its vendor and internal processes, resulting in control and execution weaknesses, such as within the insurance-verification and cancellation processes and the protocols for processing refunds.",
+      "page": 10,
+      "value": "unauthorized_accounts"
+    },
+    {
+      "quote": "Respondent failed to provide data and information to its vendor that could have allowed its vendor to more effectively execute its obligations to Respondent and borrowers.",
+      "page": 10,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent did not maintain a process to evaluate whether fees should have been refunded and failed to appropriately address and assess customer complaints.",
+      "page": 10,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent has discontinued the practices that led to the deficiencies, including, as of September 30, 2016, the placement of Force-Placed Insurance, as defined below.",
+      "page": 2,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director for review and determination of Non-Objection an acceptable enterprise-wide Compliance Risk Management Plan (Compliance Risk Management Plan) containing a complete description of the actions that are necessary and appropriate to achieve compliance with Article IV of the OCC Order.",
+      "page": 13,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director for review and determination of Non-Objection a Staffing Assessment and Program (Staffing Assessment) for Respondent’s Compliance Risk Management Program that will provide for the allocation of adequate resources.",
+      "page": 15,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director for review and determination of Non-Objection a plan to enhance Internal Audit’s program with respect to compliance (Internal Audit’s Compliance Program).",
+      "page": 16,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director for review and determination of Non-Objection a comprehensive written plan to develop and implement a program for remediation activities conducted by Respondent (Remediation Program).",
+      "page": 18,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director for review and determination of Non-Objection a comprehensive remediation plan to address the findings set forth in this Consent Order with respect to Rate-Lock Specified Acts and Practices and to provide redress to all persons who paid rate-lock-extension fees and who claim to be Rate-Lock Affected Consumers (Rate-Lock Remediation Plan).",
+      "page": 21,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director for review and determination of Non-Objection a comprehensive remediation plan to address the findings set forth in this Consent Order with respect to Force-Placed Insurance Specified Acts and Practices and to provide redress to Force-Placed Insurance Affected Consumers (Force-Placed Insurance Remediation Plan).",
+      "page": 22,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "The Compliance Committee shall meet quarterly and maintain minutes of its meetings at which compliance with this Consent Order is discussed.",
+      "page": 13,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 120 days of the Effective Date, and thereafter within 45 days of the end of each calendar quarter, the Compliance Committee shall submit a written progress report (Compliance Report) to the Board that, at a minimum: lists each applicable paragraph and subparagraph of the Consent Order and describes in detail the manner and form in which Respondent has complied with each such paragraph and subparagraph of the Consent Order and the results and status of those actions;",
+      "page": 26,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Under § 1055(c) of the CFPA, 12 U.S.C. § 5565(c), by reason of the violations of law described in Section IV of this Consent Order, and taking into account the factors in 12 U.S.C. § 5565(c)(3), Respondent must pay a civil money penalty of $1 billion to the Bureau.",
+    "page": 24,
+    "value": 1000000000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

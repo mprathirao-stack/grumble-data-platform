@@ -1,0 +1,112 @@
+{
+  "laws": [
+    {
+      "quote": "Plaintiffs, the Bureau of Consumer Financial Protection (Bureau), the South Carolina Department of Consumer Affairs (Department), and the State of Arkansas ex rel. Leslie Rutledge, Attorney General (Arkansas) (Plaintiffs) commenced this civil action on February 20, 2020, to obtain injunctive and monetary relief and civil penalties from Candy Kern, Howard Sutter III, and Upstate Law Group LLC (Defendants). The Complaint alleges violations of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536(a), 5564, 5565, in connection with Defendants’ provision of substantial assistance to the brokering of contracts offering high-interest credit to consumers...",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "The Complaint also alleges violations of the South Carolina Consumer Protection Code, S.C. Code Ann. § 37-5-108 (SCCPC), for unconscionable debt collection.",
+      "page": 2,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "misrepresenting to consumers that the contracts are valid and enforceable when, in fact, the contracts are void from inception because federal law prohibits agreements under which another person acquires the right to receive a veteran’s pension payments, 38 U.S.C. § 5301(a)(3)(C), and because South Carolina law, which governs the contracts, prohibits sales of unpaid earnings and prohibits assignments of pensions as security on payment of a debt, S.C. Code Ann. § 37-3-403;",
+      "page": 1,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "misrepresenting to consumers that the offered product is a sale of payments and not a high-interest credit offer;",
+      "page": 1,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "failing to inform consumers of the applicable interest rate on the credit offer",
+      "page": 1,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "representing to consumers that consumers may be subject to criminal prosecution if they breached their contracts",
+      "page": 1,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "representing, expressly or impliedly, that consumers are legally obligated to make payments in accordance with the terms of their contracts when, in fact, the contracts were void from inception and consumers are not obligated to make payments",
+      "page": 1,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "helping, aiding, or providing support to others, including but not limited to: consulting in any form whatsoever; providing paralegal or administrative support services; formulating or providing, or arranging for the formulation or provision of, any advertising or marketing material, including, but not limited to, any telephone-sales script, direct-mail solicitation, or the text of any Internet website, email, or other electronic communication or advertisement;",
+      "page": 4,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "providing names of, or assisting in the generation of, potential customers;",
+      "page": 4,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "performing marketing, billing, or payment services of any kind;",
+      "page": 4,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "participating in or providing services related to the offering, sale, or servicing of a product or the collection of payments for a product;",
+      "page": 4,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "acting or serving as an owner, officer, director, manager, principal, partner, or limited partner of any entity;",
+      "page": 4,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "investing or loaning money.",
+      "page": 4,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendants, whether acting directly or indirectly, are permanently restrained from engaging in, and Assisting Others in engaging in: brokering, offering, or arranging purported sales or assignments of pensions and disability benefits, including extensions of credit related to pension or disability benefits;",
+      "page": 5,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Defendants, and their officers, agents, servants, employees, and attorneys and all other Persons in active concert or participation with any of them, who receive actual notice of this Order, whether acting directly or indirectly, may not: disclose, use, or benefit from customer information, including names, addresses, telephone numbers, email addresses, social security numbers, other identifying information, or any data that enables access to a customer’s account (including a credit card, bank account, or other financial account), that Defendant obtained before the Effective Date;",
+      "page": 6,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Defendants must notify Plaintiffs of any development that may affect compliance obligations arising under this Order, including but not limited to a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company; the creation or dissolution of a subsidiary, parent, or affiliate that engages in any act or practice subject to this Order; the filing of any bankruptcy or insolvency proceeding by or against any Defendant; or a change in any Defendant’s name or address.",
+      "page": 9,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 7 days of the Effective Date, each Defendant must: designate at least one telephone number and email, physical, and postal address as points of contact, which Plaintiffs may use to communicate with each Defendant;",
+      "page": 10,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again one year after the Effective Date, Defendants must submit to Plaintiffs an accurate written compliance progress report sworn to under penalty of perjury (Compliance Report), which, at a minimum: lists each applicable paragraph and subparagraph of the Order and describes in detail the manner and form in which Defendants have complied with each such paragraph and subparagraph of this Order;",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Defendants (including each Individual Defendant, for any business of which he or she is the majority owner or which he or she directly or indirectly controls) must create all documents and business records necessary to demonstrate full compliance with each provision of the Order, including all submissions to Plaintiffs. Defendants must retain these documents for at least 5 years after creation and make them available to Plaintiffs upon request.",
+      "page": 12,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "For 5 years from the Effective Date, each Defendant (including each Individual Defendant, for any business of which he or she is the majority owner or which he or she directly or indirectly controls) must deliver a copy of this Order to any business entity resulting from any change in structure referred to in Section V, any future owners, board members, and officers, as well as any employees, service providers, or other agents and representatives who will have responsibilities related to the subject matter of the Order before they assume their responsibilities.",
+      "page": 11,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": 725000,
+  "disgorgement_usd": null,
+  "term_years": null
+}

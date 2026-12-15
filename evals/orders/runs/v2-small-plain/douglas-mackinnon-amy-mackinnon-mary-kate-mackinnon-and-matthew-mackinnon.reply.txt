@@ -1,0 +1,12 @@
+{
+  "laws": null,
+  "conduct": null,
+  "changes": [
+    "consumer_remediation",
+    "consumer_notices"
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": 666113,
+  "disgorgement_usd": null,
+  "term_years": null
+}

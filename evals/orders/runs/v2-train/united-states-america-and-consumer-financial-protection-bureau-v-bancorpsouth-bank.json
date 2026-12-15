@@ -1,0 +1,65 @@
+{
+  "laws": [
+    {
+      "quote": "alleging that BancorpSouth Bank violated the Equal Credit Opportunity Act (“ECOA”), 15 U.S.C. §§ 1691-1691f, and the Fair Housing Act (“FHA”), 42 U.S.C. §§ 3601-3619",
+      "page": 1,
+      "value": "ECOA"
+    },
+    {
+      "quote": "is hereby enjoined from engaging in any act or practice that discriminates in any aspect of a residential real estate-related transaction, in violation of the Fair Housing Act, 42 U.S.C. §§ 3604 and 3605",
+      "page": 6,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "redlining majority-minority neighborhoods in the Memphis MSA; (2) illegally discriminating against African-American applicants in the underwriting of certain mortgage loans",
+      "page": 2,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "is hereby enjoined from engaging in any act or practice that discriminates in any aspect of a residential real estate-related transaction, in violation of the Fair Housing Act",
+      "page": 6,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Defendant must submit a written compliance plan (“CMS Plan”) to Plaintiffs, subject to Non-objection by Plaintiffs",
+      "page": 7,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Defendant must identify an independent third-party compliance-management-system consultant to assist in the review and revision as necessary of Defendant’s fair lending compliance management system",
+      "page": 6,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Defendant will within 45 days of the analysis: (a) remunerate affected consumers using a method subject to Plaintiffs’ Non-objection",
+      "page": 12,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Defendant must submit a report to Plaintiffs within 45 days of each anniversary of the Effective Date detailing its progress in fulfilling the requirements of this Order (“Annual Report”)",
+      "page": 30,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Defendant must invest $4,000,000 in a program to extend Mortgage Loans to Qualified Applicants in the Memphis MSA on a more affordable basis than Defendant otherwise makes available",
+      "page": 24,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Defendant must pay a civil money penalty of $3,030,756 to the Bureau.",
+    "page": 29,
+    "value": 3030756
+  },
+  "redress_usd": {
+    "quote": "Defendant must deposit in an interest-bearing escrow account $2,776,890 for the purpose of providing redress to Affected Consumers",
+    "page": 15,
+    "value": 2776890
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

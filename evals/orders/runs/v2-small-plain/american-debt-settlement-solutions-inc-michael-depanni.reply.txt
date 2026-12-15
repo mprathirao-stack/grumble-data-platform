@@ -1,0 +1,24 @@
+{
+  "laws": [
+    "CFPA",
+    "TSR"
+  ],
+  "conduct": [
+    "deceptive_marketing",
+    "unauthorized_accounts",
+    "missing_disclosures",
+    "unlawful_fees",
+    "discrimination"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "consumer_notices",
+    "reporting_to_cfpb",
+    "independent_review"
+  ],
+  "civil_penalty_usd": 15000,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

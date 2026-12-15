@@ -1,0 +1,40 @@
+{
+  "laws": [
+    {
+      "quote": "the Court granted the Bureau's motion for partial summary judgment against Siringoringo as to his liability under Count I of the Complaint: violation of Regulation O.",
+      "page": 2,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Siringoringo had charged and collected advance fees for mortgage-assistance-relief services in violation of Regulation O, 12 C.F.R. Part 1015 (2011).",
+      "page": 2,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Siringoringo, whether acting directly or indirectly, is permanently enjoined from: 1. advertising, marketing, promoting, offering for sale, or selling any mortgage-assistance-relief product or service",
+      "page": 7,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Siringoringo must notify the Bureau of the final judgment, consent order, or settlement in writing.",
+      "page": 6,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "judgment for a civil money penalty is entered in favor of the Bureau and against Siringoringo in the amount of one dollar ($1).",
+    "page": 5,
+    "value": 1
+  },
+  "redress_usd": {
+    "quote": "Judgment for equitable monetary relief is hereby entered in favor of the Bureau and against Siringoringo in the amount of twenty million, eight hundred and twenty-five thousand dollars ($20,825,000) as restitution to the affected consumers",
+    "page": 5,
+    "value": 20825000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

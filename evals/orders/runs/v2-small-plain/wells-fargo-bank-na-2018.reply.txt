@@ -1,0 +1,27 @@
+{
+  "laws": [
+    "CFPA"
+  ],
+  "conduct": [
+    "deceptive_marketing",
+    "unauthorized_accounts",
+    "unlawful_fees",
+    "credit_reporting",
+    "mortgage_servicing",
+    "mortgage_origination",
+    "payments_and_transfers",
+    "missing_disclosures"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "independent_review",
+    "consumer_remediation",
+    "consumer_notices",
+    "reporting_to_cfpb"
+  ],
+  "civil_penalty_usd": "$1 billion",
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

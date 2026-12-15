@@ -1,0 +1,19 @@
+{
+  "laws": [
+    "RESPA"
+  ],
+  "conduct": [
+    "deceptive_marketing"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "consumer_notices",
+    "reporting_to_cfpb",
+    "recordkeeping"
+  ],
+  "civil_penalty_usd": "100000",
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

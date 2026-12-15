@@ -1,0 +1,33 @@
+{
+  "laws": [
+    "EFTA",
+    "CFPA"
+  ],
+  "conduct": [
+    "deceptive_marketing",
+    "missing_disclosures",
+    "unauthorized_accounts",
+    "debt_collection",
+    "credit_reporting",
+    "discrimination",
+    "mortgage_servicing",
+    "mortgage_origination",
+    "payments_and_transfers",
+    "missing_disclosures",
+    "data_reporting",
+    "servicemembers"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "independent_review",
+    "consumer_remediation",
+    "consumer_notices",
+    "reporting_to_cfpb",
+    "other"
+  ],
+  "civil_penalty_usd": "700000",
+  "redress_usd": "29664.37",
+  "disgorgement_usd": null,
+  "term_years": null
+}
