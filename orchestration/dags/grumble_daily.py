@@ -140,6 +140,14 @@ with DAG(
         bash_command=grumble("score"),
         retries=0,  # training is deterministic: a failure repeats
     )
+    summaries = BashOperator(
+        task_id="summaries",
+        doc_md="Write a summary for each company page whose facts changed (monthly), with a local "
+        "model, keeping only summaries whose every number is one of the facts. Skipped quietly "
+        "when no model answers. The next publish puts them on the pages.",
+        bash_command=grumble("summaries"),
+        retries=0,  # model errors are skipped inside the step; a failure here is a bug
+    )
     drive = BashOperator(
         task_id="drive",
         doc_md="Copy downloaded zips to the Google Drive cold archive (checked by MD5) and keep "
@@ -189,4 +197,5 @@ with DAG(
     # a leaf: if any data step or the archive failed, the whole run is marked failed
     promote >> drive >> prune
     promote >> score
+    promote >> summaries
     promote >> status >> deploy
