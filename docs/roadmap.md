@@ -43,7 +43,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Analytics engineering | A star schema, 77 data tests, a type 2 history, table specs, published dbt docs, a semantic layer | |
 | Data analysis | Six findings with caveats, a reconciliation of two sources | Complaints before enforcement, statistics, fair comparisons |
 | BI | A public site with charts and a status page | Company pages, a BI dashboard, downloads, in-browser SQL |
-| Data science | An early-warning backtest, a daily volume forecast, a late-response model | Segmentation, name matching |
+| Data science | An early-warning backtest, a daily volume forecast, a late-response model, company-name linking | Segmentation |
 | ML engineering | Experiment tracking in MLflow, a model registry, a model card, daily scoring with retraining, calibration and drift checks | |
 | AI engineering | Not yet | Language-model extraction with an evaluation, semantic search, cited answers, incident drafts, themes, plain-English questions |
 | Data governance | Contracts, specs, reviewed corrections and matches, freshness, reconciliation and volume tests | Lineage, a metadata catalog |
@@ -143,12 +143,14 @@ Shows today:
   than it was built on. It beats the company's recent late rate (average precision 0.82 against
   0.74) (done; [late responses](late-response.md),
   [#40](https://github.com/mprathirao-stack/grumble-data-platform/issues/40)).
+- Company names linked with Splink and a match probability, checked on 185 hand-checked pairs:
+  14 of 14 links right, 14 of 18 duplicates found, cross-validated. The CFPB's list has few
+  duplicates: 19 pairs among 8,265 names (done; [linking company names](company-links.md),
+  [#42](https://github.com/mprathirao-stack/grumble-data-platform/issues/42)).
 
 Ideas:
 - Companies grouped by their complaint profile
   ([#61](https://github.com/mprathirao-stack/grumble-data-platform/issues/61)).
-- Probabilistic matching of company names, tested against the reviewed match table
-  ([#42](https://github.com/mprathirao-stack/grumble-data-platform/issues/42)).
 
 ### ML engineering
 
