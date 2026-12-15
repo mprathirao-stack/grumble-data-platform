@@ -570,7 +570,7 @@ GitHub issue, will still need a person's approval (#129). The model chose the ma
 got 6 of 8 held-out weeks right. The order is a fixed rule, so code applies it now and the model only
 writes ([weekly review](weekly-review.md)).
 
-## D51. A person's approval belongs to one exact text, and the site shows only totals (2026-12-15, accepted)
+## D51. A person's approval belongs to one exact text, and the site shows only totals (2026-12-15, accepted; the page was replaced in D57)
 
 #129 adds a desk where drafts that would lead to an action wait for a person. Every decision stores a
 hash of the title and text it was made on, so a draft that changes afterwards waits again, and code
@@ -635,3 +635,13 @@ answers a day. Considered: Cloudflare's rate limits per IP address. Rejected bec
 addresses, many readers can share one, and Cloudflare's own documentation advises against using them as
 keys. The account's other projects share the same free daily allowance, so the limit protects them too
 ([feedback](feedback.md)).
+
+## D57. The approval desk is one page with a public example and a private server (2026-12-15, accepted)
+
+Replaces the notebook from D51. The notebook was quick to build but didn't look like the site, and
+visitors could only read about the approval step. Now the site has the page with made-up drafts, and
+the maintainer runs the same page with the real ones behind a password. Considered: real drafts on
+the public site, with a sign-in for deciding. Rejected because it would put unapproved drafts and a way
+to change them on the internet, for one person who works on the machine where they are. The cost is
+a small server of about 200 lines to look after. It uses only Python's standard library
+([approval desk](approval-desk.md)).

@@ -25,6 +25,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [Pipeline](https://grumble.mprathi.com/#pipeline) | How today's numbers were made: models built, tests passed, timings |
 | [Weekly review](https://grumble.mprathi.com/reviews) | What happened each week, written by an AI model from facts worked out by code, with the sources of every sentence |
 | [AI quality](https://grumble.mprathi.com/quality) | Test scores for every AI feature, all runs included, with examples each one got wrong |
+| [Approval desk](https://grumble.mprathi.com/desk) | The step where a person checks an AI draft, to try with made-up examples |
 | [Status](https://grumble.mprathi.com/status) | The daily run, its two objectives and every recent run, failures included |
 | [Findings report](https://grumble.mprathi.com/data/findings/) | Six findings, every number computed from the warehouse, with caveats |
 | [Warehouse docs (dbt)](https://grumble.mprathi.com/data/dbt/) | Every table and column, its tests, its SQL and the lineage graph |
