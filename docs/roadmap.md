@@ -67,8 +67,9 @@ Ideas:
 - The complaint history as a PySpark job, on Sail and on Spark in CI, identical to dbt's table
   (done; [engine benchmark](engine-benchmark.md#the-history-as-a-pyspark-job),
   [#65](https://github.com/mprathirao-stack/grumble-data-platform/issues/65)).
-- The lake on S3-style storage with a catalog service
-  ([#66](https://github.com/mprathirao-stack/grumble-data-platform/issues/66)).
+- The lake on S3 storage (SeaweedFS) behind an Iceberg REST catalog (Lakekeeper), as local
+  processes; the dev lake builds the same tables as from files (done; [lakehouse](lakehouse.md),
+  [#66](https://github.com/mprathirao-stack/grumble-data-platform/issues/66)).
 - Storing only the changes between copies so daily copies fit on disk: a daily copy adds about
   0.3 MB instead of 175 MB, every change file checked by rebuilding the copy, and the warehouse at
   four copies is 1.5 GB instead of 4.9 GB (done; [operations](operations.md),
@@ -311,8 +312,8 @@ platform already answers every question here.
 |---|---|
 | Snowflake / BigQuery / Databricks SQL | DuckDB (MIT) on Parquet and Iceberg |
 | Databricks / EMR Spark | Apache Spark (CI) and Sail (Apache 2.0) running the same PySpark code (M8) |
-| Glue Data Catalog / Unity Catalog | Iceberg catalog via PyIceberg; a REST catalog (Lakekeeper) in M8 |
-| Amazon S3 | Local disk; SeaweedFS (Apache 2.0) through the S3 API in M8 |
+| Glue Data Catalog / Unity Catalog | Iceberg catalog via PyIceberg; a Lakekeeper REST catalog for the dev lake ([lakehouse](lakehouse.md)) |
+| Amazon S3 | Local disk; the dev lake on SeaweedFS (Apache 2.0) through the S3 API ([lakehouse](lakehouse.md)) |
 | Fivetran / Airbyte Cloud | dlt (Apache 2.0) |
 | MongoDB Atlas | Not needed: nested records in DuckDB ([D15](decisions.md)) |
 | Looker / Power BI semantic model | dbt MetricFlow (Apache 2.0) (M5) |

@@ -73,7 +73,8 @@ personal stories. Silver reads columns by name, so files of either shape load th
 The first design used Lakekeeper (a Rust Iceberg REST catalog) on SeaweedFS object storage. Both need
 containers, and giving the pipeline's account Docker access would effectively give it root on the
 machine. PyIceberg's SQL catalog (a SQLite file) needs no server, and the tables are the same open
-format, so moving to a REST catalog later is a configuration change, not a rewrite.
+format, so moving to a REST catalog later is a configuration change, not a rewrite. (Later, D45: both run
+without containers after all, as single binaries, and the dev lake now uses them.)
 
 Bronze files are *registered* in the table (`add_files`), not rewritten: migrating 67.7 million
 rows in four existing files took under a second. Each CFPB release is one commit, tagged with its
@@ -500,3 +501,20 @@ would add an export step and a second engine to the daily run for no gain at thi
 the PySpark version as documentation only, which would drift from the model unnoticed. As a CI test
 it can't drift: a change to the dbt model that the job doesn't follow fails the build
 ([engine benchmark](engine-benchmark.md#the-history-as-a-pyspark-job)).
+
+## D45. The lakehouse runs as local processes, for the dev lake and CI; production stays on files (2026-12-15, accepted)
+
+#66 puts the lake in S3 object storage (SeaweedFS) behind an Iceberg REST catalog (Lakekeeper),
+the layout of a cloud lakehouse. D9 had set this aside because both seemed to need containers,
+and Docker access for the pipeline's account would amount to root. Both turn out to ship as single
+binaries, so they run as ordinary processes. Lakekeeper's database is Ubuntu's own Postgres 16
+package, unpacked into a folder rather than installed. Three lighter options failed or didn't fit:
+- PGlite, Postgres in WebAssembly, failed Lakekeeper's setup because of its single shared session.
+- Postgres from PyPI wheels had no ARM build.
+- Dropping the REST catalog would have missed the point of the card.
+
+The lake picks its catalog with one setting, `GRUMBLE_CATALOG=rest`. On the dev lake, all 23
+silver and gold tables built through the catalog were identical to the build from files, and CI
+checks the same on the fixture every time. Production stays on files with its SQLite catalog: on
+one machine the services add two more things that must be running for the 11:30 run, and nothing
+that run needs ([lakehouse](lakehouse.md)).
