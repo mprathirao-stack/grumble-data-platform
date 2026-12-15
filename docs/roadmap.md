@@ -287,8 +287,9 @@ Sizes are rough estimates in working days.
   (done, [#127](https://github.com/mprathirao-stack/grumble-data-platform/issues/127)). The
   [weekly review](https://grumble.mprathi.com/reviews) is written from Grumble's own numbers and checked
   by code before it is published (done, [weekly review](weekly-review.md),
-  [#128](https://github.com/mprathirao-stack/grumble-data-platform/issues/128)). Planned: an approval desk for drafts that lead to an
-  action (#129), a morning brief (#130), PRD drafts (#131), feedback from readers and AI reviewers
+  [#128](https://github.com/mprathirao-stack/grumble-data-platform/issues/128)). Drafts that would lead to an action wait
+  on a private [approval desk](approval-desk.md) for a person's decision (done,
+  [#129](https://github.com/mprathirao-stack/grumble-data-platform/issues/129)). Planned: a morning brief (#130), PRD drafts (#131), feedback from readers and AI reviewers
   grouped into draft issues (#132), and tested changes proposed by a coding agent (#133).
 
 The order follows what each step adds: first the operations gaps a reviewer would notice, then a

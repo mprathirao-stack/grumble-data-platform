@@ -569,3 +569,15 @@ Corrections are added to a review, never written over it. Drafts that lead to an
 GitHub issue, will still need a person's approval (#129). The model chose the main point at first and
 got 6 of 8 held-out weeks right. The order is a fixed rule, so code applies it now and the model only
 writes ([weekly review](weekly-review.md)).
+
+## D51. A person's approval belongs to one exact text, and the site shows only totals (2026-12-15, accepted)
+
+#129 adds a desk where drafts that would lead to an action wait for a person. Every decision stores a
+hash of the title and text it was made on, so a draft that changes afterwards waits again, and code
+that acts on drafts can only get approved text. The desk is a marimo page on the maintainer's machine,
+which the project already uses for its findings. It opens on 127.0.0.1 with an access token, since
+`marimo run` has none by default and other accounts on the machine could otherwise approve drafts.
+Considered: GitHub issues or labels as the queue. Rejected because the drafts would be public before
+anyone had read them. The site gets counts per kind. Incident drafts are the exception: they are
+already public, so the status page says when a person has checked one, shows their wording if they
+corrected it, and drops a draft they sent back ([approval desk](approval-desk.md)).

@@ -22,7 +22,7 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | report | `grumble report --out web/.data-next` | The findings report, into the same staging folder | 1 |
 | promote | `grumble promote web/.data-next` | Swaps the staging folder in as the site's data, all at once | 1 |
 | status | `grumble status --run-id …` | Writes the status page's data: always runs, even after a failure | 0 |
-| incident | `grumble incident --run-id …` | After a failed run only: a local model drafts the likely cause for the status page, each claim citing the log lines it came from ([incident drafts](incidents.md)); skipped when no model answers, never fails the run | 0 |
+| incident | `grumble incident --run-id …` | After a failed run only: a local model drafts the likely cause for the status page, each claim citing the log lines it came from ([incident drafts](incidents.md)); the draft then waits on the [approval desk](approval-desk.md) for a person to check; skipped when no model answers, never fails the run | 0 |
 | review | `grumble review` | Once a week is over: a local model writes its review from facts worked out by code, held back if a number doesn't match ([weekly review](weekly-review.md)); waits for the next run when no model answers, never fails the run | 0 |
 | deploy | the deploy command | Deploys the site's data (portfolio-ship's `ship-data`) | 1 |
 | score | `grumble score` | Scores the last 30 days of complaints for late-response risk and checks the inputs for drift; trains a new model version first when one is due. Stays in the data folder | 0 |
