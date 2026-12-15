@@ -12,6 +12,7 @@ import duckdb
 
 from grumble import (
     ask,
+    brief,
     company_links,
     desk,
     devcopy,
@@ -290,6 +291,10 @@ def main(argv: list[str] | None = None) -> int:
         default=os.environ.get("GRUMBLE_SUMMARY_ENDPOINT", summaries.DEFAULT_ENDPOINT),
         help="OpenAI-compatible endpoint of the local model",
     )
+    morning = sub.add_parser(
+        "brief", help="list what needs attention after the daily run, for the maintainer (#130)"
+    )
+    morning.add_argument("--site", help="the live site, to check that the last deploy reached it")
     desk_page = sub.add_parser("desk", help="open the approval desk, on this machine only (#129)")
     desk_page.add_argument("--port", type=int, default=2719)
     weekly = sub.add_parser(
@@ -576,6 +581,11 @@ def run(args: argparse.Namespace) -> int:
         return run_ask(args)
     elif args.step == "incident":
         return run_incident(args)
+    elif args.step == "brief":
+        now = datetime.now(UTC)
+        made = brief.build(paths.DATA_DIR, paths.WEB_DATA, now, args.site)
+        brief.save(paths.DATA_DIR, made)
+        print(brief.text(paths.DATA_DIR, now))
     elif args.step == "desk":
         # this machine only, and only with the token in the printed link: `marimo run` has no token
         # unless asked, and another account on the machine could then approve drafts

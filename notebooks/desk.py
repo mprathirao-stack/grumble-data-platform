@@ -10,9 +10,9 @@ def _():
 
     import marimo as mo
 
-    from grumble import desk, paths
+    from grumble import brief, desk, paths
 
-    return UTC, datetime, desk, mo, paths
+    return UTC, brief, datetime, desk, mo, paths
 
 
 @app.cell
@@ -23,7 +23,7 @@ def _(mo):
 
 
 @app.cell
-def _(desk, message, mo, paths, version):
+def _(UTC, brief, datetime, desk, message, mo, paths, version):
     version()
     desk.add_incidents(paths.DATA_DIR)
     waiting = {
@@ -36,6 +36,7 @@ def _(desk, message, mo, paths, version):
     mo.vstack(
         [
             mo.md("# Approval desk"),
+            mo.plain_text(brief.text(paths.DATA_DIR, datetime.now(UTC))),
             mo.md(
                 f"{len(waiting)} waiting. Nothing a model drafts here is acted on until you decide."
             ),

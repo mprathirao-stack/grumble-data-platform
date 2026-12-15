@@ -146,7 +146,7 @@ def test_the_status_page_lists_every_step_of_the_daily_run_in_order():
     dag = (Path(__file__).parents[1] / "orchestration" / "dags" / "grumble_daily.py").read_text()
     in_dag = re.findall(r"""grumble\(f?["']([a-z]+)""", dag)
     # after promote; they never change the site's data
-    housekeeping = {"drive", "prune", "score", "summaries", "status", "incident", "review"}
+    housekeeping = {"drive", "prune", "score", "summaries", "status", "incident", "review", "brief"}
     assert [s for s in in_dag if s not in housekeeping] == ops.STEPS
 
 
