@@ -7,6 +7,8 @@
 #   lakehouse: the lake on S3 storage (SeaweedFS) behind an Iceberg REST catalog (Lakekeeper, on
 #             Postgres), started from scripts/lakehouse-install.sh; the fixture must build
 #             exactly the same tables as from the lake in files.
+#   stream:   each copy's changes replayed through Kafka (Redpanda, from scripts/stream-install.sh);
+#             the streaming job's counts per company must equal the batch ones for every copy.
 #   orchestration: the Airflow DAG (its own environment): it loads, and runs the steps in order.
 #   web:      the site (Biome, types, unit tests, production build, browser and accessibility tests).
 #   secrets:  every push, the whole history is scanned for keys and tokens with gitleaks (MIT).
@@ -141,6 +143,21 @@ jobs:
         run: scripts/lakehouse-install.sh
       - name: The fixture through S3 and the REST catalog, identical to the file lake's build
         run: GRUMBLE_REQUIRE_LAKEHOUSE=1 uv run pytest tests/test_lakehouse.py -rs
+
+  stream:
+    needs: changes
+    if: needs.changes.outputs.pipeline == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install
+        run: uv sync --locked --group stream
+      - name: Redpanda (pinned package, checksum checked, unpacked for this user)
+        run: scripts/stream-install.sh
+      - name: The fixture's changes through Kafka, counted as a stream, equal to the batch counts
+        run: GRUMBLE_REQUIRE_STREAM=1 uv run --group stream pytest tests/test_stream.py -rs
 
   web:
     needs: changes
