@@ -1,0 +1,729 @@
+{
+ "features": [
+  {
+   "id": "ask",
+   "name": "Plain-English questions",
+   "what": "A language model turns a question into a query on Grumble's defined metrics.",
+   "model": "qwen-fast",
+   "test_set": "60 questions with known answers. Written by an AI assistant. No person has checked them.",
+   "caution": "The held-out questions were written after the last change to the prompt. There are few of them, so their score is only a rough guide. The same test can also score differently from run to run.",
+   "doc": "https://github.com/mprathirao-stack/grumble-data-platform/blob/main/docs/ask.md",
+   "runs": [
+    {
+     "label": "Run 4, prompt v2",
+     "scored_at": "2026-12-15T04:53:35+00:00",
+     "scores": [
+      {
+       "group": "held-out",
+       "measure": "Answered right",
+       "right": 5,
+       "total": 9,
+       "share": 0.5555555555555556,
+       "low": 0.26665129349549316,
+       "high": 0.8112214789023353
+      },
+      {
+       "group": "held-out",
+       "measure": "Unanswerable question refused",
+       "right": 1,
+       "total": 1,
+       "share": 1.0,
+       "low": 0.2065493143772375,
+       "high": 1.0
+      },
+      {
+       "group": "development",
+       "measure": "Answered right",
+       "right": 42,
+       "total": 45,
+       "share": 0.9333333333333333,
+       "low": 0.8214339803640811,
+       "high": 0.977067967400749
+      },
+      {
+       "group": "development",
+       "measure": "Unanswerable question refused",
+       "right": 5,
+       "total": 5,
+       "share": 1.0,
+       "low": 0.5655175352168255,
+       "high": 1.0
+      }
+     ]
+    },
+    {
+     "label": "Run 3, prompt v2",
+     "scored_at": "2026-12-15T04:52:30+00:00",
+     "scores": [
+      {
+       "group": "held-out",
+       "measure": "Answered right",
+       "right": 7,
+       "total": 9,
+       "share": 0.7777777777777778,
+       "low": 0.452588969106989,
+       "high": 0.9367748928821532
+      },
+      {
+       "group": "held-out",
+       "measure": "Unanswerable question refused",
+       "right": 1,
+       "total": 1,
+       "share": 1.0,
+       "low": 0.2065493143772375,
+       "high": 1.0
+      },
+      {
+       "group": "development",
+       "measure": "Answered right",
+       "right": 41,
+       "total": 45,
+       "share": 0.9111111111111111,
+       "low": 0.7926642466571066,
+       "high": 0.9648888832736298
+      },
+      {
+       "group": "development",
+       "measure": "Unanswerable question refused",
+       "right": 5,
+       "total": 5,
+       "share": 1.0,
+       "low": 0.5655175352168255,
+       "high": 1.0
+      }
+     ]
+    },
+    {
+     "label": "Run 2, prompt v2",
+     "scored_at": "2026-12-15T04:51:05+00:00",
+     "scores": [
+      {
+       "group": "held-out",
+       "measure": "Answered right",
+       "right": 7,
+       "total": 9,
+       "share": 0.7777777777777778,
+       "low": 0.452588969106989,
+       "high": 0.9367748928821532
+      },
+      {
+       "group": "held-out",
+       "measure": "Unanswerable question refused",
+       "right": 1,
+       "total": 1,
+       "share": 1.0,
+       "low": 0.2065493143772375,
+       "high": 1.0
+      },
+      {
+       "group": "development",
+       "measure": "Answered right",
+       "right": 42,
+       "total": 45,
+       "share": 0.9333333333333333,
+       "low": 0.8214339803640811,
+       "high": 0.977067967400749
+      },
+      {
+       "group": "development",
+       "measure": "Unanswerable question refused",
+       "right": 5,
+       "total": 5,
+       "share": 1.0,
+       "low": 0.5655175352168255,
+       "high": 1.0
+      }
+     ]
+    },
+    {
+     "label": "Run 1, prompt v1",
+     "scored_at": "2026-12-15T04:46:55+00:00",
+     "scores": [
+      {
+       "group": "development",
+       "measure": "Answered right",
+       "right": 37,
+       "total": 45,
+       "share": 0.8222222222222222,
+       "low": 0.6867017537354023,
+       "high": 0.9070561048589585
+      },
+      {
+       "group": "development",
+       "measure": "Unanswerable question refused",
+       "right": 5,
+       "total": 5,
+       "share": 1.0,
+       "low": 0.5655175352168255,
+       "high": 1.0
+      }
+     ]
+    }
+   ],
+   "failures": [
+    {
+     "group": "held-out",
+     "input": "Which state had the fewest complaints about payday loans?",
+     "got": "complaints by state; product_family = Payday, title and personal loans; highest first; top 1",
+     "expected": "complaints by state; product_family = Payday, title and personal loans; lowest first; top 1"
+    },
+    {
+     "group": "held-out",
+     "input": "How many complaints about Synchrony came in by email?",
+     "got": "complaints; company = Synchrony Bank; submitted_via = Email",
+     "expected": "complaints; company = Synchrony; submitted_via = Email"
+    },
+    {
+     "group": "held-out",
+     "input": "What share of complaints in 2019 were about the credit bureaus?",
+     "got": "credit_bureau_share; product_family = Credit reporting; from 2019-01-01; to 2019-12-31",
+     "expected": "credit_bureau_share; from 2019-01-01; to 2019-12-31"
+    },
+    {
+     "group": "held-out",
+     "input": "How many complaints were received each month in 2025 from Washington?",
+     "got": "complaints by month; state = WA; company = Washington; from 2025-01-01; to 2025-12-31",
+     "expected": "complaints by month; state = WA; from 2025-01-01; to 2025-12-31"
+    },
+    {
+     "group": "development",
+     "input": "How many complaints were received in 2023?",
+     "got": "complaints; company = 2023; from 2023-01-01; to 2023-12-31",
+     "expected": "complaints; from 2023-01-01; to 2023-12-31"
+    }
+   ],
+   "failures_total": 7
+  },
+  {
+   "id": "answers",
+   "name": "Cited answers from enforcement orders",
+   "what": "A language model answers from passages of the orders and cites the page.",
+   "model": "qwen-fast",
+   "test_set": "40 questions. Written by an AI assistant. No person has checked them.",
+   "caution": "There is no separate held-out set for this feature.",
+   "doc": "https://github.com/mprathirao-stack/grumble-data-platform/blob/main/docs/order-answers.md",
+   "runs": [
+    {
+     "label": "12 passages, prompt v1",
+     "scored_at": "2026-12-14T21:20:10+00:00",
+     "scores": [
+      {
+       "group": "all",
+       "measure": "Right and supported by its citation",
+       "right": 26,
+       "total": 30,
+       "share": 0.8666666666666667,
+       "low": 0.7031867331796372,
+       "high": 0.9469034451594526
+      },
+      {
+       "group": "all",
+       "measure": "Unanswerable question refused",
+       "right": 10,
+       "total": 10,
+       "share": 1.0,
+       "low": 0.7224672001371109,
+       "high": 1.0
+      }
+     ]
+    },
+    {
+     "label": "8 passages, prompt v1",
+     "scored_at": "2026-12-14T21:18:34+00:00",
+     "scores": [
+      {
+       "group": "all",
+       "measure": "Right and supported by its citation",
+       "right": 26,
+       "total": 30,
+       "share": 0.8666666666666667,
+       "low": 0.7031867331796372,
+       "high": 0.9469034451594526
+      },
+      {
+       "group": "all",
+       "measure": "Unanswerable question refused",
+       "right": 10,
+       "total": 10,
+       "share": 1.0,
+       "low": 0.7224672001371109,
+       "high": 1.0
+      }
+     ]
+    }
+   ],
+   "failures": [
+    {
+     "group": "all",
+     "input": "What civil money penalty did American Debt Settlement Solutions have to pay the CFPB?",
+     "got": "Said the answer is not in the orders",
+     "expected": "The defendants had to pay the Bureau a civil money penalty of $15,000.00."
+    },
+    {
+     "group": "all",
+     "input": "How much restitution did Dealers' Financial Services have to provide to servicemembers who used its MILES car-loan program?",
+     "got": "Said the answer is not in the orders",
+     "expected": "Dealers' Financial Services had to provide restitution to affected consumers totaling $3,300,000."
+    },
+    {
+     "group": "all",
+     "input": "What kind of business is College Education Services permanently banned from under its CFPB order?",
+     "got": "Said the answer is not in the orders",
+     "expected": "The defendants are permanently banned from offering, marketing, selling or providing any Debt-Relief Service."
+    },
+    {
+     "group": "all",
+     "input": "What civil money penalty did Katharine Snyder have to pay the CFPB?",
+     "got": "Said the answer is not in the orders",
+     "expected": "Katharine Snyder, the individual defendant, had to pay a $500 civil money penalty to the Bureau."
+    }
+   ],
+   "failures_total": 4
+  },
+  {
+   "id": "search",
+   "name": "Search by meaning in enforcement orders",
+   "what": "An embedding model and a keyword search find the orders that match a description.",
+   "model": "BAAI/bge-small-en-v1.5",
+   "test_set": "30 searches with known right orders. Written by an AI assistant. No person has checked them.",
+   "caution": "There is no separate held-out set for this feature. Between the two runs, each passage was given its company's name.",
+   "doc": "https://github.com/mprathirao-stack/grumble-data-platform/blob/main/docs/order-search.md",
+   "runs": [
+    {
+     "label": "Run 2",
+     "scored_at": "2026-12-14T21:17:09+00:00",
+     "scores": [
+      {
+       "group": "all",
+       "measure": "Right orders found in the top 5: Combined (used)",
+       "right": null,
+       "total": null,
+       "share": 0.833,
+       "low": null,
+       "high": null
+      },
+      {
+       "group": "all",
+       "measure": "Right orders found in the top 5: Keywords only",
+       "right": null,
+       "total": null,
+       "share": 0.75,
+       "low": null,
+       "high": null
+      },
+      {
+       "group": "all",
+       "measure": "Right orders found in the top 5: Meaning only",
+       "right": null,
+       "total": null,
+       "share": 0.733,
+       "low": null,
+       "high": null
+      }
+     ]
+    },
+    {
+     "label": "Run 1",
+     "scored_at": "2026-12-14T20:59:09+00:00",
+     "scores": [
+      {
+       "group": "all",
+       "measure": "Right orders found in the top 5: Combined (used)",
+       "right": null,
+       "total": null,
+       "share": 0.85,
+       "low": null,
+       "high": null
+      },
+      {
+       "group": "all",
+       "measure": "Right orders found in the top 5: Keywords only",
+       "right": null,
+       "total": null,
+       "share": 0.783,
+       "low": null,
+       "high": null
+      },
+      {
+       "group": "all",
+       "measure": "Right orders found in the top 5: Meaning only",
+       "right": null,
+       "total": null,
+       "share": 0.717,
+       "low": null,
+       "high": null
+      }
+     ]
+    }
+   ],
+   "failures": [
+    {
+     "group": "all",
+     "input": "Florida outfit charged borrowers upfront fees promising to shrink or cancel their student loans",
+     "got": "First result: student-aid-institute-steven-lamont",
+     "expected": "Not in the top 5: college-education-services-marcia-elena-vargas-and-frank-liz, timemark-et-al"
+    },
+    {
+     "group": "all",
+     "input": "auto lender to service members never paid the refunds an earlier settlement required",
+     "got": "First result: wells-fargo-bank-na-2022",
+     "expected": "Not in the top 5: security-national-automotive-acceptance-company-llc"
+    },
+    {
+     "group": "all",
+     "input": "online payday lender pulled money from accounts borrowers never approved and ignored extensions it granted",
+     "got": "First result: enova-international-inc-2023",
+     "expected": "Not in the top 5: enova-international-inc"
+    },
+    {
+     "group": "all",
+     "input": "brokers arranging lump sum cash for veterans in exchange for their monthly pension payments",
+     "got": "First result: mark-corbett",
+     "expected": "Not in the top 5: snyder-et-al, candy-kern-fuller-howard-sutter-iii-and-upstate-law-group-llc"
+    },
+    {
+     "group": "all",
+     "input": "debt buyer broke an earlier order, failing to send promised documents and mishandling credit disputes",
+     "got": "First result: green-tree-servicing-llc",
+     "expected": "Not in the top 5: portfolio-recovery-associates-llc"
+    }
+   ],
+   "failures_total": 6
+  },
+  {
+   "id": "orders",
+   "name": "Reading enforcement orders",
+   "what": "A language model reads each order's PDF into fields, with a quote for each value.",
+   "model": "qwen-fast",
+   "test_set": "30 orders with an answer key. Written by an AI assistant. No person has checked them.",
+   "caution": "The prompt was improved after reading its mistakes on these same orders, so the second score is likely higher than it would be on new ones.",
+   "doc": "https://github.com/mprathirao-stack/grumble-data-platform/blob/main/docs/order-reading.md",
+   "runs": [
+    {
+     "label": "Prompt v2",
+     "scored_at": "2026-12-14T19:51:49+00:00",
+     "scores": [
+      {
+       "group": "all",
+       "measure": "Civil penalty",
+       "right": 30,
+       "total": 30,
+       "share": 1.0,
+       "low": 0.8864866068260314,
+       "high": 1.0
+      },
+      {
+       "group": "all",
+       "measure": "Redress",
+       "right": 29,
+       "total": 30,
+       "share": 0.9666666666666667,
+       "low": 0.8332960900859084,
+       "high": 0.9940914096183876
+      },
+      {
+       "group": "all",
+       "measure": "Disgorgement",
+       "right": 29,
+       "total": 30,
+       "share": 0.9666666666666667,
+       "low": 0.8332960900859084,
+       "high": 0.9940914096183876
+      },
+      {
+       "group": "all",
+       "measure": "Length of the order in years",
+       "right": 29,
+       "total": 30,
+       "share": 0.9666666666666667,
+       "low": 0.8332960900859084,
+       "high": 0.9940914096183876
+      },
+      {
+       "group": "all",
+       "measure": "Laws broken (F1)",
+       "right": null,
+       "total": null,
+       "share": 0.98,
+       "low": null,
+       "high": null
+      },
+      {
+       "group": "all",
+       "measure": "Conduct (F1)",
+       "right": null,
+       "total": null,
+       "share": 0.867,
+       "low": null,
+       "high": null
+      },
+      {
+       "group": "all",
+       "measure": "Changes (F1)",
+       "right": null,
+       "total": null,
+       "share": 0.926,
+       "low": null,
+       "high": null
+      }
+     ]
+    },
+    {
+     "label": "Prompt v1",
+     "scored_at": "2026-12-14T19:15:39+00:00",
+     "scores": [
+      {
+       "group": "all",
+       "measure": "Civil penalty",
+       "right": 29,
+       "total": 30,
+       "share": 0.9666666666666667,
+       "low": 0.8332960900859084,
+       "high": 0.9940914096183876
+      },
+      {
+       "group": "all",
+       "measure": "Redress",
+       "right": 27,
+       "total": 30,
+       "share": 0.9,
+       "low": 0.7437891742081593,
+       "high": 0.9654001112526658
+      },
+      {
+       "group": "all",
+       "measure": "Disgorgement",
+       "right": 29,
+       "total": 30,
+       "share": 0.9666666666666667,
+       "low": 0.8332960900859084,
+       "high": 0.9940914096183876
+      },
+      {
+       "group": "all",
+       "measure": "Length of the order in years",
+       "right": 26,
+       "total": 30,
+       "share": 0.8666666666666667,
+       "low": 0.7031867331796372,
+       "high": 0.9469034451594526
+      },
+      {
+       "group": "all",
+       "measure": "Laws broken (F1)",
+       "right": null,
+       "total": null,
+       "share": 0.97,
+       "low": null,
+       "high": null
+      },
+      {
+       "group": "all",
+       "measure": "Conduct (F1)",
+       "right": null,
+       "total": null,
+       "share": 0.818,
+       "low": null,
+       "high": null
+      },
+      {
+       "group": "all",
+       "measure": "Changes (F1)",
+       "right": null,
+       "total": null,
+       "share": 0.927,
+       "low": null,
+       "high": null
+      }
+     ]
+    }
+   ],
+   "failures": [
+    {
+     "group": "all",
+     "input": "Portfolio Recovery Associates, LLC: disgorgement",
+     "got": "0",
+     "expected": "Nothing found"
+    },
+    {
+     "group": "all",
+     "input": "Portfolio Recovery Associates, LLC: length of the order in years",
+     "got": "7",
+     "expected": "Nothing found"
+    },
+    {
+     "group": "all",
+     "input": "Climb Credit, Inc.; Climb Investco, LLC; Climb GS Loan Fund 2018-1, LLC; 1/0 Holdco LLC; and 1/0 Capital LLC: redress",
+     "got": "6,618,000",
+     "expected": "0"
+    },
+    {
+     "group": "all",
+     "input": "Dealers’ Financial Services, LLC: conduct",
+     "got": "deceptive marketing, missing disclosures, servicemembers",
+     "expected": "deceptive marketing, servicemembers"
+    },
+    {
+     "group": "all",
+     "input": "Security National Automotive Acceptance Company, LLC: conduct",
+     "got": "debt collection, other, servicemembers",
+     "expected": "other"
+    }
+   ],
+   "failures_total": 13
+  },
+  {
+   "id": "incidents",
+   "name": "Incident drafts",
+   "what": "A language model with read-only tools drafts why a daily run failed.",
+   "model": "qwen-fast",
+   "test_set": "14 failed runs, nearly all with a fault injected on purpose. Written by an AI assistant. No person has checked them.",
+   "caution": "Injected faults are cleaner than real ones. A claim without a matching log line is removed before the draft is shown.",
+   "doc": "https://github.com/mprathirao-stack/grumble-data-platform/blob/main/docs/incidents.md",
+   "runs": [
+    {
+     "label": "Only run",
+     "scored_at": null,
+     "scores": [
+      {
+       "group": "held-out",
+       "measure": "Right cause named",
+       "right": 4,
+       "total": 4,
+       "share": 1.0,
+       "low": 0.5101091635454028,
+       "high": 1.0
+      },
+      {
+       "group": "held-out",
+       "measure": "Claims backed by a log line",
+       "right": 19,
+       "total": 20,
+       "share": 0.95,
+       "low": 0.763868806553258,
+       "high": 0.9911185511992047
+      },
+      {
+       "group": "development",
+       "measure": "Right cause named",
+       "right": 10,
+       "total": 10,
+       "share": 1.0,
+       "low": 0.7224672001371109,
+       "high": 1.0
+      },
+      {
+       "group": "development",
+       "measure": "Claims backed by a log line",
+       "right": 47,
+       "total": 50,
+       "share": 0.94,
+       "low": 0.8378290831116182,
+       "high": 0.979385029651026
+      }
+     ]
+    }
+   ],
+   "failures": [],
+   "failures_total": 0
+  },
+  {
+   "id": "themes",
+   "name": "Themes in enforcement actions",
+   "what": "An embedding model gives each action the closest of twelve kinds of conduct.",
+   "model": "BAAI/bge-small-en-v1.5",
+   "test_set": "120 actions read and judged. Written by an AI assistant. No person has checked them.",
+   "caution": "The theme descriptions were revised after reading the development actions. The held-out actions were drawn afterwards.",
+   "doc": "https://github.com/mprathirao-stack/grumble-data-platform/blob/main/docs/themes.md",
+   "runs": [
+    {
+     "label": "Revised codebook",
+     "scored_at": null,
+     "scores": [
+      {
+       "group": "held-out",
+       "measure": "First theme right",
+       "right": 39,
+       "total": 60,
+       "share": 0.65,
+       "low": 0.5236261884175486,
+       "high": 0.7583222559398244
+      },
+      {
+       "group": "held-out",
+       "measure": "First or second theme right",
+       "right": 48,
+       "total": 60,
+       "share": 0.8,
+       "low": 0.6821819419437212,
+       "high": 0.881714946771025
+      }
+     ]
+    },
+    {
+     "label": "First codebook",
+     "scored_at": null,
+     "scores": [
+      {
+       "group": "development",
+       "measure": "First theme right",
+       "right": 33,
+       "total": 60,
+       "share": 0.55,
+       "low": 0.4249193588533435,
+       "high": 0.6690634559324476
+      },
+      {
+       "group": "development",
+       "measure": "First or second theme right",
+       "right": 41,
+       "total": 60,
+       "share": 0.6833333333333333,
+       "low": 0.5576623297382323,
+       "high": 0.7869413244763347
+      }
+     ]
+    }
+   ],
+   "failures": [
+    {
+     "group": "held-out",
+     "input": "affinion",
+     "got": "Debt collection abuse, then Conduct not described",
+     "expected": "charged for monitoring products not delivered: fees"
+    },
+    {
+     "group": "held-out",
+     "input": "brightspeed solutions inc and kevin howard",
+     "got": "Debt relief and credit repair scams, then Deceptive advertising and marketing",
+     "expected": "payment processor for scams: no theme fits"
+    },
+    {
+     "group": "held-out",
+     "input": "portfolio recovery associates llc",
+     "got": "Lending discrimination, then Credit reporting errors",
+     "expected": "debt collector"
+    },
+    {
+     "group": "held-out",
+     "input": "usa service finance llc",
+     "got": "Debt relief and credit repair scams, then Deceptive advertising and marketing",
+     "expected": "overcharging servicemembers"
+    },
+    {
+     "group": "held-out",
+     "input": "edmiston et al",
+     "got": "Payments, transfers and account errors, then Debt relief and credit repair scams",
+     "expected": "misstated the cost of credit: advertising"
+    }
+   ],
+   "failures_total": 11
+  }
+ ],
+ "not_scored": [
+  {
+   "name": "Company summaries",
+   "reason": "Every number is checked against the page's own facts before a summary is published. How well the summaries read, and whether they pick the right point, has not been scored."
+  }
+ ]
+}

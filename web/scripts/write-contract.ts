@@ -2,11 +2,12 @@
 // site.schema.json (src/lib/site-data.ts), status.schema.json (src/lib/status-data.ts), and
 // company-index.schema.json and company.schema.json (src/lib/company-data.ts), and
 // table-index.schema.json (src/lib/table-data.ts), and dashboard-cube.schema.json
-// (src/lib/dashboard-data.ts).
+// (src/lib/dashboard-data.ts), and quality.schema.json (src/lib/quality-data.ts).
 import { writeFileSync } from "node:fs";
 import { z } from "zod";
 import { Company, CompanyIndex } from "../src/lib/company-data";
 import { Cube } from "../src/lib/dashboard-data";
+import { Quality } from "../src/lib/quality-data";
 import { SiteData } from "../src/lib/site-data";
 import { StatusData } from "../src/lib/status-data";
 import { TableIndex } from "../src/lib/table-data";
@@ -18,6 +19,7 @@ for (const [name, schema] of [
 	["company", Company],
 	["table-index", TableIndex],
 	["dashboard-cube", Cube],
+	["quality", Quality],
 ] as const) {
 	const path = new URL(`../../contracts/${name}.schema.json`, import.meta.url);
 	writeFileSync(path, `${JSON.stringify(z.toJSONSchema(schema), null, "\t")}\n`);

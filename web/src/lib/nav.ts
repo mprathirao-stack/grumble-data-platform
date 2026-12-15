@@ -10,6 +10,7 @@ export const PAGES = [
 	{ label: "Companies", to: "/companies", needs: "companies" },
 	{ label: "Findings", href: "/data/findings/" },
 	{ label: "Data", to: "/tables", needs: "tables", also: "/sql" },
+	{ label: "AI quality", to: "/quality", needs: "quality" },
 	{ label: "Status", to: "/status" },
 ] as const;
 

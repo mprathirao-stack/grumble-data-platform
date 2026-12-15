@@ -9,7 +9,7 @@ import { expect, type Page, test } from "@playwright/test";
 const site = JSON.parse(readFileSync(new URL("./fixtures/site.json", import.meta.url), "utf8"));
 
 async function withoutNewData(page: Page) {
-	await page.route(/\/data\/((companies|tables)\/index|dashboard\/cube)\.json$/, (route) =>
+	await page.route(/\/data\/((companies|tables)\/index|dashboard\/cube|quality)\.json$/, (route) =>
 		route.fulfill({ status: 404 }),
 	);
 	await page.route(/\/data\/site\.json$/, (route) =>
@@ -53,8 +53,8 @@ test("a page whose data isn't published says when it arrives", async ({ page }) 
 
 test("once the data is published no badge is shown", async ({ page }) => {
 	await page.route(/\/data\/site\.json$/, (route) => route.fulfill({ json: site }));
-	await page.route(/\/data\/((companies|tables)\/index|dashboard\/cube)\.json$/, (route) =>
-		route.fulfill({ json: { companies: [], tables: [], not_published: [] } }),
+	await page.route(/\/data\/((companies|tables)\/index|dashboard\/cube|quality)\.json$/, (route) =>
+		route.fulfill({ json: { companies: [], tables: [], not_published: [], features: [], not_scored: [] } }),
 	);
 	await page.goto("/");
 	await page.locator("html.hydrated").waitFor();
