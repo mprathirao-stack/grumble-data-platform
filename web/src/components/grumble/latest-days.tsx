@@ -30,7 +30,8 @@ export function LatestDays({ data }: { data: SiteData }) {
 				<>
 					Last 60 days, all companies. The shaded days are{" "}
 					<span className="font-semibold text-foreground">still arriving</span>: the CFPB publishes a
-					complaint once the company responds or 15 days pass, so these bars keep growing.
+					complaint once the company responds or 15 days pass, so these bars keep growing for about three
+					weeks.
 				</>
 			}
 			table={

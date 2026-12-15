@@ -10,6 +10,7 @@ import { LiveFeed } from "#/components/grumble/live-feed";
 import { Monthly } from "#/components/grumble/monthly";
 import { Pipeline } from "#/components/grumble/pipeline";
 import { SectionNav } from "#/components/grumble/section-nav";
+import { VolumeForecast } from "#/components/grumble/volume-forecast";
 import { Section, SectionHeader } from "#/components/site/section";
 import { fmt } from "#/lib/format";
 import { useReveal } from "#/lib/motion";
@@ -41,9 +42,12 @@ function Home() {
 				notYet={
 					new Set(
 						data
-							? [!data.fair && "fair", !data.before_enforcement && "enforcement", !data.api && "feed"].filter(
-									(id): id is string => typeof id === "string",
-								)
+							? [
+									!data.forecast && "forecast",
+									!data.fair && "fair",
+									!data.before_enforcement && "enforcement",
+									!data.api && "feed",
+								].filter((id): id is string => typeof id === "string")
 							: [],
 					)
 				}
@@ -58,12 +62,31 @@ function Home() {
 				<SectionHeader
 					eyebrow="Latest days"
 					title="What came in recently"
-					lead="Daily counts from today's copy of the CFPB bulk file, read every morning. Complaints from the last two weeks are still being published, so those days look low at first and the chart shades them."
+					lead="Daily counts from today's copy of the CFPB bulk file, read every morning. Complaints from the last three weeks are still being published, so those days look low at first and the chart shades them."
 				/>
 				<div className="mt-12">{data ? <LatestDays data={data} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="history">
+			<Section id="forecast">
+				<SectionHeader
+					eyebrow="Forecast"
+					title="How many complaints the coming days will bring"
+					lead="A forecast of complaints per day, which also estimates where the still-filling recent days will end up. It is tested the way it would have been used: forecasts from past starting points, scored against what came in, beside the simplest rule there is, repeating last week."
+				/>
+				<div className="mt-12">
+					{data ? (
+						data.forecast ? (
+							<VolumeForecast forecast={data.forecast} />
+						) : (
+							<NotYet>The forecast arrives with the next daily run.</NotYet>
+						)
+					) : (
+						<Placeholder />
+					)}
+				</div>
+			</Section>
+
+			<Section id="history" tone="muted">
 				<SectionHeader
 					eyebrow="Trends"
 					title="Complaints per month since 2011"
@@ -76,7 +99,7 @@ function Home() {
 				<div className="mt-12">{data ? <Monthly data={data} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="fair" tone="muted">
+			<Section id="fair">
 				<SectionHeader
 					eyebrow="Fair comparisons"
 					title="Complaints scaled to size"
@@ -95,7 +118,7 @@ function Home() {
 				</div>
 			</Section>
 
-			<Section id="enforcement">
+			<Section id="enforcement" tone="muted">
 				<SectionHeader
 					eyebrow="Enforcement"
 					title="Do complaints rise before the CFPB acts?"
@@ -114,7 +137,7 @@ function Home() {
 				</div>
 			</Section>
 
-			<Section id="changes" tone="muted">
+			<Section id="changes">
 				<SectionHeader
 					eyebrow="Changes"
 					title="Complaints keep changing after they're published"
@@ -123,7 +146,7 @@ function Home() {
 				<div className="mt-12">{data ? <HistorySection history={data.history} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="feed">
+			<Section id="feed" tone="muted">
 				<SectionHeader
 					eyebrow="Daily pull"
 					title="How the daily API pull compares with the bulk file"
@@ -132,7 +155,7 @@ function Home() {
 				<div className="mt-12">{data ? <LiveFeed feed={data.api} /> : <Placeholder />}</div>
 			</Section>
 
-			<Section id="pipeline" tone="muted">
+			<Section id="pipeline">
 				<SectionHeader
 					eyebrow="Pipeline"
 					title="How today's numbers were made"

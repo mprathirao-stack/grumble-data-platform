@@ -21,6 +21,17 @@ const Change = z.object({
 	rose: z.number(),
 });
 
+/** A forecast's errors over a backtest: per day, and as a share of the volume (overall and at 1, 7 and
+ * 28 days ahead), with the share of actual days inside its range. */
+const ForecastScores = z.object({
+	mae: z.number(),
+	wape: z.number(),
+	coverage: z.number(),
+	wape_day_1: z.number(),
+	wape_day_7: z.number(),
+	wape_day_28: z.number(),
+});
+
 export const SiteData = z.object({
 	generated_at: z.string(),
 	source: z.object({
@@ -209,6 +220,34 @@ export const SiteData = z.object({
 		})
 		.nullable()
 		.default(null),
+	// Daily complaint volume forecast (#41), tested against the same weekday a week before. Null when
+	// there is too little history (the sample); absent from site data published before it.
+	forecast: z
+		.object({
+			complete_after_days: z.number(),
+			complete_through: z.string(),
+			train_from: z.string(),
+			horizon_days: z.number(),
+			level: z.number(),
+			model: z.string(),
+			baseline: z.string(),
+			gap_days: z.number(),
+			/** Average error as a share of the volume, per candidate, on the validation half-year. */
+			validation: z.record(z.string(), z.number()),
+			test: z.object({
+				from: z.string(),
+				to: z.string(),
+				starts: z.number(),
+				model: ForecastScores,
+				baseline: ForecastScores,
+			}),
+			recent: z.array(z.object({ date: z.string(), complaints: z.number(), complete: z.boolean() })),
+			forecast: z.array(
+				z.object({ date: z.string(), complaints: z.number(), low: z.number(), high: z.number() }),
+			),
+		})
+		.nullable()
+		.default(null),
 	pipeline: z.object({
 		finished_at: z.string(),
 		elapsed_seconds: z.number(),
@@ -255,8 +294,10 @@ export function useSiteData(): State {
 	return state;
 }
 
-/** Complaints are published after the company responds or 15 days pass, so recent days are incomplete. */
-export const ARRIVING_DAYS = 15;
+/** Complaints are published after the company responds or 15 days pass, so recent days are incomplete.
+ * Comparing older snapshots with today's data, a day's count is 98% to 100% final after 21 days (the
+ * forecast's `complete_after_days`). */
+export const ARRIVING_DAYS = 21;
 
 export function daysBetween(a: string, b: string): number {
 	return Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);

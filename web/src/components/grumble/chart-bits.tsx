@@ -25,7 +25,15 @@ export function ChartCard({
 				<summary className="cursor-pointer text-muted-foreground hover:text-foreground">
 					Show the numbers
 				</summary>
-				<div className="mt-3 max-h-64 overflow-auto rounded-xl border">{table}</div>
+				{/* focusable so the table can be scrolled with the keyboard */}
+				<section
+					aria-label={`The numbers: ${title}`}
+					// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs a tab stop to be scrolled by keyboard (WCAG 2.1.1)
+					tabIndex={0}
+					className="mt-3 max-h-64 overflow-auto rounded-xl border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+				>
+					{table}
+				</section>
 			</details>
 		</figure>
 	);

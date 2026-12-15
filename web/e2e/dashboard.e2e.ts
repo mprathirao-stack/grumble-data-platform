@@ -23,17 +23,17 @@ test("the metrics follow the filters, and the filters live in the address", asyn
 	await expect(metric(page, "Answered on time")).toHaveText("84%"); // 840 of 1,000, not a mean of rates
 	await expect(metric(page, "About the credit bureaus")).toHaveText("40%");
 
-	await page.getByLabel("State").selectOption("IL");
+	await page.getByLabel("State", { exact: true }).selectOption("IL");
 	await expect(metric(page, "Complaints")).toHaveText("300");
 	await expect(metric(page, "Answered on time")).toHaveText("96.7%");
-	await page.getByLabel("From").selectOption("2025");
+	await page.getByLabel("From", { exact: true }).selectOption("2025");
 	await expect(metric(page, "Complaints")).toHaveText("200");
 	await expect(page).toHaveURL(/state=IL/);
 	await expect(page).toHaveURL(/from=2025/);
 
 	// a shared link opens on the same selection
 	await page.reload();
-	await expect(page.getByLabel("State")).toHaveValue("IL");
+	await expect(page.getByLabel("State", { exact: true })).toHaveValue("IL");
 	await expect(metric(page, "Complaints")).toHaveText("200");
 
 	await page.getByRole("link", { name: "Clear the filters" }).click();

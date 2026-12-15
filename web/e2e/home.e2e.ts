@@ -60,7 +60,7 @@ test("the fair comparisons map states and rank banks by size", async ({ page }) 
 test("every chart has a table view", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByText("Show the numbers").first()).toBeVisible();
-	expect(await page.getByText("Show the numbers").count()).toBe(8);
+	expect(await page.getByText("Show the numbers").count()).toBe(10);
 });
 
 test("charts fade in once scrolled to, even though they render after the data loads", async ({ page }) => {
