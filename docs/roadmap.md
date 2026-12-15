@@ -43,7 +43,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | Analytics engineering | A star schema, 77 data tests, a type 2 history, table specs, published dbt docs, a semantic layer | |
 | Data analysis | Six findings with caveats, a reconciliation of two sources | Complaints before enforcement, statistics, fair comparisons |
 | BI | A public site with charts and a status page | Company pages, a BI dashboard, downloads, in-browser SQL |
-| Data science | Not yet | A late-response classifier, a forecast, an early-warning backtest, segmentation |
+| Data science | An early-warning backtest, a daily volume forecast | A late-response classifier, segmentation |
 | ML engineering | Not yet | Experiment tracking, a model card, scoring in the daily run, drift checks |
 | AI engineering | Not yet | Language-model extraction with an evaluation, semantic search, cited answers, incident drafts, themes, plain-English questions |
 | Data governance | Contracts, specs, reviewed corrections and matches, freshness, reconciliation and volume tests | Lineage, a metadata catalog |
@@ -135,13 +135,14 @@ Shows today:
   time, precision against the base rate and misses. It does not work, at any of three thresholds
   (done; [results](early-warning.md),
   [#56](https://github.com/mprathirao-stack/grumble-data-platform/issues/56)).
+- A daily volume forecast, chosen on one half-year and tested on the next against repeating last
+  week. It ties the baseline overall and beats it a few days ahead (done;
+  [forecast](forecast.md), [#41](https://github.com/mprathirao-stack/grumble-data-platform/issues/41)).
 
 Ideas:
 
 - Which complaints get a late response, a rare outcome that needs care with imbalance, leakage and
   calibration ([#40](https://github.com/mprathirao-stack/grumble-data-platform/issues/40)).
-- A daily volume forecast against a naive baseline
-  ([#41](https://github.com/mprathirao-stack/grumble-data-platform/issues/41)).
 - Companies grouped by their complaint profile
   ([#61](https://github.com/mprathirao-stack/grumble-data-platform/issues/61)).
 - Probabilistic matching of company names, tested against the reviewed match table

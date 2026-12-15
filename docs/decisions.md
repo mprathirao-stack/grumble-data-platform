@@ -330,3 +330,13 @@ publish writes from the semantic layer, so its numbers come from the same defini
 the site, and it needs no new tool, account or hosting. What is given up is a BI tool's authoring
 experience: a new chart is a code change. Time is by year and the smaller companies are grouped,
 which keeps the file under 3 MB ([semantic layer](semantic-layer.md)).
+
+## D31. The forecast is chosen on one half-year and tested on the next, and a tie is reported as a tie (2026-12-14, accepted)
+
+The volume forecast (#41) is picked from three statsforecast models by its error on one half-year,
+then scored with the baseline, last week's numbers, on the most recent half-year. On the first run
+the chosen model (MSTL) tied the baseline overall; another candidate (AutoETS) did better on the test
+half-year, but switching to it after seeing that would turn the test into a second round of
+choosing. The site shows the tie as it is, and describes errors within 3% of each other as "about as
+good as". A day counts as complete 21 days after filing, measured by comparing older snapshots with
+today's data ([forecast](forecast.md)).
