@@ -17,6 +17,11 @@ export const Desk = z.object({
 			sent_back: count,
 		}),
 	),
+	/** What became of the AI reviewers' findings (#132): findings, not drafts. Null before any. */
+	ai_reviewers: z
+		.object({ waiting: count, accepted: count, rejected: count, wrong: count })
+		.nullable()
+		.default(null),
 });
 export type Desk = z.infer<typeof Desk>;
 

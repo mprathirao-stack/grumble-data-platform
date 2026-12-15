@@ -44,8 +44,16 @@ test("on a phone the page doesn't scroll sideways", async ({ page }) => {
 test("the page counts what a person decided, when there are totals", async ({ page }) => {
 	const kind = { waiting: 1, approved: 2, changed: 3, sent_back: 4 };
 	await page.route(/\/data\/desk\.json$/, (route) =>
-		route.fulfill({ json: { kinds: [{ kind: "issue", label: "Draft issues", ...kind }] } }),
+		route.fulfill({
+			json: {
+				kinds: [{ kind: "issue", label: "Draft issues", ...kind }],
+				ai_reviewers: { waiting: 1, accepted: 5, rejected: 2, wrong: 3 },
+			},
+		}),
 	);
 	await page.goto("/quality");
 	await expect(page.getByRole("row", { name: "Draft issues 1 2 3 4" })).toBeVisible();
+	await expect(
+		page.getByText("accepted 5 of their findings, rejected 2 and found 3 to be wrong"),
+	).toBeVisible();
 });

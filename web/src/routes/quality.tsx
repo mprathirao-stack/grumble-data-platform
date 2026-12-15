@@ -87,6 +87,7 @@ function Scores({ quality }: { quality: Quality }) {
 function Decisions() {
 	const state = useDesk();
 	if (state.status !== "ready") return null;
+	const ai = state.data.ai_reviewers;
 	return (
 		<div className="mt-12">
 			<h2 className="font-medium text-2xl tracking-tight">Drafts a person decides on</h2>
@@ -121,6 +122,13 @@ function Decisions() {
 					</tbody>
 				</table>
 			</section>
+			{ai && ai.waiting + ai.accepted + ai.rejected + ai.wrong > 0 && (
+				<p className="mt-5 max-w-3xl leading-relaxed">
+					<span className="font-semibold">AI reviewers.</span> AI models try tasks on this site and report
+					what got in their way. A person accepted {ai.accepted} of their findings, rejected {ai.rejected} and
+					found {ai.wrong} to be wrong. {ai.waiting} are waiting. None of these count as feedback from people.
+				</p>
+			)}
 		</div>
 	);
 }
