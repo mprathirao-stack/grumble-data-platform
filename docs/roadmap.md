@@ -179,8 +179,10 @@ Ideas:
   warehouse ([#78](https://github.com/mprathirao-stack/grumble-data-platform/issues/78)).
 - Optional: a small model fine-tuned with LoRA against prompting alone, on the same held-out
   orders ([#79](https://github.com/mprathirao-stack/grumble-data-platform/issues/79)).
-- Themes in enforcement actions from sentence embeddings
-  ([#63](https://github.com/mprathirao-stack/grumble-data-platform/issues/63)).
+- Themes in the enforcement actions: each action matched by sentence embeddings to a codebook of
+  conduct, since unguided clusters followed writing style; 39 of 60 held-out actions read right,
+  and payments and account errors became the main theme (done; [themes](themes.md),
+  [#63](https://github.com/mprathirao-stack/grumble-data-platform/issues/63)).
 - Plain-English questions answered through the semantic layer, scored on questions with known
   answers ([#64](https://github.com/mprathirao-stack/grumble-data-platform/issues/64)).
 
