@@ -1,10 +1,17 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // The overview's forecast section, from the synthetic forecast in fixtures/site.json: the forecast is
 // worse than the baseline overall (6% against 5%) and better a day ahead (3% against 4%).
 
+const site = readFileSync(new URL("./fixtures/site.json", import.meta.url), "utf8");
+
 test("the forecast shows its chart and its test against last week's numbers", async ({ page }) => {
+	// served here, so the test doesn't depend on another test having put the fixture in place
+	await page.route(/\/data\/site\.json$/, (route) =>
+		route.fulfill({ status: 200, contentType: "application/json", body: site }),
+	);
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/#forecast");
 	const section = page.locator("#forecast");
