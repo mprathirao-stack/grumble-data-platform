@@ -172,6 +172,15 @@ with DAG(
         trigger_rule=TriggerRule.ALL_DONE,
         retries=0,  # it exits 1 to mark a failed run; running it again changes nothing
     )
+    incident = BashOperator(
+        task_id="incident",
+        doc_md="After a failed run: a local model investigates with read-only tools and drafts "
+        "the likely cause for the status page, each claim citing the log line it came from. Does "
+        "nothing after a good run; skipped quietly when no model answers.",
+        bash_command=grumble('incident --run-id "$GRUMBLE_RUN_ID"'),
+        trigger_rule=TriggerRule.ALL_DONE,
+        retries=0,  # model errors are skipped inside the step; a failure here is a bug
+    )
     deploy = BashOperator(
         task_id="deploy",
         doc_md="Deploy: fresh data after a good run; after a failed one, yesterday's data and "
@@ -199,4 +208,4 @@ with DAG(
     promote >> drive >> prune
     promote >> score
     promote >> summaries
-    promote >> status >> deploy
+    promote >> status >> incident >> deploy
