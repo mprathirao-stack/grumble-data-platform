@@ -1,0 +1,194 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"reviews": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"week_start": {
+						"type": "string"
+					},
+					"week_end": {
+						"type": "string"
+					},
+					"written_at": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"scorecard": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"label": {
+									"type": "string"
+								},
+								"value": {
+									"type": "string"
+								},
+								"ok": {
+									"type": [
+										"boolean",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"label",
+								"value",
+								"ok"
+							],
+							"additionalProperties": false
+						}
+					},
+					"facts": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"id": {
+									"type": "string"
+								},
+								"text": {
+									"type": "string"
+								},
+								"url": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"id",
+								"text",
+								"url"
+							],
+							"additionalProperties": false
+						}
+					},
+					"main": {
+						"type": "string"
+					},
+					"text": {
+						"anyOf": [
+							{
+								"type": "object",
+								"properties": {
+									"headline": {
+										"type": "object",
+										"properties": {
+											"text": {
+												"type": "string"
+											},
+											"facts": {
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										},
+										"required": [
+											"text",
+											"facts"
+										],
+										"additionalProperties": false
+									},
+									"points": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"text": {
+													"type": "string"
+												},
+												"facts": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												}
+											},
+											"required": [
+												"text",
+												"facts"
+											],
+											"additionalProperties": false
+										}
+									},
+									"watch": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"text": {
+													"type": "string"
+												},
+												"facts": {
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												}
+											},
+											"required": [
+												"text",
+												"facts"
+											],
+											"additionalProperties": false
+										}
+									}
+								},
+								"required": [
+									"headline",
+									"points",
+									"watch"
+								],
+								"additionalProperties": false
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"corrections": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"date": {
+									"type": "string"
+								},
+								"text": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"date",
+								"text"
+							],
+							"additionalProperties": false
+						}
+					}
+				},
+				"required": [
+					"week_start",
+					"week_end",
+					"written_at",
+					"model",
+					"scorecard",
+					"facts",
+					"main",
+					"text",
+					"corrections"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"reviews"
+	],
+	"additionalProperties": false
+}

@@ -367,6 +367,45 @@ def themes(evals: Path) -> dict[str, Any]:
     }
 
 
+def reviews(evals: Path) -> dict[str, Any]:
+    folder = evals / "reviews"
+    results = _lines(folder / "results.jsonl")
+    runs = []
+    for n, r in enumerate(results, 1):
+        scores = []
+        for group in ("held-out", "development"):
+            if t := r["totals"].get(group):
+                right = t["headline_on_the_main_point"]
+                scores.append(counted(group, "Headline on the right point", right, t["cases"]))
+                scores.append(counted(group, "Passed its checks", t["published"], t["cases"]))
+        runs.append(_run(f"Run {n}, {r['method']}", r["scored_at"], scores))
+    return {
+        "id": "reviews",
+        "name": "Weekly review",
+        "what": "A language model writes a review of each week from facts worked out by code.",
+        "model": results[-1]["model"],
+        "test_set": f"{len(_json(folder / 'cases.json')['cases'])} made-up weeks with planted "
+        f"problems. {WRITER}",
+        "caution": "The model first chose the main point itself and missed some, so code now "
+        "chooses it. The held-out weeks were replaced with new ones after that change. A review "
+        "that fails its checks is held back, not published.",
+        "doc": DOCS + "weekly-review.md",
+        "runs": runs,
+        "failures": [
+            {
+                "group": d["set"],
+                "input": f"Made-up week: {d['case']}",
+                "got": d["headline"] or "No headline",
+                "expected": f"Held back: {'; '.join(d['problems'])}"
+                if d["problems"]
+                else "A headline about another fact",
+            }
+            for d in results[-1]["drafts"]
+            if not d["right"] or d["status"] != "published"
+        ],
+    }
+
+
 NOT_SCORED = [
     {
         "name": "Company summaries",
@@ -390,7 +429,7 @@ def _tags(found: list[dict[str, Any]]) -> str:
 
 
 def collect(evals: Path) -> dict[str, Any]:
-    features = [f(evals) for f in (ask, answers, search, orders, incidents, themes)]
+    features = [f(evals) for f in (reviews, ask, answers, search, orders, incidents, themes)]
     for f in features:
         f["runs"].reverse()  # newest first
         # held-out misses first: they say the most about questions the feature hasn't seen

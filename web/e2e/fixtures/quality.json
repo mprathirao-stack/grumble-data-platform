@@ -1,6 +1,158 @@
 {
  "features": [
   {
+   "id": "reviews",
+   "name": "Weekly review",
+   "what": "A language model writes a review of each week from facts worked out by code.",
+   "model": "qwen-fast",
+   "test_set": "24 made-up weeks with planted problems. Written by an AI assistant. No person has checked them.",
+   "caution": "The model first chose the main point itself and missed some, so code now chooses it. The held-out weeks were replaced with new ones after that change. A review that fails its checks is held back, not published.",
+   "doc": "https://github.com/mprathirao-stack/grumble-data-platform/blob/main/docs/weekly-review.md",
+   "runs": [
+    {
+     "label": "Run 4, code chose the main point",
+     "scored_at": "2026-12-15T19:58:06+00:00",
+     "scores": [
+      {
+       "group": "held-out",
+       "measure": "Headline on the right point",
+       "right": 8,
+       "total": 8,
+       "share": 1.0,
+       "low": 0.67559243511612,
+       "high": 1.0
+      },
+      {
+       "group": "held-out",
+       "measure": "Passed its checks",
+       "right": 7,
+       "total": 8,
+       "share": 0.875,
+       "low": 0.5291118177871466,
+       "high": 0.9775825085499434
+      },
+      {
+       "group": "development",
+       "measure": "Headline on the right point",
+       "right": 16,
+       "total": 16,
+       "share": 1.0,
+       "low": 0.8063923194655636,
+       "high": 1.0
+      },
+      {
+       "group": "development",
+       "measure": "Passed its checks",
+       "right": 16,
+       "total": 16,
+       "share": 1.0,
+       "low": 0.8063923194655636,
+       "high": 1.0
+      }
+     ]
+    },
+    {
+     "label": "Run 3, code chose the main point",
+     "scored_at": "2026-12-15T19:49:09+00:00",
+     "scores": [
+      {
+       "group": "development",
+       "measure": "Headline on the right point",
+       "right": 16,
+       "total": 16,
+       "share": 1.0,
+       "low": 0.8063923194655636,
+       "high": 1.0
+      },
+      {
+       "group": "development",
+       "measure": "Passed its checks",
+       "right": 16,
+       "total": 16,
+       "share": 1.0,
+       "low": 0.8063923194655636,
+       "high": 1.0
+      }
+     ]
+    },
+    {
+     "label": "Run 2, model chose the main point",
+     "scored_at": "2026-12-15T19:44:44+00:00",
+     "scores": [
+      {
+       "group": "held-out",
+       "measure": "Headline on the right point",
+       "right": 6,
+       "total": 8,
+       "share": 0.75,
+       "low": 0.409275430310169,
+       "high": 0.928520787247891
+      },
+      {
+       "group": "held-out",
+       "measure": "Passed its checks",
+       "right": 6,
+       "total": 8,
+       "share": 0.75,
+       "low": 0.409275430310169,
+       "high": 0.928520787247891
+      },
+      {
+       "group": "development",
+       "measure": "Headline on the right point",
+       "right": 7,
+       "total": 8,
+       "share": 0.875,
+       "low": 0.5291118177871466,
+       "high": 0.9775825085499434
+      },
+      {
+       "group": "development",
+       "measure": "Passed its checks",
+       "right": 7,
+       "total": 8,
+       "share": 0.875,
+       "low": 0.5291118177871466,
+       "high": 0.9775825085499434
+      }
+     ]
+    },
+    {
+     "label": "Run 1, model chose the main point",
+     "scored_at": "2026-12-15T19:39:50+00:00",
+     "scores": [
+      {
+       "group": "development",
+       "measure": "Headline on the right point",
+       "right": 8,
+       "total": 8,
+       "share": 1.0,
+       "low": 0.67559243511612,
+       "high": 1.0
+      },
+      {
+       "group": "development",
+       "measure": "Passed its checks",
+       "right": 8,
+       "total": 8,
+       "share": 1.0,
+       "low": 0.67559243511612,
+       "high": 1.0
+      }
+     ]
+    }
+   ],
+   "failures": [
+    {
+     "group": "held-out",
+     "input": "Made-up week: two days with no run",
+     "got": "No pipeline run finished on December 7 or December 10, though the other days of the week completed successfully.",
+     "expected": "Held back: number not in its facts: 2"
+    }
+   ],
+   "failures_total": 1
+  },
+  {
    "id": "ask",
    "name": "Plain-English questions",
    "what": "A language model turns a question into a query on Grumble's defined metrics.",

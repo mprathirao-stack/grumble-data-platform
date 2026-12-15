@@ -181,6 +181,15 @@ with DAG(
         trigger_rule=TriggerRule.ALL_DONE,
         retries=0,  # model errors are skipped inside the step; a failure here is a bug
     )
+    review = BashOperator(
+        task_id="review",
+        doc_md="Once a week is over, a local model writes its review from facts made by code; "
+        "a review with a number that isn't in its facts is held back. Runs after a failed run too, "
+        "and waits for the next run when no model answers.",
+        bash_command=grumble("review"),
+        trigger_rule=TriggerRule.ALL_DONE,
+        retries=0,  # model errors are skipped inside the step; a failure here is a bug
+    )
     deploy = BashOperator(
         task_id="deploy",
         doc_md="Deploy: fresh data after a good run; after a failed one, yesterday's data and "
@@ -208,4 +217,4 @@ with DAG(
     promote >> drive >> prune
     promote >> score
     promote >> summaries
-    promote >> status >> incident >> deploy
+    promote >> status >> incident >> review >> deploy

@@ -25,5 +25,6 @@ LINK_LABELS = PROJECT_ROOT / "evals" / "company-links" / "labels.csv"  # the che
 SEGMENTS = DATA_DIR / "segments"  # companies grouped by complaint profile (#61)
 THEMES = DATA_DIR / "themes"  # themes in the enforcement actions (#63)
 SUMMARIES = DATA_DIR / "summaries"  # written company summaries (#78)
+REVIEWS = DATA_DIR / "reviews"  # the weekly reviews (#128)
 THEME_CHECKS = PROJECT_ROOT / "evals" / "themes" / "checked.csv"  # actions read and judged
 MODELS = DATA_DIR / "models"  # model evaluations, and later the experiment log and registry

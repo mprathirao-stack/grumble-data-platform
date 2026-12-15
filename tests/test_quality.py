@@ -20,7 +20,7 @@ def test_every_feature_meets_the_contract_and_shows_a_miss_if_it_has_one(tmp_pat
     data = json.loads(quality.publish(paths.EVALS, tmp_path).read_text())
     jsonschema.validate(data, CONTRACT)
     assert [f["id"] for f in data["features"]] == [
-        "ask", "answers", "search", "orders", "incidents", "themes"
+        "reviews", "ask", "answers", "search", "orders", "incidents", "themes"
     ]  # fmt: skip
     for f in data["features"]:
         assert f["runs"]

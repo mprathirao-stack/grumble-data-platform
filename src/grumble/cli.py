@@ -23,6 +23,7 @@ from grumble import (
     publish,
     report,
     restore,
+    review,
     scoring,
     segments,
     summaries,
@@ -73,6 +74,38 @@ def run_incident(args: argparse.Namespace) -> int:
         f"incident: drafted ({drafted.cause}; {len(drafted.claims)} claims kept,"
         f" {drafted.dropped_claims} dropped; tools {', '.join(drafted.tool_calls)})"
     )
+    return 0
+
+
+def run_review(args: argparse.Namespace) -> int:
+    """Write the review of every finished week that has none, and the site's reviews.json. Never
+    fails the run: without a model the week waits for the next run."""
+    import httpx
+
+    from grumble import metrics
+
+    now = datetime.now(UTC)
+    if args.correct:
+        week, text = args.correct
+        review.correct(paths.REVIEWS, date.fromisoformat(week), text, now)
+        print(f"review: correction added to the week of {week}")
+    history = ops._history(paths.DATA_DIR)
+    weeks = review.due(history, paths.REVIEWS, now.date())
+    try:
+        if weeks:
+            with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
+                layer = metrics.SemanticLayer(paths.DBT_TARGET / "semantic_manifest.json", con)
+                numbers = review.from_warehouse(con, layer)
+            with httpx.Client(base_url=args.endpoint, timeout=180) as client:
+                model = client.get("/models").raise_for_status().json()["data"][0]["id"]
+                for week in weeks:
+                    built = review.build(week, history, *numbers)
+                    done = review.write(week, built, paths.REVIEWS, client, model, now)
+                    detail = "; ".join(done["problems"]) or f"attempt {done['attempts']}"
+                    print(f"review: week of {week}: {done['status']} ({detail})")
+    except (httpx.HTTPError, duckdb.Error, OSError) as error:
+        print(f"review: no new review ({type(error).__name__}); trying again next run")
+    review.render(paths.REVIEWS, args.out)
     return 0
 
 
@@ -253,6 +286,21 @@ def main(argv: list[str] | None = None) -> int:
         "--endpoint",
         default=os.environ.get("GRUMBLE_SUMMARY_ENDPOINT", summaries.DEFAULT_ENDPOINT),
         help="OpenAI-compatible endpoint of the local model",
+    )
+    weekly = sub.add_parser(
+        "review", help="write the weekly review with a local model, every number checked (#128)"
+    )
+    weekly.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_REVIEW_ENDPOINT", review.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
+    )
+    weekly.add_argument("--out", type=Path, default=paths.WEB_DATA)
+    weekly.add_argument(
+        "--correct",
+        nargs=2,
+        metavar=("MONDAY", "TEXT"),
+        help="add a correction to the review of the week starting on MONDAY (YYYY-MM-DD)",
     )
     sub.add_parser(
         "themes", help="give each enforcement action a theme from a codebook; not scheduled"
@@ -523,6 +571,8 @@ def run(args: argparse.Namespace) -> int:
         return run_ask(args)
     elif args.step == "incident":
         return run_incident(args)
+    elif args.step == "review":
+        return run_review(args)
     elif args.step == "summaries":
         import httpx
 

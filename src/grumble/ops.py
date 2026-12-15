@@ -334,12 +334,12 @@ def dbt_build(project_dir: Path, target: Path, data_dir: Path, check_copy: bool 
 
 def promote(staging: Path, live: Path) -> None:
     """Swap freshly built site data into place in one step, so a deploy never ships a mix of
-    today's files and yesterday's. The live status.json is carried over."""
+    today's files and yesterday's. The live status.json and reviews.json are carried over."""
     if not (staging / "site.json").exists():
         raise RuntimeError("nothing to promote: the staging folder has no site.json")
-    status = live / "status.json"
-    if status.exists():
-        shutil.copy2(status, staging / "status.json")
+    for name in ("status.json", "reviews.json"):  # written after this step, from the run's history
+        if (live / name).exists():
+            shutil.copy2(live / name, staging / name)
     old = live.with_name(live.name + ".old")
     if old.exists():
         shutil.rmtree(old)
