@@ -39,7 +39,7 @@ export async function save(db: Database, answer: Answer, now: Date): Promise<boo
 	const { meta } = await db
 		.prepare(
 			`INSERT INTO feedback (day, page, useful, comment)
-			 SELECT ?1, ?2, ?3, ?4 WHERE (SELECT count(*) FROM feedback WHERE day = ?1) < ?5`,
+			 SELECT ?1, ?2, ?3, ?4 WHERE (SELECT count(*) FROM feedback WHERE day = ?1) < CAST(?5 AS INTEGER)`,
 		)
 		.bind(day, answer.page, answer.useful ? 1 : 0, comment, PER_DAY)
 		.run();
