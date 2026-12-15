@@ -84,12 +84,9 @@ def test_some_tables_have_column_lineage_and_marts_have_their_owner(events: list
     assert owners.get("warehouse.gold.dim_product") == ["Grumble maintainers"]
 
 
-def test_events_go_to_a_file_by_default(
-    built: tuple[Path, Path], events: list, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-):
+def test_events_go_to_a_file(built: tuple[Path, Path], events: list, tmp_path: Path):
     from grumble import lineage
 
-    monkeypatch.delenv("GRUMBLE_OPENMETADATA_URL", raising=False)
-    where = Path(lineage.emit(events, tmp_path))
+    where = lineage.emit(events, tmp_path)
     assert where.parent == tmp_path / "lineage"
     assert len(lineage.read(where)) == len(events)

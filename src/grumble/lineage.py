@@ -6,9 +6,8 @@ datasets and wrote those. dbt's own integration (openlineage-dbt, Apache 2.0) re
 build's manifest.json and run_results.json, so the build itself is untouched; this turns them
 into events and sends them on:
 
-- to a file (one JSON event per line) under <data>/lineage/ by default;
-- to OpenMetadata's OpenLineage endpoint when GRUMBLE_OPENMETADATA_URL and
-  GRUMBLE_OPENMETADATA_TOKEN are set (openmetadata.py; CI's openmetadata job).
+- to a file (one JSON event per line) under <data>/lineage/ (`grumble lineage`);
+- to OpenMetadata's OpenLineage endpoint (openmetadata.py; CI's openmetadata workflow).
 
 Every dataset gets the namespace `duckdb://grumble` instead of the warehouse file's path, and the
 data folder's path in compiled SQL becomes `<data>`, so events from any machine name the same
@@ -20,7 +19,6 @@ tables and carry no local folder names.
 from __future__ import annotations
 
 import json
-import os
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -103,35 +101,22 @@ def summary(events: Iterable[Any]) -> dict[str, int]:
     }
 
 
-def client(data_dir: Path) -> tuple[Any, str]:
-    """An OpenLineage client, and where it sends events: OpenMetadata when configured, else a
-    file under <data>/lineage."""
-    from openlineage.client import OpenLineageClient
-    from openlineage.client.transport.file import FileConfig, FileTransport
-    from openlineage.client.transport.http import ApiKeyTokenProvider, HttpConfig, HttpTransport
+def to_json(event: Any) -> dict[str, Any]:
+    """An event as plain JSON, as the OpenLineage spec writes it."""
+    from openlineage.client.serde import Serde
 
-    url = os.environ.get("GRUMBLE_OPENMETADATA_URL")
-    token = os.environ.get("GRUMBLE_OPENMETADATA_TOKEN")
-    if url and token:
-        config = HttpConfig(
-            url=url,
-            endpoint="api/v1/openlineage/lineage",
-            auth=ApiKeyTokenProvider({"apiKey": token}),
-        )
-        return OpenLineageClient(transport=HttpTransport(config)), url
+    return json.loads(Serde.to_json(event))
+
+
+def emit(events: Iterable[Any], data_dir: Path) -> Path:
+    """Write the events to a new file under <data>/lineage, one JSON event per line."""
     folder = data_dir / "lineage"
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"dbt-{datetime.now(UTC):%Y%m%dT%H%M%S}.jsonl"
-    transport = FileTransport(FileConfig(log_file_path=str(path), append=True))
-    return OpenLineageClient(transport=transport), str(path)
-
-
-def emit(events: Iterable[Any], data_dir: Path) -> str:
-    """Send the events; returns where they went."""
-    sender, where = client(data_dir)
-    for event in events:
-        sender.emit(event)
-    return where
+    with path.open("a") as out:
+        for event in events:
+            out.write(json.dumps(to_json(event)) + "\n")
+    return path
 
 
 def read(path: Path) -> list[dict[str, Any]]:

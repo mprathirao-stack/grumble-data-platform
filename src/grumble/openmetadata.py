@@ -123,6 +123,19 @@ class OpenMetadata:
             },
         )
 
+    # 2. lineage
+
+    def send(self, events: list[Any], size: int = 50) -> dict[str, Any]:
+        """COMPLETE events, in batches; what OpenMetadata made of them (it reports each failure)."""
+        done = [lineage.to_json(e) for e in events if str(e.eventType).endswith("COMPLETE")]
+        replies = []
+        for i in range(0, len(done), size):
+            reply = self.http.post(
+                "/openlineage/lineage/batch", json={"events": done[i : i + size]}
+            )
+            replies.append({"status": reply.status_code, **reply.json()})
+        return {"sent": len(done), "replies": replies}
+
     # 3. specs
 
     def table(self, fqn: str) -> dict[str, Any] | None:
@@ -243,17 +256,16 @@ def main(argv: list[str] | None = None) -> int:
 
     om = OpenMetadata(args.url)
     om.wait()
-    token = om.sign_in()
+    om.sign_in()
     om.prepare()
 
     events = lineage.dbt_events(args.project, args.target, args.data)
-    os.environ["GRUMBLE_OPENMETADATA_URL"] = args.url
-    os.environ["GRUMBLE_OPENMETADATA_TOKEN"] = token
-    lineage.emit(events, args.data)
+    sent = om.send(events)
 
     manifest = json.loads((args.target / "manifest.json").read_text())
     result = {
         "events": lineage.summary(events),
+        "sent": sent,
         "specs": om.apply_specs(manifest),
         "catalog": om.check(manifest),
     }
