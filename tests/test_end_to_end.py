@@ -445,3 +445,44 @@ def test_the_dashboard_groups_small_companies_and_keeps_every_count(
     assert dashboard.OTHER_COMPANIES in companies
     got = tuple(sum(cube["counts"][name]) for name in dashboard.COUNTS)
     assert got == want
+
+
+def test_ask_runs_a_filled_in_form_through_the_semantic_layer(built: tuple[Path, Path]):
+    """A form with a company, a state, dates and an order compiles with MetricFlow and runs on
+    the sample; the company is found by part of its name (#64)."""
+    from grumble import ask, metrics
+
+    data, target = built
+    with duckdb.connect(str(data / "warehouse.duckdb"), read_only=True) as con:
+        layer = metrics.SemanticLayer(target / "semantic_manifest.json", con)
+        form = ask.Query(
+            answerable=True,
+            metrics=["complaints", "timely_response_rate"],
+            group_by=["product_family"],
+            filters=[ask.Filter(dimension="company", values=["Example Bank"])],
+            start=datetime(2026, 9, 1).date(),
+            end=datetime(2026, 12, 31).date(),
+            order_by="complaints",
+            limit=5,
+        )
+        answer = ask.run(
+            layer, con, "Complaints about Example Bank by product since September?", form
+        )
+        by_state = ask.run(
+            layer,
+            con,
+            "How many complaints came from TX?",
+            ask.Query(
+                answerable=True,
+                metrics=["complaints"],
+                filters=[ask.Filter(dimension="state", values=["TX"])],
+            ),
+        )
+    assert answer.error == ""
+    assert answer.companies == {"Example Bank": "EXAMPLE BANK N.A."}
+    assert {r["product__product_family"]: r["complaints"] for r in answer.rows} == {
+        "Mortgage": 1,
+        "Bank accounts": 1,
+    }
+    assert "EXAMPLE BANK N.A." in answer.sql
+    assert by_state.rows == [{"complaints": 1}]
