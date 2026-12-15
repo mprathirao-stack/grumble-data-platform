@@ -12,7 +12,7 @@ from typing import Any
 
 import duckdb
 
-from grumble import before_enforcement, companies, fair, lake, metrics, paths, tables
+from grumble import before_enforcement, companies, dashboard, fair, lake, metrics, paths, tables
 
 MAX_FILE_BYTES = 5 * 1024 * 1024  # keep each published file a quick download
 
@@ -255,6 +255,7 @@ def publish(warehouse: Path, dbt_target: Path, raw_bulk: Path, out_dir: Path) ->
         "pipeline": pipeline_run(dbt_target),
     }
     written.extend(companies.publish(con, out_dir))
+    written.append(dashboard.publish(layer, out_dir))
     written.extend(tables.publish(con, dbt_target / "manifest.json", out_dir, MAX_FILE_BYTES))
     con.close()
     site_json = out_dir / "site.json"

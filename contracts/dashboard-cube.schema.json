@@ -1,0 +1,167 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"dimensions": {
+			"type": "object",
+			"properties": {
+				"year": {
+					"type": "object",
+					"properties": {
+						"values": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"codes": {
+							"type": "array",
+							"items": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 9007199254740991
+							}
+						}
+					},
+					"required": [
+						"values",
+						"codes"
+					],
+					"additionalProperties": false
+				},
+				"product_family": {
+					"type": "object",
+					"properties": {
+						"values": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"codes": {
+							"type": "array",
+							"items": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 9007199254740991
+							}
+						}
+					},
+					"required": [
+						"values",
+						"codes"
+					],
+					"additionalProperties": false
+				},
+				"state": {
+					"type": "object",
+					"properties": {
+						"values": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"codes": {
+							"type": "array",
+							"items": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 9007199254740991
+							}
+						}
+					},
+					"required": [
+						"values",
+						"codes"
+					],
+					"additionalProperties": false
+				},
+				"company": {
+					"type": "object",
+					"properties": {
+						"values": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"codes": {
+							"type": "array",
+							"items": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 9007199254740991
+							}
+						}
+					},
+					"required": [
+						"values",
+						"codes"
+					],
+					"additionalProperties": false
+				}
+			},
+			"required": [
+				"year",
+				"product_family",
+				"state",
+				"company"
+			],
+			"additionalProperties": false
+		},
+		"counts": {
+			"type": "object",
+			"properties": {
+				"complaints": {
+					"type": "array",
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 9007199254740991
+					}
+				},
+				"responses_count": {
+					"type": "array",
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 9007199254740991
+					}
+				},
+				"timely_responses_count": {
+					"type": "array",
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 9007199254740991
+					}
+				},
+				"credit_bureau_complaints": {
+					"type": "array",
+					"items": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 9007199254740991
+					}
+				}
+			},
+			"required": [
+				"complaints",
+				"responses_count",
+				"timely_responses_count",
+				"credit_bureau_complaints"
+			],
+			"additionalProperties": false
+		},
+		"top_companies": {
+			"type": "number"
+		}
+	},
+	"required": [
+		"dimensions",
+		"counts",
+		"top_companies"
+	],
+	"additionalProperties": false
+}
