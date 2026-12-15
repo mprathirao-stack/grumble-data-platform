@@ -1,0 +1,186 @@
+pair,name_similarity,unique_id_l,unique_id_r,name_l,name_r,decision,reason
+1,exact,0087379f6ed60ad3fbfa70ca62ed1d84,7612215bfb607f63841c9817f587a4a3,ADP Inc.,"ADP, LLC",same,"ADP's payroll card and its earlier entry; one name's complaints end as the other's begin, nationwide"
+2,exact,033cb4ab51c6f1e17ca10b5052ed4ddd,307e8b40959931fc6540ae899530bcb6,NATIONS TRUST MORTGAGE CORPORATION,NATIONS TRUST MORTGAGE INC,unsure,too few complaints to tell
+3,exact,0465c5476aa04a122501e22e375697a9,9797792d08c48d0672a0f16ac24ed56c,Time Investment Corporation,"Time Investment Company, Inc.",unsure,different products and states; too little to tell
+4,exact,0694f1dba087da79ace2da19f345e16c,bbed1c18dd5b1c9b834f9de43a3f59e4,"C & C FINANCIAL, CORP",C/C Financial,unsure,too few complaints to tell
+5,exact,0768cc85201eb4f3a596051f03339390,2d20b9f7d89049d5646d52793cf4710c,Master Finance Company,Master Finance Corporation,same,"same lender's states (Texas, Missouri, Oklahoma) under both names"
+6,exact,0bc142f9d3b79702210c63502a93512d,53353cc339547101f1180e22f80716ab,"Union Credit, Inc.",Union Credit Corporation,unsure,different products and states; the newer name has 6 complaints
+7,exact,0c12bf18c4fffb5a59256048f65128e1,243a3a9fc1c667556087b50b461c63b2,AmeriFirst Financial Corporation,"AMERIFIRST FINANCIAL, INC.",different,different home states (Michigan and Ohio against Arizona and California): two mortgage lenders
+8,exact,0d5e260738c55b9d76e12e4ff05aca2f,8e94966ca8db04fd0b666204f030f5e4,"Advanced Recovery Systems, Inc. (PA)","Advanced Recovery Systems, Inc.",different,the CFPB's own qualifier in brackets names a different state: separate companies
+9,exact,0d73629ceee6164eb102129dca336219,32246fc7c27a4869989fbb8864a07bfe,Receivable Solutions LLC,"Receivable Solutions, Inc.",same,"same name apart from legal form; one name's complaints end as the other's begin, in the same states"
+10,exact,0e6eebd8e310601512f8dcb4e258b244,445398fd04acd88388b935a851ee53a6,FIRST TECHNOLOGY FEDERAL CREDIT UNION,First Technology Federal Credit Union,same,"the same credit union, upper and lower case"
+11,exact,1468d8b9e5f4f515dc297e66936b7d84,25414754da032da0418924be65469bce,"Cornerstone Mortgage, LLC","CORNERSTONE MORTGAGE, INC.",unsure,too few complaints to tell
+12,exact,1725faa260e9f0788020f3b6f9747092,c5615836b9335fc49a797a4a08e75fd7,"Ragan & Ragan, P.C.","Ragan & Ragan, PC",same,"same name apart from case, punctuation or legal form; complaints from the same states"
+13,exact,1a3d2ff6b33f9ee4db32d1ec945e4307,8a808b0e71ff8a49d46db1f24c101497,"Credit Reporting Services, Inc.",Credit Reporting Services LLC,unsure,too few complaints to tell
+14,exact,1aa1ab1ecf5cf547b14998a29f289d9c,5d7ba068d63a259b1ae15da634ea5712,COLLECTION BUREAU INCORPORATED,The Collection Bureau Inc.,unsure,too few complaints to tell
+15,exact,1cbf819ed4c330d9150fcbffb2ed2a82,375ebe7bf0766aac29a500d83c41a091,ALPHA MORTGAGE CORPORATION,"Alpha Mortgage, LLC",different,"one in North Carolina, one in Louisiana: two mortgage lenders"
+16,exact,20961f4bb111907745235b6c108cbd99,a8564d286ec581bad5480525cec408c1,Merchants Credit Corporation,Merchants Credit LLC,different,small regional firms whose complaints come from different states
+17,exact,244f1872502d3f4020c8597bad6a9954,566d43df629dec9199a9ba0e034e84ba,FIRST MORTGAGE CORPORATION,FIRST MORTGAGE COMPANY,different,different home states: two mortgage lenders
+18,exact,2794143b348600067ccd11e7ecbc26a7,cc3fab66a0fb4df6d8b06450b40e5ec4,"All American Title, Inc.","All American Title Co., Inc",different,title loans against title insurance
+19,exact,2c53b26e4a1534fcf1026ecc1f893aae,b0bf12cebc26c55488624e9633667095,"Credit Control Company, Inc.","Credit Control, LLC",different,a small Arkansas collector against a national one with thousands of complaints
+20,exact,2ee13e1095ae3151f39ba7c04593b66b,b8d6af6ecc4f6ea034f9d7fcea77bfa4,"SYNERGY ONE LENDING, INC.","Synergy One Lending, Inc.",same,"same name apart from legal form; one name's complaints end as the other's begin, in the same states"
+21,exact,2f3d3a3f00dd3f486ccc54d5c07c3b3f,447cdda3f59eb293045efcfc12e9c6f8,"Flagstar Bank, National Association","Flagstar Bank, N.A.",same,Flagstar Bank: N.A. is short for National Association
+22,exact,2f84b482a9f7156fd7abb046781c4836,d262a36087c3fb637daa7cebfb7a1580,Credit Bureau Services Inc.,"Credit Bureau Services, LLC",different,small regional firms whose complaints come from different states
+23,exact,2f9f67655ae1152632cf914aca69ad04,7ff3e2eeb395f939ba5518ff34b1a9c7,"Phelan Hallinan Diamond & Jones, PLLC","Phelan Hallinan Diamond & Jones, PC",same,"the same law firm (Pennsylvania and New Jersey), listed under its earlier and later legal forms"
+24,exact,2f9f67655ae1152632cf914aca69ad04,85609bd7cc3bbecb29b405e9929dc143,"Phelan Hallinan Diamond & Jones, PLLC","Phelan Hallinan Diamond & Jones, LLP",same,the same law firm under two legal forms
+25,exact,3532ce9e4024fc6fd6a8169191732974,a08953c2b668ef72afbdcafc8b7cd82c,"4M Collections, L.L.C.","4M Collections, LLC",same,"same name apart from case, punctuation or legal form; complaints from the same states"
+26,exact,45c29428879aa5da4e48d01c0b25697b,c75ebae2478b4fd785026881c26ae5b1,"Scott & Goldman, Inc.","Scott and Goldman, Inc.",unsure,too few complaints to tell
+27,exact,48192f7f9c3fe0b5f68e79fe0d2dddd5,e90fab0b65d651cd0d760a0196784431,The CFM Group,CFM Group LLC,unsure,complaints from many states under both; nothing else to tell
+28,exact,48a1c6362b12139e8d5a69dc016297b1,c4b3940ff7c195b91c09b3ae5f998c70,SOUTHWEST COLLECTION SERVICES INC.,"Southwest Collection Services, LLC",different,small regional firms whose complaints come from different states
+29,exact,4add09194c27df64c1e6d3a4f8fd4c40,eb455f7b6355a6850bc88bc39e784688,"United Mortgage,  LLC",UNITED MORTGAGE CORP,different,small regional firms whose complaints come from different states
+30,exact,4d29e663e0c87bd1828549d24c80b824,7dfbf9e6e45cd71f8a306fd0aaa45dfc,"Credit Service, Inc","Credit Service Company, INC",different,small regional firms whose complaints come from different states
+31,exact,4d29e663e0c87bd1828549d24c80b824,d1d91cab1c1aba360515bd2717e53db3,"Credit Service, Inc",Credit Service Company,different,an Oklahoma collector and a Texas one
+32,exact,4e8ddf88856b9ac279905219eee6090f,d919450842fdfe1c14c6ddbfa995b500,Riverwalk Financial Corporation,Riverwalk Financial CORPORATION,same,identical name apart from case; both appear in 2016
+33,exact,528da9073591a66a3080f43b50f3cb7e,cacc6e12f827a75ad60109d70921bf81,"Receivables Management Associates, Inc.",Receivables Management Associates,unsure,too few complaints to tell
+34,exact,568d503972dac5fb6c6940437c51da58,7c466a0ee52c0f5c6067c33db041c6ff,"TOWNE MORTGAGE, LLC",TOWNE MORTGAGE COMPANY,different,small regional firms whose complaints come from different states
+35,exact,57380dbbb7a0481cb62efff39e94b25d,7b4e421c79c8ade17686be4bd1cc32d7,Collection Specialists,"Collection Specialists, Inc.",unsure,too few complaints to tell
+36,exact,58322d2a377e77bf310e266a81a78167,6363199d3587071c21f72e6399e07ebf,FINANCIAL FREEDOM MORTGAGE INC,"Financial Freedom Mortgage, LLC",unsure,different states and years; too little to tell
+37,exact,5ad82e3a17cdd7a889863bc2eb60ff62,d4099da4ead30d54a2417e0f8e3a2aa9,ATM OPS Inc,ATM OPS INC,same,identical name apart from case
+38,exact,5d4036e8e5f2cefe059f03f7e2a7f9c7,797f0c122b07d556e093db265a17f553,Debt Solutions LLC,Debt Solutions Inc,unsure,too few complaints to tell
+39,exact,606abac1e08b2bbd78e8efd180cec9d8,d0767591faa185e7ea09c6b54a6e0f5c,Global Credit Union,GLOBAL CREDIT UNION,same,"same name apart from legal form; one name's complaints end as the other's begin, in the same states"
+40,exact,68894bf1e2ad40cafd56d471c30626d3,a543d31a80c42ba0b8fc5aeb2990edfe,Cascade Collections LLC,"Cascade Collections, Inc.",unsure,a Utah entry with 2 complaints against an Oregon one
+41,exact,7af2e266169d013b503ac28cc885ac74,7c872a767cdd5639dddd259b0f4bbf01,Revenue Cycle Management,Revenue Cycle Management Corp,same,both mostly Vermont
+42,exact,7dfbf9e6e45cd71f8a306fd0aaa45dfc,d1d91cab1c1aba360515bd2717e53db3,"Credit Service Company, INC",Credit Service Company,unsure,"both mostly Texas, but the larger is also 38% Colorado"
+43,exact,7f98577ead34046190251c047aa7b199,94139a67e3186759c9369ee24ce4fe09,"MORTGAGE EXPRESS, LLC","Mortgage Express, Inc.",different,"Oregon against Texas and Georgia, years apart"
+44,exact,7ff3e2eeb395f939ba5518ff34b1a9c7,85609bd7cc3bbecb29b405e9929dc143,"Phelan Hallinan Diamond & Jones, PC","Phelan Hallinan Diamond & Jones, LLP",same,the same law firm under two legal forms
+45,exact,8598048ccd6efc1ca37fdcff5bfffba3,b4d68616d96be77a58b16bb4e3aa566d,ELITE FINANCIAL SERVICES INC,"Elite Financial Services, Inc.",unsure,too few complaints to tell
+46,exact,8aef486eccd4f99e358ff02d994cc2ee,8c0746b666e17900ffeff10696b5a670,Solera,SOLERA LLC,unsure,too few complaints to tell
+47,exact,8da4a6b61bf991bf7d76fea93dd9e56b,f712181c2ca403cb8e38d2cedf7110d0,Credit Solutions,Credit Solutions LLC,unsure,too few complaints to tell
+48,exact,97e4b232208284e3a103e807b8088db5,c4feeef7cf1b8e08de7624a2d7b4dd56,FLAGSHIP FINANCIAL GROUP LLC,Flagship Financial Group,unsure,"mortgage complaints to 2021, credit reporting from 2026: maybe a different business with the old name"
+49,exact,98cef42ea7bb4cc19566741153ddc24c,a28e1a8aafec18287bb607a1d7f437f7,"USCB, Inc.",USCB Corporation,unsure,"both large collectors; one mostly California, one nationwide"
+50,exact,9f6604eac5e1f8b6dbbd0239a15326b6,e0f4a7f5cb15f7695f62fc66706fbc2a,EZ Loans Co LLC,"EZ Loans, Inc.",unsure,too few complaints to tell
+51,exact,9fcd5da0f64edc6da14b6484f8a58e07,fc3db8d49871d3b4e717cadfad27fad4,"Credit Services Corporation, LLC","Credit Services, Inc.",different,payday lending in several states against a Michigan collector
+52,exact,a56ff8f34b4e86687a9420c2a2fc2eaf,e9435f71f59d29d22997d5d44cd92c24,Premier Lending Corp,"Premier Lending, Inc.",unsure,too few complaints to tell
+53,exact,a655d8de679e3f904f4be1cd93aa6571,b2658b04088ff638884ceeef8774fcf4,SUMMIT MORTGAGE CORPORATION,Summit Mortgage Corporation,same,identical name apart from case; both mostly Oregon
+54,exact,a841d6666a1cd77dfab351da491416b9,abe5b9e17525893933c5f9639e78e5c6,"MORTGAGE FINANCIAL SERVICES, INC",MORTGAGE FINANCIAL SERVICES,unsure,too few complaints to tell
+55,exact,ad7f22b61f5082dbbf793e8b22859252,d80084af6932acd4b7623600389acc1f,Infinity Capital Group,"Infinity Capital Group, LLC (CO)",unsure,too few complaints to tell
+56,exact,c7f633c206ba92ba720bd10d8210d29a,def95825ab91c648a671f89f3b775d6d,ETHOS LENDING LLC,"Ethos Lending, Inc.",unsure,"the same state, but seven years apart"
+57,exact,e09676f20547a2e68a7b996f6ddff05b,fe2f5e84b161947e7004ad617db8d5a1,SETERUS INC,"Seterus, Inc.",same,"Seterus, upper and lower case"
+58,exact,e0b45922dce4798c0ba19919821cadc0,e655da7f6dfaa036a03e007ee04c0a29,OneMain Finance Corporation,ONEMAIN FINANCE CORPORATION,same,"OneMain Finance, upper and lower case"
+59,0.97+,0801d2a45ca29014b9460754f1dde53c,8da4a6b61bf991bf7d76fea93dd9e56b,"Credit Resolutions, LLC",Credit Solutions,different,different identifying words in the names
+60,0.97+,0801d2a45ca29014b9460754f1dde53c,f712181c2ca403cb8e38d2cedf7110d0,"Credit Resolutions, LLC",Credit Solutions LLC,different,different identifying words in the names
+61,0.97+,0b642f6a44130852b9f096075b64a10f,0c6e55f8e007ba6675016e4e9c248601,Helping Hands Financials LLC,"Helping Hand Financial, Inc",unsure,too few complaints to tell
+62,0.97+,0e92d09aa3d03dfbe5cf47621ddfa7d1,e3a43a98aec78ab8d3254c35cc33f6b0,"CREDIT ASSOCIATES, INC. (OR)","Credit Associates, Inc. (MO)",different,the CFPB's own qualifier in brackets names a different state: separate companies
+63,0.97+,16e1a31ecdc8e5ce2dffb04f2f5aa61b,5a92a7e73c8bf3fd45b429acb81decfc,Receivables Management Corporation,Receivable Management Inc.,different,small regional firms whose complaints come from different states
+64,0.97+,1b8b0bf18aec1605838529066ea07260,c5a99086de822f198b7ae803c72658b8,Cash Max LLC,CashMax LLC,unsure,a California payday lender (4 complaints) against a Texas collector
+65,0.97+,21bf6c31ecbcdb020326afedf15e66cd,b130044a3935708cd8afd6794456c4e0,Student Debt Consolidation LLC,Student Debt Consolidating,unsure,too few complaints to tell
+66,0.97+,225153f58f9a50fc3df1f5bc309f7098,38bc2343dab58583d473b5ee99f2f17c,Credit Bureau Central Inc (MS),"Credit Bureau Central, Inc (NV)",different,the CFPB's own qualifier in brackets names a different state: separate companies
+67,0.97+,2902db0d8b6ec7884c19d2f948ba56ea,64a89d29cf576c832a82706d5f7bd936,"Capital M Lending, LLC",Capital Lending Corp.,different,different identifying words in the names
+68,0.97+,32cd39b21289ccd93c20dfe0a011ca74,3382dda3fe3a319a84d94f543d8fe332,General Credit Service Inc.,General Credit Services,different,small regional firms whose complaints come from different states
+69,0.97+,332b939832046a8a9ec02a2a60f271a0,586da0b746518c86340c35978137ecd6,"Receivable Management Group, Inc. (GA)","Receivables Management Group, Inc. (MN)",different,the CFPB's own qualifier in brackets names a different state: separate companies
+70,0.97+,37f2427440605e3d5bfbfb8d277bb6dd,5c128cb14f899af9d7c0e65012879e8c,"MORTGAGE UNLIMITED, LLC","MORTGAGES UNLIMITED, INC.",different,small regional firms whose complaints come from different states
+71,0.97+,4d29e663e0c87bd1828549d24c80b824,9fcd5da0f64edc6da14b6484f8a58e07,"Credit Service, Inc","Credit Services Corporation, LLC",different,different identifying words in the names
+72,0.97+,4d29e663e0c87bd1828549d24c80b824,fc3db8d49871d3b4e717cadfad27fad4,"Credit Service, Inc","Credit Services, Inc.",different,small regional firms whose complaints come from different states
+73,0.97+,57da79cf19377a41e201b390360af5c2,9d926fc41b2853a782f47ce6f33eb952,"Credit Adjustment, Inc",Credit Adjustments Inc,different,small regional firms whose complaints come from different states
+74,0.97+,5de9de9d54ca17e58033b7d9ba669df6,b4f07ab182314dab0a527a8d33a9bf47,"J & K Financial Services, LLC",J&J Financial Services LLC,different,different identifying words in the names
+75,0.97+,64b1980b537923372d7a2f66edaaf6c6,d569c97538c8f8d04e67a6ac0a0868b8,First Credit Corporation,"FirstCredit, Inc.",different,"Georgia and Texas against Ohio, both active at once"
+76,0.97+,7cf103e4235287a7dc99697c6b13e1ae,bcd2d7a8e5d1fad4888c505b04465558,"National Recovery Service, Inc.",National Recovery Services LLC,unsure,too few complaints to tell
+77,0.97+,7dfbf9e6e45cd71f8a306fd0aaa45dfc,9fcd5da0f64edc6da14b6484f8a58e07,"Credit Service Company, INC","Credit Services Corporation, LLC",different,different identifying words in the names
+78,0.97+,7dfbf9e6e45cd71f8a306fd0aaa45dfc,fc3db8d49871d3b4e717cadfad27fad4,"Credit Service Company, INC","Credit Services, Inc.",different,small regional firms whose complaints come from different states
+79,0.97+,829593ed2037c943ac90bb81418141ef,cfb86abe96f7b413d42e2368cbdfd7e2,FINANCIAL MANAGEMENT  SOLUTIONS (NY),"Financial Management Solutions, LLC",different,the CFPB's own qualifier in brackets names a different state: separate companies
+80,0.97+,891de96b22e98f4efcda8023f9946cfe,edba7f7fabf054136a0c3972795f321b,"Thomas Law Firm, P.C.","Thomason Law Firm, LLC",different,different identifying words in the names
+81,0.97+,8bca4dc804303886db1eb5834db5a55a,97b822b15f2d8a9ace167de8181f1dd6,"Collection Service, Inc.","Collection Services, Inc.",different,small regional firms whose complaints come from different states
+82,0.97+,9fcd5da0f64edc6da14b6484f8a58e07,d1d91cab1c1aba360515bd2717e53db3,"Credit Services Corporation, LLC",Credit Service Company,different,different identifying words in the names
+83,0.97+,a935823e55554489b08499e16bf7ecda,c29285a0ad3c7258e1ba2f19bea58ed5,American Mortgage Service Company,"American Mortgage Services,  Inc",different,small regional firms whose complaints come from different states
+84,0.97+,cf462dacbe8f826ae4930d0a3b9a1be3,e6cfd23a347714a18712a6f45b488b56,Red River Collections Inc.,"Red River Collection Company, Inc.",unsure,too few complaints to tell
+85,0.97+,d1d91cab1c1aba360515bd2717e53db3,fc3db8d49871d3b4e717cadfad27fad4,Credit Service Company,"Credit Services, Inc.",different,small regional firms whose complaints come from different states
+86,0.93-0.97,0265ed0dbe2a14e452bdc83e13eaaa92,8aac03983bde6ee87ebe645542228591,"Advantage Financial Services, LLC","Advantage Financial Services of Covington, LLC",unsure,possibly a branch: 'of Covington' in the same states
+87,0.93-0.97,0e92d09aa3d03dfbe5cf47621ddfa7d1,c424bc12bbf5eaab95a0b90ecd619eda,"CREDIT ASSOCIATES, INC. (OR)","Credit Associates of Maui, LTD",different,different identifying words in the names
+88,0.93-0.97,1468d8b9e5f4f515dc297e66936b7d84,c3e6365e231cc678aa5e61e331a252e4,"Cornerstone Mortgage, LLC","Cornerstone First Mortgage, Inc.",different,different identifying words in the names
+89,0.93-0.97,16e1a31ecdc8e5ce2dffb04f2f5aa61b,528da9073591a66a3080f43b50f3cb7e,Receivables Management Corporation,"Receivables Management Associates, Inc.",different,different identifying words in the names
+90,0.93-0.97,1fb1106cc31851f23e9e79b0d0d3af96,20961f4bb111907745235b6c108cbd99,Merchants' Credit Guide Company,Merchants Credit Corporation,different,small regional firms whose complaints come from different states
+91,0.93-0.97,20961f4bb111907745235b6c108cbd99,f5c759bf1b95c7e3bb62ba3c3e9587fc,Merchants Credit Corporation,"Merchants Credit Bureau, Inc.",different,small regional firms whose complaints come from different states
+92,0.93-0.97,2286d6c289acf0ddb9ea6191334dcd8e,666ba4ad6e68dcd216d8e549bcea23f3,Southeast Finance Inc.,"Southwest Finance, L.L.C.",different,different identifying words in the names
+93,0.93-0.97,2d92ad327d6bcfd53f22b539195ce4c3,f5e4adbd67ffb318529d5035f97c8356,"CREDIT BUREAU OF NAPA COUNTY, INC.",Credit Bureau of Carbon County,different,credit bureaus of two different counties
+94,0.93-0.97,32246fc7c27a4869989fbb8864a07bfe,a16f7735b696e9ab0e1b7e0251585689,"Receivable Solutions, Inc.","Receivables Outsourcing, Inc.",different,different identifying words in the names
+95,0.93-0.97,3a23f4d2f463bbf1596992d458a3d56e,4413b309a5742d844ea02fc8edd6b38a,"The Student Loan Project, Inc.",Student Loan Direct,different,different identifying words in the names
+96,0.93-0.97,3c0e7032e0b4e638ee548c8b788f7bbb,9bb4234479194b0eaf27e1ffaf68c5d0,Cornerstone Mediation LLC,Cornerstone Mitigation,different,different identifying words in the names
+97,0.93-0.97,3d958c9ad201284e3ff08c393b97b424,a935823e55554489b08499e16bf7ecda,American Mortgage Inc.,American Mortgage Service Company,different,different identifying words in the names
+98,0.93-0.97,3e7c0ee5bda0ee3aee1dd7c59648c3b7,817a1bf5ca18069ab66cf7067f6821fb,"Allied Collection Services, Inc. (Nevada)","Allied Collection Service, Inc. (Indiana)",different,the CFPB's own qualifier in brackets names a different state: separate companies
+99,0.93-0.97,3e84d5f7b4930151fb195fb8778d261c,a3f051fcd0ae0d91ea605211ea93bedd,"FIRST FINANCIAL SERVICES, INC.","First Financial Credit, Inc",different,different identifying words in the names
+100,0.93-0.97,3ea993691035dff180a241813b1b01b6,d631ed91c3d8fb2f5ae96ecc8a3bcb5e,"Interstate Credit Solutions, LLC",Interstate Credit Control,different,different identifying words in the names
+101,0.93-0.97,411e4bd17d0c528b28b660e7495a560d,5b856db6e685c69c98db622c8a0514bf,BCA Financial Services (New Jersey),"BCA Financial Services, Inc.",different,the CFPB's own qualifier in brackets names a different state: separate companies
+102,0.93-0.97,4488fa6d0b4b997243701ba21f4ed446,8c6d0849a34bc0b6d7b34508ef2427b0,"New Century Financial Services, Inc.","NEW CENTURY FINANCIAL, L.L.C.",different,different identifying words in the names
+103,0.93-0.97,4ab2edaf66ded49d67bf47e178b08ac7,ddd41b088b96ff515747611ad074497d,AURORA FINANCIAL GROUP INC,"Aurora Financial, LLC",different,small regional firms whose complaints come from different states
+104,0.93-0.97,4ec9249b6cee793fa653f2c30040ec95,d631ed91c3d8fb2f5ae96ecc8a3bcb5e,"Interstate Credit & Collection, Inc.",Interstate Credit Control,different,different identifying words in the names
+105,0.93-0.97,521ef5c61923ad6fda3205cdf6f79f4b,56ba642e47c9e35cc1dff67d187503de,"COLLECTIONS USA, INC.",Collections Inc,different,different identifying words in the names
+106,0.93-0.97,5321849a3466f7297ae554856c15b492,fdd8546f1eda802f690ce7c846761894,Professional Collection Company,Professional Collectors Corp.,different,different identifying words in the names
+107,0.93-0.97,5aad34903dc5515304128a89a50bd908,f96b8e187f9eb381f67860ee9aa297f6,Action Collection Service,"Action Collection Agencies, Inc.",different,different identifying words in the names
+108,0.93-0.97,5e135c1d68eb625d676dc6971248cf14,c9c5b9f942c0aedfea8ca49a6d249705,"Affiliated Collection Service of Florida, Inc","Affiliated Collection Services, LLC",different,'of Florida' against a New Jersey collector
+109,0.93-0.97,636a06ba969d05b3369b3db7cfbd60a7,adcc66a2ef3c0e8d5234d01055c771f8,FIRST ADVANTAGE CORPORATION,First Advantage LNS Inc.,unsure,"a subsidiary under the same brand, or a separate business: not clear from the data"
+110,0.93-0.97,66115823258dde6a8a1d18f3af445972,9207a75ebc2e6dddd3051839f6913bf6,"American Collection Systems, Inc.","American Collection Systems, Inc. (OH)",different,the CFPB's own qualifier in brackets names a different state: separate companies
+111,0.93-0.97,675383e9f3e64ecaf884139186d2dabb,85609bd7cc3bbecb29b405e9929dc143,"Phelan Hallinan & Jones, LLC","Phelan Hallinan Diamond & Jones, LLP",unsure,Georgia complaints against a Pennsylvania firm with a similar name
+112,0.93-0.97,6805fe2160b9238cd4b7b078133050e6,a1e2d8a630cffb9af88b4c60782c3e2b,American Lending LLC,"American Home Funding, Inc.",different,different identifying words in the names
+113,0.93-0.97,6c25e8f8fd2f3e5c3dcd1153b4ebf230,e881503872fef3b9342966eda3147a57,AAA Collections,"AAA COLLECTORS, INC.",different,small regional firms whose complaints come from different states
+114,0.93-0.97,6c7722f8e964c34c13736722e86d8cff,e3f7ba213cab66be036ea7301f94c216,"Credit Bureau of Canyon, Inc","CREDIT BUREAU OF FARMINGTON, INC",different,credit bureaus of two different towns
+115,0.93-0.97,80110e1a4370c79c6f522c313427201a,e315bd7ebe946981c0e10568d71419b6,"Account Recovery Services, Inc. (Texas)","Account Recovery Services, Inc.",different,the CFPB's own qualifier in brackets names a different state: separate companies
+116,0.93-0.97,8021cebd28e9668a455a286e82d2bc91,86430f0e93c97eed27190484ac03481d,Professional Receivable Solutions,Professional Receivables Network,different,different identifying words in the names
+117,0.93-0.97,80b249e551024090530da78fc6954402,8a51cb9ebd4c979268f5b6138c8e468f,Future Financial Inc.,FUTURE FINANCE COMPANY,different,different identifying words in the names
+118,0.93-0.97,84fd7f1a6ec6d6daf929d3284e743b63,9310289b88ccd291551b6ad7f8b1b30a,Neighborhood Housing Services of NYC,"Neighborhood Housing Services of Richmond, Inc",different,housing services of two different cities
+119,0.93-0.97,858700318660400cb60740cf44f2bbd9,a90ec3ee55f3962b4e92fb36af0e98b8,SETTLEMENT CORP,"SettlementOne, LLC",different,different identifying words in the names
+120,0.93-0.97,85cfa0f126b18c457f1ee30889e27c2a,97b822b15f2d8a9ace167de8181f1dd6,"COLLECTION SERVICES OF ATHENS, INC.","Collection Services, Inc.",different,different identifying words in the names
+121,0.93-0.97,94139a67e3186759c9369ee24ce4fe09,b3b67e77f346b4878597043cce2ef98d,"Mortgage Express, Inc.",THE MORTGAGE EXPERTS LLC,different,different identifying words in the names
+122,0.93-0.97,96adea38659d5a1b2b681b1097c150b7,fb4d9c1ffaa90ef79f310df905f298f0,COOPERATIVA DE AHORRO Y CREDITO BARRANQUITAS,COOPERATIVA DE AHORRO Y CREDITO HATILLO,different,two different credit cooperatives
+123,0.93-0.97,96b849753f947e4a151d10191bb029b5,e498e30ca219399c0313f43796118922,"Accounts Receivable Management, Inc","Accounts Receivable Management, Inc (NJ) (Closed)",different,a Florida entry from 2023 against a closed New Jersey one
+124,0.93-0.97,97b822b15f2d8a9ace167de8181f1dd6,d202ac49df6b7a3b079414d2fda574a4,"Collection Services, Inc.","Collection Service Center, Inc.",different,different identifying words in the names
+125,0.93-0.97,9caec4faf4768df2687f1bccd9209729,c9699265ed28a9d27a937923d21d7000,"United Check Recovery Bureau, Inc.","United Check Recovery, LLC",unsure,"similar names, overlapping states"
+126,0.93-0.97,a8564d286ec581bad5480525cec408c1,f5c759bf1b95c7e3bb62ba3c3e9587fc,Merchants Credit LLC,"Merchants Credit Bureau, Inc.",different,different identifying words in the names
+127,0.93-0.97,aa7fa8aab43080600b30fe5a903d5887,eb0e27b2bbbd8454f92f3fde76238354,Michael Andrews & Associates LLC,"Michael Haynes & Associates, LLC",different,different identifying words in the names
+128,0.93-0.97,b5346ceb9ad8c332feae6a3208da973b,ebd7455eee3cd86f1820556c2a519ef2,"Student Loan Care, LLC",Student Loan Finance Corporation,different,different identifying words in the names
+129,0.93-0.97,b9b78b8e8d8695b941cbe95fc97fcc09,bd783b948a6bff38b45015dc540ff486,Delphi Group Inc.,"Delphi Law Group, LLP",different,different identifying words in the names
+130,0.93-0.97,ba09fb4c7b94c8dd7c9ad77ec86cc493,e79fec2f9858837d449d80020b76e70a,"Unbank Company, LLC",UnBanked,different,different identifying words in the names
+131,0.93-0.97,c4d3659e4ff85a79172f135127981381,f75f6f2f9f47695c14098f8748fa46d8,Collection Bureau of America Ltd.,"Collection Bureau of Kansas, Inc.",different,different identifying words in the names
+132,0.93-0.97,d0e56045efa3b3deb6b62ae3723bcbdd,f327e867e23af2d672bbb9b5bc227fe6,Continental Credit Control,"Continental Credit, LLC",different,different identifying words in the names
+133,0.93-0.97,d50a9d595d990815d479ceb8834d38dd,d772b3b778868671d954c913c521d3ff,Approved Mortgage Corporation,"Approved Mortgage Source, LLC",different,different identifying words in the names
+134,0.93-0.97,dc1d2a71113043700faf71399c708594,fee3a14efa0d5ec177bb9fe8484f6517,"Assets Recovered, LLC",Asset Recovery Inc,different,different identifying words in the names
+135,0.93-0.97,e386dc56eb6f96a6db44e9d60382e919,ea48f78c3b7ab90190b11e9a00566cb6,Global Credit & Collection Corporation,Global Credit Solutions LLC,different,different identifying words in the names
+136,0.90-0.93,06782c255bca543d0c2730115e988af0,521ef5c61923ad6fda3205cdf6f79f4b,Collection Solutions Inc.,"COLLECTIONS USA, INC.",different,different identifying words in the names
+137,0.90-0.93,0801d2a45ca29014b9460754f1dde53c,2123c0b290ab46a9e0f141ae54ed508a,"Credit Resolutions, LLC",CREDIGY SOLUTIONS INC.,different,different identifying words in the names
+138,0.90-0.93,09893339d21b82464c6561dbf97dcd3a,7c9d3dca6ab44854d5d84103e72a0ef3,"American Financial Resources, Inc.",American Finance LLC,different,different identifying words in the names
+139,0.90-0.93,0cdea88b6328e8e2c984f24e3ae3b6e6,735394ac3d8f4b92e95a85923171c11a,United Credit Service Inc,United Credit and Collections Inc.,different,different identifying words in the names
+140,0.90-0.93,0d5e260738c55b9d76e12e4ff05aca2f,2c4138565826d1b12e850399957b8d2e,"Advanced Recovery Systems, Inc. (PA)",Advanced Recovery Group LLC,different,different identifying words in the names
+141,0.90-0.93,10e9163fca218a14cfe26a1aae0b2082,c95e91918025cc3c2f14b5f85eebce10,"Advanced Collection Bureau, Inc.","Advanced Collection Services, LTD",different,different identifying words in the names
+142,0.90-0.93,1927a8148cf24cacace72716cc37d5f4,84822a30b3984fa7029ea187349190c3,"Credit Bureau of Lancaster County, Inc.","Credit Bureau of York, Inc.",different,credit bureaus of two different counties
+143,0.90-0.93,1ab20dd523cf600840de6a96fdd5e985,d8211b73ddc21f3c9b62ac1ac709eba7,"AmeriHome Mortgage Company, LLC","AMERICAN HOME MORTGAGE, INC.",different,different identifying words in the names
+144,0.90-0.93,1e2afaa6614d495a56099f5a9d85d72f,34f6a56a3a6d9a3860c64f073d61c4e6,"Universal Finance, Inc.",UNIVERSAL LENDING CORP.,different,different identifying words in the names
+145,0.90-0.93,1f0d8e530b247c723a3de2fb796157d9,d262a36087c3fb637daa7cebfb7a1580,"Credit Bureau of Bessemer, Inc","Credit Bureau Services, LLC",different,different identifying words in the names
+146,0.90-0.93,26e9f261305c192df88a4730bac2f16e,dcec91d0e60c0a26024b2d63b38ecebf,PACIFIC CAPITAL EXCHANGE,Pacific Credit Exchange Corporation,different,different identifying words in the names
+147,0.90-0.93,28b2850ad9d9602012bb31472a09eec4,d97cab8d44a01de094aad6c024616d79,Nationwide Credit Corporation,"Nationwide TFS, LLC",different,different identifying words in the names
+148,0.90-0.93,3050a3f6447fc96a40089e32bdfbecdc,7c249098a7cee8320c0cb0e710d50dc3,AMERICAN SOUTHWEST MORTGAGE CORP.,AMERICAN MIDWEST MORTGAGE,different,different identifying words in the names
+149,0.90-0.93,31c26dbbae9c781dee840c4ea0177d37,75b137638620f8a5cd90ec5867e531b0,"RIGHT START MORTGAGE, INC.",Right Step Mortgage LLC,different,different identifying words in the names
+150,0.90-0.93,39060bbeb4575bfac81692862e61b71c,cfd65f72dcfb0d2fcf81df033765afd0,Law Office of Stephen P. Lamb,"The Law Office of Peter S. Lake, P. C.",different,different identifying words in the names
+151,0.90-0.93,42cf60068297258fc84b896413869d05,48cf297b50886ff134568f84ab09caac,GREAT LAKES,Great Lakes Entities,different,different identifying words in the names
+152,0.90-0.93,45b3c2af2bc3492f1c9afc9620341113,7cf103e4235287a7dc99697c6b13e1ae,Nations Recovery Center,"National Recovery Service, Inc.",different,different identifying words in the names
+153,0.90-0.93,5429bf4446756392961c2004a652c575,81e30b3613ed14a38269012b03ea2f7d,"Executive Financial Consultants, Inc",EXECUTIVE FINANCIAL GROUP,different,different identifying words in the names
+154,0.90-0.93,5ed26b925fd822a0ea0b2bdc375d7c80,9268be76f6097a2827c4ea62780e8dfe,"National Collection Systems, Inc.","National Credit Systems,Inc.",different,different identifying words in the names
+155,0.90-0.93,6c7722f8e964c34c13736722e86d8cff,f966c4760ccd7cf6628c15b1b8cc6f97,"Credit Bureau of Canyon, Inc",Credit Bureau of Havre,different,credit bureaus of two different towns
+156,0.90-0.93,6dd0bb8647b89a63d4c979708a91e39d,e56bc2d738c36fdc66c16c749c805e0c,"Healthcare Financial Services, LLC",Healthcare Finance Direct LLC.,different,different identifying words in the names
+157,0.90-0.93,6f54d108d0249c68225430b2fe676b66,f9969e248ddafcec96b96a0f01ba4102,Castle and Cookie Mortgage LLC,"Castle Rock Mortgage, LLC",different,different identifying words in the names
+158,0.90-0.93,8a4080167a1f63ecdbe58080a3c5cb13,953d02f69f799535169e2d08e33a5e66,"Credit Bureau of Jamestown, Inc.","CREDIT BUREAU OF LEWISTON-CLARKSTON, INC",different,credit bureaus of two different towns
+159,0.90-0.93,8a4080167a1f63ecdbe58080a3c5cb13,f966c4760ccd7cf6628c15b1b8cc6f97,"Credit Bureau of Jamestown, Inc.",Credit Bureau of Havre,different,credit bureaus of two different towns
+160,0.90-0.93,8cfef1e47f2850f2321e140de9f50df6,c25b77a7440a0dba17c94f41474f6983,"First Choice Lending Group, LP","First Choice Lending Services, LLC",different,different identifying words in the names
+161,0.90-0.93,96b849753f947e4a151d10191bb029b5,c192e6d0057eee225450831b8eaa049e,"Accounts Receivable Management, Inc",Accounts Receivable Inc.,different,different identifying words in the names
+162,0.90-0.93,98869a8885f6317598bab7f6c2630367,e42b0f9a09370c2c26f84d89eab0b88c,Credit Supreme LLC,"Credit Sesame, Inc.",different,different identifying words in the names
+163,0.90-0.93,9fb61edb2117469e5dbead66fc6b7506,d58f7edaffff86564e78629b3cdfb9bd,"Student Loans Consolidated, Inc","Student Loan Control, LLC",different,different identifying words in the names
+164,0.90-0.93,a08ba5920f4a1da27358d44e3983535b,fc3db8d49871d3b4e717cadfad27fad4,"Credit Service of Logan, Inc.","Credit Services, Inc.",different,different identifying words in the names
+165,0.90-0.93,a6a79b808c6e9df62453d46359ed7361,d44c65d1015210f7d01a89bbd0d74394,Law Offices of Gary A Bemis APC,"The Law Offices of Barry J. Gammons, PLLC",different,different identifying words in the names
+166,under 0.90,01b9a4fd79977da709ee149ff7741d30,44dd320953f1b53080c3f0486570b41f,"Asset Maximization Group, Inc.","Asset Law Group, P.C.",different,different identifying words in the names
+167,under 0.90,1927a8148cf24cacace72716cc37d5f4,215d170d478b38a49f3743aeabb2860c,"Credit Bureau of Lancaster County, Inc.","Creditors Specialty Northwest, Inc.",different,different identifying words in the names
+168,under 0.90,1d5d17f8b71bc845891fa78ad3d8b28d,ccd4118894c3073781b50bf588d295bc,"National Consumer Telecom & Utilities Exchange, Inc.",NATIONWIDE EQUITIES CORP,different,different identifying words in the names
+169,under 0.90,21e521a5bfbb0bba322f326bdb0d0311,9f35c2c1bbc19a9a614bb804550a8e45,"Moneytree Financial Services, Inc.","Moneylink Mortgage, Inc.",different,different identifying words in the names
+170,under 0.90,2278ca964611e03cd44de33e5697db0d,9b7ece38189a580bf5a7f1efaaacdd24,CapitalJ Inc. dba Juno,"Capital Mitigation Services, LLC",different,different identifying words in the names
+171,under 0.90,28ac855d99a96929de5624251b883d4e,a232268a67060f63cd4df07a7ff36328,"American International Finance, Inc.","American Profit Recovery, Inc., Marlborough, MA Branch",different,different identifying words in the names
+172,under 0.90,2d4604b9511cce4841e1cba7c7fecd20,6a2ad3ff5d883b8278192d33530c8ef6,"PINNACLE RECOVERY, INC.","Pinnacle Credit Services, LLC",different,different identifying words in the names
+173,under 0.90,38c033e9c10e831da47809eb973e0a46,fa06c61e3428ef84f564dbca29702c24,"American Consumer Credit Counseling, Inc.",American Professional Collections,different,different identifying words in the names
+174,under 0.90,4096fb3af6e4555bd3afdebf1fb257f9,6f2ca0e6db0c304f0db6e9c3792ceed4,"CONSUMER PROTECTION ASSISTANCE COALITION, INC","Consumer Credit Services, LLC",different,different identifying words in the names
+175,under 0.90,42f22395bbca9d47108076508239ea27,5350cafd8b55a3ce677ab5ffa64e2d6a,"Credit Service of Central Washington, Inc.",Credit Card Acquisitions Group,different,different identifying words in the names
+176,under 0.90,4a79aa322c1367ae6cbee2b3f21dc019,d478fa69b088456acde81299cc0f6052,FIRST PORTFOLIO SERVICING INC,FIRSTSOURCE GROUP USA INC,different,different identifying words in the names
+177,under 0.90,54d72a43aff907d8dc8021395068c1a8,59fd471d41936c906afefa6112442b86,American Reporting Company,American Debt Consolidation,different,different identifying words in the names
+178,under 0.90,5ed26b925fd822a0ea0b2bdc375d7c80,b1f87d44bd7f53a25b3d3064e7c85494,"National Collection Systems, Inc.",Nationwide Financial Group,different,different identifying words in the names
+179,under 0.90,676700f92864b251ed5b917cb389d497,ce567709580f1942bee7aea4c07a258f,"FIRST COASTAL FINANCIAL, INC.","First Advantage Title Partners, LLC",different,different identifying words in the names
+180,under 0.90,71380a70da359e3e9a9e87ff6aa06a83,f8ed1fbd86efc8c9465af71c703d35ec,Law Office of Anthony C. Onwuanibe,Law Offices of Lawrence P. Zamzok,different,different identifying words in the names
+181,under 0.90,7da0c648372ebdfd58fc3a025b411275,bf5422b1e536967e0980253c7dbf19c4,"America's Mortgage Center, LTD.","Americor Funding, LLC",different,different identifying words in the names
+182,under 0.90,8062187046d06d1bdaabe6e631f3aef4,d3f08f30e44341fc1a3ee221f0d9e2f2,First Capital Recovery Inc.,FIRST REPUBLIC BANK,different,different identifying words in the names
+183,under 0.90,996e378c2af32e1307d4c02e2af5ef39,edb31b02001a1478848243dd32d34c0a,Capital 1 Consultants,"Capital Provider Holdings, Inc.",different,different identifying words in the names
+184,under 0.90,aec1125cbb325ad42df59242b08bf615,d3552a175f10f05fbdddb437fd8e008d,"Franklinton Pre-Owned, Inc.",Franklin Cohen and Allbright Arbitrations LLC,different,different identifying words in the names
+185,under 0.90,d6dd0133f3f1a206cc6d498edcfe1075,e86469b929b9c6a846826747620272e3,"Credit Technologies, Inc.","CreditGUARD of America, Inc.",different,different identifying words in the names
