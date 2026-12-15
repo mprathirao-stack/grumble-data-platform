@@ -35,7 +35,10 @@ import duckdb
 import lightgbm as lgb
 import numpy as np
 import polars as pl
+from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
+
+from grumble import drift
 
 MONTHS = 4  # months in each of the training, validation and test periods
 FINAL_BELOW = 0.01  # a month's outcomes are final when under 1% of its complaints are in progress
@@ -65,6 +68,16 @@ PARAMS: dict[str, Any] = {
 MAX_TREES = 2000
 EARLY_STOP = 50
 RISK_BANDS = (0.0, 0.001, 0.005, 0.02, 0.05, 0.2, 0.5, 1.0)
+# where the drift check splits each number (see `drift`)
+DRIFT_EDGES: dict[str, list[float]] = {
+    "older": [0.5],
+    "servicemember": [0.5],
+    "days_to_company": [0.5, 1.5, 3.5, 7.5, 14.5],  # 0, 1, 2-3, 4-7, 8-14, 15 or more
+    "weekday": [1.5, 2.5, 3.5, 4.5, 5.5, 6.5],
+    "recent_rate": list(RISK_BANDS[1:-1]),
+    "recent_n": [1, 10, 100, 1_000, 10_000, 100_000],
+    "risk": list(RISK_BANDS[1:-1]),
+}
 
 
 def settings() -> dict[str, Any]:
@@ -118,8 +131,11 @@ def last_final_month(con: duckdb.DuckDBPyConnection) -> date | None:
     return last
 
 
-def complaints(con: duckdb.DuckDBPyConnection, start: date, end: date) -> pl.DataFrame:
-    """Final complaints received in [start, end), with their inputs and outcome (`late`)."""
+def complaints(
+    con: duckdb.DuckDBPyConnection, start: date, end: date, final_only: bool = True
+) -> pl.DataFrame:
+    """Complaints received in [start, end), with their inputs and outcome (`late`). Only those
+    with a final outcome, unless `final_only` is False (for scoring new complaints)."""
     return con.sql(
         """
         with company_month as (
@@ -134,7 +150,8 @@ def complaints(con: duckdb.DuckDBPyConnection, start: date, end: date) -> pl.Dat
                 and b.month between a.month - interval 4 month and a.month - interval 2 month
             group by all
         )
-        select f.date_received, f.company_key as company, p.product_family as family, p.product,
+        select f.complaint_id, f.date_received, f.is_in_progress as in_progress,
+            f.company_key as company, p.product_family as family, p.product,
             f.sub_product, f.issue, f.sub_issue, f.state, f.submitted_via as via,
             f.is_older_american::int as older, f.is_servicemember::int as servicemember,
             least(f.days_to_company, 30) as days_to_company,
@@ -145,10 +162,10 @@ def complaints(con: duckdb.DuckDBPyConnection, start: date, end: date) -> pl.Dat
         join gold.dim_product p using (product_key)
         left join recent r
             on r.company_key = f.company_key and r.month = date_trunc('month', f.date_received)
-        where not f.is_in_progress and f.date_received >= ? and f.date_received < ?
+        where (not f.is_in_progress or not ?) and f.date_received >= ? and f.date_received < ?
         order by f.complaint_id  -- a fixed order, so training is repeatable
         """,
-        params=[start, end],
+        params=[final_only, start, end],
     ).pl()
 
 
@@ -170,6 +187,14 @@ class Encoder:
             counts = train.group_by(column).len().drop_nulls(column)
             keep = counts.filter(pl.col("len") >= MIN_CATEGORY.get(column, DEFAULT_MIN))
             self.codes[column] = {v: i for i, v in enumerate(sorted(keep[column].to_list()))}
+
+    @classmethod
+    def from_state(cls, state: dict[str, Any]) -> Encoder:
+        """The encoder a logged run saved with `state`."""
+        encoder = cls.__new__(cls)
+        encoder.overall = float(state["overall"])
+        encoder.codes = {k: dict(v) for k, v in state["codes"].items()}
+        return encoder
 
     def state(self) -> dict[str, Any]:
         """What scoring new complaints needs besides the trees: the codes and the overall rate."""
@@ -256,6 +281,51 @@ def reliability(late: np.ndarray, risk: np.ndarray) -> list[dict[str, Any]]:
     return bands
 
 
+def fit_calibration(late: np.ndarray, risk: np.ndarray) -> dict[str, list[float]]:
+    """A monotone map from the model's risk to the late rate seen at that risk (isotonic
+    regression), stored as the points between which it is linear."""
+    fitted = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip").fit(risk, late)
+    return {
+        "x": [float(v) for v in fitted.X_thresholds_],
+        "y": [float(v) for v in fitted.y_thresholds_],
+    }
+
+
+def calibrate(calibration: dict[str, list[float]], risk: np.ndarray) -> np.ndarray:
+    return np.interp(risk, calibration["x"], calibration["y"])
+
+
+def check_calibration(test: pl.DataFrame, late: np.ndarray, risk: np.ndarray) -> dict[str, Any]:
+    """Fit the calibration on all test months but the last, and check it on the last."""
+    month = test["date_received"].dt.truncate("1mo").to_numpy()
+    last = month == month.max()
+    calibration = fit_calibration(late[~last], risk[~last])
+    after = calibrate(calibration, risk[last])
+    return {
+        "fitted_on_complaints": int((~last).sum()),
+        "checked_on": str(month.max())[:7],
+        "checked_on_complaints": int(last.sum()),
+        "brier_before": round(float(brier_score_loss(late[last], risk[last])), 6),
+        "brier_after": round(float(brier_score_loss(late[last], after)), 6),
+        "reliability_before": reliability(late[last], risk[last]),
+        "reliability_after": reliability(late[last], after),
+    }
+
+
+def reference(encoder: Encoder, train: pl.DataFrame, risk: np.ndarray) -> dict[str, Any]:
+    """How the training months' inputs, and the test months' calibrated risks, were spread: what
+    the daily drift check compares new complaints with."""
+    matrix = encoder.matrix(train)
+    spec: dict[str, Any] = {}
+    for i, name in enumerate(encoder.names):
+        if name in CATEGORIES:
+            spec[name] = drift.category_spec(matrix[:, i], len(encoder.codes[name]))
+        else:
+            spec[name] = drift.numeric_spec(matrix[:, i], DRIFT_EDGES[name])
+    spec["risk"] = drift.numeric_spec(risk, DRIFT_EDGES["risk"])
+    return spec
+
+
 def iso(period: tuple[date, date]) -> dict[str, str]:
     return {"from": period[0].isoformat()[:7], "to": add_months(period[1], -1).isoformat()[:7]}
 
@@ -265,6 +335,8 @@ class Trained:
     result: dict[str, Any]  # the periods, settings and scores, as written to late_response.json
     model: lgb.Booster  # trained on the validation months, as scored on the test months
     encoder: Encoder
+    calibration: dict[str, list[float]]  # fitted on all the test months, for scoring new ones
+    reference: dict[str, Any]  # the spread of each input and of the risk, for the drift check
 
 
 def evaluate(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
@@ -291,6 +363,7 @@ def train_and_test(con: duckdb.DuckDBPyConnection) -> Trained | None:
     late = test["late"].to_numpy()
     risk = np.asarray(model.predict(encoder.matrix(test)), dtype=np.float64)
     baseline = recent_rate(test, encoder.overall)
+    calibration = fit_calibration(late, risk)
     gain = dict(zip(encoder.names, model.feature_importance("gain"), strict=True))
     total = sum(gain.values()) or 1.0
     result = {
@@ -307,8 +380,10 @@ def train_and_test(con: duckdb.DuckDBPyConnection) -> Trained | None:
                 "baseline": reliability(late, baseline),
             },
         },
+        "calibration": check_calibration(test, late, risk),
         "importance": {
             k: round(float(v / total), 3) for k, v in sorted(gain.items(), key=lambda kv: -kv[1])
         },
     }
-    return Trained(result, model, encoder)
+    spread = reference(encoder, frames["validation"], calibrate(calibration, risk))
+    return Trained(result, model, encoder, calibration, spread)

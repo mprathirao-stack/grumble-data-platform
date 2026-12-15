@@ -21,12 +21,14 @@ import json
 import os
 import subprocess
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import duckdb
 
 os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")  # MLflow prints a hint on import otherwise
+os.environ.setdefault("MLFLOW_ENABLE_ARTIFACTS_PROGRESS_BAR", "false")  # quiet logs
 
 from mlflow.entities import Metric, Param
 from mlflow.tracking import MlflowClient
@@ -38,6 +40,8 @@ if TYPE_CHECKING:
 
 LATE_RESPONSE = "late-response"  # the experiment and the registered model
 FORECAST = "volume-forecast"
+SCORING = "late-response-scoring"
+MODEL_FILES = ("result.json", "encoder.json", "calibration.json", "reference.json", "model.txt")
 
 
 def client(store: Path) -> MlflowClient:
@@ -121,14 +125,18 @@ def log_late_response(
         "test_late": float(test["late"]),
         **flat_scores("test_", test["model"]),
         **flat_scores("baseline_", test["baseline"]),
+        "calibration_brier_before": float(result["calibration"]["brier_before"]),
+        "calibration_brier_after": float(result["calibration"]["brier_after"]),
     }
     log(mlf, run_id, settings, metrics)
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         (folder / "result.json").write_text(json.dumps(result, indent=2) + "\n")
         (folder / "encoder.json").write_text(json.dumps(trained.encoder.state()) + "\n")
+        (folder / "calibration.json").write_text(json.dumps(trained.calibration) + "\n")
+        (folder / "reference.json").write_text(json.dumps(trained.reference) + "\n")
         trained.model.save_model(str(folder / "model.txt"))
-        for name in ("result.json", "encoder.json", "model.txt"):
+        for name in MODEL_FILES:
             mlf.log_artifact(run_id, str(folder / name), artifact_path="model")
     mlf.set_terminated(run_id)
     if not mlf.search_registered_models(f"name = '{LATE_RESPONSE}'"):
@@ -163,5 +171,57 @@ def log_forecast(store: Path, result: dict[str, Any], data: dict[str, str]) -> s
         path = Path(tmp) / "forecast.json"
         path.write_text(json.dumps(result, indent=2) + "\n")
         mlf.log_artifact(run_id, str(path))
+    mlf.set_terminated(run_id)
+    return run_id
+
+
+@dataclass(frozen=True)
+class Registered:
+    """The newest registered late-response model, as its run saved it."""
+
+    version: int
+    run_id: str
+    folder: Path  # the run's model files, downloaded
+
+    @property
+    def complete(self) -> bool:
+        """Whether it has every file today's scoring needs (older versions lack some)."""
+        return all((self.folder / name).exists() for name in MODEL_FILES)
+
+    def read(self, name: str) -> Any:
+        return json.loads((self.folder / name).read_text())
+
+
+def latest_model(store: Path, into: Path) -> Registered | None:
+    """Download the newest version of `late-response` into `into`; None before the first."""
+    if not (store / "mlflow.db").exists():
+        return None
+    mlf = client(store)
+    versions = mlf.search_model_versions(f"name = '{LATE_RESPONSE}'")
+    if not versions:
+        return None
+    newest = max(versions, key=lambda v: int(v.version))
+    run_id = newest.run_id or ""
+    folder = Path(mlf.download_artifacts(run_id, "model", str(into)))
+    return Registered(int(newest.version), run_id, folder)
+
+
+def log_scoring(store: Path, report: dict[str, Any], data: dict[str, str]) -> str:
+    """Log one daily scoring: what was scored, with which model version, and the drift check."""
+    mlf = client(store)
+    run = mlf.create_run(
+        experiment(mlf, SCORING, store),
+        run_name=f"scored {report['scored_from']} to {report['scored_to']}",
+        tags={**data, "code": code_version(), "model_version": str(report["model"]["version"])},
+    )
+    run_id = run.info.run_id
+    metrics = {
+        "complaints": float(report["complaints"]),
+        "in_progress": float(report["in_progress"]),
+        "mean_risk": float(report["mean_risk"]),
+        **{f"psi.{k}": float(v["psi"]) for k, v in report["drift"].items()},
+    }
+    params = {"model_version": report["model"]["version"], "days": report["days"]}
+    log(mlf, run_id, params, metrics)
     mlf.set_terminated(run_id)
     return run_id
