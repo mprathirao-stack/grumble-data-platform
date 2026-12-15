@@ -21,4 +21,5 @@ MATCHES = PROJECT_ROOT / "transform" / "seeds" / "enforcement_company_matches.cs
 WEB_DATA = PROJECT_ROOT / "web" / "public" / "data"  # what the site downloads
 LINKS = DATA_DIR / "links"  # company-name links (#42)
 LINK_LABELS = PROJECT_ROOT / "evals" / "company-links" / "labels.csv"  # the hand-checked pairs
+SEGMENTS = DATA_DIR / "segments"  # companies grouped by complaint profile (#61)
 MODELS = DATA_DIR / "models"  # model evaluations, and later the experiment log and registry

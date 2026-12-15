@@ -22,6 +22,7 @@ from grumble import (
     report,
     restore,
     scoring,
+    segments,
     tracking,
 )
 from grumble.ingest import api, archive, bronze, bulk, census, check, enforcement, fdic
@@ -85,6 +86,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser(
         "link-companies",
         help="link complaint company names that are the same company (Splink); not scheduled",
+    )
+    sub.add_parser(
+        "segments", help="group large companies by their complaint profile (k-means); not scheduled"
     )
     sub.add_parser(
         "score",
@@ -282,6 +286,15 @@ def run(args: argparse.Namespace) -> int:
             f"link-companies: {linked['links']} links among {linked['names']:,} names"
             f" ({linked['pairs_compared']:,} pairs compared); cross-validated on the hand-checked"
             f" pairs: precision {cv['precision']}, recall {cv['recall']}; written to {paths.LINKS}"
+        )
+    elif args.step == "segments":
+        with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
+            grouped = segments.run(con, paths.SEGMENTS)
+        chosen = next(row for row in grouped["choice"] if row["k"] == grouped["k"])
+        print(
+            f"segments: {grouped['companies']} companies in {grouped['k']} groups"
+            f" (stability {chosen['stability_mean']}, silhouette {chosen['silhouette']});"
+            f" written to {paths.SEGMENTS}"
         )
     elif args.step == "score":
         with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
