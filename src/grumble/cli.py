@@ -168,6 +168,16 @@ def main(argv: list[str] | None = None) -> int:
         "lakehouse", help="start or stop local S3 storage and the Iceberg REST catalog (#66)"
     )
     house.add_argument("action", choices=("up", "down", "status"))
+    stream_cmd = sub.add_parser(
+        "stream", help="replay each copy's changes through Kafka and count them as a stream (#68)"
+    )
+    stream_cmd.add_argument(
+        "action",
+        choices=("up", "down", "status", "publish", "count", "check", "top", "reset"),
+        help="up/down: the broker; publish: new copies to the topic; count: run the streaming "
+        "job; check: its counts against the batch ones; top: the live counts; reset: forget them",
+    )
+    stream_cmd.add_argument("--follow", action="store_true", help="count: keep waiting for more")
     sub.add_parser("api", help="pull the last 30 days of complaints from the CFPB API (dlt)")
     enf = sub.add_parser(
         "enforcement", help="fetch the CFPB's enforcement actions (when due) and load them"
@@ -362,6 +372,35 @@ def run(args: argparse.Namespace) -> int:
             print("lakehouse: stopped")
         else:
             print(json.dumps(lakehouse.status(), indent=1))
+    elif args.step == "stream":
+        from grumble import stream
+
+        if args.action == "up":
+            print(json.dumps(stream.up(), indent=1))
+        elif args.action == "down":
+            stream.down()
+            print("stream: broker stopped")
+        elif args.action == "status":
+            print(json.dumps(stream.status(), indent=1))
+        elif args.action == "publish":
+            for sent in stream.publish(paths.WAREHOUSE):
+                print(f"stream: published {sent['events']:,} events for {sent['copy']} "
+                      f"in {sent['seconds']} s")  # fmt: skip
+        elif args.action == "count":
+            print(f"stream: {json.dumps(stream.count(follow=args.follow))}")
+        elif args.action == "check":
+            results = stream.check(paths.WAREHOUSE)
+            for r in results:
+                counts = f"{r['companies']:,} companies, {r['complaints']:,} complaints"
+                print(f"stream: {r['copy']}: {counts}, {r['differences']} differences")
+            if not results or any(r["differences"] for r in results):
+                sys.exit(1)
+        elif args.action == "top":
+            for company, n in stream.top():
+                print(f"{n:>10,}  {company}")
+        else:
+            stream.reset()
+            print("stream: counts forgotten; the next count starts from the beginning")
     elif args.step == "lake":
         print_registered(lake.register(paths.DATA_DIR))
         info = lake.history(paths.DATA_DIR)
