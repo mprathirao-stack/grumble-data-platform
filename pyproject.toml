@@ -38,6 +38,10 @@ requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
+bench = [
+    "pysail>=0.8",
+    "pyspark[connect]>=4.3",
+]
 dev = [
     "jsonschema>=4.26.0",
     "pytest>=9.2.0",
@@ -58,3 +62,8 @@ testpaths = ["tests"]
 [tool.ty.src]
 # orchestration/ is its own project with its own environment (Airflow), checked there
 exclude = ["orchestration"]
+
+[tool.ty.analysis]
+# the engine benchmark's optional group (uv sync --group bench); not installed by default or in CI's
+# main job
+allowed-unresolved-imports = ["pyspark.**", "pysail.**"]

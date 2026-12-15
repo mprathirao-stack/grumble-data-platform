@@ -48,7 +48,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Forty-two decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Forty-three decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -221,7 +221,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Probabilistic record linkage | Matching by learned scores instead of rules | Splink on company names, scored on pairs checked by an AI assistant ([linking company names](company-links.md)) | Built, [#42](https://github.com/mprathirao-stack/grumble-data-platform/issues/42) | Data science |
 | Semantic layer | Each metric defined once, used everywhere | dbt MetricFlow for complaints, timely-response rate, credit-bureau share ([semantic layer](semantic-layer.md)) | Built, [#57](https://github.com/mprathirao-stack/grumble-data-platform/issues/57) | Analytics engineering |
 | Distributed compute (Spark) | Splitting work over many machines | One PySpark job on Spark and on Sail | Planned, [#65](https://github.com/mprathirao-stack/grumble-data-platform/issues/65) | Data engineering |
-| Engine benchmarking | Measuring which engine is fastest for this work | DuckDB, Polars, Sail and Spark on the same job | Planned, [#33](https://github.com/mprathirao-stack/grumble-data-platform/issues/33) | Platform |
+| Engine benchmarking | Measuring which engine is fastest for this work | Four queries on DuckDB, Polars and Sail, timed, and on Spark in CI, checked ([engine benchmark](engine-benchmark.md)) | Built, v0.43 | Platform |
 
 ### Trusting it
 
