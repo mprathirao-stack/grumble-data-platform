@@ -73,16 +73,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
-      - name: Install
-        run: uv sync --locked
+      - name: Install (with the lineage group, so its tests run)
+        run: uv sync --locked --group lineage
       - name: Lint
         run: uv run ruff check
       - name: Format
         run: uv run ruff format --check
       - name: Types
-        run: uv run ty check
+        run: uv run --group lineage ty check
       - name: Tests (unit + end-to-end on the fixture, incl. dbt build and data contract)
-        run: uv run pytest
+        run: uv run --group lineage pytest
 
   engines:
     needs: changes

@@ -1,0 +1,58 @@
+# Grumble's tables, specs, owners and lineage in OpenMetadata (#67), in CI only: OpenMetadata's
+# server and its search engine run on Java, which this project never runs locally (D46).
+#   1. start OpenMetadata 2.1.1 from its own quickstart file (Postgres, Elasticsearch, server);
+#   2. build the test fixture with dbt;
+#   3. send the build's OpenLineage events to OpenMetadata, add specs and owners, and check the
+#      catalog through its API (python -m grumble.openmetadata);
+#   4. take the screenshots for docs/lineage.md and keep them as the run's artifact.
+name: openmetadata
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/grumble/lineage.py'
+      - 'src/grumble/openmetadata.py'
+      - 'transform/**'
+      - 'web/scripts/openmetadata-screenshot.ts'
+      - '.github/workflows/openmetadata.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OM_COMPOSE: https://github.com/open-metadata/OpenMetadata/releases/download/2.1.1-release/docker-compose-postgres.yml
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start OpenMetadata (in the background while the rest installs)
+        run: |
+          curl -fsSL "$OM_COMPOSE" -o "$RUNNER_TEMP/openmetadata.yml"
+          docker compose -f "$RUNNER_TEMP/openmetadata.yml" up -d openmetadata-server
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install
+        run: uv sync --locked --group lineage
+      - uses: oven-sh/setup-bun@v2
+      - name: Browser for the screenshots
+        working-directory: web
+        run: |
+          bun install --frozen-lockfile
+          bunx playwright install --with-deps chromium
+      - name: Build the fixture, load it into OpenMetadata, check the catalog
+        run: >-
+          uv run python -m grumble.openmetadata --fixture "$RUNNER_TEMP/fixture"
+          --out "$RUNNER_TEMP/shots/catalog.json"
+      - name: Screenshots
+        working-directory: web
+        run: bun scripts/openmetadata-screenshot.ts "$RUNNER_TEMP/shots" grumble.warehouse.gold.dim_product
+      - name: OpenMetadata's log, if anything failed
+        if: failure()
+        run: docker compose -f "$RUNNER_TEMP/openmetadata.yml" logs --tail 200 openmetadata-server
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: openmetadata
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
