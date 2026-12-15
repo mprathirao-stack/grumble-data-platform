@@ -90,3 +90,27 @@ def test_events_go_to_a_file(built: tuple[Path, Path], events: list, tmp_path: P
     where = lineage.emit(events, tmp_path)
     assert where.parent == tmp_path / "lineage"
     assert len(lineage.read(where)) == len(events)
+
+
+def test_events_trimmed_for_openmetadata_keep_only_its_fields(events: list):
+    from grumble import lineage, openmetadata
+
+    allowed = {"eventTime", "producer", "schemaURL", "eventType", "run", "job", "inputs", "outputs"}
+    trimmed = [openmetadata.trim(lineage.to_json(e)) for e in events]
+    assert all(set(t) <= allowed for t in trimmed)
+    assert all(set(t["run"]) == {"runId"} for t in trimmed)
+    outputs = [d for t in trimmed for d in t["outputs"]]
+    assert outputs
+    assert all(
+        set(d["facets"]) <= {"schema", "documentation", "ownership", "columnLineage"}
+        for d in outputs
+    )
+    sources = [
+        source
+        for d in outputs
+        for field in d["facets"].get("columnLineage", {}).get("fields", {}).values()
+        for source in field["inputFields"]
+    ]
+    assert sources
+    assert all(set(source) == {"namespace", "name", "field"} for source in sources)
+    assert all(f.get("type") for d in outputs for f in d["facets"]["schema"]["fields"])

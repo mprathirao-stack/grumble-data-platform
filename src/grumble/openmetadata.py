@@ -51,6 +51,69 @@ def spec_text(spec: dict[str, Any]) -> str:
     return "\n\n**Spec**\n\n" + "\n".join(lines) if lines else ""
 
 
+def _pick(facet: dict[str, Any] | None, keys: tuple[str, ...]) -> dict[str, Any] | None:
+    if not facet:
+        return None
+    kept = {k: facet[k] for k in ("_producer", "_schemaURL", *keys) if k in facet}
+    return kept or None
+
+
+def _dataset_facets(facets: dict[str, Any], output: bool) -> dict[str, Any]:
+    kept: dict[str, Any] = {}
+    if schema := facets.get("schema"):
+        fields = [
+            {"name": f["name"], "type": f.get("type") or "unknown"}
+            | ({"description": f["description"]} if f.get("description") else {})
+            for f in schema.get("fields", [])
+        ]
+        kept["schema"] = {**(_pick(schema, ()) or {}), "fields": fields}
+    if documentation := _pick(facets.get("documentation"), ("description",)):
+        kept["documentation"] = documentation
+    if ownership := facets.get("ownership"):
+        owners = [{"name": o["name"]} for o in ownership.get("owners", [])]
+        kept["ownership"] = {**(_pick(ownership, ()) or {}), "owners": owners}
+    if output and (lineage_facet := facets.get("columnLineage")):
+        fields = {
+            column: {
+                "inputFields": [
+                    {k: source[k] for k in ("namespace", "name", "field")}
+                    for source in detail.get("inputFields", [])
+                ],
+            }
+            for column, detail in lineage_facet.get("fields", {}).items()
+        }
+        kept["columnLineage"] = {**(_pick(lineage_facet, ()) or {}), "fields": fields}
+    return kept
+
+
+def trim(event: dict[str, Any]) -> dict[str, Any]:
+    """An OpenLineage event cut down to the fields OpenMetadata's event schema lists. Its server
+    refuses an event with any field it doesn't know ("Invalid request format"), and dbt's events
+    carry newer ones: the SQL dialect, a list of transformations on each column's sources, nested
+    schema fields, data-quality assertions on inputs."""
+    job = {"namespace": event["job"]["namespace"], "name": event["job"]["name"]}
+    if sql := _pick((event["job"].get("facets") or {}).get("sql"), ("query",)):
+        job["facets"] = {"sql": sql}
+    return {
+        "eventTime": event["eventTime"],
+        "producer": event["producer"],
+        "schemaURL": event["schemaURL"],
+        "eventType": event["eventType"],
+        "run": {"runId": event["run"]["runId"]},
+        "job": job,
+        "inputs": [
+            {"namespace": d["namespace"], "name": d["name"],
+             "facets": _dataset_facets(d.get("facets") or {}, output=False)}
+            for d in event.get("inputs") or []
+        ],
+        "outputs": [
+            {"namespace": d["namespace"], "name": d["name"],
+             "facets": _dataset_facets(d.get("facets") or {}, output=True)}
+            for d in event.get("outputs") or []
+        ],
+    }  # fmt: skip
+
+
 class OpenMetadata:
     def __init__(self, url: str, token: str | None = None) -> None:
         self.url = url.rstrip("/")
@@ -127,7 +190,7 @@ class OpenMetadata:
 
     def send(self, events: list[Any], size: int = 50) -> dict[str, Any]:
         """COMPLETE events, in batches; what OpenMetadata made of them (it reports each failure)."""
-        done = [lineage.to_json(e) for e in events if str(e.eventType).endswith("COMPLETE")]
+        done = [trim(lineage.to_json(e)) for e in events if str(e.eventType).endswith("COMPLETE")]
         replies = []
         for i in range(0, len(done), size):
             reply = self.http.post(
