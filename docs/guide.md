@@ -48,7 +48,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Forty-six decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Forty-seven decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -57,6 +57,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [Reading the orders](order-reading.md) | The local model that reads the orders, and its evaluation |
 | [Searching the orders](order-search.md) | Keyword, meaning and combined search, and their scores |
 | [Asking the orders](order-answers.md) | Cited answers from a local model, and their scores |
+| [Streaming](streaming.md) | Each copy's changes replayed as Kafka events, and a streaming count that matches the batch one |
 | [Lineage](lineage.md) | Lineage from dbt and Airflow as OpenLineage events, shown in OpenMetadata with owners and specs |
 | [Company pages](company-pages.md) | One page per company: complaints, share, timely responses and actions |
 | [Fair comparisons](fair-comparisons.md) | States per 100,000 people and banks per $1 billion of deposits |
@@ -239,7 +240,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Privacy by design | Not keeping what you should not | Consumer narratives dropped on load, never stored | Built, v0.2 | Data governance |
 | Volume checks | Catching a file with far fewer rows than usual | The bronze step refuses a copy with more than 1% fewer complaints than the last ([bronze.py](../src/grumble/ingest/bronze.py)); a data test warns if one is let through by hand | Built, v0.12.0 | Data governance |
 | Idempotency | Running twice gives the same result | A test runs the same day twice on the sample and checks every warehouse table and published file come out the same ([test_end_to_end.py](../tests/test_end_to_end.py)) | Built, v0.12.1 | Data engineering |
-| Lineage and a metadata catalog | Where each column came from, and a searchable list of tables | dbt's lineage graph today ([warehouse docs](https://grumble.mprathi.com/data/dbt/)); OpenLineage and OpenMetadata next | Built in part, [#67](https://github.com/mprathirao-stack/grumble-data-platform/issues/67) | Data governance |
+| Lineage and a metadata catalog | Where each column came from, and a searchable list of tables | dbt's lineage graph ([warehouse docs](https://grumble.mprathi.com/data/dbt/)); OpenLineage events, shown in OpenMetadata with owners and column lineage ([lineage](lineage.md)) | Built, v0.46 | Data governance |
 
 ### Running it
 
@@ -256,7 +257,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Backup and restore | Proving a backup can be brought back | `grumble restore-drill`: an archived copy restored from Drive, checked by MD5 and SHA-256 and rebuilt into the same bronze ([restore.py](../src/grumble/restore.py), [operations](operations.md#restore-drill)) | Built, v0.14.0 | Platform |
 | Cost and performance | What each run costs in time and disk | Seconds, disk reads and writes per step and the data folder's size, charted on the status page; history models reused when unchanged (build 102 s to 11 s) ([operations](operations.md#what-a-run-costs)) | Built, v0.16.0 | Platform |
 | Infrastructure as code | Hosting set up from files, not clicks | The Worker, its settings and domain in [web/cloudflare.config.ts](../web/cloudflare.config.ts); a recreate drill rebuilds a copy in 29 s ([operations](operations.md#recreate-the-hosting)) | Built, v0.17.0 | Platform |
-| Streaming | Processing events as they happen instead of in daily batches | Daily changes replayed through Kafka | Planned, [#68](https://github.com/mprathirao-stack/grumble-data-platform/issues/68) | Streaming |
+| Streaming | Processing events as they happen instead of in daily batches | Each copy's changes replayed through Kafka (Redpanda), counted per company as a stream, equal to the batch counts ([streaming](streaming.md)) | Built, v0.47 | Streaming |
 
 ### Showing it
 

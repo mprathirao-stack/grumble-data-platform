@@ -531,3 +531,20 @@ that every model, owner and column lineage arrived, and keeps the screenshots. T
 themselves are made locally and on every CI run, and written to a file (`grumble lineage`). The
 daily run's Airflow has the OpenLineage provider but no transport: with no catalog running next to
 it, there is nowhere to send events. Turning it on is two settings ([lineage](lineage.md)).
+
+## D47. The change replay runs on Redpanda, on demand; the daily run stays batch (2026-12-15, accepted)
+
+#68 replays each copy's changes as Kafka events and counts complaints per company as a stream. The
+broker is Redpanda, not Apache Kafka. Kafka needs Java, which this machine doesn't have (D43), so it
+could only have run in CI on the small fixture. Redpanda ships as a package that unpacks into a
+folder and runs as an ordinary process, so the replay runs at full size on the dev lake too: 22.1
+million events, counted with 0 differences from the batch answer in every copy. Redpanda's
+Community Edition licence is not open source: it is free to use but not to redistribute, so the
+install script downloads it and the repository never contains it. The producer and the job use only
+the Kafka protocol (confluent-kafka, Apache 2.0). The events carry each complaint's company before
+and after the change, as change-data-capture events do, so the job needs no memory of individual
+complaints. Each copy goes out in one transaction, and the job saves its offset with its counts, so
+neither a failed publish nor a stopped job can make the counts wrong. The daily run doesn't publish:
+nothing reads a live stream of Grumble's data, and the broker would be one more process that has to
+be running at 11:30 ([streaming](streaming.md)).
+

@@ -52,6 +52,9 @@ dev = [
 lineage = [
     "openlineage-dbt>=1.56",
 ]
+stream = [
+    "confluent-kafka>=2.16",
+]
 
 [tool.ruff]
 line-length = 100
@@ -69,4 +72,4 @@ exclude = ["orchestration"]
 [tool.ty.analysis]
 # the engine benchmark's optional group (uv sync --group bench); not installed by default or in CI's
 # main job
-allowed-unresolved-imports = ["pyspark.**", "pysail.**", "openlineage.**"]
+allowed-unresolved-imports = ["pyspark.**", "pysail.**", "openlineage.**", "confluent_kafka.**"]
