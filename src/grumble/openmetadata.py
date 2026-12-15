@@ -37,8 +37,10 @@ from grumble import lineage
 
 SERVICE = "grumble"
 TEAM = "grumble-maintainers"
-TEAM_NAME = "Grumble maintainers"  # the owner dbt's marts name in meta.owner
+TEAM_NAME = "Grumble maintainers"  # the owner the models' specs name
 ADMIN = ("admin@open-metadata.org", "admin")  # the quickstart's own default sign-in
+# a table's name -> its columns' names and types
+type Columns = dict[str, list[dict[str, str]]]
 
 
 def spec_text(spec: dict[str, Any]) -> str:
@@ -87,6 +89,14 @@ def _dataset_facets(facets: dict[str, Any], output: bool) -> dict[str, Any]:
     return kept
 
 
+def with_columns(dataset: dict[str, Any], sources: Columns) -> dict[str, Any]:
+    """A dataset's facets, with a schema facet from the source's columns if it had none."""
+    facets = dict(dataset.get("facets") or {})
+    if "schema" not in facets and dataset["name"] in sources:
+        facets["schema"] = {"fields": sources[dataset["name"]]}
+    return facets
+
+
 def millis(when: str) -> str:
     """An ISO time to milliseconds, UTC: 2026-12-15T14:29:20.820373Z -> 2026-12-15T14:29:20.820Z.
     The server reads it into a Java date, which takes milliseconds."""
@@ -94,7 +104,28 @@ def millis(when: str) -> str:
     return parsed.strftime("%Y-%m-%dT%H:%M:%S.") + f"{parsed.microsecond // 1000:03d}Z"
 
 
-def trim(event: dict[str, Any]) -> dict[str, Any]:
+def source_columns(manifest: dict[str, Any], warehouse: Path) -> Columns:
+    """Each dbt source's columns, by the name the events give it (database.schema.table), read
+    from the warehouse the way dbt reads the source. dbt's events carry no columns for sources, and
+    OpenMetadata creates a table only from an event that lists them. A source the build never
+    filled (the fixture has no API pull) is left out."""
+    import duckdb
+
+    found: Columns = {}
+    with duckdb.connect(str(warehouse), read_only=True) as con:
+        con.execute("LOAD iceberg")
+        for source in manifest["sources"].values():
+            name = f"{source['database']}.{source['schema']}.{source['name']}"
+            try:
+                # nosec: relation_name is dbt's own rendering of the source, from its manifest
+                rows = con.execute(f"DESCRIBE SELECT * FROM {source['relation_name']}").fetchall()
+            except duckdb.Error:
+                continue
+            found[name] = [{"name": r[0], "type": r[1]} for r in rows]
+    return found
+
+
+def trim(event: dict[str, Any], sources: Columns | None = None) -> dict[str, Any]:
     """An OpenLineage event cut down to the fields OpenMetadata's event schema lists. Its server
     refuses an event with any field it doesn't know ("Invalid request format"), and dbt's events
     carry newer ones: the SQL dialect, a list of transformations on each column's sources, nested
@@ -111,7 +142,7 @@ def trim(event: dict[str, Any]) -> dict[str, Any]:
         "job": job,
         "inputs": [
             {"namespace": d["namespace"], "name": d["name"],
-             "facets": _dataset_facets(d.get("facets") or {}, output=False)}
+             "facets": _dataset_facets(with_columns(d, sources or {}), output=False)}
             for d in event.get("inputs") or []
         ],
         "outputs": [
@@ -196,9 +227,13 @@ class OpenMetadata:
 
     # 2. lineage
 
-    def send(self, events: list[Any], size: int = 50) -> dict[str, Any]:
+    def send(self, events: list[Any], sources: Columns, size: int = 50) -> dict[str, Any]:
         """COMPLETE events, in batches; what OpenMetadata made of them (it reports each failure)."""
-        done = [trim(lineage.to_json(e)) for e in events if str(e.eventType).endswith("COMPLETE")]
+        done = [
+            trim(lineage.to_json(e), sources)
+            for e in events
+            if str(e.eventType).endswith("COMPLETE")
+        ]
         replies = []
         for i in range(0, len(done), size):
             reply = self.http.post(
@@ -360,9 +395,10 @@ def main(argv: list[str] | None = None) -> int:
     om.prepare()
 
     events = lineage.dbt_events(args.project, args.target, args.data)
-    sent = om.send(events)
-
     manifest = json.loads((args.target / "manifest.json").read_text())
+    sources = source_columns(manifest, args.data / "warehouse.duckdb")
+    sent = om.send(events, sources)
+
     result = {
         "events": lineage.summary(events),
         "sent": sent,

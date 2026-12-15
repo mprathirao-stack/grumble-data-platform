@@ -46,7 +46,9 @@ jobs:
           --out "$RUNNER_TEMP/shots/catalog.json"
       - name: Screenshots
         working-directory: web
-        run: bun scripts/openmetadata-screenshot.ts "$RUNNER_TEMP/shots" grumble.warehouse.gold.dim_product
+        run: >-
+          bun scripts/openmetadata-screenshot.ts "$RUNNER_TEMP/shots"
+          grumble.warehouse.gold.dim_product grumble.warehouse.gold.fct_complaints
       - name: OpenMetadata's log, if anything failed
         if: failure()
         run: docker compose -f "$RUNNER_TEMP/openmetadata.yml" logs --tail 200 openmetadata-server
