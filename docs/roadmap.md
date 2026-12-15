@@ -208,11 +208,9 @@ Shows today:
   refused before it is loaded.
 - Reviewed corrections and company matches, each with a reason.
 - Consumer narratives dropped on load.
-
-Ideas:
-
-- Lineage from Airflow and dbt into a metadata catalog
-  ([#67](https://github.com/mprathirao-stack/grumble-data-platform/issues/67)).
+- Lineage from dbt and Airflow as OpenLineage events, with tables, owners, specs and column
+  lineage shown in OpenMetadata (in CI; [lineage](lineage.md),
+  [#67](https://github.com/mprathirao-stack/grumble-data-platform/issues/67)).
 
 ### Platform
 
@@ -318,7 +316,7 @@ platform already answers every question here.
 | MongoDB Atlas | Not needed: nested records in DuckDB ([D15](decisions.md)) |
 | Looker / Power BI semantic model | dbt MetricFlow (Apache 2.0) (M5) |
 | Tableau / Power BI | The site's dashboard on the semantic layer (M5), and the public site itself |
-| Collibra / Alation | OpenMetadata (Apache 2.0) with OpenLineage (M8) |
+| Collibra / Alation | OpenMetadata (Apache 2.0) with OpenLineage, in CI ([lineage](lineage.md)) |
 | SageMaker / Databricks ML | scikit-learn, LightGBM, MLflow (BSD / MIT / Apache 2.0) (M6) |
 | Hosted LLM APIs | A local open-weights model with an OSI licence (M7) |
 | Pinecone / hosted vector databases | DuckDB's `vss` extension (MIT) (M7) |
