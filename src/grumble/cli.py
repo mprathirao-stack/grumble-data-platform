@@ -161,6 +161,9 @@ def main(argv: list[str] | None = None) -> int:
         "--all", action="store_true", help="every snapshot not yet in bronze (default: newest)"
     )
     sub.add_parser("lake", help="register bronze files in the Iceberg table and list its commits")
+    sub.add_parser(
+        "lineage", help="OpenLineage events from the last dbt build, to a file or OpenMetadata"
+    )
     house = sub.add_parser(
         "lakehouse", help="start or stop local S3 storage and the Iceberg REST catalog (#66)"
     )
@@ -340,6 +343,14 @@ def run(args: argparse.Namespace) -> int:
             if result.new_columns:
                 print(f"note: columns beyond today's 15: {result.new_columns}", file=sys.stderr)
         print_registered(lake.register(paths.DATA_DIR))
+    elif args.step == "lineage":
+        from grumble import lineage
+
+        events = lineage.dbt_events(
+            paths.PROJECT_ROOT / "transform", paths.DBT_TARGET, paths.DATA_DIR
+        )
+        where = lineage.emit(events, paths.DATA_DIR)
+        print(f"lineage: {json.dumps(lineage.summary(events))} -> {where}")
     elif args.step == "lakehouse":
         from grumble import lakehouse
 

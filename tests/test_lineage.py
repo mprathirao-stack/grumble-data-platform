@@ -1,0 +1,95 @@
+"""OpenLineage events from a dbt build of the fixture (#67)."""
+
+import importlib.util
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from grumble.sample import EARLIER, ROOT, TODAY, dbt_build, land
+
+pytestmark = pytest.mark.skipif(
+    not importlib.util.find_spec("openlineage"), reason="needs uv sync --group lineage"
+)
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+    root = tmp_path_factory.mktemp("lineage")
+    data = root / "data"
+    land(data, EARLIER, "2026-11-25")
+    land(data, TODAY, "2026-12-09")
+    dbt_build(data, root / "target", root / "logs")
+    return data, root / "target"
+
+
+@pytest.fixture(scope="module")
+def events(built: tuple[Path, Path]) -> list:
+    from grumble import lineage
+
+    data, target = built
+    return lineage.dbt_events(ROOT / "transform", target, data)
+
+
+def by_table(events: list) -> dict[str, Any]:
+    return {
+        e.outputs[0].name: e for e in events if str(e.eventType).endswith("COMPLETE") and e.outputs
+    }
+
+
+def test_every_model_ran_and_completed(built: tuple[Path, Path], events: list):
+    _, target = built
+    manifest = json.loads((target / "manifest.json").read_text())
+    models = {
+        f"{n['database']}.{n['schema']}.{n['alias'] or n['name']}"
+        for n in manifest["nodes"].values()
+        if n["resource_type"] == "model" and n["config"]["materialized"] != "ephemeral"
+    }
+    assert models <= set(by_table(events))
+    assert not [e for e in events if str(e.eventType).endswith("FAIL")]
+
+
+def test_the_history_model_reads_the_two_silver_tables(events: list):
+    history = by_table(events)["warehouse.gold.dim_complaint_history"]
+    assert {i.name for i in history.inputs} == {
+        "warehouse.silver.stg_complaint_changes",
+        "warehouse.silver.stg_copies",
+    }
+
+
+def test_namespaces_and_sql_carry_no_local_paths(built: tuple[Path, Path], events: list):
+    from openlineage.client.serde import Serde
+
+    from grumble import lineage
+
+    data, _ = built
+    text = "".join(Serde.to_json(e) for e in events)
+    assert str(data.resolve()) not in text
+    assert "<data>" in text  # the lake's path in compiled SQL was replaced
+    namespaces = {d.namespace for e in events for d in [*(e.inputs or []), *(e.outputs or [])]}
+    assert namespaces == {lineage.NAMESPACE}
+
+
+def test_some_tables_have_column_lineage_and_marts_have_their_owner(events: list):
+    from grumble import lineage
+
+    found = lineage.summary(events)
+    assert found["with_column_lineage"] > 0
+    owners = {
+        name: [o.name for o in e.outputs[0].facets["ownership"].owners]
+        for name, e in by_table(events).items()
+        if "ownership" in (e.outputs[0].facets or {})
+    }
+    assert owners.get("warehouse.gold.dim_product") == ["Grumble maintainers"]
+
+
+def test_events_go_to_a_file_by_default(
+    built: tuple[Path, Path], events: list, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    from grumble import lineage
+
+    monkeypatch.delenv("GRUMBLE_OPENMETADATA_URL", raising=False)
+    where = Path(lineage.emit(events, tmp_path))
+    assert where.parent == tmp_path / "lineage"
+    assert len(lineage.read(where)) == len(events)
