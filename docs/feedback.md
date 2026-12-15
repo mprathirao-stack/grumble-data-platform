@@ -4,11 +4,12 @@ AI reviewers try tasks on the live site and report what got in their way. A loca
 into draft issues, and a person decides on the [approval desk](approval-desk.md) which ones become GitHub
 issues. Feedback from AI reviewers is always labelled and is never counted as feedback from people.
 
-The same code accepts messages from readers, but the site has no form for them yet.
+Readers can answer "Was this page useful?" at the foot of every page, with an optional comment.
 
 ```bash
 cd web && bun scripts/ai-review.ts visit.json          # five visits to the live site
 uv run grumble feedback --visit web/visit.json         # group the findings into drafts
+uv run grumble feedback --fetch                        # or fetch readers' answers and group those
 uv run grumble desk                                    # decide on each one
 uv run grumble feedback --create                       # open the approved ones on GitHub
 ```
@@ -33,6 +34,20 @@ page can't tell that the newest run failed.
 
 AI reviewers don't replace people. They find words without an explanation and steps that don't work. They
 can't say whether anyone wants a feature.
+
+## Readers
+
+The form sends the page, yes or no, and a comment of up to 500 characters. The site saves those and the day,
+in a Cloudflare D1 database on the free plan. It doesn't save an IP address, a time or anything about the
+browser, and it blanks out email addresses and long numbers before saving. The form asks people to leave out
+names, but can't recognise one.
+
+At most 200 answers a day are kept, because the free plan has one daily allowance for the whole account. After
+that the form says to try again tomorrow. Someone could use up a day's answers on purpose. That is the cost
+of not storing anything that tells readers apart.
+
+`--fetch` reads the new answers with Cloudflare's command-line tool. Only comments become messages for the
+model.
 
 ## Grouping
 

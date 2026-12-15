@@ -139,6 +139,11 @@ up by hand in Cloudflare's dashboard. To rebuild it in an empty account that hol
 zone: sign in with `cf`, then `cd web && bun install && bun run deploy`. The site's data comes
 from the pipeline (`grumble publish` writes it into `web/public/data/` before a deploy).
 
+The answers to "Was this page useful?" are in a D1 database named `grumble-feedback`. In a new account, create
+it and its table before the first deploy: `bunx cf d1 create --name grumble-feedback`, then `bunx cf d1
+migrations apply <its id>`. Until then the form says that answers can't be saved, and the rest of the site
+works. The drill copy has no database.
+
 `bun run recreate-drill` proves this without touching the live site. With `GRUMBLE_DRILL=1` the
 same config describes a copy named `grumble-drill` on a workers.dev address instead of the
 domain; the drill deploys it, checks that the pages and both data files answer, and deletes it.

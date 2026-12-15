@@ -294,8 +294,8 @@ Sizes are rough estimates in working days.
   [#130](https://github.com/mprathirao-stack/grumble-data-platform/issues/130)). A model drafts a feature's
   [product requirements](prd-partner.md) and a person accepts or rewrites each section (built,
   [#131](https://github.com/mprathirao-stack/grumble-data-platform/issues/131)). AI reviewers
-  try the live site, and their findings are [grouped into draft issues](feedback.md) (started, the form for
-  readers is missing, [#132](https://github.com/mprathirao-stack/grumble-data-platform/issues/132)).
+  try the live site, and their findings are [grouped into draft issues](feedback.md) together with
+  readers' answers to "Was this page useful?" (built, [#132](https://github.com/mprathirao-stack/grumble-data-platform/issues/132)).
   A [coding agent](coding-agent.md) proposes a change for an
   issue, which a person approves before any test runs or branch exists (built,
   [#133](https://github.com/mprathirao-stack/grumble-data-platform/issues/133)).

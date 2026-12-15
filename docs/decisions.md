@@ -625,3 +625,13 @@ touch the CI, the packages, the test sets or the approval desk. A person approve
 branch exists, and only then do the tests run, on GitHub, where the workflows hold no secrets. The cost is
 that the agent can't see a failing test and try again, so it suits small changes
 ([coding agent](coding-agent.md)).
+
+## D56. Readers' answers go to a D1 database with a daily limit and nothing that identifies them (2026-12-15, accepted)
+
+The reader form of #132 is the first thing on the site that stores what a visitor sends. It uses
+Cloudflare's D1 on the free plan, next to the Worker that already serves the site. Only the page, yes or
+no, the day and an optional comment are saved. Spam is limited by the insert itself, which stops at 200
+answers a day. Considered: Cloudflare's rate limits per IP address. Rejected because they mean handling
+addresses, many readers can share one, and Cloudflare's own documentation advises against using them as
+keys. The account's other projects share the same free daily allowance, so the limit protects them too
+([feedback](feedback.md)).
