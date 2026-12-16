@@ -24,9 +24,8 @@ export function SiteHeader() {
 
 	const links = (className: string) =>
 		PAGES.map((p) => {
-			const target = "to" in p ? p.to : p.href;
 			const current =
-				isCurrent(target, pathname) || ("also" in p && p.also.some((other) => isCurrent(other, pathname)));
+				isCurrent(p.to, pathname) || ("also" in p && p.also.some((other) => isCurrent(other, pathname)));
 			const soon = "needs" in p && published[p.needs] === false;
 			const label = (
 				<>
@@ -38,14 +37,10 @@ export function SiteHeader() {
 				"aria-current": current ? ("page" as const) : undefined,
 				className: cn(className, current ? "text-foreground" : "text-muted-foreground hover:text-foreground"),
 			};
-			return "to" in p ? (
-				<Link key={target} to={p.to} {...props}>
+			return (
+				<Link key={p.to} to={p.to} {...props}>
 					{label}
 				</Link>
-			) : (
-				<a key={target} href={p.href} {...props}>
-					{label}
-				</a>
 			);
 		});
 
