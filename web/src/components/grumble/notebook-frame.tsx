@@ -6,12 +6,13 @@ import { cn } from "#/lib/utils";
 const PATIENCE = 20_000; // ms before the page offers another way to read it
 
 // What changes inside the notebook. The page scrolls, not the notebook: one that can still scroll would
-// keep the mouse wheel. marimo's menu and floating outline are for a window of its own, and its empty
-// setup cells would leave a gap at the top.
+// keep the mouse wheel. marimo's menu and floating outline are for a window of its own, its empty setup
+// cells would leave a gap at the top, and the page around it already has margins.
 const FITTED = `
 	#App { overflow: hidden !important }
-	body, #App { background: var(--site-card) !important }
-	#App .marimo-cell, #App .output-area { background: none !important }
+	body, #App { background: var(--site-page) !important }
+	#App .marimo-cell { background: none !important }
+	#App > div:last-child, #App > div:last-child > div { max-width: none !important; min-width: 0 !important; padding: 0 !important }
 	#App [class*="print:hidden"], #App .marimo-cell:empty { display: none !important }
 `;
 
@@ -35,7 +36,7 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 			const dark = document.documentElement.classList.contains("dark");
 			for (const name of ["dark", "dark-theme"]) body.classList.toggle(name, dark);
 			for (const name of ["light", "light-theme"]) body.classList.toggle(name, !dark);
-			body.style.setProperty("--site-card", getComputedStyle(frame.current).backgroundColor);
+			body.style.setProperty("--site-page", getComputedStyle(frame.current).backgroundColor);
 		};
 		const theme = new MutationObserver(dress);
 		theme.observe(document.documentElement, { attributeFilter: ["class"] });
@@ -99,10 +100,7 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 				src={src}
 				title={title}
 				style={{ height: height ?? undefined }}
-				className={cn(
-					"box-content block w-[calc(100%-2px)] rounded-3xl border bg-card",
-					state !== "ready" && "invisible absolute h-[80vh]",
-				)}
+				className={cn("block w-full bg-background", state !== "ready" && "invisible absolute h-[80vh]")}
 			/>
 		</>
 	);

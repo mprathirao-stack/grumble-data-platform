@@ -28,6 +28,15 @@ test("the report opens inside the site and scrolls with the page", async ({ page
 	await expect(report.getByRole("button", { name: "menu" })).toBeHidden();
 	await expect(report.locator(".marimo-cell")).toBeHidden();
 
+	// on the page itself, not in a box of another colour
+	const colours = await page
+		.locator("iframe")
+		.evaluate((f: HTMLIFrameElement) => [
+			getComputedStyle(f.contentDocument?.body as HTMLElement).backgroundColor,
+			getComputedStyle(document.body).backgroundColor,
+		]);
+	expect(colours[0]).toBe(colours[1]);
+
 	// as tall as the notebook, so it has no scrollbar of its own
 	const heights = () =>
 		page.locator("iframe").evaluate((f: HTMLIFrameElement) => {

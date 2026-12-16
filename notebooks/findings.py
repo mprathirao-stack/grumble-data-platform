@@ -1,7 +1,11 @@
 import marimo
 
 __generated_with = "0.26.1"
-app = marimo.App(width="medium", app_title="Grumble findings")
+app = marimo.App(
+    width="medium",
+    app_title="Grumble findings",
+    css_file="findings.css",
+)
 
 
 @app.cell
@@ -57,7 +61,7 @@ def times(x: float) -> str:
 @app.function
 def method(text: str) -> str:
     """The line under a finding that names how its interval was computed."""
-    return f"<small>Method: {text}</small>"
+    return f'<p class="method">Method: {text}</p>'
 
 
 @app.function
@@ -89,29 +93,73 @@ def prose(text: str) -> str:
 
 
 @app.function
-def table(head: list[str], align: list[str], rows: list[list[str]]) -> str:
-    """A Markdown table; align is "l" or "r" per column."""
-    rule = ["---:" if a == "r" else ":---" for a in align]
-    return "\n".join("| " + " | ".join(r) + " |" for r in [head, rule, *rows])
+def table(name: str, head: list[str], align: list[str], rows: list[list[str]]) -> str:
+    """A table named for screen readers, in a box that scrolls when the screen is too narrow for it;
+    align is "l" or "r" per column."""
+    from html import escape
+
+    def line(tag: str, cells: list[str]) -> str:
+        kinds = [' class="number"' if a == "r" else "" for a in align]
+        return "".join(f"<{tag}{k}>{escape(c)}</{tag}>" for k, c in zip(kinds, cells, strict=True))
+
+    body = "".join(f"<tr>{line('td', r)}</tr>" for r in rows)
+    return (
+        f'<div class="table-box" role="region" aria-label="{escape(name)}" tabindex="0"><table>'
+        f"<thead><tr>{line('th', head)}</tr></thead><tbody>{body}</tbody></table></div>"
+    )
+
+
+@app.function
+def chart_title(text: str) -> str:
+    """The title of the chart in the next cell."""
+    return f'<p class="chart-title">{text}</p>'
+
+
+@app.function
+def figures(*items: tuple[str, str]) -> str:
+    """The key numbers of a finding, side by side: each a number and what it counts."""
+    from html import escape
+
+    boxes = "".join(
+        f"<div><b>{escape(n)}</b><span>{escape(what)}</span></div>" for n, what in items
+    )
+    return f'<div class="figures">{boxes}</div>'
 
 
 @app.cell
 def _(alt):
-    # The site's own colours: teal for everyone but the credit bureaus, violet for the bureaus.
-    TEAL, VIOLET, BLUE, INK, MUTED = "#00978a", "#7855df", "#008bc7", "#1f1916", "#6a615b"
+    # The site's own colours, named in findings.css so that light and dark each have theirs: teal
+    # for everyone but the credit bureaus, violet for the bureaus.
+    TEAL, VIOLET, BLUE = "var(--f-others)", "var(--f-bureaus)", "var(--f-late)"
+    INK, MUTED, CARD = "var(--f-ink)", "var(--f-muted)", "var(--f-card)"
 
     def quiet(chart: alt.Chart) -> alt.Chart:
-        """Recessive axes and grid, no border: the data carries the chart."""
+        """Recessive axes and grid, no border: the data carries the chart. Drawn as SVG, because
+        only then do the colours from findings.css apply. The title is in the text above, where it
+        can wrap on a phone."""
+        _font = "Instrument Sans Variable, ui-sans-serif, system-ui, sans-serif"
         return (
-            chart.configure_view(stroke=None)
-            .configure_axis(
-                labelColor=MUTED, titleColor=MUTED, gridColor="#e7e1d8", domain=False, ticks=False
+            chart.properties(
+                background="transparent",
+                usermeta={"embedOptions": {"renderer": "svg", "actions": False}},
             )
-            .configure_legend(labelColor=INK, titleColor=MUTED, orient="top")
-            .configure_title(color=INK, anchor="start")
+            .configure(font=_font)
+            .configure_view(stroke=None)
+            .configure_axis(
+                labelColor=MUTED,
+                titleColor=MUTED,
+                titleFontWeight="normal",
+                labelFontSize=12,
+                titleFontSize=12,
+                gridColor="var(--f-line)",
+                domain=False,
+                ticks=False,
+                labelPadding=8,
+            )
+            .configure_legend(labelColor=INK, labelFontSize=12, orient="top", title=None)
         )
 
-    return BLUE, TEAL, VIOLET, quiet
+    return BLUE, CARD, TEAL, VIOLET, quiet
 
 
 @app.cell
@@ -176,32 +224,36 @@ def _(by_year, latest, mo, stats):
         _growth = _now[0] - _old[0]
         _bureau_growth = _now[1] - _old[1]
         _shift = stats.difference(_now[1], _now[0], _old[1], _old[0])
+        _figures = figures(
+            (num(_old[0]), f"complaints received in {_y - 2}"),
+            (num(_prev[0]), f"in {_y - 1}"),
+            (num(_now[0]), f"in {_y}, a partial year, to {day(latest)}"),
+        )
         _body = f"""
-        **{num(_old[0])} complaints were received in {_y - 2}, {num(_prev[0])} in {_y - 1} and
-        {num(_now[0])} in {_y}** (a partial year, to {day(latest)}).
+        {_figures}
 
         The three credit bureaus, Equifax, Experian and TransUnion, account for
-        {pct(_bureau_growth, _growth)} of that growth, and for {pct(_now[1], _now[0])} of {_y}'s
-        complaints against {pct(_old[1], _old[0])} in {_y - 2}, a change of
+        {pct(_bureau_growth, _growth)} of the growth from {_y - 2} to {_y},
+        and for {pct(_now[1], _now[0])} of {_y}'s complaints against
+        {pct(_old[1], _old[0])} in {_y - 2}, a change of
         {points(_shift.estimate)} (95% interval {span(_shift.low, _shift.high, "points")}). Any
         company comparison has to take them out first, or every other company looks flat; the site
         charts them separately.
 
         {method("difference of two proportions, with Newcombe's hybrid score interval.")}
+
+        {chart_title(f"Complaints received per year ({_y} is partial, to {day(latest)})")}
         """
     mo.md(prose(f"## 1. Complaint growth, by company\n\n{_body}"))
 
 
 @app.cell
-def _(TEAL, VIOLET, alt, latest, quiet, yearly):
+def _(CARD, TEAL, VIOLET, alt, latest, quiet, yearly):
     _chart = (
-        alt.Chart(
-            yearly,
-            title=f"Complaints received per year ({latest.year} is partial, to {day(latest)})",
-        )
-        .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4, stroke="white", strokeWidth=2)
+        alt.Chart(yearly)
+        .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4, stroke=CARD, strokeWidth=2)
         .encode(
-            x=alt.X("year:O", title=None, axis=alt.Axis(labelAngle=0)),
+            x=alt.X("year:O", title=None, axis=alt.Axis(labelAngle=0, labelOverlap="greedy")),
             y=alt.Y("complaints:Q", title="Complaints", axis=alt.Axis(format="~s")),
             color=alt.Color(
                 "who:N",
@@ -260,16 +312,22 @@ def _(fate, mo, snapshots, stats):
         _start, _removed, _open, _closed = fate
         assert _removed + _open + _closed == _start, "the parts must add up to the whole"
         _gone_low, _gone_high = stats.wilson(_removed, _start)
+        _figures = figures(
+            (pct(_closed, _start), f"closed: the company responded ({num(_closed)})"),
+            (
+                pct(_removed, _start),
+                f"gone from the database ({num(_removed)}; 95% interval"
+                f" {span(_gone_low, _gone_high)})",
+            ),
+            (pct(_open, _start, 2), f'still "In progress" ({num(_open)})'),
+        )
         _body = f"""
         The CFPB publishes a complaint while the company is still answering it, marked
         "In progress", and later replaces the record. The CFPB does not keep the old version;
         Grumble keeps it by storing copies of the file. **Of the {num(_start)} complaints
         "In progress" on {day(snapshots[0])}, the copy of {day(snapshots[1])} shows:**
 
-        - **{num(_closed)} closed** ({pct(_closed, _start)}): the company responded;
-        - **{num(_removed)} gone** ({pct(_removed, _start)}; 95% interval
-          {span(_gone_low, _gone_high)}): no longer in the database at all;
-        - **{num(_open)} still "In progress"** ({pct(_open, _start, 2)}).
+        {_figures}
 
         Anyone counting complaints from a single download is counting some that will later
         be removed: here {pct(_removed, _start)} of the open ones never reached a final answer
@@ -376,47 +434,57 @@ def _(first, latest, mo, removals, removed_by_company, stats):
         for r in removed_by_company.rows(named=True)
     ]
     _low, _high = stats.wilson(_open, _removed) if _removed else (0.0, 0.0)
-    mo.vstack(
-        [
-            mo.md(
-                prose(f"""
+    _figures = figures(
+        (num(_removed), "complaints removed between consecutive copies"),
+        (
+            pct(_open, _removed),
+            f'of them were "In progress" ({num(_open)}; 95% interval {span(_low, _high)})',
+        ),
+    )
+    mo.md(
+        "\n\n".join(
+            [
+                (
+                    prose(f"""
                 ## 3. Which complaints disappear
 
-                **Of {num(_removed)} complaints removed between consecutive copies,
-                {num(_open)} ({pct(_open, _removed)}; 95% interval {span(_low, _high)}) were
-                still "In progress" just before they went.**
+                **Almost every complaint that disappears was still "In progress" just before.**
+
+                {_figures}
                 """)
-            ),
-            mo.md(
-                table(
-                    ["Between copies", "Removed", 'Were "In progress"', "Share"],
-                    ["l", "r", "r", "r"],
-                    _rows,
-                )
-            ),
-            mo.md(
-                prose(f"""
+                ),
+                (
+                    table(
+                        "Complaints removed between copies",
+                        ["Between copies", "Removed", 'Were "In progress"', "Share"],
+                        ["l", "r", "r", "r"],
+                        _rows,
+                    )
+                ),
+                (
+                    prose(f"""
                 Between {day(first)} and {day(latest)}: the five companies with the most complaints
                 removed, and the three with the most complaints open at the start. For each, the
                 share of its complaints open at the start that were gone by the end, and that rate
                 against all other companies' (1.00 times means the same rate).
                 """)
-            ),
-            mo.md(
-                table(
-                    [
-                        "Company",
-                        "Removed",
-                        "Open at the start",
-                        "Of those, removed",
-                        "Against other companies (95% interval)",
-                    ],
-                    ["l", "r", "r", "r", "r"],
-                    _companies,
-                )
-            ),
-            mo.md(
-                prose(f"""
+                ),
+                (
+                    table(
+                        "Complaints removed, by company",
+                        [
+                            "Company",
+                            "Removed",
+                            "Open at the start",
+                            "Of those, removed",
+                            "Against other companies (95% interval)",
+                        ],
+                        ["l", "r", "r", "r", "r"],
+                        _companies,
+                    )
+                ),
+                (
+                    prose(f"""
                 Removals are not spread evenly: an open complaint at some companies was far
                 likelier to be removed than one at others. **Why** they were removed is not in
                 the data. The CFPB can withdraw complaints (duplicates, complaints filed for
@@ -425,8 +493,9 @@ def _(first, latest, mo, removals, removed_by_company, stats):
 
                 {_how}
                 """)
-            ),
-        ]
+                ),
+            ]
+        )
     )
 
 
@@ -464,7 +533,7 @@ def _(latest, mo, servicers, stats, student):
     _then = _r.get(_y - 4)
     _recent = [_r[y] for y in (_y - 1, _y) if y in _r]
     _parts = [
-        mo.md(
+        (
             prose("""
             ## 4. Late responses for student loans
 
@@ -474,8 +543,15 @@ def _(latest, mo, servicers, stats, student):
         )
     ]
     if _then and _recent:
-        _rates = " and ".join(
-            f"{pct(r['untimely'], r['complaints'])} in {r['year']}" for r in _recent
+        _figures = figures(
+            *(
+                (
+                    pct(r["untimely"], r["complaints"]),
+                    f"of student-loan complaints answered late in {r['year']}"
+                    + (f", to {day(latest)}" if r["year"] == _y else ""),
+                )
+                for r in [_then, *_recent]
+            )
         )
         # the last full year against the earlier one
         _full = _r.get(_y - 1)
@@ -485,63 +561,60 @@ def _(latest, mo, servicers, stats, student):
                 _full["untimely"], _full["complaints"], _then["untimely"], _then["complaints"]
             )
             _compare = (
-                f"From {_then['year']} to {_full['year']}, the last full year, that is a change "
-                f"of {points(_change.estimate)} (95% interval "
+                f"From {_then['year']} to {_full['year']}, the last full year, the share changed "
+                f"by {points(_change.estimate)} (95% interval "
                 f"{span(_change.low, _change.high, 'points')})."
             )
         _parts.append(
-            mo.md(
-                prose(f"""
-                **The share of student-loan complaints answered late was
-                {pct(_then["untimely"], _then["complaints"])} in {_then["year"]}; it was {_rates}**
-                ({_y} to {day(latest)}). {_compare}
+            prose(f"""
+                {_figures}
+
+                {_compare}
 
                 Servicers with at least 1,000 student-loan complaints since {_y - 2}, most late
                 responses first:
                 """)
-            )
         )
         _parts.append(
-            mo.md(
-                table(
-                    ["Servicer", "Complaints", "Answered late", "Share", "95% interval"],
-                    ["l", "r", "r", "r", "r"],
+            table(
+                "Late responses by servicer",
+                ["Servicer", "Complaints", "Answered late", "Share", "95% interval"],
+                ["l", "r", "r", "r", "r"],
+                [
                     [
-                        [
-                            s["company"],
-                            num(s["complaints"]),
-                            num(s["untimely"]),
-                            pct(s["untimely"], s["complaints"]),
-                            span(*stats.wilson(s["untimely"], s["complaints"])),
-                        ]
-                        for s in servicers.rows(named=True)
-                    ],
-                )
+                        s["company"],
+                        num(s["complaints"]),
+                        num(s["untimely"]),
+                        pct(s["untimely"], s["complaints"]),
+                        span(*stats.wilson(s["untimely"], s["complaints"])),
+                    ]
+                    for s in servicers.rows(named=True)
+                ],
             )
         )
         _parts.append(
-            mo.md(
-                prose(f"""
+            prose(f"""
                 The CFPB counts a complaint still "In progress" as on time, so open complaints
                 cannot inflate these rates; if anything they are a floor.
 
                 {_how}
+
+                {chart_title("Student-loan complaints answered late, by year received")}
                 """)
-            )
         )
     else:
-        _parts.append(mo.md("Not enough student-loan complaints in this warehouse to compare."))
-    mo.vstack(_parts)
+        _parts.append("Not enough student-loan complaints in this warehouse to compare.")
+    mo.md("\n\n".join(_parts))
 
 
 @app.cell
 def _(BLUE, alt, quiet, student):
     _rate = student.with_columns((student["untimely"] / student["complaints"]).alias("late_share"))
     _chart = (
-        alt.Chart(_rate, title="Student-loan complaints answered late, by year received")
+        alt.Chart(_rate)
         .mark_bar(color=BLUE, cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
         .encode(
-            x=alt.X("year:O", title=None, axis=alt.Axis(labelAngle=0)),
+            x=alt.X("year:O", title=None, axis=alt.Axis(labelAngle=0, labelOverlap="greedy")),
             y=alt.Y("late_share:Q", title="Answered late", axis=alt.Axis(format="%")),
             tooltip=[
                 alt.Tooltip("year:O", title="Year"),
@@ -583,36 +656,46 @@ def _(first, latest, mo, renames):
     _moved = int(renames["complaints"].sum()) if renames.height else 0
     _from = renames["before"].n_unique() if renames.height else 0
     _to = renames["after"].n_unique() if renames.height else 0
-    mo.vstack(
-        [
-            mo.md(
-                prose(f"""
+    _figures = figures(
+        (
+            num(_moved),
+            f"complaints moved to a different company name, {day(first)} to {day(latest)}",
+        ),
+        (f"{num(_from)} → {num(_to)}", "company names before and after"),
+    )
+    mo.md(
+        "\n\n".join(
+            [
+                (
+                    prose(f"""
                 ## 5. Company names change after publication
 
-                **Between {day(first)} and {day(latest)}, {num(_moved)} complaints moved to a
-                different company name: {num(_from)} names became {num(_to)}.** Some are mergers,
-                most are clean-ups of how a name is written. The largest:
+                {_figures}
+
+                Some are mergers, most are clean-ups of how a name is written. The largest:
                 """)
-            ),
-            mo.md(
-                table(
-                    ["Before", "After", "Complaints"],
-                    ["l", "l", "r"],
-                    [
-                        [r["before"], r["after"], num(r["complaints"])]
-                        for r in renames.head(5).rows(named=True)
-                    ],
+                ),
+                (
+                    table(
+                        "The largest name changes",
+                        ["Before", "After", "Complaints"],
+                        ["l", "l", "r"],
+                        [
+                            [r["before"], r["after"], num(r["complaints"])]
+                            for r in renames.head(5).rows(named=True)
+                        ],
+                    )
                 )
-            )
-            if renames.height
-            else mo.md("_No names changed._"),
-            mo.md(
-                prose("""
-                A company's history therefore cannot be followed by its name alone; Grumble's
-                planned company pages will resolve names to one company first.
+                if renames.height
+                else ("_No names changed._"),
+                (
+                    prose("""
+                A company's history therefore cannot be followed by its name alone. Grumble's
+                company pages first group the names that belong to one company.
                 """)
-            ),
-        ]
+                ),
+            ]
+        )
     )
 
 
@@ -657,14 +740,21 @@ def _(busiest, checks, mo):
         _body = "No API pull is in this warehouse, so there is nothing to cross-check yet."
     else:
         _n, _a, _b, _both, _one, _dates, _resp = checks
+        _figures = figures(
+            (num(_both), "complaints in both"),
+            (num(_one), "in only one"),
+            (num(_dates), "disagree on the date"),
+            (num(_resp), "disagree on the company's response"),
+        )
         _body = f"""
         Grumble reads the same database two ways: the bulk file, and a daily pull from the CFPB's
-        search API. **For complaints received {day(_a)} to {day(_b)} ({_n} days), {num(_both)} are
-        in both; {num(_one)} are in only one, {num(_dates)} disagree on the date and {num(_resp)}
-        on the company's response.**
+        search API. For complaints received {day(_a)} to {day(_b)} ({_n} days):
+
+        {_figures}
         """
         if _one == _dates == _resp == 0:
             _body += """
+
         For those days, the API and the bulk file agree on every complaint.
         """
         if busiest:
@@ -709,6 +799,14 @@ def _(enforcement, mo):
         _falls = [x for x in _e["by_event"] if x["before"] <= -0.5]
         # the same rule as the site: say "no sign of a rise" only when the median is near zero
         _verdict = "No sign of a rise. " if abs(_b["median"]) < 0.1 else ""
+        _figures = figures(
+            (signed(_b["median"]), "median change against peers in the year before an action"),
+            (f"{_b['rose']} of {_e['events']}", "companies rose against their peers"),
+            (
+                signed(_b["mean"]),
+                f"average change (95% interval {signed(_b['low'])} to {signed(_b['high'])})",
+            ),
+        )
         _body = f"""
         For each enforcement action matched to complaint companies, the company's complaints in
         the year before the filing are compared with its own baseline year (24 to 13 months
@@ -716,9 +814,11 @@ def _(enforcement, mo):
         the same size, over the same months (a difference in differences).
 
         **{_verdict}In the year before an action, the typical company's complaints moved
-        with its peers' (median {signed(_b["median"])}); {_b["rose"]} of {_e["events"]} rose.** The
-        average is {signed(_b["mean"])} (95% interval {signed(_b["low"])} to
-        {signed(_b["high"])}, resampling actions), pulled down by {len(_falls)} companies whose
+        with its peers'.**
+
+        {_figures}
+
+        The average is pulled down by {len(_falls)} companies whose
         complaints fell by more than half; the data does not say why. In the year after, the
         median is {signed(_a["median"])} and the average {signed(_a["mean"])}
         ({signed(_a["low"])} to {signed(_a["high"])}).
@@ -730,23 +830,29 @@ def _(enforcement, mo):
         that complaints led to it.
 
         {_how}
+
+        {chart_title("Complaints around the filing, against peers (band: 95% interval)")}
         """
     mo.md(prose(f"## 7. Complaints before enforcement actions\n\n{_body}"))
 
 
 @app.cell
-def _(alt, enforcement, mo, quiet):
+def _(TEAL, alt, enforcement, mo, quiet):
     import polars as pl
 
     def curve_chart(curve: pl.DataFrame) -> alt.LayerChart:
-        x = alt.X("month:Q", title="Months from the filing", scale=alt.Scale(domain=[-24, 12]))
+        x = alt.X(
+            "month:Q",
+            title="Months from the filing",
+            scale=alt.Scale(domain=[-24, 12]),
+            axis=alt.Axis(values=list(range(-24, 13, 6))),
+        )
         y = alt.Y("low:Q", axis=alt.Axis(format="+%"), title="Against peers")
-        band = alt.Chart(curve).mark_area(opacity=0.2).encode(x, y, y2="high")
-        line = alt.Chart(curve).mark_line().encode(x, alt.Y("change:Q"))
+        band = alt.Chart(curve).mark_area(opacity=0.2, color=TEAL).encode(x, y, y2="high")
+        line = alt.Chart(curve).mark_line(color=TEAL, strokeWidth=2).encode(x, alt.Y("change:Q"))
         return (band + line).properties(
             width="container",
             height=240,
-            title="Complaints around the filing, against peers (band: 95% interval)",
         )
 
     (quiet(curve_chart(pl.DataFrame(enforcement["curve"]))) if enforcement["curve"] else mo.md(""))
@@ -770,7 +876,7 @@ def _(mo, warning):
     )
     _b = warning["backtest"]
     if _b is None:
-        _parts = [mo.md("## 8. An early-warning signal\n\nNot enough history to backtest.")]
+        _parts = [("## 8. An early-warning signal\n\nNot enough history to backtest.")]
     else:
         _lift = _b["lift"]
         _rows = [
@@ -788,8 +894,24 @@ def _(mo, warning):
         ]
         _missed = "; ".join(m["company"] for m in _b["missed"][:5]).rstrip(".")
         _from, _to = day(from_iso(_b["from"])), day(from_iso(_b["to"]))
+        _figures = figures(
+            (
+                f"{_b['hits']} of {_b['actions']}",
+                f"enforcement actions had an alert in the 24 months before ("
+                f"{pct(_b['hits'], _b['actions'])}; 95% interval"
+                f" {span(_b['hit_rate']['low'], _b['hit_rate']['high'])})",
+            ),
+            (
+                pct(_b["alerts_followed"], _b["alerts"]),
+                f"of its {num(_b['alerts'])} alerts were followed by an action within 24 months",
+            ),
+            (
+                pct(_b["base_rate"], 1),
+                "is that share for any company-month big enough to judge",
+            ),
+        )
         _parts = [
-            mo.md(
+            (
                 prose(f"""
                 ## 8. An early-warning signal
 
@@ -799,21 +921,20 @@ def _(mo, warning):
                 months. It was run month by month from {_from} and judged on alerts up to {_to}, so
                 that 24 months of outcome are known for each.
 
-                **It does not work. It fired in the 24 months before {_b["hits"]} of
-                {_b["actions"]} enforcement actions ({pct(_b["hits"], _b["actions"])}; 95%
-                interval {span(_b["hit_rate"]["low"], _b["hit_rate"]["high"])}), and only
-                {pct(_b["alerts_followed"], _b["alerts"])} of its {num(_b["alerts"])} alerts were
-                followed by an action within 24 months, against
-                {pct(_b["base_rate"], 1)} for any company-month big enough to judge: an alert made
-                an action {_lift["value"]:.2f} times as likely as average
-                ({_lift["low"]:.2f} to {_lift["high"]:.2f}), less likely, not more.** Missed, for
-                example: {_missed}.
+                **It does not work.** An alert made an action {_lift["value"]:.2f} times as
+                likely as average ({_lift["low"]:.2f} to {_lift["high"]:.2f}): less likely, not
+                more.
+
+                {_figures}
+
+                Missed, for example: {_missed}.
 
                 The result does not depend on the threshold; none of three beats the base rate:
                 """)
             ),
-            mo.md(
+            (
                 table(
+                    "The signal at three thresholds",
                     [
                         "Share rise",
                         "Actions caught",
@@ -825,7 +946,7 @@ def _(mo, warning):
                     _rows,
                 )
             ),
-            mo.md(
+            (
                 prose(f"""
                 This agrees with section 7, which found no rise in complaints in the year before a
                 typical action. Why a company's complaints jump is not in the data. A rise is still
@@ -835,7 +956,7 @@ def _(mo, warning):
                 """)
             ),
         ]
-    mo.vstack(_parts)
+    mo.md("\n\n".join(_parts))
 
 
 @app.cell
@@ -848,7 +969,7 @@ def _(mo):
           campaigns and credit-repair services as much as company conduct. No finding here ranks
           companies.
         - **Changes show only between stored copies.** A complaint that changed twice between copies
-          shows once. Copies are now taken weekly; the older ones come from the Internet Archive and
+          shows once. Copies are now taken daily; the older ones come from the Internet Archive and
           are months apart.
         - **The latest year is partial**, and the most recent two weeks of any copy are still
           filling in.

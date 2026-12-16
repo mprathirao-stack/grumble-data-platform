@@ -160,6 +160,11 @@ def test_the_findings_report_runs_on_the_sample(built: tuple[Path, Path], tmp_pa
     data, _ = built
     page = report.export(tmp_path / "site", data_dir=data)
     html = page.read_text()
+    # the site's own style came along (notebooks/findings.css), and every chart takes its colours
+    # from it, so none stays a white box in dark mode
+    assert "--f-bureaus" in html and "/fonts/instrument-sans.woff2" in html
+    assert (ROOT / "web" / "public" / "fonts" / "instrument-sans.woff2").exists()
+    assert "var(--f-others)" in html
     assert "What the complaints show" in html
     assert "The API pull checked against the bulk file" in html
 
