@@ -1,0 +1,37 @@
+{
+  "laws": [
+    {
+      "quote": "Plaintiffs alleged violations of the Consumer Financial Protection Act, the Fair Debt Collection Practices Act, and similar New York statutes.",
+      "page": 2,
+      "value": "FDCPA"
+    },
+    {
+      "quote": "the FDCPA and Article 10 exclude Amy’s interest from the definition of Douglas’s ‘assets’ for purposes of an avoidance action.",
+      "page": 5,
+      "value": "FDCPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Douglas transferred his interest in the East Amherst property to Mary-Kate without receiving a reasonably equivalent value in exchange",
+      "page": 7,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Within thirty days of the date of this order, the Offices of Lippes Mathias, LLP, in its capacity as escrow agent pursuant to the Order issued by the Hon. Suzanne Maxwell Barnes on June 22, 2023 (In Rem No. 170, Index No. 2022-600093), shall disburse $666,113.15 from escrow—which represents Mary-Kate MacKinnon’s portion of the escrowed proceeds and which is disbursed free and clear of any claim by Matthew MacKinnon—to the Bureau and the State in equal shares.",
+      "page": 12,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "the Court hereby enters a declaratory judgment that Plaintiffs are each entitled to a half-share of Mary-Kate’s interest in the escrowed proceeds—that is, $666,113.15—free and clear of any alleged mortgage interest of Matthew MacKinnon.",
+      "page": 12,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": 666113,
+  "disgorgement_usd": null,
+  "term_years": null
+}

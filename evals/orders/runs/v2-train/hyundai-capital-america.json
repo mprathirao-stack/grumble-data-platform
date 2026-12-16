@@ -1,0 +1,64 @@
+{
+  "laws": [
+    {
+      "quote": "has identified violations of the Fair Credit Reporting Act (FCRA), 15 U.S.C. §§ 1681 et seq., and its implementing Regulation V, 12 C.F.R. pt. 1022 (known as the Furnisher Rule)",
+      "page": 1,
+      "value": "FCRA"
+    },
+    {
+      "quote": "and the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent failed to promptly update and correct information it furnished to Consumer Reporting Agencies (CRAs) that it determined was not complete or accurate, and continued to furnish this inaccurate and incomplete information",
+      "page": 1,
+      "value": "credit_reporting"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent and its officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, may not violate",
+      "page": 26,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Establish and implement reasonable written policies and procedures regarding the accuracy and integrity of the information relating to consumers that Respondent furnishes to a CRA",
+      "page": 27,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, the Board must submit a Compliance Plan to the Regional Director for review and determination of non-objection",
+      "page": 29,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "correct all inaccuracies and errors described in Section IV of this Consent Order, update affected tradelines, which will be subject to non-objection",
+      "page": 27,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Provide an exemplar of the Redress Notification Letter and envelope. The letter must explain how redress will be provided",
+      "page": 33,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $6,000,000 to the Bureau.",
+    "page": 35,
+    "value": 6000000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $13,200,000, for the purpose of providing redress to Affected Consumers",
+    "page": 31,
+    "value": 13200000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of the Consent Order",
+    "page": 45,
+    "value": 5
+  }
+}

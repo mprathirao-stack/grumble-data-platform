@@ -1,0 +1,75 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of the Telemarketing Sales Rule (TSR), 16 C.F.R. part 310",
+      "page": 2,
+      "value": "TSR"
+    },
+    {
+      "quote": "sections 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1)",
+      "page": 2,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The Court found that the evidence accepted on summary judgment established that Defendants requested and received a fee or consideration that violated 16 C.F.R. § 310.4(a)(5)(i).",
+      "page": 3,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Defendants failed to disclose truthfully, in a clear and conspicuous manner, the total costs to purchase, receive, or use their student loan services before a consumer consented to pay",
+      "page": 3,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "deceived consumers about the costs of their services, and falsely represented an affiliation with the U.S. Department of Education, in violation of federal consumer financial laws",
+      "page": 20,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendants and their officers, agents, directors, and employees, whether acting directly or indirectly, must immediately cease and desist from any violation of the TSR and sections 1031 and 1036 of the CFPA.",
+      "page": 5,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Defendants, whether acting directly or indirectly, are permanently restrained and enjoined from: a. Advertising, marketing, promoting, offering for sale, selling, or providing any Debt Relief Service or Student Loan Service",
+      "page": 8,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Defendants will cause the written notice concerning this Final Order attached hereto as Exhibit A to be sent to all Affected Consumers by first class postal mail",
+      "page": 8,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 10 days of the Effective Date, Defendants must provide to the Bureau, via a secure method of transmission, a report containing the following",
+      "page": 5,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "take all steps necessary to have this negative or derogatory information removed for such consumers",
+      "page": 6,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Defendants must retain, for at least 5 years from the Effective Date, the following business records",
+      "page": 15,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Defendants must pay a civil money penalty of at least $1 to the Bureau, but no more than $1 plus any amount due under Paragraph 42 of this Section.",
+    "page": 10,
+    "value": 1
+  },
+  "redress_usd": {
+    "quote": "Defendants must pay to the Bureau, by wire transfer to the Bureau or to the Bureau's agent, and according to the Bureau's wiring instructions, $326,000, toward satisfaction of the judgment ordered in Paragraph 30.",
+    "page": 8,
+    "value": 326000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

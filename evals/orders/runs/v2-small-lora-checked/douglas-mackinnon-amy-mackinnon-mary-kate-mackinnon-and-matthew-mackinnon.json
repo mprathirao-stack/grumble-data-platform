@@ -1,0 +1,32 @@
+{
+  "laws": [
+    {
+      "quote": "Plaintiffs alleged that Douglas “created a network of interrelated companies to purchase defaulted consumer-debt portfolios” and “collect[ed] on [those debts] illegally.”",
+      "page": 2,
+      "value": "FDCPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Plaintiffs alleged that Douglas “created a network of interrelated companies to purchase defaulted consumer-debt portfolios” and “collect[ed] on [those debts] illegally.”",
+      "page": 2,
+      "value": "debt_collection"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "the Court directs that this amount be disbursed to Plaintiffs.",
+      "page": 10,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "the Court hereby enters a declaratory judgment that Plaintiffs are each entitled to a half-share of Mary-Kate’s interest in the escrowed proceeds",
+      "page": 12,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

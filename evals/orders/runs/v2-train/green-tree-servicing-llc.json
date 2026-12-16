@@ -1,0 +1,100 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges a claim upon which relief may be granted under Section 5(a) of the FTC Act, 15 U.S.C. § 45(a)",
+      "page": 2,
+      "value": "other"
+    },
+    {
+      "quote": "Sections 1031(a) and 1036(a)(1) of the CFPA, 12 U.S.C. §§ 5531(a) and 5536(a)(1)",
+      "page": 2,
+      "value": "CFPA"
+    },
+    {
+      "quote": "the Fair Debt Collection Practices Act (“FDCPA”), 15 U.S.C. §§ 1692-1692p",
+      "page": 2,
+      "value": "FDCPA"
+    },
+    {
+      "quote": "the Fair Credit Reporting Act (“FCRA”), 15 U.S.C. §§ 1681-1681x",
+      "page": 2,
+      "value": "FCRA"
+    },
+    {
+      "quote": "Section 6 of the Real Estate Settlement Procedures Act, 12 U.S.C. § 2605, and its implementing regulation, Regulation X",
+      "page": 2,
+      "value": "RESPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Defendant’s alleged misrepresentations relating to payment methods that entail a convenience fee",
+      "page": 8,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Defendant’s conduct relating to short sales and in-process loan modifications, including Defendant’s alleged failure to timely respond to qualified written requests",
+      "page": 8,
+      "value": "mortgage_servicing"
+    },
+    {
+      "quote": "Using any false, deceptive, or misleading representation or means, including but not limited to falsely representing … the character, amount, or legal status of any debt",
+      "page": 46,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "Furnishing information relating to any consumer to a consumer reporting agency … if: 1. Defendant knows or has reasonable cause to believe that the information is inaccurate",
+      "page": 47,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Failing, in communications between Defendant and consumers about Speedpay or other payment methods that involve a convenience fee, to disclose to consumers truthfully, clearly and prominently",
+      "page": 41,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are permanently restrained and enjoined from: A. Making any representation, expressly or by implication, that a consumer’s account has unpaid balances",
+      "page": 13,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "establish and maintain a comprehensive data integrity program (“Program”) reasonably designed to ensure the accuracy, integrity, and completeness of the data",
+      "page": 19,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "obtain an assessment and report (“Assessment”) from a qualified, objective, independent, third-party professional",
+      "page": 27,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Defendant shall correct and remediate any individual account errors identified by the Defendant, including promptly refunding or reversing any overcharges and stopping foreclosure where appropriate",
+      "page": 24,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "For a period of 5 years from the date of entry of this Order, Defendant … shall on a quarterly basis make the following disclosure in writing",
+      "page": 51,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Defendant shall submit a written plan to the Bureau and the Commission within ten (10) days after the date of the transfer identifying the cause of the delay",
+      "page": 26,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Defendant shall pay a civil money penalty of Fifteen Million Dollars ($15,000,000) to the Bureau",
+    "page": 10,
+    "value": 15000000
+  },
+  "redress_usd": {
+    "quote": "Judgment is entered in favor of the Commission and the Bureau against Defendant in the amount of Forty Eight Million Dollars ($48,000,000) total",
+    "page": 8,
+    "value": 48000000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

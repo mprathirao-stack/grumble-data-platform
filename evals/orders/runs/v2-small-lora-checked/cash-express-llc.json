@@ -1,0 +1,69 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau finds the following: Cash Express is a Tennessee limited liability company with a principal place of business in Cookeville, Tennessee. Respondent offers, provides, and collects on loans to consumers, including high-cost, short-term loans, such as payday and title loans.",
+      "page": 5,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent's practice was dependent on consumers lacking the understanding that Respondent would use check proceeds to satisfy consumers' debts from unrelated transactions.",
+      "page": 9,
+      "value": "payments_and_transfers"
+    },
+    {
+      "quote": "Respondent's statements were likely to mislead consumers acting reasonably under the circumstances into believing that Respondent would report consumers' late payments to CRAs.",
+      "page": 7,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent's practice was dependent on consumers lacking the understanding that Respondent would use check proceeds to satisfy consumers' debts from unrelated transactions.",
+      "page": 9,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not deduct debt payments from consumers' checks tendered for cashing unless, at the time of the check",
+      "page": 10,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director for review and determination of non-objection, a comprehensive compliance plan",
+      "page": 11,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director for review and non-objection a comprehensive written plan for providing redress",
+      "page": 13,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must reserve or deposit into a segregated deposit account $32,012.33, for the purpose of providing redress to Affected Consumers as required by this Section.",
+      "page": 13,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Respondent must deliver a copy of this Consent Order to each of its Managers and executive officers, as well as to any managers, employees, service providers, or other agents and representatives who have responsibilities related to the subject matter of this Consent Order.",
+      "page": 19,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $200,000 to the Bureau.",
+    "page": 16,
+    "value": 200000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account $32,012.33, for the purpose of providing redress to Affected Consumers as required by this Section.",
+    "page": 13,
+    "value": 32012
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date.",
+    "page": 23,
+    "value": 5
+  }
+}

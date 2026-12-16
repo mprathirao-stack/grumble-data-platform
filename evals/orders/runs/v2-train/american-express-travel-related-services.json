@@ -1,0 +1,61 @@
+{
+  "laws": [
+    {
+      "quote": "The CFPB finds that AETRS has engaged in violations of sections 1031 and 1036 of the CFP Act, 12 U.S.C. §§ 5531 and 5536, for deceptive debt collection practices",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "AETRS shall prepare a comprehensive Restitution Plan for Deceptive Debt Collection Activities (”Restitution Plan”) for consumers affected by its deceptive debt collection practices.",
+      "page": 5,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "as a service provider to its subsidiary banks, American Express Centurion Bank (”AECB”) and American Express Bank, FSB (”AEBFSB”) for deceptive debt collection and marketing practices",
+      "page": 1,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "AETRS and its officers, agents, servants and employees immediately cease and desist from engaging in violations of the CFP Act",
+      "page": 4,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "AETRS shall correct all violations of law, as described above, and shall implement procedures to prevent their recurrence.",
+      "page": 4,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "AETRS shall retain, at its expense, an independent certified accounting firm (”Firm”) acceptable to the CFPB Regional Director to determine compliance with the Restitution Plan",
+      "page": 6,
+      "value": "independent_review"
+    },
+    {
+      "quote": "AETRS shall prepare a comprehensive Restitution Plan for Deceptive Debt Collection Activities (”Restitution Plan”) for consumers affected by its deceptive debt collection practices.",
+      "page": 5,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "including the proposed text of letters that shall be sent to Eligible Consumers regarding restitution checks or account credits",
+      "page": 5,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "AETRS shall provide written progress reports addressing each provision of the Orders and detailing the form, manner, results and dates of any actions taken to secure compliance",
+      "page": 7,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "AETRS shall pay a total civil money penalty of$9,000,000 in accordance with section 1017(d) of the CFP Act",
+    "page": 6,
+    "value": 9000000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

@@ -1,0 +1,67 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau’s First Amended Complaint alleges violations of the Telemarketing and Consumer Fraud and Abuse Prevention Act, 15 U.S.C. §§ 6102(c), 6105(d); the Telemarketing Sales Rule (TSR), 16 C.F.R. pt. 310; and the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536(a), in connection with the marketing, sale, and provision of Debt-Relief Services.",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Under Section 1055(c) of the CFPA, 12 U.S.C. § 5565(c), by reason of the violations of law alleged in the First Amended Complaint and continuing until the Effective Date, and taking into account the factors in 12 U.S.C. § 5565(c)(3), the Company Defendant must pay a civil money penalty of $5,000,000 to the Bureau, of which $493,500 shall be remitted in light of the civil money penalty paid under the FDIC Consent Order.",
+      "page": 12,
+      "value": "CFPA"
+    },
+    {
+      "quote": "The Bureau’s First Amended Complaint alleges violations of the Telemarketing and Consumer Fraud and Abuse Prevention Act, 15 U.S.C. §§ 6102(c), 6105(d); the Telemarketing Sales Rule (TSR), 16 C.F.R. pt. 310; and the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536(a), in connection with the marketing, sale, and provision of Debt-Relief Services.",
+      "page": 1,
+      "value": "TSR"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The Company Defendant and its officers, agents, servants, employees, and attorneys, and all other persons in active concert or participation with them who have actual notice of this Order, whether acting directly or indirectly, in connection with the advertising, marketing, promotion, offering for sale, sale, or provision of Debt-Relief Services, may not misrepresent, or assist others in misrepresenting, expressly or impliedly: a. whether any present Creditor will negotiate debt settlements directly with the Company Defendant; b. the Company Defendant’s present ability to negotiate or settle an Enrolled Debt; or c. the circumstances in which the Company Defendant will charge fees.",
+      "page": 7,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "The Company Defendant and its officers, agents, servants, employees, and attorneys, and all other persons in active concert or participation with them who have actual notice of this Order, whether acting directly or indirectly, may not request or receive a fee, or assist others in requesting or receiving a fee, in consideration for or in connection with a Non-Settlement Outcome.",
+      "page": 8,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "The Company Defendant must Clearly and Prominently disclose to consumers before Enrollment: a. that in some instances, the Company Defendant may request that the consumer negotiate directly with the Creditor; and b. that if the Company Defendant requests that the consumer negotiate directly with the Creditor, the consumer may decline to negotiate with the Creditor and either request that the Company Defendant continue attempts to negotiate a settlement of the Enrolled Debt with the Creditor or withdraw the Enrolled Debt without charge or penalty at any time before it is settled.",
+      "page": 7,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "The Company Defendant must, before Enrollment, Clearly and Conspicuously disclose to each consumer that if the consumer withdraws from the Company Defendant’s debt-relief program, the consumer is entitled to receive all funds in the Settlement Account other than funds earned by the Company Defendant in compliance with 16 C.F.R. § 310.4(a)(5)(i)(A) through (C). Nothing in this Section shall modify or replace the disclosure requirements of 16 C.F.R. § 310.3(a)(1).",
+      "page": 8,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, the Company Defendant must submit to the Enforcement Director for review and non-objection a comprehensive written Redress and Compliance Plan (a) for identifying Affected Consumers and the amount of any Qualifying Fee paid by each consistent with this Order; and (b) for ensuring that the Company Defendant’s provision of Debt-Relief Services complies with the terms of this Order.",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 30 days of receiving notice of non-objection to the Redress and Compliance Plan, and again one year after receiving notice of non-objection to the Redress and Compliance Plan, the Company Defendant must submit to the Enforcement Director an accurate written compliance progress report sworn to under penalty of perjury (Compliance Report), which, at a minimum: a. lists each applicable paragraph and subparagraph of the Order and describes in detail the manner and form in which the Company Defendant has complied with each such paragraph and subparagraph this Order; b. describes in detail the manner and form in which the Company Defendant has complied with the Redress and Compliance Plan; and c. attaches a copy of each Order Acknowledgment obtained under Section X, unless previously submitted to the Bureau.",
+      "page": 11,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "The Company Defendant must create, for at least 5 years from the Effective Date, the following business records: a. all documents and records necessary to demonstrate full compliance with each provision of this Order, including all submissions to the Bureau; and b. all documents and records pertaining to the Redress and Compliance Plan described in Section VI above. The Company Defendant must retain these documents for at least 5 years after creation and make them available to the Bureau upon the Bureau’s request.",
+      "page": 17,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 7 days of the Effective Date, the Company Defendant must: a. designate at least one telephone number and email, physical, and postal address as points of contact, which the Bureau may use to communicate with the Company Defendant; b. identify all businesses that offer products or services to consumers for which the Company Defendant is the majority owner, or that the Company Defendant directly or indirectly controls, by all of their names, telephone numbers, and physical, postal, email, and Internet addresses; and c. describe the activities of each such business, including the products and services offered, and the means of advertising, marketing, and sales.",
+      "page": 15,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": 5000000,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

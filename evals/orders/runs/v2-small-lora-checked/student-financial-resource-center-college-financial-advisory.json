@@ -1,0 +1,65 @@
+{
+  "laws": [
+    {
+      "quote": "Plaintiff, the Consumer Financial Protection Bureau (“Bureau”) commenced this civil action on October 29, 2015 under the Consumer Financial Protection Act of 2010 (“CFPA”), 12 U.S.C. §§ 5531, 5536(a)(1), 5564, and 5565, and Regulation P, 12 C.F.R. § 1016.4(a)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Defendants, whether acting directly or indirectly, are permanently restrained from or Assisting Others in any of the following: a. Advertising, marketing, promoting, offering for sale, selling, assisting in the sale of, or providing any Financial Advisory Services",
+      "page": 5,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Defendants, and their officers, agents, servants, employees and attorneys, and all other persons in active concert or participation with them who have actual notice of this Order, whether acting directly or indirectly, in connection with the advertising, marketing, promotion, offering for sale, sale, or performance of any Consumer Financial Product or Service, may not mispresent, or Assist Others ",
+      "page": 6,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Defendants, and their officers, agents, servants, employees and attorneys, and all other persons in active concert or participation with them who have actual notice of this Order, whether acting directly or indirectly, in connection with the advertising, marketing, promotion, offering for sale, sale, or performance of any Consumer Financial Product or Service are hereby permanently restrained and ",
+      "page": 7,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendants, whether acting directly or indirectly, are permanently restrained from or Assisting Others in any of the following: a. Advertising, marketing, promoting, offering for sale, selling, assisting in the sale of, or providing any Financial Advisory Services",
+      "page": 5,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Defendants, and their officers, agents, servants, employees and attorneys, and all other persons in active concert or participation with them who have actual notice of this Order, whether acting directly or indirectly, in connection with the advertising, marketing, promotion, offering for sale, sale, or performance of any Consumer Financial Product or Service, may not mispresent, or Assist Others ",
+      "page": 6,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Defendants must create and retain, for at least ten (10) years from the Effective Date, all documents and records necessary to demonstrate full compliance with each provision of this Order.",
+      "page": 15,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Defendants must create and retain, for at least ten (10) years from the Effective Date, all documents and records necessary to demonstrate full compliance with each provision of this Order.",
+      "page": 15,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Defendants must create and retain, for at least ten (10) years from the Effective Date, all documents and records necessary to demonstrate full compliance with each provision of this Order.",
+      "page": 15,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Defendants must pay a civil money penalty of ten million dollars ($10,000,000) to the Bureau, with post-judgment interest at the legal rate.",
+    "page": 9,
+    "value": 10000000
+  },
+  "redress_usd": {
+    "quote": "A judgment for monetary relief is entered in favor of Plaintiff and against Defendants, jointly and severally, in the amount of $4,738,028 for the purpose of providing redress to Affected Consumers.",
+    "page": 8,
+    "value": 4738028
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

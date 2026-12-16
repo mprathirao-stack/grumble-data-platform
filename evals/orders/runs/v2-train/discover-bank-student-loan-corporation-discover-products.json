@@ -1,0 +1,74 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent's representations as described in paragraphs 19-23 constitute deceptive acts or practices in violation of§§ 1031(a) and 1036(a)(1)(B) of the CFPA, 12 U.S.C. §§ 5531(a), 5536(a)(1)(B).",
+      "page": 8,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Therefore, Respondent violated the FDCPA, 15 U.S.C. § 1692g in its initial collection activity regarding the Defaulted Acquired Loans.",
+      "page": 11,
+      "value": "FDCPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "For numerous Acquired Loans exiting their grace status and entering repayment, Respondent overstated the minimum amount due on the borrowers' online and paper account statements.",
+      "page": 9,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Prior to February 2013, Respondent initiated over 150,000 collection calls to the cellular phone numbers of student-loan borrowers before 8 a.m. or after 9 p.m.",
+      "page": 10,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "Respondent did not provide those borrowers with a Form 1098-E unless the borrowers had also submitted a W-gS form certifying that the loan was used solely to pay for qualified higher-education expenses.",
+      "page": 6,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent, whether acting directly or indirectly, is permanently restrained from: 1. Placing any calls to consumers before 8 a.m. or after 9 p.m.",
+      "page": 12,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, Respondent must submit to the Regional Director for review and determination of non-objection a comprehensive compliance plan",
+      "page": 14,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Require Respondent to issue an account credit equal to the greater of $100 or 10% of the overpayment, up to $500 (the Minimum­Payment-Account Credit).",
+      "page": 17,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Require Respondent to send a letter, which the Enforcement Director has approved, to all Tax-Information Consumers receiving the credits or payments required in subparagraph (a)(ii)",
+      "page": 17,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again one year after the Effective Date, Respondent must submit to the Regional Director an accurate v.rritten compliance progress report (Compliance Report)",
+      "page": 22,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $2.5 million to the Bureau.",
+    "page": 19,
+    "value": 2500000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account not less than $16 million for the purpose of providing redress to Affected Consumers",
+    "page": 15,
+    "value": 16000000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "Termination Date is 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation",
+    "page": 4,
+    "value": 5
+  }
+}

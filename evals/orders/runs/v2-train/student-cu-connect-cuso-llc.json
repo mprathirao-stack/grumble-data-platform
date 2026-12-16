@@ -1,0 +1,42 @@
+{
+  "laws": [
+    {
+      "quote": "alleging violations of section 1036(a)(3) of the CFPA, 12 U.S.C. § 5536(a)(3), which prohibits any person from providing substantial assistance to a covered person or service provider engaging in unfair, deceptive, or abusive acts or practices",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "alleged infirmities in the original creation of the Loans, stemming from alleged unlawful actions or other alleged misconduct, perpetrated at the time of the Loans' origination, that allegedly render the Loans unenforceable",
+      "page": 4,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Cease all collections activities and cease accepting payments from consumers related to any Loan",
+      "page": 6,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "all outstanding balances of all Affected Consumers' Loan accounts, including associated fees, charges, and interest",
+      "page": 7,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "the CUSO will send notifications to the Affected Consumers, by first class mail to the most recently available postal address",
+      "page": 7,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "the CUSO will submit to the Enforcement Director an accurate written compliance progress report",
+      "page": 11,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

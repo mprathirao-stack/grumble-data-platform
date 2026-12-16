@@ -1,0 +1,20 @@
+{
+  "laws": [
+    "CFPA: The Bureau finds that the Bank has engaged in violations of Sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531, 5536, in connection with its third-party service provider’s billing and administration of Identity Protection Products to Customers (as defined below), which occurred during the period between 2003 and August 2012. Sections 1031 and 1036 of the CFPA prohibit 'unfair, deceptive, or abusive' acts or practices. 12 U.S.C. §§ 5531, 5536(a)(1)(B)."
+  ],
+  "conduct": [
+    "deceptive_marketing: The Bank required customers to provide written authorization and personal verification information before credit bureau reports could be accessed, but in many cases, authorization was not obtained or was delayed, leading to billing for services not provided. The Bank's compliance monitoring and service provider management failed to prevent, identify, or correct these billing practices."
+  ],
+  "changes": [
+    "stop_conduct: The Bank and its officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, may not violate, and must take reasonable measures to ensure that its Service Providers, affiliates, and other agents do not violate, Sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531, 5536, regarding the billing and administration of Identity Protection Products.",
+    "compliance_program: The Bank must implement procedures to prevent recurrence of violations, including a comprehensive compliance plan (Compliance Plan) designed to ensure that the Bank’s marketing, servicing, and billing of Identity Protection Products or other similar Add-On Products providing credit monitoring or credit report retrieval services comply with all applicable Federal consumer financial laws and the terms of this Consent Order.",
+    "consumer_remediation: Within 10 days of the Effective Date, the Bank must reserve or deposit into a segregated deposit account $47,900,000 (Estimated Redress), which represents the approximate amount of Customer injury caused by the practices described in Section V, for the purpose of providing redress to Affected Customers as required by this Section.",
+    "consumer_notices: The Redress Plan must include the form of the letter (Redress Notification Letter) to be sent notifying Affected Customers of the redress; and the form of the envelope that will contain the Redress Notification Letter. The letter must include language explaining how the amount of redress was calculated; an explanation of the use of a credit or check as applicable; and a statement that the provision of refund payment is in compliance with the terms of this Consent Order.",
+    "reporting_to_cfpb: The Bank must submit a plan to address the actions necessary and appropriate to achieve compliance with this Consent Order (Action Plan) to the Regional Director for prior determination of supervisory non-objection. The Bank must also submit a compliance progress report (Compliance Report) to the Regional Director within 90 days of the Effective Date and again one year after the Effective Date. After the one-year period, the Bank must submit additional Compliance Reports within 14 days of receiving a written request from the Bureau.",
+    "independent_review: The Bank’s Internal Audit department must periodically conduct an assessment of the Bank’s compliance with the Programs in connection with the marketing, sales, delivery, servicing, and fulfillment of services for Add-On Products. Such assessments must occur within 120 days after the Bank’s receipt of a determination of supervisory non-objection to the Action Plan, and periodically but at least annually thereafter, and the findings shall be memorialized in writing."
+  ],
+  "civil_penalty_usd": "5000000",
+  "redress_usd": "47900000",
+  "disgorgement_usd": "null",
+  "term_years": "null"
+}

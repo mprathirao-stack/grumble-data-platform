@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of the Home Mortgage Disclosure Act (”HMDA”), 12 U.S.C. §§ 2802(3), 2802(5), 2803; Regulation C, 12 C.F.R. §§ 1003.2, 1003.4(a), 1003.4(b), 1003.5",
+      "page": 1,
+      "value": "HMDA"
+    },
+    {
+      "quote": "and the Consumer Financial Protection Act of 2010, 12 U.S.C. § 5536(a)(l)(A), in connection with Defendant's submission of . 2020 HMDA Data to the Bureau.",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Failing to properly collect and record each required data item for each covered loan or application, as required by 12 C.F.R. § 1003 .4, and to submit such data as required under 12 C.F.R. § 1003.5",
+      "page": 4,
+      "value": "data_reporting"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate HMDA, 12 U.S.C. §§ 2801-2810, or Regulation C, 12 C.F.R. part 1003, and is prohibited from:",
+      "page": 3,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Defendant must create and implement a comprehensive compliance plan designed to ensure that Defendant's HMDA reporting complies with all applicable laws that the Bureau enforces",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Defendant shall retain a qualified third-party independent auditor (”HMDA Auditor”) to perform the HMDA data transaction testing, root cause analysis and written reports",
+      "page": 5,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Defendant must submit to the Supervision Director an accurate written compliance progress report (”Compliance Report”) that has been approved by the Board and the HMDA Compliance Subcommittee",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law alleged in the Complaint, Defendant must pay a civil money penalty of $3.95 million to the Bureau.",
+    "page": 11,
+    "value": 3950000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "Defendant must keep a HMDA Compliance Subcommittee in place in accordance with this paragraph of the order for 5 years following the Effective Date.",
+    "page": 5,
+    "value": 5
+  }
+}

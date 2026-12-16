@@ -1,0 +1,23 @@
+{
+  "laws": [
+    "CFPA",
+    "FCRA",
+    "FDCPA"
+  ],
+  "conduct": [
+    "deceptive_marketing",
+    "credit_reporting",
+    "debt_collection"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "consumer_remediation",
+    "consumer_notices",
+    "reporting_to_cfpb"
+  ],
+  "civil_penalty_usd": "12000000",
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

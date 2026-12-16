@@ -1,0 +1,99 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent’s violations of FCRA and Regulation V constitute violations of the CFPA, 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 2,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Respondent is a “covered person” under 12 U.S.C. §§ 5481(5)-(7), 15(A)(i), 15(A)(ix).",
+      "page": 6,
+      "value": "FCRA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent failed to promptly update and correct information it furnished to Consumer Reporting Agencies (CRAs) that it determined was not complete or accurate, and continued to furnish this inaccurate and incomplete information",
+      "page": 2,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent failed to promptly correct the account statuses for nearly 35,000 accounts where it correctly reported paid account status, but later inaccurately reported the accounts were not paid",
+      "page": 8,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent failed to promptly correct the account status or amount past due for approximately 1,500 accounts after determining either the account’s status or amounts past due had been reported inaccurately",
+      "page": 9,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent failed to promptly correct the account balances or amounts past due for nearly 4,000 accounts after determining it was reporting the account balances as less than the amount past due (an illogical combination)",
+      "page": 9,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent failed to promptly correct the account status for roughly 1,000 accounts after determining the account status had been reported inaccurately",
+      "page": 9,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent failed to promptly correct the account status for roughly 1,000 accounts after determining the account status had been reported inaccurately",
+      "page": 10,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate the CFPA, 12 U.S.C. §§ 5531 and 5536; FCRA, 15 U.S.C. § 1681s-2; and Regulation V, 12 C.F.R. §§ 1022.42 and 1022.43, and Appendix E",
+      "page": 16,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must take the following affirmative actions: a. Establish, implement, and maintain reasonable written policies and procedures regarding the accuracy and integrity of the information relating to consumers that Respondent furnishes to a CRA",
+      "page": 17,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must create and begin implementing a comprehensive compliance plan designed to ensure that Respondent’s furnishing of consumer credit information complies with all applicable laws",
+      "page": 19,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must submit to the Supervision Director an accurate written compliance progress report (Compliance Report)",
+      "page": 20,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must create a quarterly credit furnishing report which: a. Documents and compiles all credit reporting issues identified by Respondent’s audit, compliance, legal, information technology, systems engineering, and business units",
+      "page": 18,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must submit to the Bureau a Redress Report detailing the number of consumers and consumer accounts who received redress",
+      "page": 26,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must create and retain the following business records: a. all documents and records necessary to demonstrate full compliance with the Compliance Plan, Redress Plan, and each provision of this Consent Order",
+      "page": 33,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $2,500,000 to the Bureau.",
+    "page": 27,
+    "value": 2500000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account $10,300,000, for the purpose of providing redress to Affected Consumers as required by this Section.",
+    "page": 22,
+    "value": 10300000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 37,
+    "value": 5
+  }
+}

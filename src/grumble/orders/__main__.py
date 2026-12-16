@@ -27,6 +27,7 @@ from grumble.orders import (
     documents,
     evidence,
     extract,
+    finetune,
     library,
     score,
     search,
@@ -93,16 +94,59 @@ def sample_slugs() -> list[str]:
     return [o["slug"] for o in json.loads((EVALS / "sample.json").read_text())["orders"]]
 
 
-def cmd_extract(version: str, endpoint: str) -> int:
+def train_slugs() -> list[str]:
+    return json.loads((EVALS / "train.json").read_text())["orders"]
+
+
+def cmd_train_sample() -> int:
+    """The fine-tuning set (#79): the first readable orders outside the evaluation sample in
+    draw_order with TRAIN_SEED, leaving out any longer than MAX_TRAIN_CHARS."""
+    held_out = set(sample_slugs())
+    readable = {o["slug"] for o in readable_orders()}
+    copy = newest_enforcement_copy()
+    orders = [o for a in documents.read_actions(copy) if (o := documents.choose_order(a))]
+    chosen: list[str] = []
+    too_long = 0
+    for o in documents.draw_order(orders, documents.TRAIN_SEED):
+        if len(chosen) == documents.TRAIN_SIZE:
+            break
+        if o.slug in held_out or o.slug not in readable:
+            continue
+        if sum(len(p) for p in documents.load_pages(ORDERS, o.slug)) > documents.MAX_TRAIN_CHARS:
+            too_long += 1
+            continue
+        chosen.append(o.slug)
+    out = {
+        "source_copy": copy.name,
+        "seed": documents.TRAIN_SEED,
+        "max_chars": documents.MAX_TRAIN_CHARS,
+        "left_out_as_too_long": too_long,
+        "orders": sorted(chosen),
+    }
+    (EVALS / "train.json").write_text(json.dumps(out, indent=2) + "\n")
+    print(f"train-sample: {len(chosen)} orders, none in the evaluation sample")
+    return 0
+
+
+def cmd_extract(version: str, endpoint: str, which: str = "sample") -> int:
+    """Read the evaluation sample's orders (runs/<version>), or the fine-tuning set's
+    (runs/<version>-train), with the local model."""
     prompt = extract.load_prompt(EVALS, version)
-    out = EVALS / "runs" / version
+    out = EVALS / "runs" / (version if which == "sample" else f"{version}-train")
     out.mkdir(parents=True, exist_ok=True)
     (out / "prompt.md").write_text(prompt.text)  # the exact prompt, as the model saw it
     timings: dict[str, float] = {}
+    earlier = out / "run.json"
+    if which == "train" and earlier.exists():  # a restarted run keeps the earlier timings
+        before = json.loads(earlier.read_text())
+        if before["prompt_fingerprint"] == prompt.fingerprint:
+            timings = before["seconds"]
     failed: dict[str, str] = {}
     with httpx.Client(base_url=endpoint, timeout=900) as client:
         model = extract.model_name(client)
-        for slug in sample_slugs():
+        for slug in sample_slugs() if which == "sample" else train_slugs():
+            if (out / f"{slug}.json").exists() and which == "train":
+                continue  # a long run can be restarted; the sample is always read again
             try:
                 record, seconds = extract.extract(
                     client, model, prompt, documents.load_pages(ORDERS, slug)
@@ -443,9 +487,131 @@ def cmd_score(version: str) -> int:
         **total.summary(),
         "verification": score.verification(checked) if verdicts is not None else None,
     }
-    with (EVALS / "results.jsonl").open("a") as f:
+    # the small model's scores (#79) go in their own file: results.jsonl is the reading model's
+    # history, and its last line is the prompt in use
+    into = EVALS / ("finetune" if "-small" in version else "") / "results.jsonl"
+    into.parent.mkdir(exist_ok=True)
+    with into.open("a") as f:
         f.write(json.dumps(result) + "\n")
     print(json.dumps(result, indent=2))
+    return 0
+
+
+LABELS = ("raw", "checked")
+
+
+def adapter_path(labels: str) -> Path:
+    # in the data folder (data-dev/ unless CFPB_DATA_DIR says otherwise): models aren't committed
+    return paths.DATA_DIR / "models" / f"orders-lora-{labels}"
+
+
+def training_labels(version: str, labels: str) -> tuple[dict[str, OrderRecord], dict[str, int]]:
+    """The fine-tuning labels from the large model's readings of the training set (#79): its
+    values whose quote is in the order, and for `checked` only those the verifier agreed with."""
+    run = EVALS / "runs" / f"{version}-train"
+    verdicts = None
+    if labels == "checked":
+        verdicts = json.loads((run / "verify.json").read_text())["orders"]
+    out: dict[str, OrderRecord] = {}
+    read = kept = 0
+    for slug in train_slugs():
+        got = run / f"{slug}.json"
+        if not got.exists():
+            continue  # the large model gave no reading: no example
+        record = OrderRecord.model_validate_json(got.read_text())
+        pages = documents.load_pages(ORDERS, slug)
+        out[slug] = finetune.keep(record, pages, verdicts[slug] if verdicts else None)
+        read += finetune.values(record)
+        kept += finetune.values(out[slug])
+    return out, {"orders": len(out), "values_read": read, "values_kept": kept}
+
+
+def cmd_lora_train(version: str, labels: str) -> int:
+    from transformers import AutoTokenizer
+
+    prompt = extract.load_prompt(EVALS, version)
+    records, counts = training_labels(version, labels)
+    tokenizer = AutoTokenizer.from_pretrained(finetune.BASE, revision=finetune.REVISION)
+    examples = [
+        finetune.example(
+            tokenizer, prompt, slug, documents.load_pages(ORDERS, slug), finetune.as_label(r)
+        )
+        for slug, r in sorted(records.items())
+    ]
+    out = adapter_path(labels)
+    info = finetune.train(examples, out)
+    info |= {"prompt": version, "prompt_fingerprint": prompt.fingerprint, "labels": labels,
+             "label_values": counts}  # fmt: skip
+    folder = EVALS / "finetune"
+    folder.mkdir(exist_ok=True)
+    (folder / f"train-{labels}.json").write_text(json.dumps(info, indent=2) + "\n")
+    print(json.dumps(info, indent=2))
+    return 0
+
+
+def cmd_small_extract(version: str, adapter: str) -> int:
+    """Read the 30 evaluation orders with the small model: prompted only (`none`) or with a
+    trained adapter. Writes runs/<version>-small[-lora-<labels>], which `score` reads."""
+    import torch
+
+    prompt = extract.load_prompt(EVALS, version)
+    name = f"{version}-small" + ("" if adapter == "none" else f"-lora-{adapter}")
+    out = EVALS / "runs" / name
+    out.mkdir(parents=True, exist_ok=True)
+    model, tokenizer = finetune.load(None if adapter == "none" else adapter_path(adapter))
+    torch.cuda.reset_peak_memory_stats()
+    timings: dict[str, float] = {}
+    failed: dict[str, str] = {}
+    for slug in sample_slugs():
+        reply, seconds = finetune.read(model, tokenizer, prompt, documents.load_pages(ORDERS, slug))
+        timings[slug] = round(seconds, 1)
+        try:
+            record = finetune.parse(reply)
+        except ValueError as error:  # pydantic's ValidationError is a ValueError
+            failed[slug] = str(error)[:300]
+            (out / f"{slug}.reply.txt").write_text(finetune.clean(reply))
+            print(f"{slug}: no valid record ({seconds:.0f} s)")
+            continue
+        (out / f"{slug}.json").write_text(record.model_dump_json(indent=2) + "\n")
+        print(f"{slug}: {seconds:.0f} s")
+    model_name = f"{finetune.BASE}@{finetune.REVISION[:12]}" + (
+        "" if adapter == "none" else f" + LoRA ({adapter} labels)"
+    )
+    finetune.write_run(
+        out,
+        {
+            "prompt": version,
+            "prompt_fingerprint": prompt.fingerprint,
+            "model": model_name,
+            "max_tokens": finetune.MAX_NEW_TOKENS,
+            "schema_in_prompt": True,  # see finetune.messages
+            "finished_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            "seconds": timings,
+            "failed": failed,
+            "peak_memory_gb": round(torch.cuda.max_memory_allocated() / 2**30, 1),
+        },
+    )
+    return 0
+
+
+def cmd_small_reparse(name: str) -> int:
+    """Read a small-model run's kept replies again with the current parsing rules (#79): a reply
+    that now gives a valid record is written as one, and run.json's failures are updated."""
+    out = EVALS / "runs" / name
+    run = json.loads((out / "run.json").read_text())
+    fixed = 0
+    for reply in sorted(out.glob("*.reply.txt")):
+        slug = reply.name.removesuffix(".reply.txt")
+        try:
+            record = finetune.parse(reply.read_text())
+        except ValueError as error:
+            run["failed"][slug] = str(error)[:300]
+            continue
+        (out / f"{slug}.json").write_text(record.model_dump_json(indent=2) + "\n")
+        run["failed"].pop(slug, None)
+        fixed += 1
+    finetune.write_run(out, run)
+    print(f"small-reparse: {fixed} replies now valid, {len(run['failed'])} still not")
     return 0
 
 
@@ -458,11 +624,27 @@ def main(argv: list[str] | None = None) -> int:
     ext = sub.add_parser("extract", help="read the sample's orders with the local model")
     ext.add_argument("version", help="a prompt in evals/orders/prompts/, such as v1")
     ext.add_argument(
+        "--set",
+        dest="which",
+        choices=("sample", "train"),
+        default="sample",
+        help="the evaluation sample (default), or the fine-tuning set (#79) into runs/<v>-train",
+    )
+    ext.add_argument(
         "--endpoint",
         default=os.environ.get("GRUMBLE_LLM_ENDPOINT", extract.DEFAULT_ENDPOINT),
         help="an OpenAI-compatible endpoint (default: GRUMBLE_LLM_ENDPOINT, else a local vLLM)",
     )
     sub.add_parser("fetch", help="download every order not stored yet")
+    sub.add_parser("train-sample", help="draw the fine-tuning set (#79), outside the sample")
+    lt = sub.add_parser("lora-train", help="fine-tune the small model on the training set (#79)")
+    lt.add_argument("version")
+    lt.add_argument("labels", choices=LABELS)
+    se = sub.add_parser("small-extract", help="read the sample's orders with the small model")
+    se.add_argument("version")
+    se.add_argument("--adapter", choices=("none", *LABELS), default="none")
+    rp = sub.add_parser("small-reparse", help="read a small-model run's kept replies again")
+    rp.add_argument("name", help="a run folder in evals/orders/runs/, such as v2-small")
     sub.add_parser("index", help="build the search database over every readable order")
     srch = sub.add_parser("search", help="search the orders by words and meaning")
     srch.add_argument("query")
@@ -490,9 +672,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "sample":
         return cmd_sample()
     if args.command == "extract":
-        return cmd_extract(args.version, args.endpoint)
+        return cmd_extract(args.version, args.endpoint, args.which)
     if args.command == "fetch":
         return cmd_fetch()
+    if args.command == "train-sample":
+        return cmd_train_sample()
+    if args.command == "lora-train":
+        return cmd_lora_train(args.version, args.labels)
+    if args.command == "small-extract":
+        return cmd_small_extract(args.version, args.adapter)
+    if args.command == "small-reparse":
+        return cmd_small_reparse(args.name)
     if args.command == "index":
         return cmd_index()
     if args.command == "search":

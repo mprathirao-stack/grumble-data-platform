@@ -1,0 +1,36 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of sections 1031(a) and 1036(a) of the Consumer Financial Protection Act of 2010 (“CFPA”), 12 U.S.C. §§ 5531(a), 5536(a)(1)(B)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "in connection with Synapse’s provision of material services to entities engaged in deposit-taking activities, the transmission or exchange of funds, otherwise acting as a custodian of funds",
+      "page": 1,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Debtor, whether acting directly or indirectly, is permanently enjoined and restrained from: a. Participating in or Assisting Others in advertising, marketing, promoting, offering for sale, selling, or provision of any deposit-taking activities",
+      "page": 6,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "The Trustee shall notify the Bureau of the occurrence of any of the following",
+      "page": 9,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "a civil money penalty in favor of the Bureau and against Debtor is ordered in the amount of $1.00 (One U.S. Dollar)",
+    "page": 7,
+    "value": 1
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

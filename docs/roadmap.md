@@ -186,8 +186,10 @@ Ideas:
   page's facts before it is kept and again when the site is built; 170 of 172 passed in the first
   run (done; [company pages](company-pages.md#the-written-summary),
   [#78](https://github.com/mprathirao-stack/grumble-data-platform/issues/78)).
-- Optional: a small model fine-tuned with LoRA against prompting alone, on the same held-out
-  orders ([#79](https://github.com/mprathirao-stack/grumble-data-platform/issues/79)).
+- A small model fine-tuned with LoRA on 100 orders labelled by the open models, scored on the
+  same 30 orders as the large model: valid records went from 4 of 30 to 28 of 30 and laws F1 from
+  0.21 to 0.84, against 0.98 for the large model (done; [fine-tuning](order-finetune.md),
+  [#79](https://github.com/mprathirao-stack/grumble-data-platform/issues/79)).
 - Themes in the enforcement actions: each action matched by sentence embeddings to a codebook of
   conduct, since unguided clusters followed writing style; 39 of 60 held-out actions read right,
   and payments and account errors became the main theme (done; [themes](themes.md),

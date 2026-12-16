@@ -1,0 +1,64 @@
+{
+  "laws": [
+    {
+      "quote": "in violation of sections 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Thus, Respondent’s representations, as described in Paragraph 15, constitute deceptive acts or practices in violation of sections 1031(a) and 1036(a)(1)(B) of the CFPA",
+      "page": 7,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondent did not inform GAP Consumers at any time whether the LTV limitation applied to them.",
+      "page": 6,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not misrepresent, or assist others in misrepresenting, expressly or impliedly",
+      "page": 10,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent must submit to the Regional Director for review and determination of non-objection a comprehensive compliance plan",
+      "page": 11,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Require Respondent to provide restitution to the approximately 3,493 accounts of Affected Consumers, estimated to be $1,980,873 in payments by check and $7,312,953 in statement credits",
+      "page": 15,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Include the form of the letter (Notification Letter) to be sent notifying Affected Consumers of the restitution",
+      "page": 18,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 22,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $2,500,000 to the Bureau.",
+    "page": 20,
+    "value": 2500000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account $1,980,873, for the purpose of providing restitution paid by check",
+    "page": 15,
+    "value": 1980873
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date.",
+    "page": 28,
+    "value": 5
+  }
+}

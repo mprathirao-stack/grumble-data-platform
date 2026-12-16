@@ -1,0 +1,70 @@
+{
+  "laws": [
+    {
+      "quote": "violating the Electronic Fund Transfer Act (EFTA), 15 U.S.C. § 1693 et seq., and the Remittance Rule, which implements § 919 of EFTA",
+      "page": 1,
+      "value": "EFTA"
+    },
+    {
+      "quote": "engaging in deceptive acts or practices in violation of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent frequently failed to investigate and determine whether a Remittance Rule error occurred after consumers asserted errors and failed to follow the Remittance Rule’s error resolution procedures",
+      "page": 9,
+      "value": "payments_and_transfers"
+    },
+    {
+      "quote": "Respondent therefore violated 12 C.F.R. § 1005.31 when it (1) disclosed an “Estimated Delivery” for the funds; (2) failed to appropriately disclose transfer fees",
+      "page": 14,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent’s representations, as described in Paragraph 42, constitute deceptive acts or practices in violation of sections 1031(a) and 1036(a)(1)(B) of the CFPA",
+      "page": 15,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondent failed to develop and maintain written policies and procedures designed to ensure compliance with error resolution requirements of the Remittance Rule",
+      "page": 11,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate 15 U.S.C. § 1693o, 12 C.F.R. §§ 1005.31, 1005.33, and 1005.34",
+      "page": 18,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Maintain a compliance-management system designed to ensure that Respondents’ Remittance Transfer operations comply with the Remittance Rule, including conducting training and oversight of all agents, employees, and Service Providers",
+      "page": 19,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must submit to the Enforcement Director for review and determination of non-objection a comprehensive compliance plan designed to ensure that Respondent’s Remittance Transfer acts and practices comply",
+      "page": 20,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "All documents and records necessary to demonstrate full compliance with each provision of this Consent Order, including all submissions to the Bureau.",
+      "page": 29,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $1,600,000 to the Bureau.",
+    "page": 23,
+    "value": 1600000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date.",
+    "page": 33,
+    "value": 5
+  }
+}

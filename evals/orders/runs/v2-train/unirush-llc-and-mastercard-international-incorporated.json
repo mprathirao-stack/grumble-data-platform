@@ -1,0 +1,69 @@
+{
+  "laws": [
+    {
+      "quote": "Therefore, MPTS’s pre-conversion testing conduct for the RushCard conversion constituted unfair acts or practices in violation of Sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531, 5536.",
+      "page": 9,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "UniRush failed to apply ACH debit transactions initiated by consumers around the payment processor conversion to cardholder accounts for three weeks.",
+      "page": 12,
+      "value": "payments_and_transfers"
+    },
+    {
+      "quote": "Without providing advance notice to consumers, UniRush used funds consumers subsequently loaded onto their RushCards to offset these negative balances.",
+      "page": 12,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536",
+      "page": 14,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Mastercard must submit to the Enforcement Director for review and determination of non-objection a comprehensive compliance plan",
+      "page": 19,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "UniRush must retain a qualified, independent third-party professional acceptable to the Enforcement Director",
+      "page": 17,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Respondents must provide all relief to consumers required by this Consent Order",
+      "page": 26,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "a Restitution Notification Letter must be mailed or sent via electronic communication to each Affected Consumer",
+      "page": 24,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "each Respondent must submit to the Enforcement Director an accurate written compliance progress report (Compliance Report)",
+      "page": 30,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondents must pay a civil money penalty of $3 million to the Bureau.",
+    "page": 27,
+    "value": 3000000
+  },
+  "redress_usd": {
+    "quote": "Respondents must reserve or deposit into segregated deposit accounts $10 million, for the purpose of providing redress to Affected Consumers",
+    "page": 21,
+    "value": 10000000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date",
+    "page": 35,
+    "value": 5
+  }
+}

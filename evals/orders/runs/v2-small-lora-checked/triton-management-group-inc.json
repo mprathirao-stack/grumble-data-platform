@@ -1,0 +1,59 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau finds the following: 8. Respondents are financial services companies headquartered in Montgomery, Alabama.",
+      "page": 3,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Respondents, through the operating entities, provide, service, and collect on high-cost, short-term, secured and unsecured loans, including payday, title pledge, and installment loans offered to consumers primarily for personal, family, or household purposes.",
+      "page": 3,
+      "value": "TILA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondents’ representations set forth above constitute deceptive acts or practices in violation of the CFPA.",
+      "page": 8,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondents’ representations set forth above constitute deceptive acts or practices in violation of the CFPA.",
+      "page": 8,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondents, and their officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, are prohibited from:",
+      "page": 10,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondents must submit to the Regional Director an accurate written compliance progress report (“Compliance Report”) that has been approved by the Board, which, at a minimum:",
+      "page": 17,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondents must create or, if already created, must retain for at least five years from the Effective Date the following business records:",
+      "page": 18,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondents must pay a civil money penalty of one dollar to the Bureau.",
+    "page": 15,
+    "value": 1
+  },
+  "redress_usd": {
+    "quote": "A judgment for equitable monetary relief is entered in favor of the Bureau and against Respondents in the amount of $1,522,298",
+    "page": 12,
+    "value": 1522298
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five years from the Effective Date.",
+    "page": 21,
+    "value": 5
+  }
+}

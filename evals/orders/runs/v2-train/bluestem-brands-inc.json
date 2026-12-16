@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "Therefore, Bluestem has engaged in unfair acts or practices that violate §§ 1031(c)(1) and 1036(a)(1)(B) of the CFPA.",
+      "page": 7,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Where it received such direct payments, due to operational errors, Bluestem substantially delayed sending some of these consumers' payments to the third-party debt buyers.",
+      "page": 2,
+      "value": "payments_and_transfers"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "after the Effective Date, Bluestem shall not sell accounts for which Bluestem is unable to provide the information and documentation required in Paragraph 29",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Bluestem must submit to the Enforcement Director for review and determination of non-objection a comprehensive compliance plan designed to ensure that Bluestem's Direct Pay practices comply",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Bluestem's policies and procedures shall also be reasonably designed to provide the notice within 12 business days of receiving the payment",
+      "page": 8,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Bluestem must submit to the Enforcement Director an accurate written compliance-progress report (Compliance Report) that has been approved by the Board",
+      "page": 13,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Bluestem must pay a civil money penalty of $200,000 to the Bureau.",
+    "page": 11,
+    "value": 200000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five years from the Effective Date.",
+    "page": 18,
+    "value": 5
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "laws": [
+    "CFPA: 'deceptive acts or practices' under §§ 1031 and 1036 of the Consumer Financial Protection Act of 2010, 12 U.S.C. §§ 5531, 5536"
+  ],
+  "conduct": [
+    "deceptive_marketing: 'Participating Providers, in offering the Deferred-Interest Loan Product, (i) told consumers that the product was a \"no-interest\" loan rather than a deferred-interest loan, or (ii) failed to inform consumers selecting the Deferred-Interest Loan Product that interest would accrue at a rate of 22.98% from the date of purchase if the balance was not paid before the promotional period ended.' (page 5)"
+  ],
+  "changes": [
+    "consumer_remediation: 'Respondent must issue Reimbursement Awards as follows: for any Affected Consumer with an open account... Respondent must work with the Issuing Bank to issue a statement credit or send a reimbursement check... for any Affected Consumer with a closed or inactive account... Respondent must send a reimbursement check...' (page 7)",
+    "compliance_program: 'Respondent must submit to the Enforcement Director a Compliance Plan designed to ensure that the sales and marketing of the deferred-interest product comply with applicable Federal consumer-financial laws and the terms of this Order.' (page 9)",
+    "reporting_to_cfpb: 'Respondent must notify the Bureau of any development that may affect compliance obligations... within 30 days of the Effective Date... and must report any change in the information required to be submitted under Paragraph 46 at least 30 days before the change or as soon as practicable after the learning about the change.' (page 10)",
+    "consumer_notices: 'Respondent must deliver a copy of this Order to each of its Managers and executive officers... and must secure a signed and dated statement acknowledging receipt of a copy of this Order...' (page 11)"
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": "A judgment for equitable monetary relief is entered in favor of the Bureau and against Respondent in the amount of $700,000. (page 6)",
+  "disgorgement_usd": "If the Bureau determines, in its sole discretion, that additional redress is wholly or partially impracticable or otherwise inappropriate, or if funds remain after the additional redress is completed, the Bureau will deposit any remaining funds in the U.S. Treasury as disgorgement. (page 7)",
+  "term_years": 5
+}

@@ -1,0 +1,45 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges that defendant Republic Mortgage lnsurance Company ($dRMIC'' or çfDefendanf') has violated Section 8 of the Real Estate Settlement Procedures Act (dERESPA''), 12 U.S.C. j 2607.",
+      "page": 1,
+      "value": "RESPA"
+    },
+    {
+      "quote": "The Complaint states a claim upon which relief may be granted under Section 8 of RESPA, 12 U.S.C. j 2607, and Sections 1054 and 1055 of the CFPA, 12 U.S.C. jj 5564 and 5565.",
+      "page": 2,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [],
+  "changes": [
+    {
+      "quote": "are hereby permanently restrained and enjoined from: A. Except as otherwise expressly provided herein, participating in any Captive Mortgage Reinsurance Arrangement (dsArrangemenf') for a period of ten years from the date of entry of this Order, by:",
+      "page": 4,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "RMIC shall provide the Bureau Or its designated agent, within sixty (60) calendar days after receiving a written request by the Bureau or its designated agent, with all information reasonably required to administer payment of any funds pursuant to Section 1017(d) of the CFPA.",
+      "page": 7,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "RMIC shall submit written reports, sworn to under penalty of perjury; produce documents for inspection and copying in the form and format by which they are maintained by RMIC; and make available a designated representative of RMIC to appear for deposition.",
+      "page": 7,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "For a period of four (4) years from the date of entry of this Order, RMIC shall notify the CFPB of any changes in corporate structure that may affect compliance obligations arising under this Order",
+      "page": 8,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "RMIC shall pay a total civil money penalty of $100,000 (one-hundred thousand dollars) to the CFPB within thirty (30) days aûer the date of entl.y of this Order",
+    "page": 6,
+    "value": 100000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

@@ -1,0 +1,114 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau finds the following: Respondent is a remittance-transfer provider under EFTA and Regulation E because it provides remittance transfers for consumers in the normal course of businesses. 15 U.S.C. § 1693o-1(g)(3); 12 C.F.R. § 1005.30(f).",
+      "page": 5,
+      "value": "EFTA"
+    },
+    {
+      "quote": "Section 1036(a)(1)(A) of the CFPA prohibits covered persons from offering or providing consumer-financial products or services that are not in conformity with \"Federal consumer financial law.\" 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 17,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Regulation E is a \"Federal consumer financial law.\" 12 U.S.C. § 5481(14); 12 C.F.R. § 1005.1(a).",
+      "page": 17,
+      "value": "EFTA"
+    },
+    {
+      "quote": "EFTA is an \"enumerated consumer law\" and a \"Federal consumer financial law.\" 12 U.S.C. § 5481 (12)(C), (14).",
+      "page": 17,
+      "value": "EFTA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent violated § 1005.33(g)(1)-(g)(2) of the Remittance Rule by Failing to Develop and Maintain Required Written Policies and Procedures for Error Resolution",
+      "page": 6,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent violated §§ 1005.13(b)(1) and 1005.33(g)(2) of Regulation E by Failing to Retain Evidence Demonstrating Compliance with the Remittance Rule’s Error-Resolution Requirements",
+      "page": 8,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent Violated §§ 1005.31(b)(1)(i) and (b)(2)(i) of the Remittance Rule and § 1693o-1(a)(1) of EFTA by Issuing Disclosures Which Did Not Use the Term \"Transfer Amount\" or a \"Substantially Similar\" Term",
+      "page": 12,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent Violated § 1005.31(c)(3) of the Remittance Rule and § 1693o-1(a)(1) of EFTA By Failing to Use Minimum Font Size in Disclosures",
+      "page": 13,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent Violated §§ 1005.31(b)(2)(ii) and (f) of the Remittance Rule, and § 1693o-1(a)(1) and (a)(2)(B)(i)(II) of EFTA by Failing to Accurately Disclose the Date of Funds Availability",
+      "page": 14,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent Violated § 1005.31(f) of the Remittance Rule and §§ 1693o-1(a)(1) and (a)(2)(B)(ii)(I) of EFTA by Failing to Accurately Disclose Sender’s Cancellation Rights",
+      "page": 15,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent Violated § 1005.33(c)(2)(ii) of the Remittance Rule and § 1693o-1(d) of EFTA by Failing to Refund Certain Fees",
+      "page": 16,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "IT IS ORDERED, under §§ 1053 and 1055 of the CFPA, that: Respondent and its officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, in connection with the provision of remittance transfers, are prohibited from offering or providing remittance transfers without complying with the error-resolution requirements of EFTA,",
+      "page": 18,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent, in connection with the provision of remittance transfers, must: a. implement and maintain written policies and procedures designed to ensure compliance with EFTA and the Remittance Rule, including but not limited to written policies and procedures detailing the roles and responsibilities of Respondent’s officers, agents, and employees in complying with error resolution requirements; b.",
+      "page": 21,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: Within 60 days of the Effective Date, Respondent must submit to the Regional Director for review and determination of non-objection a comprehensive compliance plan designed to ensure that Respondent’s remittance transfer acts and practices comply with all applicable federal consumer-financial laws and the terms of this Consent Order (Compliance Plan).",
+      "page": 22,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: Within 10 days of the Effective Date, Respondent must reserve or deposit into a segregated deposit account an amount not less than $29,664.37, for the purpose of providing redress to Affected Consumers as required by this Section.",
+      "page": 25,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: Within 7 days of the Effective Date, Respondent must: a. designate at least one telephone number and email, physical, and postal addresses as points of contact, that the Bureau may use to communicate with Respondent; b. identify all businesses for which Respondent is the majority owner, or that Respondent directly or indirectly controls, by all of their names, telephone",
+      "page": 31,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: Within one year after receiving notice of non-objection to the Compliance Plan, Respondent must submit to the Regional Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board or a committee thereof, sworn to under penalty of perjury, which, at a minimum: a. lists each applicable paragraph and subparagraph of the Or",
+      "page": 32,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order, including but not limited to a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company; the creation or dissolution of a subsidiary, parent, or affiliate that engages in any acts or practic",
+      "page": 30,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Under § 1055(c) of the CFPA, 12 U.S.C. § 5565(c), by reason of the violations of law described in Section IV of this Consent Order, and taking into account the factors in 12 U.S.C. § 5565(c)(3), Respondent must pay a civil money penalty of $700,000 to the Bureau.",
+    "page": 27,
+    "value": 700000
+  },
+  "redress_usd": {
+    "quote": "Within 10 days of the Effective Date, Respondent must reserve or deposit into a segregated deposit account an amount not less than $29,664.37, for the purpose of providing redress to Affected Consumers as required by this Section.",
+    "page": 25,
+    "value": 29664
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of the Consent Order by Respondent, if such action is initiated within 5 years of the Effective Date.",
+    "page": 37,
+    "value": 5
+  }
+}

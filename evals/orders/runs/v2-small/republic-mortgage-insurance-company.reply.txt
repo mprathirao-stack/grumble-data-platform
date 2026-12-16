@@ -1,0 +1,61 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges that defendant Republic Mortgage Insurance Company has violated Section 8 of the Real Estate Settlement Procedures Act (RESPA), 12 U.S.C. § 2607.",
+      "page": 2,
+      "value": "RESPA"
+    },
+    {
+      "quote": "The Bureau and RMIC stipulate and agree to entry of this Order, without trial or final adjudication of any issue of fact or law, to settle and resolve all matters in dispute arising from the conduct of the Defendant alleged in the Complaint to the date of entry of this Order.",
+      "page": 2,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "IT IS THEREFORE ORDERED THAT RMIC, its affiliates, officers, agents, representatives, and employees, and all other persons or entities in active concert or participation with it who receive actual notice of this Order by personal service or otherwise, are hereby permanently restrained and enjoined from: A. Except as otherwise expressly provided herein, participating in any Captive Mortgage Reinsurance Arrangement for a period of ten years from the date of entry of this Order, by: Entering into any such new Arrangement;",
+      "page": 4,
+      "value": "unauthorized_accounts"
+    },
+    {
+      "quote": "B. Giving anything of value to any person pursuant to an agreement that mortgage insurance business shall be referred by such person to RMIC, in violation of Section 8 of RESPA, 12 U.S.C. § 2607, and its implementing regulations.",
+      "page": 4,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Failing to comply with any provision of RESPA, 12 U.S.C. § 2601 et seq., and its implementing regulations.",
+      "page": 5,
+      "value": "unauthorized_accounts"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "IT IS FURTHER ORDERED that, for a period of four (4) years from the date of entry of this Order, RMIC shall notify the CFPB of any changes in corporate structure that may affect compliance obligations arising under this Order, including but not limited to a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor entity;",
+      "page": 8,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "For a period of ten (10) years from the date of entry of this Order, beginning one year from the date of entry of this Order, and each year thereafter, RMIC shall certify in writing to the CFPB that, since the date of entry of this Order, RMIC has complied with subsection A of Section I of this Order.",
+      "page": 9,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that, for a period of six (6) years from the date of entry of this Order, RMIC and its successors and assigns shall retain all records and documents necessary to demonstrate full compliance with this Order, including but not limited to: All contracts reflecting reinsurance policies or arrangements sought or obtained by RMIC following the date of this Order, or otherwise in force as of the date of this Order.",
+      "page": 12,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that RMIC, during the ten (10) years after entry of this Order, shall deliver a copy of this Order to all principals, officers, and directors. RMIC must also deliver copies of this Order to all of its employees, agents, and representatives who had responsibilities or business duties relating to Captive Mortgage Reinsurance Arrangements.",
+      "page": 11,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "RMIC shall pay a total civil money penalty of $100,000 (one-hundred thousand dollars) to the CFPB within thirty (30) days after the date of entry of this Order, in accordance with section 1017(d) of the CFPA, 12 U.S.C. § 5497(d), as directed by the CFPB.",
+    "page": 6,
+    "value": 100000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

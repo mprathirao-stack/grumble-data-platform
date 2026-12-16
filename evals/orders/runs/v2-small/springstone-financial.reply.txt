@@ -1,0 +1,62 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau finds the following: Respondent is located in Westborough, Massachusetts. LendingClub Corporation (LendingClub), which is located in San Francisco, California, acquired Springstone on April 17, 2014. LendingClub facilitates loans to consumers and businesses. During the Relevant Period, Respondent administered the Springstone Patient Financing Program (the Financing Program), which offered consumers loan products for financing health-care services through partner banks who issued and serviced the loan products (Issuing Bank). The Financing Program's loan products are 'consumer financial products or services' under § 1002(5) of the CFPA. 12 U.S.C. § 5481(5). Respondent is a 'covered person' under § 1002(6) of the CFPA. 12 U.S.C. § 5481(6).",
+      "page": 3,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Thus, even if a consumer enrolling in the Deferred-Interest Loan Product through the Provider-Assisted Channel received appropriate written disclosures, some Participating Providers orally provided contradictory or misleading information about the Deferred-Interest Loan Product, causing consumers to misunderstand the product. The representations described in paragraph 23 were material misrepresentations and omissions of fact, likely to mislead consumers, and constituted deceptive and misleading statements and practices in violation of § 1031(a)(1) of the CFPA's prohibition on deceptive acts or practices. 12 U.S.C. §§ 5531, 5536(a)(1)(B).",
+      "page": 5,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "In some instances, Participating Providers in the dental-services market improperly conveyed the terms of the Deferred-Interest Loan Product to consumers. Participating Providers, in offering the Deferred-Interest Loan Product, (i) told consumers that the product was a 'no-interest' loan rather than a deferred-interest loan, or (ii) failed to inform consumers selecting the Deferred-Interest Loan Product that interest would accrue at a rate of 22.98% from the date of purchase if the balance was not paid before the promotional period ended.",
+      "page": 5,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondent's operation of the Provider-Assisted Channel and its failure to adequately train and monitor the Participating Providers resulted in these deceptive and misleading acts and practices.",
+      "page": 5,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "IT IS ORDERED that: Respondent terminated the Deferred-Interest Loan Product that is the subject of this Order in December 2014. Should Respondent market or sell any product substantially similar to the terms and conditions of the Deferred-Interest Loan Product (including retroactive interest) in the future, they must first secure a determination of non-objection from the Bureau.",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Should Respondent seek such a determination, it must submit to the Enforcement Director a Compliance Plan designed to ensure that the sales and marketing of the deferred-interest product comply with applicable Federal consumer-financial laws and the terms of this Order.",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Order, including but not limited to a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company; the creation or dissolution of a subsidiary, parent, or affiliate that engages in any acts or practices subject to this Order; the filing of any bankruptcy or insolvency proceeding by or against Respondent; or a change in Respondent's name or address. Respondent must provide this notice at least 30 days before the development or as soon as practicable after the learning about the development, whichever is sooner.",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must deliver a copy of this Order to each of its Managers and executive officers. For 5 years from the Effective Date, Respondent must deliver a copy of this Order to any business entity resulting from any change in structure referred to in Section VIII and any future Managers and executive officers.",
+      "page": 11,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Respondent must create and retain, for at least 5 years from the Effective Date, all documents and records necessary to demonstrate full compliance with each provision of this Order, including all submissions to the Bureau. Respondent must make the documents identified in Paragraph 51 available to the Bureau upon the Bureau's request.",
+      "page": 12,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 30 days of the Effective Date, Respondent must designate at least one telephone number and email, physical, and postal address as points of contact, which the Bureau may use to communicate with Respondent.",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": 700000,
+  "disgorgement_usd": null,
+  "term_years": 5
+}

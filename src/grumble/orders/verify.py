@@ -105,6 +105,25 @@ def claims(slug: str, record: OrderRecord) -> list[Claim]:
     return out
 
 
+RETRIES = 3  # a server error or dropped connection is tried again, after 10 s, 20 s and 40 s
+
+
+def _post(client: httpx.Client, body: dict, wait: float = 10) -> httpx.Response:
+    """POST a request to the verifier, trying again after a server error or a dropped connection:
+    one passing error shouldn't throw away a check of thousands of values."""
+    for attempt in range(RETRIES + 1):
+        try:
+            r = client.post("/chat/completions", json=body)
+            if r.status_code < 500 or attempt == RETRIES:
+                r.raise_for_status()
+                return r
+        except httpx.TransportError:
+            if attempt == RETRIES:
+                raise
+        time.sleep(wait * 2**attempt)
+    raise AssertionError("unreachable")
+
+
 def ask(client: httpx.Client, guide: str, pages: list[str], claim: Claim) -> dict:
     """The verifier's verdict on one claim: {"supported": bool, "reason": str}."""
     i = claim.found.page - 1
@@ -114,9 +133,9 @@ def ask(client: httpx.Client, guide: str, pages: list[str], claim: Claim) -> dic
     question = QUESTION.format(
         field=claim.field, value=claim.value, quote=claim.found.quote, page=claim.found.page
     )
-    r = client.post(
-        "/chat/completions",
-        json={
+    r = _post(
+        client,
+        {
             "model": VERIFIER_MODEL,
             "temperature": 0,
             "max_tokens": 800,
@@ -130,7 +149,6 @@ def ask(client: httpx.Client, guide: str, pages: list[str], claim: Claim) -> dic
             },
         },
     )
-    r.raise_for_status()
     verdict = json.loads(r.json()["choices"][0]["message"]["content"])
     return {"supported": bool(verdict["supported"]), "reason": str(verdict["reason"])[:300]}
 

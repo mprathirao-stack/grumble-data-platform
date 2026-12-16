@@ -1,0 +1,60 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of the Telemarketing Sales Rule (“TSR”), 16 C.F.R. pt. 310",
+      "page": 2,
+      "value": "TSR"
+    },
+    {
+      "quote": "and sections 1031(a) and 1036(a) of the Consumer Financial Protection Act of 2010 (“CFPA”), 12 U.S.C. §§ 5531(a), 5536(a).",
+      "page": 2,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Since October 27, 2010, Debt Settlement Relief Providers charged consumers tens of millions in alleged unlawful advance fees in transactions in which GCS acted as a third-party account administrator and payment processor.",
+      "page": 3,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are permanently restrained and enjoined from providing substantial assistance or support to any Person, including by providing Account Maintenance Services or Payment Processing",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, Global shall develop and implement an enhanced Compliance Management System",
+      "page": 17,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Global shall secure and retain one or more third-party monitors, not subject to any conflict of interest . . . to conduct an independent review of Global’s business",
+      "page": 18,
+      "value": "independent_review"
+    },
+    {
+      "quote": "each Defendant shall submit to the Enforcement Director an accurate written compliance progress report (“Compliance Report”)",
+      "page": 21,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Defendants shall create, for at least 3 years from the Effective Date, and then retain, for at least 5 years, and make available to the Bureau upon request, the following business records",
+      "page": 22,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Defendants, jointly and severally, shall pay a civil money penalty of $1,000,000 to the Bureau",
+    "page": 16,
+    "value": 1000000
+  },
+  "redress_usd": {
+    "quote": "A judgment for equitable monetary relief is hereby entered in favor of the Bureau and against Defendants, jointly and severally, in the amount of $6,099,000.",
+    "page": 14,
+    "value": 6099000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

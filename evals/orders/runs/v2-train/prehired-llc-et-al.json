@@ -1,0 +1,65 @@
+{
+  "laws": [
+    {
+      "quote": "The Court finds that the acts and practices described in the Complaint are unfair, deceptive, or otherwise unlawful practices and violated 12 U.S.C. §§ 5531(a), (c) and 5536(a)(1)(A), (B)",
+      "page": 6,
+      "value": "CFPA"
+    },
+    {
+      "quote": "the Truth in Lending Act and its implementing Regulation Z (“TILA”), 15 U.S.C. § 1638(a)(2), (3), (4), 12 C.F.R. § 1026.18(b), (d), (e)",
+      "page": 2,
+      "value": "TILA"
+    },
+    {
+      "quote": "and the Fair Debt Collection Practices Act (“FDCPA”), 15 U.S.C. § 1692e, in connection with Prehired Defendants’ unlawful practices in originating, servicing, collecting, and enforcing Income Sharing Agreements",
+      "page": 2,
+      "value": "FDCPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Prehired, LLC made deceptive representations about the ISAs, including that the ISAs were not credit and representing that repayment was contingent on the income of the student.",
+      "page": 5,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Prehired Recruiting, LLC engaged in unfair debt collection practices by seeking to collect debt in a distant forum when the consumers did not live in that forum",
+      "page": 5,
+      "value": "debt_collection"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "from participating in or Assisting Others in advertising, marketing, promotion, offering for sale, selling, or assisting in the sale of, or provision of any Consumer Financial Product or Services",
+      "page": 10,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "the Prehired Defendants and the Trustee are permanently restrained from any attempt to collect, sell, assign, or otherwise transfer any right to collect payment from any consumer",
+      "page": 11,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Any ISA or other agreement Defendant Prehired LLC originated or sold to consumers to finance Vocational Education Services are declared void ab initio",
+      "page": 11,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "the Trustee must notify the Enforcement Director in writing of any such final judgment, order or settlement",
+      "page": 14,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "a civil monetary penalty in favor of the Bureau and against each Defendant is ordered in the amount of $1.00 (One U.S. Dollar)",
+    "page": 13,
+    "value": 1
+  },
+  "redress_usd": {
+    "quote": "A judgment for monetary harm, which includes actual pecuniary losses plus prejudgment interest, is entered in favor of the Plaintiffs and against the Prehired Defendants in the total amount of $3,775,858.63 plus 6% prejudgment interest, $472,390.67, for a total of $4,248,249.30 U.S. Dollars",
+    "page": 12,
+    "value": 4248249
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

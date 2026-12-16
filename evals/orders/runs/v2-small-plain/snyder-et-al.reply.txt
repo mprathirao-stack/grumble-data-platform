@@ -1,0 +1,23 @@
+{
+  "laws": [
+    "CFPA: Consumer Financial Protection Act of 2010, including unfair, deceptive or abusive acts or practices (12 U.S.C. 5531, 5536)"
+  ],
+  "conduct": [
+    "deceptive_marketing",
+    "unauthorized_accounts",
+    "missing_disclosures",
+    "discrimination"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "independent_review",
+    "consumer_notices",
+    "reporting_to_cfpb",
+    "data_reporting"
+  ],
+  "civil_penalty_usd": "500",
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

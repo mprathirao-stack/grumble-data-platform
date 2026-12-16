@@ -1,0 +1,51 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of the Telemarketing Sales Rule (TSR), 16 C.F.R. pt. 310",
+      "page": 1,
+      "value": "TSR"
+    },
+    {
+      "quote": "The Complaint states claims upon which relief can be granted for Defendants' violations of the TSR's assisting-and-facilitating provision, 16 C.F.R. § 310.3(b), and sections 1031(a) and 1036(a)(1) of the CFPA",
+      "page": 2,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Debt Relief Service providers charged at least $11,527,567.26 in alleged unlawful advance fees in transactions in which Meracord acted as a third-party account administrator.",
+      "page": 3,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendants are permanently enjoined from providing account-maintenance or payment-processing services to any provider of a Debt Relief Service or a Mortgage Assistance Relief Service.",
+      "page": 4,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Defendants are permanently enjoined from providing account-maintenance or payment-processing services to any provider of a Debt Relief Service or a Mortgage Assistance Relief Service.",
+      "page": 4,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "For 3 years from the Effective Date, Meracord shall submit a compliance notice, under penalty of perjury, within 14 days of: (a) any change in corporate structure that may affect its compliance with this Consent Order",
+      "page": 7,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 30 days of the Effective Date, Meracord shall deliver a copy of this Consent Order to each of its officers, directors, supervisors, and managers.",
+      "page": 8,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "a judgment for a civil money penalty is entered in favor of the Bureau and against Defendants, jointly and severally, in the amount of $1,376,000.00",
+    "page": 5,
+    "value": 1376000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

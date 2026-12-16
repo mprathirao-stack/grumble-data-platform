@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of the Loan Originator Compensation Rule, 12 C.P.R. § 226.36(d)(l)(i)(2011)",
+      "page": 1,
+      "value": "TILA"
+    },
+    {
+      "quote": "and§ 1036(a) ofthe Consumer Financial Protection Act of2010 (CFPA), 12 U.S.C. § 5536(a)(l)(A)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The Complaint alleges violations of the Loan Originator Compensation Rule, 12 C.P.R. § 226.36(d)(l)(i)(2011)",
+      "page": 1,
+      "value": "mortgage_origination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are permanently enjoined from paying compensation to a Loan Originator in violation of the Truth in Lending Act",
+      "page": 3,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "for 5 years from the Effective Date, RPM must notify the Bureau of any of the following: a dissolution, assignment, sale, merger",
+      "page": 6,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Defendants must create and retain for at least 5 years from the Effective Date all documents and records necessary to demonstrate full compliance",
+      "page": 8,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "a judgment for a civil money penalty is hereby entered in favor of the Bureau and against RPM in the amount of$1,000,000",
+    "page": 4,
+    "value": 1000000
+  },
+  "redress_usd": {
+    "quote": "a judgment for equitable monetary relief is hereby entered in favor of the Bureau and against Defendants, jointly and severally, in the amount of $18,000,000",
+    "page": 3,
+    "value": 18000000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

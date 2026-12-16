@@ -1,0 +1,72 @@
+{
+  "laws": [
+    {
+      "quote": "Enova engaged in unfair acts or practices prohibited under the CFPA by debiting consumers’ bank accounts without authorization and failing to honor loan extensions it granted to consumers.",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Enova’s unauthorized debiting of consumers’ accounts, as described in paragraphs 9 through 21, constitutes an unfair act and practice in violation of section 1031(c) and 1036(a) of the CFPA, 12 U.S.C. §§ 5531(c), 5536(a)(1)(B).",
+      "page": 8,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Enova’s failure to honor loan extensions, as described in paragraphs 23 to 32 constitutes an unfair act and practice in violation of section 1031(c) and 1036(a) of the CFPA, 12 U.S.C. §§ 5531(c), 5536(a)(1)(B).",
+      "page": 9,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Debiting or attempting to debit any consumer’s bank account without having obtained the consumer’s express informed consent",
+      "page": 8,
+      "value": "unauthorized_accounts"
+    },
+    {
+      "quote": "Failing to honor loan extensions granted to consumers",
+      "page": 8,
+      "value": "mortgage_servicing"
+    },
+    {
+      "quote": "Debiting the full payment instead of a loan extension fee to consumers granted a loan extension",
+      "page": 8,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent and its officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, are permanently restrained and enjoined from: i. Debiting or attempting to debit any consumer’s bank account without having obtained the consumer’s express informed consent, and ii. Making or initiating electronic fund transfers from a consumer’s bank account on a recurring basis without: a. obtaining a valid authorization signed or similarly authenticated from the consumer for preauthorized electronic fund transfers from that particular bank account; and b. providing to the consumer a copy of the authorization signed or similarly authenticated by the consumer for preauthorized electronic fund transfers from the consumer’s account.",
+      "page": 8,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "The Board, or a relevant committee thereof, must review all submissions (including plans, reports, programs, policies, and procedures) required by this Consent Order prior to submission to the Bureau.",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order, including but not limited to, a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company; the creation or dissolution of a subsidiary, parent, or affiliate that engages in any acts or practices subject to this Consent Order; the filing of any bankruptcy or insolvency proceeding by or against Respondent; or a change in Respondent’s name or address.",
+      "page": 12,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again one year after the Effective Date, Respondent must submit to the Regional Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 13,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must create, or if already created, must retain for the duration of the Consent Order, the following business records: All documents and records necessary to demonstrate full compliance with each provision of this Consent Order, including all submissions to the Bureau.",
+      "page": 14,
+      "value": "recordkeeping"
+    },
+    {
+      "quote": "Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order...",
+      "page": 12,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": 3200000,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": 5
+}

@@ -1,0 +1,76 @@
+{
+  "laws": [
+    {
+      "quote": "Regulation Z (Truth in Lending), 12 C.F.R. Part 1026, for (a) failing to accurately disclose the finance charge and annual percentage rate",
+      "page": 1,
+      "value": "TILA"
+    },
+    {
+      "quote": "Corporate Respondents have engaged in unfair acts or practices in violation of sections 1031(c)(1) and 1036(a) (1)(B) of the CFPA, 12 U.S.C. §§ 5531(c)(1) and 5536(a) (1)(B).",
+      "page": 10,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "merchant-creditors from whom the Corporate Respondents took assignment provided consumers disclosures that misrepresented the amounts for finance charges and annual percentage rates",
+      "page": 9,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "The financing agreements that Corporate Respondents serviced and collected had finance charges in excess of state usury caps.",
+      "page": 10,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Respondent Colfax gave some consumers statements that failed to include the annual percentage rate, the balance subject to interest rate, how that balance was determined, itemized interest charges",
+      "page": 8,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Corporate Respondents serviced and collected on consumer financing agreements originated in New York, North Carolina, and other states described above.",
+      "page": 10,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "Corporate Respondents hold over 12,000 financing agreements that total about $60 million and are primarily with United States military servicemembers.",
+      "page": 7,
+      "value": "servicemembers"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "shall permanently cease and desist from by any means whatsoever conducting any business, new or otherwise, in any aspect of the field of Consumer Lending",
+      "page": 12,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "shall cease and desist from collecting on any Rome Finance Contracts.",
+      "page": 13,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "the Colfax Trustee will send a notice approved by the Bureau to all Affected Consumers whose financing agreements are subject to collection cessation pursuant to this Consent Order",
+      "page": 13,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "The Trustee shall update the credit reporting agencies (to whom Corporate Respondents routinely furnished information about consumers) to record each Affected Consumer as paid as agreed.",
+      "page": 13,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "each Respondent shall submit to the Enforcement Director an accurate written compliance progress report (Compliance Report)",
+      "page": 18,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "the Colfax Trustee, on behalf of Respondent Colfax, shall pay a civil money penalty of $1.00 to the Bureau, as directed by the Bureau and as set forth herein.",
+    "page": 15,
+    "value": 1
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

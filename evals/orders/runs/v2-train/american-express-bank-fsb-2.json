@@ -1,0 +1,75 @@
+{
+  "laws": [
+    {
+      "quote": "AEBFSB has engaged in violations of sections I 031 and 1036 of the CFP Act, 12 U.S.C. §§ 5531 and 5536, for deceptive and unfair marketing practices",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "AEBFSB vio lated Regulation V and the Fair Credit Reporting Act. 12 C.F.R. § I 022. 138(b)(7).",
+      "page": 9,
+      "value": "FCRA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "for deceptive and unfair marketing practices related to certain credit card add-on products",
+      "page": 1,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "AEBFSB billed Card Members the full amount for lD Protection Products whether or not the Card Member completed the second step.",
+      "page": 7,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "In some cases, failing to provide the mandatory di sclosure under Regu lation V regarding free credit reports to some Card Members.",
+      "page": 8,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "IT IS HEREBY ORDERED that AEBFSB, its officers, agents, servants and empl oyees immediately cease and desist",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "AEBFSB shall correct all violations of law, as described herein, and shall implement procedures to prevent their recurrence.",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 30 days from the Effective Date, AEBFSB shall submit to the Regional Director for non-objection the name and qualifications of an independent third party (''Add-On Review Consultant”)",
+      "page": 12,
+      "value": "independent_review"
+    },
+    {
+      "quote": "AEBFSB shall provide restitution in an amount not less than $ 18,600,000",
+      "page": 14,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "AEBFSB shall submit to the Regional Director for review a plan for mailing refunds, including the proposed text of letters or other communications",
+      "page": 20,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "AEBFSB shall provide a written progress report addressing each provision of this Order and detailing the form , manner, results and dates of any actions taken",
+      "page": 24,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "AEBFSB shall pay civil money penalties of$2,000,000 to the CFPB, in accordance with section 101 7(d) ofthe CFP Act",
+    "page": 23,
+    "value": 2000000
+  },
+  "redress_usd": {
+    "quote": "AEBFSB shall provide restitution in an amount not less than $ 18,600,000, less any restitution made by the Bank prior to the Effective Date of this Order",
+    "page": 14,
+    "value": 18600000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

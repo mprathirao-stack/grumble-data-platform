@@ -1,0 +1,179 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau finds the following: Respondent is a \"covered person\" under 12 U.S.C. §§ 5481(5)-(7), 15(A)(i), 15(A)(ix).",
+      "page": 6,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Respondent’s violations of FCRA and Regulation V constitute violations of the CFPA, 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 7,
+      "value": "CFPA"
+    },
+    {
+      "quote": "FCRA and Regulation V are Federal consumer financial laws. 12 U.S.C. § 5481 (12)(F), (14).",
+      "page": 16,
+      "value": "FCRA"
+    },
+    {
+      "quote": "The FCRA and Regulation V violations include the following: (1) During the COVID-19 pandemic, Respondent allowed consumers to defer payments and promised to continue reporting those consumers as current. But instead, Respondent reported those consumers as delinquent when they did not make payments during the deferral period, in violation of FCRA § 623(a)(1)(F)(ii), 15 U.S.C. § 1681s-2(a)(1)(F)(ii);",
+      "page": 2,
+      "value": "FCRA"
+    },
+    {
+      "quote": "Respondent failed to promptly update and correct information it furnished to Consumer Reporting Agencies (CRAs) that it determined was not complete or accurate, and continued to furnish this inaccurate and incomplete information, in violation of FCRA § 623(a)(2), 15 U.S.C. § 1681s-2(a)(2);",
+      "page": 2,
+      "value": "FCRA"
+    },
+    {
+      "quote": "Section 623(b)(2) of FCRA requires furnishers to investigate, review, and report the results of Indirect Disputes to CRAs.",
+      "page": 10,
+      "value": "FCRA"
+    },
+    {
+      "quote": "Regulation V, 12 C.F.R. § 1022.42(a)-(b), requires furnishers to establish and implement written policies and procedures regarding the accuracy and integrity of the information furnished to CRAs;",
+      "page": 11,
+      "value": "FCRA"
+    },
+    {
+      "quote": "Regulation V requires a furnisher, after receiving a dispute notice from a consumer, to conduct a reasonable investigation with respect to the disputed information.",
+      "page": 13,
+      "value": "FCRA"
+    },
+    {
+      "quote": "Regulation V states that after receiving a dispute notice from a consumer, the furnisher must complete its investigation of the dispute and report the results of the investigation to the consumer before the expiration of the period under section 611(a)(1) of FCRA (15 U.S.C. 1681i(a)(1)), within which a consumer reporting agency would be required to complete its action if the consumer had elected to dispute the information under that section.",
+      "page": 14,
+      "value": "FCRA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "During the COVID-19 pandemic, Respondent allowed consumers to defer payments and promised to continue reporting those consumers as current. But instead, Respondent reported those consumers as delinquent when they did not make payments during the deferral period, in violation of FCRA § 623(a)(1)(F)(ii), 15 U.S.C. § 1681s-2(a)(1)(F)(ii);",
+      "page": 2,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent failed to promptly update and correct information it furnished to Consumer Reporting Agencies (CRAs) that it determined was not complete or accurate, and continued to furnish this inaccurate and incomplete information, in violation of FCRA § 623(a)(2), 15 U.S.C. § 1681s-2(a)(2);",
+      "page": 2,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent failed to complete indirect dispute investigations and report the results of the investigations to CRAs before the expiration of the period under § 611(a)(1)(A), in violation of FCRA § 623(b)(2), 15 U.S.C. § 1681s-2(b)(2);",
+      "page": 2,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent failed to establish and implement reasonable written policies and procedures regarding the accuracy and integrity of the information it furnished to CRAs, or consider and incorporate, as appropriate, the guidelines in Appendix E of the Furnisher Rule, in violation of Regulation V, 12 C.F.R. §§ 1022.42(a)-(b);",
+      "page": 2,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent failed to conduct reasonable investigations of direct disputes in violation of Regulation V, 12 C.F.R. § 1022.43(e)(1);",
+      "page": 2,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent failed to complete its investigations of direct disputes and report the results to consumers within the period required by Regulation V, 12 C.F.R. § 1022.43(e)(3), and further violated Regulation V by failing to establish and implement appropriate internal controls regarding the accuracy and integrity of information about consumers furnished to CRAs.",
+      "page": 2,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent required anyone making a Direct Dispute of furnished information to Respondent to verify their identity in two different ways, a more rigorous verification method than legally required. By requiring identity verification that exceeded FCRA requirements, Respondent violated Regulation V by failing to consider the potential impact of its policies and procedures on consumers, such as the burden and potential deterrent effects resulting from its heightened identity verification requirements.",
+      "page": 12,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent failed to retain Direct Dispute letters as required by Regulation V for disputes for which Respondent sent a templated response. Instead, Respondent relied on its system notes to document that response letters were sent out on time and with accurate information. Respondent’s failure to retain those documents violated Regulation V’s guidance to consider and incorporate into its policies, if appropriate, that Respondent maintain records for a reasonable period of time, not less than any applicable recordkeeping requirement, to substantiate the accuracy of any information that Respondent furnishes about consumers that is subject to a Direct Dispute.",
+      "page": 12,
+      "value": "credit_reporting"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Upon determination that information Respondent furnished to a CRA is not complete or accurate, Respondent must (i) promptly correct that information or otherwise update the account to eliminate any incompleteness or inaccuracy, and (ii) shall not thereafter furnish to a CRA any of the information that remains incomplete or inaccurate;",
+      "page": 16,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Upon receipt of a Direct Dispute or notice of an Indirect Dispute, Respondent must conduct reasonable and timely investigations.",
+      "page": 16,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Establish, implement, and maintain reasonable written policies and procedures regarding the accuracy and integrity of the information relating to consumers that Respondent furnishes to a CRA, which must specifically include processes for identifying and promptly correcting systemic errors in Respondent’s credit report furnishing system;",
+      "page": 17,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Establish, implement, and maintain policies and procedures for correcting or updating a tradeline when Respondent determines that it has furnished inaccurate or incomplete information, including documenting Respondent’s root cause analysis of the inaccurate or incomplete furnishing and its process for determining the appropriate correction or update;",
+      "page": 17,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Examine, and where necessary, establish and implement changes to, Respondent’s policies and procedures and the practices of its employees to ensure that its employees properly route, categorize, investigate, and respond to all direct and indirect credit reporting disputes;",
+      "page": 17,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Retain all Direct Disputes, supporting documentation, and response letters for at least five years;",
+      "page": 17,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "On a monthly basis, take reasonable steps to identify and resolve any errors after furnishing Metro 2 files to CRAs, and resolve identified errors in Respondent’s Metro 2 files promptly after discovering the error or suppress any affected fields until such time as they are corrected.",
+      "page": 17,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent will create a quarterly credit furnishing report which: Documents and compiles all credit reporting issues identified by Respondent’s audit, compliance, legal, information technology, systems engineering, and business units;",
+      "page": 18,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must implement and adhere to the steps, recommendations, deadlines and timeframes outlined in the Compliance Plan.",
+      "page": 19,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent must create and begin implementing a comprehensive compliance plan designed to ensure that Respondent’s furnishing of consumer credit information complies with all applicable laws that the Bureau enforces, including Federal consumer financial laws, and the terms of this Consent Order (Compliance Plan).",
+      "page": 19,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must submit to the Supervision Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board, and which, at a minimum: describes the steps that Respondent’s Board and Chief Executive Officer have taken to reasonably assess whether Respondent is complying with the Redress Plan, Compliance Plan, and each applicable paragraph and subparagraph of the Order;",
+      "page": 20,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order, including but not limited to a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company;",
+      "page": 30,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must report any change in the information required to be submitted under Paragraph 76 at least 30 days before the change or as soon as practicable after the learning about the change, whichever is sooner.",
+      "page": 31,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must make the documents identified in Paragraph 83 available to the Bureau upon the Bureau’s request.",
+      "page": 33,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Under § 1055(c) of the CFPA, 12 U.S.C. § 5565(c), by reason of the violations of law described in Section IV of this Consent Order, Respondent must pay a civil money penalty of $2,500,000 to the Bureau.",
+    "page": 27,
+    "value": 2500000
+  },
+  "redress_usd": {
+    "quote": "Within 10 days of the Effective Date, Respondent must reserve or deposit into a segregated deposit account $10,300,000, for the purpose of providing redress to Affected Consumers as required by this Section.",
+    "page": 22,
+    "value": 10300000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of the Consent Order by Respondent if such action is initiated within 5 years of the Effective Date.",
+    "page": 37,
+    "value": 5
+  }
+}

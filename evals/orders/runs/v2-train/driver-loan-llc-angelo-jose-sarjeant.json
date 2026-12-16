@@ -1,0 +1,61 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges deceptive acts and practices in violation of § 1036(a)(1)(B) of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. § 5536(a)(1)(B)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "in connection with the advertising, marketing, promotion, offering for sale, sale, or performance of any Consumer Financial Product or Service, may not misrepresent, or Assist Others in misrepresenting, expressly or impliedly, any fact material to consumers",
+      "page": 9,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendants, whether acting directly or indirectly, are permanently banned from participating in or Assisting Others in advertising, marketing, promoting, offering for sale, selling, or providing any Deposit-Taking Activity.",
+      "page": 8,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "may not misrepresent, or Assist Others in misrepresenting, expressly or impliedly, any fact material to consumers, including but not limited to total costs and any material restrictions, limitations, or conditions.",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "a judgment for monetary relief and damages is entered in favor of the Bureau and against Defendants, jointly and severally, for the full amount Defendants received from consumers who purchased their advertised Consumer Financial Products and Services",
+      "page": 11,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "the Redress Plan must include: (1) the template of the communication (Redress Notification Letter) that will be sent notifying Affected Consumers of the redress",
+      "page": 16,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Defendants must retain, at their own expense, the services of an independent certified accounting firm (Firm), within 15 days after the Enforcement Director’s non-objections under Paragraph 14, to determine compliance with the Redress Plan.",
+      "page": 19,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date and again one year after the Effective Date, each Defendant must submit to the Enforcement Director an accurate written compliance progress report sworn to under penalty of perjury (Compliance Report)",
+      "page": 26,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "must create, for at least 5 years from the Effective Date, all documents and records necessary to demonstrate full compliance with each provision of this Order, including all submissions to the Bureau.",
+      "page": 29,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "a judgment for a civil money penalty is entered in favor of the Bureau and against Defendants Driver Loan, LLC and Angelo Jose Sarjeant, jointly and severally, in the amount of $100,000.",
+    "page": 20,
+    "value": 100000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

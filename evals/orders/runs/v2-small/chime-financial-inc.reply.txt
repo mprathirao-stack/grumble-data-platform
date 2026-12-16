@@ -1,0 +1,62 @@
+{
+  "laws": [
+    {
+      "quote": "Chime violated §§ 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536, by failing to provide refunds of balances remaining in certain accounts after closure within a reasonable amount of time.",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Under §§ 1053 and 1055 of the CFPA, 12 U.S.C. §§ 5563, 5565, the Bureau issues this Consent Order (Consent Order).",
+      "page": 2,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Chime violated §§ 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536, by failing to provide refunds of balances remaining in certain accounts after closure within a reasonable amount of time.",
+      "page": 1,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "IT IS ORDERED, under §§ 1053 and 1055 of the CFPA, that: Chime and its officers, agents, servants, employees, and attorneys, and all other persons in active concert or participation with them who receive actual notice of this Consent Order, whether acting directly or indirectly, may not violate §§ 1031 and 1036 of the CFPA, and are prohibited from unfairly failing to provide refund checks for closed accounts within a reasonable amount of time.",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: Within 60 days of the Effective Date, Respondent must create and implement a comprehensive compliance plan designed to ensure that Respondent’s post-closure account-refund practices comply with all applicable laws that the Bureau enforces, including Federal consumer financial laws, and the terms of this Consent Order (Compliance Plan).",
+      "page": 8,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: One year after the Effective Date, Respondent must submit to the Enforcement Director an accurate written compliance progress report that has been approved by the Board, the accuracy of which is sworn to under penalty of perjury, and which, at a minimum: describes the steps that Respondent’s Board has taken to reasonably assess whether Respondent is complying with the Redress Plan, Compliance Plan, and each applicable paragraph and subparagraph of this Consent Order;",
+      "page": 9,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order, including but not limited to a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company; the creation or dissolution of a subsidiary, parent, or affiliate that engages in any acts or practices subject to this Consent Order; the filing of any bankruptcy or insolvency proceeding by or against Respondent; or a change in Respondent’s name or address.",
+      "page": 19,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must provide all submissions, requests, communications, or other documents relating to this Consent Order in writing, with the subject line, \"In re Chime Financial, Inc., File No. 2024-CFPB-0002,\" and send them by email to Enforcement_Compliance@cfpb.gov addressed as follows: ATTN: Enforcement Director",
+      "page": 24,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: Within 14 days of receipt of a written request from the Bureau, Respondent must submit additional compliance reports or other requested information, which must be made under penalty of perjury; provide sworn testimony; or produce documents.",
+      "page": 24,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: Respondent must deliver a copy of this Consent Order to any business entity resulting from any change in structure referred to in Section XI, any future Board members and executive officers, as well as to any managers, employees, service providers, or other agents and representatives who will have responsibilities related to the subject matter of the Consent Order before they assume their responsibilities.",
+      "page": 21,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": 3250000,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

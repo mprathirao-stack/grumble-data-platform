@@ -1,0 +1,77 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau has commenced this action under sections 1031(a), 1036(a)(1), 1054(a), and 1061 of the CFPA, 12 U.S.C. §§ 5531(a), 5536(a)(1), 55644*, 5581, and under the Telemarketing and Consumer Fraud and Abuse Prevention Act, 15 U.S.C. §§ 6102(c)(2), 6105(d).",
+      "page": 6,
+      "value": "CFPA"
+    },
+    {
+      "quote": "ADSS'S acts or practices violate the TSR, 16 C.F.R. § 310.4(a)(5)(i), because, from October 27, 2010 to February 28, 2013, ADSS charged fees in consideration for debt-relief services in advance of settling consumers' debts.",
+      "page": 7,
+      "value": "TSR"
+    },
+    {
+      "quote": "ADSS'S acts or practices are deceptive acts or practices in telemarketing that violate the TSR, 16 C.F.R. § 310.3(a)(1)(ii), because, from late 2008 to February 28, 2013, ADSS routinely failed to disclose the material restriction, limitation, or condition that it is nearly impossible for ADSS to renegotiate, settle, reduce, or otherwise alter the terms of debts under $700.",
+      "page": 8,
+      "value": "TSR"
+    },
+    {
+      "quote": "ADSS'S acts or practices are deceptive acts or practices in telemarketing that violate the TSR, 16 C.F.R. § 310.3(a)(2)(ii), (x), because, from late 2008 to February 28, 2013, ADSS routinely represented, directly or indirectly, expressly or by implication, that it will likely renegotiate, settle, reduce, or otherwise alter the terms of consumers' debts within the first three to six months after consumers enroll in a debt-relief program with ADSS although, in truth, ADSS is not likely to do so.",
+      "page": 8,
+      "value": "TSR"
+    },
+    {
+      "quote": "ADSS'S acts or practices are abusive acts or practices that violate the CFPA, 12 U.S.C. § 5536(a)(1)(B), because, from late 2008 to February 28, 2013, ADSS has knowingly enrolled in its debt-relief programs consumers whose financial conditions make it highly unlikely that they can complete the programs, and ADSS has nonetheless collected fees from consumers who had inadequate income to complete their debt-settlement programs.",
+      "page": 9,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "ADSS charged fees in consideration for debt-relief services in advance of settling consumers' debts.",
+      "page": 7,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "ADSS routinely failed to disclose the material restriction, limitation, or condition that it is nearly impossible for ADSS to renegotiate, settle, reduce, or otherwise alter the terms of debts under $700.",
+      "page": 8,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "ADSS routinely represented, directly or indirectly, expressly or by implication, that it will likely renegotiate, settle, reduce, or otherwise alter the terms of consumers' debts within the first three to six months after consumers enroll in a debt-relief program with ADSS although, in truth, ADSS is not likely to do so.",
+      "page": 8,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "ADSS has knowingly enrolled in its debt-relief programs consumers whose financial conditions make it highly unlikely that they can complete the programs, and ADSS has nonetheless collected fees from consumers who had inadequate income to complete their debt-settlement programs.",
+      "page": 9,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendants are permanently restrained and enjoined from: a. Advertising, marketing, promoting, offering for sale, or selling any debt-relief product or service; and b. Assisting others engaged in advertising, marketing, promoting, offering for sale, or selling any debt-relief product or service.",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "For a period of two (2) years from the date of entry of this Order, ADSS agrees to be subject to the Bureau's supervisory authority under 12 U.S.C. § 5514.",
+      "page": 14,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "For a period of two (2) years from the date of entry of this Order, the Defendants must submit a compliance notice, sworn under penalty of perjury, within fourteen (14) days of: a. for ADSS, any change in: (i) any designated point of contact; (ii) the structure of ADSS that may affect compliance obligations arising under this Order, including: creation, incorporation, or other organization; a dissolution, assignment, sale, merger, or other action; or a change in the business name or address. b. for Dipanni, any change in: (i) name, including aliases or fictitious names, or residence address; or (ii) title or role in any business activity, including any business for which Dipanni performs services whether as an employee, officer, or otherwise, and any entity in which Dipanni has any ownership interest, and identify its name, physical address, and Internet address, if any.",
+      "page": 15,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "For a period of two (2) years from the date of entry of this Order, ADSS must maintain the following Records: accounting records showing the revenues from all goods or services sold, all costs incurred in generating those revenues, and the resulting net profit or loss; personal records showing, for each person providing services, whether as an employee or otherwise, that person's: name, addresses, telephone numbers, job title or position, dates of service, and, if applicable, the reason for termination; customer files containing the names, addresses, phone numbers, dollar amounts paid, to the extent such information is obtained in the ordinary course of business; complaints and refund requests (whether received directly, indirectly, or through any third party) and any responses to those complaints or requests; copies of all sales scripts, training materials, advertisements, direct mail solicitations, contracts sent to consumers, or other marketing materials; and all records and documents necessary to demonstrate full compliance with each provision of this Order, including all submissions to the Bureau.",
+      "page": 16,
+      "value": "compliance_program"
+    }
+  ],
+  "civil_penalty_usd": 15000,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

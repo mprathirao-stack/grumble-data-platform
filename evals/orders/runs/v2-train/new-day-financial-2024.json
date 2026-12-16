@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "identified the following violations of law: deceptive acts or practices under §§ 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Net Benefit Worksheets that NewDay provided to borrowers in North Carolina and Maine up through 2020, and Minnesota up through 2018, misstated how a consumer’s “previous” monthly mortgage payment would compare to a “new” monthly mortgage payment",
+      "page": 5,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate §§ 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536, and are prohibited from:",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 30 days of the Effective Date, Respondent must create and implement a comprehensive compliance plan designed to ensure that Respondent’s mortgage lending activities comply with all applicable laws",
+      "page": 8,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "One year after the Effective Date, Respondent must submit to the Supervision Director an accurate written compliance progress report (Compliance Report)",
+      "page": 9,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "mortgage loan products that consumers can file a complaint with the Bureau and provide the applicable telephone, website, and mailing information to do so.",
+      "page": 20,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $2,250,000 to the Bureau.",
+    "page": 11,
+    "value": 2250000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 23,
+    "value": 5
+  }
+}

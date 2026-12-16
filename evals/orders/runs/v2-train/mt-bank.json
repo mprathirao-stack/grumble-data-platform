@@ -1,0 +1,74 @@
+{
+  "laws": [
+    {
+      "quote": "in violation of Sections 1031(a) and 1036(a)(1)(B) of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a) and 5536(a)(1)(B)",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "and the Truth in Savings Act, 12 U.S.C. §§ 4301-4313, and Sections 1030.8(a)(1) and (a)(2) of its implementing Regulation DD",
+      "page": 1,
+      "value": "TISA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent's failure to disclose these facts in its advertising and marketing, in light of the representations made, was a deceptive act or practice.",
+      "page": 7,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "None of the advertisements for Free Checking disclosed either the minimum activity requirement or the automatic conversion of a Free Checking account to an M&T First account after 90 days of inactivity.",
+      "page": 5,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent assessed approximately $2.94 million in fees through the imposition of monthly maintenance fees on these converted accounts and collected from consumers approximately $2.045 million of those fees.",
+      "page": 6,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "in connection with the advertising, marketing, and promotion of free checking accounts may not misrepresent, or assist others in misrepresenting, expressly or impliedly",
+      "page": 8,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "shall implement procedures to prevent reoccurrence of the acts or practices that gave rise to this Consent Order",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "The Redress Plan shall, at a minimum, require Respondent to refund each Affected Consumer the sum of all monthly maintenance fees paid under the terms and conditions of the M&T First account",
+      "page": 12,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "the form of the letter (Redress Notification Letter) to be sent notifying Affected Consumers of the redress",
+      "page": 13,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 90 days from completion of the Redress Plan, Respondent shall submit a Redress Plan Report to the Regional Director",
+      "page": 13,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $200,000 to the Bureau.",
+    "page": 15,
+    "value": 200000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account $2.045 million, which represents the approximate amount of consumer injury",
+    "page": 10,
+    "value": 2045000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "The Consent Order will terminate 5 years from the Effective Date",
+    "page": 22,
+    "value": 5
+  }
+}

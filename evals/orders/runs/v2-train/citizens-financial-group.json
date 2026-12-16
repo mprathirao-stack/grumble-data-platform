@@ -1,0 +1,70 @@
+{
+  "laws": [
+    {
+      "quote": "Thus, the Banks engaged in unfair acts and practices in violation of Sections 1036(a)(1)(B) and 1031(c)(1) of the CFPA.",
+      "page": 7,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The Banks' practice for resolving Deposit Discrepancies resulted in consumers receiving less than full credit for their deposits and caused substantial injury to consumers.",
+      "page": 7,
+      "value": "other"
+    },
+    {
+      "quote": "Respondents represented, expressly or impliedly, that consumer deposits were subject to verification; and that the Banks would take steps to ensure consumers were credited with the correct deposit amount.",
+      "page": 8,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate, including by taking reasonable measures to ensure that their Service Providers, Affiliates, and other agents do not violate, Sections 1031 and 1036 of the CFPA",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, the Compliance Committee must submit a Compliance Plan to the Regional Director for review and determination of non-objection.",
+      "page": 10,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Require Respondents to retain an independent third party consultant or auditor (``Redress Plan Consultant''), acceptable to the Regional Director",
+      "page": 15,
+      "value": "independent_review"
+    },
+    {
+      "quote": "For any open account, Respondents must provide a credit of the Redress Amount posted to the Affected Consumer's account",
+      "page": 16,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Include the form of the letter or other communication (``Redress Notification Letter'') to be sent notifying Affected Customers of the redress",
+      "page": 15,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again one year after the Effective Date, Respondents must submit to the Regional Director an accurate written compliance progress report",
+      "page": 22,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondents must create, for at least 5 years from the Effective Date, the following business records",
+      "page": 23,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondents must pay a civil money penalty of $7.5 million to the Bureau.",
+    "page": 19,
+    "value": 7500000
+  },
+  "redress_usd": {
+    "quote": "Respondents must reserve or deposit into a segregated deposit account an amount not less than $11 million for the purpose of providing redress to Affected Consumers",
+    "page": 14,
+    "value": 11000000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

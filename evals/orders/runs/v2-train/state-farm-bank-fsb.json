@@ -1,0 +1,56 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent obtained consumer reports without a permissible purpose in violation of § 604(f) of the Fair Credit Reporting Act (FCRA), 15 U.S.C. § 1681b(f)",
+      "page": 1,
+      "value": "FCRA"
+    },
+    {
+      "quote": "These FCRA violations also constitute independent violations of the Consumer Financial Protection Act (CFPA), 12 U.S.C. §§ 5536(a)(1)(A).",
+      "page": 2,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent obtained consumer reports of consumers who were not seeking an extension of credit from or involved in any form of credit transaction, account review, or account collection",
+      "page": 6,
+      "value": "other"
+    },
+    {
+      "quote": "Respondent furnished inaccurate information to CRAs, including furnishing account information for the wrong consumer, reporting current accounts as delinquent",
+      "page": 8,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Respondent did not clearly and conspicuously specify to consumers an address at which consumers could notify it that furnished information was inaccurate.",
+      "page": 8,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate §§ 604(f), 623(a)(1)(A), 623(a)(2), or 623(a)(3) of FCRA or Regulation V, 12 CFR 1022.42(a).",
+      "page": 13,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must also implement and maintain reasonable written policies, procedures, and processes",
+      "page": 13,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "comprehensive compliance plan designed to ensure that Respondent's consumer credit reporting activities comply with all applicable Federal consumer financial laws",
+      "page": 15,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "Duration of the Order: This Consent Order will terminate 5 years from the Effective Date.",
+    "page": 23,
+    "value": 5
+  }
+}

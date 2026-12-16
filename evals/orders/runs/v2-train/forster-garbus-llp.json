@@ -1,0 +1,51 @@
+{
+  "laws": [
+    {
+      "quote": "Defendant violated § 807(3) and 807(10) of the Fair Debt Collection Practices Act (FDCPA), 15 U.S.C. § 1692e(3), (10)",
+      "page": 1,
+      "value": "FDCPA"
+    },
+    {
+      "quote": "and §§ 1031(a) and 1036(a) of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1)(A)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The Complaint alleges that, in connection with its debt-collection activities, Defendant violated § 807(3) and 807(10) of the Fair Debt Collection Practices Act",
+      "page": 1,
+      "value": "debt_collection"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "permanently restrained and enjoined from: a. violating §§ 807(3) and 807(10) of the FDCPA, 15 U.S.C. §§ 1692e(3), 1692e(10)",
+      "page": 4,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "In connection with Collection Suits, Defendant must maintain effective processes, systems, and controls to prohibit the assessment of fees,",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Defendant must submit to the Enforcement Director an accurate written compliance progress report (Compliance Report) sworn to under penalty of perjury",
+      "page": 15,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Defendant must create, for at least 5 years from the Effective Date, all documents and records necessary to demonstrate full compliance with each provision of this Order",
+      "page": 17,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law alleged in the Complaint, and taking into account Defendant's inability to pay, Defendant must pay a civil money penalty of $100,000 to the Bureau",
+    "page": 10,
+    "value": 100000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

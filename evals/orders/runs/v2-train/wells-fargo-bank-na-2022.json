@@ -1,0 +1,74 @@
+{
+  "laws": [
+    {
+      "quote": "Thus, Respondent engaged in unfair acts and practices in violation of §§ 1036(a)(1)(B) and 1031(c)(1) of the CFPA.",
+      "page": 12,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent also assessed borrowers erroneous fees and interest because of technology, audit, and compliance failures.",
+      "page": 6,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Respondent's mortgage servicing operations experienced other errors that resulted in Respondent assessing borrowers unwarranted charges and fees in various situations",
+      "page": 11,
+      "value": "mortgage_servicing"
+    },
+    {
+      "quote": "Respondent's automobile-loan-servicing systems experienced a number of failures that caused Respondent to incorrectly apply borrowers' payments",
+      "page": 5,
+      "value": "payments_and_transfers"
+    },
+    {
+      "quote": "In addition, Respondent made other repossession-related errors, such as failing to provide legally required information to certain borrowers.",
+      "page": 7,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent's representations and actions, as described in paragraphs 38 through 40, constitute deceptive acts or practices in violation of §§ 1031(a), and 1036(a)(1)(B) of the CFPA",
+      "page": 14,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondent's typical practice was to freeze the customer's entire deposit account, along with the customer's other accounts.",
+      "page": 12,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent may not charge Authorized-Positive Overdraft Fees on consumer debit card purchases or ATM withdrawals, as described in paragraphs 43-44.",
+      "page": 17,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "The Board will have the ultimate responsibility for proper and sound management of Respondent and for ensuring Respondent's compliance with the laws that the Bureau enforces and with this Consent Order.",
+      "page": 18,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must refund to customers approximately $205 million in Overdraft fees, reflecting Authorized-Positive Overdraft Fees that were charged and not reversed or refunded since January 1, 2021.",
+      "page": 20,
+      "value": "consumer_remediation"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $1.7 billion ($1,700,000,000) to the Bureau.",
+    "page": 21,
+    "value": 1700000000
+  },
+  "redress_usd": {
+    "quote": "Respondent must refund to customers approximately $205 million in Overdraft fees, reflecting Authorized-Positive Overdraft Fees that were charged and not reversed or refunded since January 1, 2021.",
+    "page": 20,
+    "value": 205000000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "or (ii) three years from the Effective Date. The Consent Order will otherwise remain effective and enforceable",
+    "page": 30,
+    "value": 3
+  }
+}

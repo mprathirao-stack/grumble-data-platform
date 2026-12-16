@@ -1,0 +1,65 @@
+{
+  "laws": [
+    {
+      "quote": "has identified violations of § 1014.3 of the Mortgage Acts and Practices—Advertising Rule (MAP Rule or Regulation N), 12 C.F.R. § 1014.3",
+      "page": 1,
+      "value": "MAP"
+    },
+    {
+      "quote": "§ 1026.24 of Regulation Z, 12 C.F.R. § 1026.24, the implementing regulation of the Truth in Lending Act (TILA), 15 U.S.C. §§ 1601–1667f",
+      "page": 1,
+      "value": "TILA"
+    },
+    {
+      "quote": "NWEC’s violations of the MAP Rule and Regulation Z, described in Paragraphs 83 to 100, constitute violations of § 1036(a)(1)(A) of the CFPA.",
+      "page": 29,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "NWEC distributed numerous mortgage advertisements during the Relevant Period that contained false, misleading, and inaccurate statements",
+      "page": 10,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "numerous NWEC direct-mail mortgage advertisements represented that no payment was required but did not state that this did not include amounts for taxes and insurance premiums",
+      "page": 28,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate 12 C.F.R. § 1014.3 and 12 C.F.R. § 1026.24, and in connection with the advertising, marketing, promotion, or offering for sale of any mortgage credit product, are restrained from misrepresenting",
+      "page": 29,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent must submit to the Enforcement Director for review and determination of non-objection a comprehensive compliance plan",
+      "page": 33,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must submit to the Enforcement Director an accurate written compliance progress report (Compliance Report) that has been approved by Respondent’s executive officers",
+      "page": 40,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must comply with the recordkeeping requirements of 12 C.F.R. § 1014.5, including but not limited to keeping, for a period of twenty-four months",
+      "page": 42,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $140,000 to the Bureau.",
+    "page": 36,
+    "value": 140000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "All other requirements under this Consent Order will terminate 5 years from the Effective Date",
+    "page": 48,
+    "value": 5
+  }
+}

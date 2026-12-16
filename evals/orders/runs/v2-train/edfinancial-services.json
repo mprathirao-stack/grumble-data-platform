@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent engaged in deceptive acts and practices in violation of §§ 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1)(B)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent made five types of misleading statements to FFELP borrowers concerning PSLF from at least January 1, 2017 through at least February 2021.",
+      "page": 9,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not make any misrepresentations to FFELP Consumers, expressly or impliedly, about PSLF, including eligibility requirements for PSLF",
+      "page": 16,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "provide an accurate and complete notification to all FFELP Consumers about the PSLF Limited Waiver",
+      "page": 17,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "a comprehensive compliance plan designed to ensure that Respondent's student loan servicing for FFELP loans complies with all applicable Federal consumer financial laws and the terms of this Consent Order",
+      "page": 24,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again one year after the Effective Date, Respondent must submit to the Regional Director an accurate written compliance progress report",
+      "page": 29,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $1 million to the Bureau.",
+    "page": 25,
+    "value": 1000000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date",
+    "page": 36,
+    "value": 5
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "laws": [
+    {
+      "quote": "engaging in unfair acts or practices by charging interest on late payments of Loss Damage Waiver fees without the knowledge or consent of the consumer",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent charges interest on LDW fees without Clearly and Conspicuously disclosing the material terms and conditions to consumers",
+      "page": 8,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent and its officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, in connection with the origination and servicing of auto loans, are permanently restrained and enjoined from charging interest on LDW fees without Clearly and Conspicuously disclosing the material terms and conditions to consumers",
+      "page": 8,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must submit to the Enforcement Director for review and non-objection a comprehensive written plan for providing redress consistent with this Consent Order (Redress Plan)",
+      "page": 8,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Respondent must submit to the Enforcement Director an accurate written compliance progress report (Compliance Report)",
+      "page": 15,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay the Bureau a $50,000 civil money penalty.",
+    "page": 11,
+    "value": 50000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit $168,162 into a segregated deposit account for the purpose of providing redress to Affected Consumers as required by this Section.",
+    "page": 8,
+    "value": 168162
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of the Consent Order by Respondent.",
+    "page": 23,
+    "value": 5
+  }
+}

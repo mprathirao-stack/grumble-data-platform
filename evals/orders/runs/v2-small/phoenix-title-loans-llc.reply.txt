@@ -1,0 +1,62 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent failed to disclose a corresponding annual percentage rate when advertising a periodic interest rate in violation of section 144(c) of the Truth in Lending Act (TILA), 15 U.S.C. § 1664(c), the Consumer Financial Protection Act (CFPA), 12 U.S.C. § 5536(a)(1)(A), and TILA's implementing Regulation Z, 12 C.F.R. § 1026.24(c).",
+      "page": 1,
+      "value": "TILA"
+    },
+    {
+      "quote": "Respondent's failure to express its finance charge as an annual percentage rate on its Internet advertisement is in violation of TILA and Regulation Z, which require that when an advertisement for closed end credit 'states a rate of finance charge, it shall state the rate as an 'annual percentage rate,' using that term.' 12 C.F.R. § 1026.24(c); see also 15 U.S.C. § 1664(c).",
+      "page": 6,
+      "value": "TILA"
+    },
+    {
+      "quote": "Respondent's failure to comply with the advertising requirements of TILA and Regulation Z constitutes a violation of section 1036(a)(1)(A) of the CFPA, 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 18,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent's Internet advertisement failed to disclose a corresponding annual percentage rate for the advertised monthly rates of finance. The advertisement also failed to use the term 'annual percentage rate' or its common abbreviation 'APR.'",
+      "page": 5,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondent and its members, officers, agents, servants, employees and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, may not violate section 144(c) of TILA, 15 U.S.C. § 1664(c), TILA's implementing Regulation Z, 12 C.F.R. § 1026.24(c), or section 1036(a)(1)(A) of the CFPA, 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 6,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 30 days of the Effective Date, Respondent must submit to the Enforcement Director for review and determination of non-objection a comprehensive compliance plan designed to ensure that Respondent's title lending practices comply with all applicable Federal consumer financial laws and the terms of this Consent Order (Compliance Plan).",
+      "page": 7,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order, including but not limited to, a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company; the creation or dissolution of a subsidiary, parent, or affiliate that engages in any acts or practices subject to this Consent Order; the filing of any bankruptcy or insolvency proceeding by or against Respondent; or a change in Respondent's name or address.",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again one year after the Effective Date, Respondent must submit to the Enforcement Director an accurate written compliance progress report (Compliance Report), which, at a minimum: describes in detail the manner and form in which Respondent has complied with this Consent Order;",
+      "page": 11,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 30 days of the Effective Date, Respondent must deliver a copy of this Consent Order to each of its members and executive officers, as well as to any managers, employees, Service Providers, or other agents and representatives who have responsibilities related to the subject matter of the Consent Order.",
+      "page": 11,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "For 5 years from the Effective Date, Respondent must deliver a copy of this Consent Order to any business entity resulting from any change in structure referred to in Section VIII, any future members and executive officers, as well as to any managers, employees, Service Providers, or other agents and representatives who will have responsibilities related to the subject matter of the Consent Order before they assume their responsibilities.",
+      "page": 11,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": 40000,
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": 5
+}

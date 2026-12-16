@@ -1,0 +1,20 @@
+{
+  "laws": [
+    "FCRA"
+  ],
+  "conduct": [
+    "credit_reporting",
+    "missing_disclosures"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "consumer_remediation",
+    "consumer_notices",
+    "reporting_to_cfpb"
+  ],
+  "civil_penalty_usd": "2500000",
+  "redress_usd": "10300000",
+  "disgorgement_usd": null,
+  "term_years": 5
+}

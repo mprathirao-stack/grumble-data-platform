@@ -1,0 +1,60 @@
+{
+  "laws": [
+    {
+      "quote": "The misrepresentations described in paragraphs 14 and 15 above also constitute deceptive acts or practices in violation of Sections 1031 and 1036 of the CFPA, 12 U.S.C §§ 5531, 5536.",
+      "page": 5,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Morgan Drexen’s and Ledda’s acts or practices described above violate the TSR, 16 C.F.R. § 310.4(a)(5)(i) and (ii), and are abusive acts or practices in telemarketing.",
+      "page": 4,
+      "value": "TSR"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Morgan Drexen represented, directly or indirectly, expressly and by implication, that consumers would not be charged an up-front fee for obtaining debt relief services",
+      "page": 4,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Morgan Drexen charged consumers up-front fees for debt relief services and retained between 85% - 95% of all fees paid by consumers.",
+      "page": 4,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Ledda, whether acting directly or indirectly, in connection with the advertising, marketing, promotion, offering for sale, sale, or performance of any consumer financial product or service, is hereby permanently restrained and enjoined from misrepresenting",
+      "page": 10,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Ledda, whether acting directly or indirectly, is permanently restrained and enjoined from: a. Participating in telemarketing or assisting others engaged in telemarketing a consumer financial product or service",
+      "page": 10,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Ledda must notify CFPB of any development that may affect compliance obligations arising under this Order, including but not limited to, a dissolution, assignment, sale, merger, or other action",
+      "page": 17,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Ledda must create, for at least five (5) years from the entry of this Order, the following business records",
+      "page": 19,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Within ten (10) days of the Effective Date, Ledda must pay the $1.00 civil money penalty by wire transfer to CFPB or CFPB’s agent",
+    "page": 14,
+    "value": 1
+  },
+  "redress_usd": {
+    "quote": "Ledda is ordered to pay $500,000 toward the judgment provided for in Paragraph 30 within ten (10) days of the Court’s entry of this Order by wire transfer to CFPB",
+    "page": 13,
+    "value": 500000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

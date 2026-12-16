@@ -1,0 +1,77 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau finds that the Bank has engaged in violations of Sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531, 5536, in connection with its third-party service provider’s billing and administration of Identity Protection Products to Customers (as defined below), which occurred during the period between 2003 and August 2012.",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Sections 1031 and 1036 of the CFPA prohibit \"unfair, deceptive, or abusive\" acts or practices. 12 U.S.C. §§ 5531, 5536(a)(1)(B).",
+      "page": 6,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Among other reasons, a credit reporting agency may release a credit report in accordance with a consumer’s \"written instructions.\" 15 U.S.C. § 1681b(a)(2).",
+      "page": 5,
+      "value": "FCRA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The Bank’s compliance monitoring, Service Provider management and quality assurance failed to prevent, identify, or correct the billing for services that were not provided.",
+      "page": 13,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "The billing of Identity Protection Product fees and acceptance of payments of such fees while failing to provide credit monitoring and credit report retrieval services has resulted in substantial injury to approximately 420,115 consumers in the amount estimated to be $47.9 million for Identity Protection Products.",
+      "page": 15,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "In many cases, however, some time passed before a Customer’s authorization was obtained, or a Customer’s authorization was never obtained. In other instances, Customers provided their authorization, but one or more credit reporting agencies could not process the authorization if they were unable to match the Customer’s identification information with the agency’s own records.",
+      "page": 6,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "The Bank must correct all violations of law, as described in this Consent Order, and must implement procedures to prevent their recurrence.",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "The Bank must submit to the Regional Director a comprehensive compliance plan (Compliance Plan) designed to ensure that the Bank’s marketing, servicing, and billing of Identity Protection Products or other similar Add-On Products providing credit monitoring or credit report retrieval services comply with all applicable Federal consumer financial laws and the terms of this Consent Order.",
+      "page": 8,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, the Bank must submit a plan to address the actions that are necessary and appropriate to achieve compliance with this Consent Order (Action Plan).",
+      "page": 9,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "The Compliance Committee will be responsible for monitoring and coordinating the Bank’s compliance with the provisions of this Consent Order, and approving measures necessary to ensure compliance with this Consent Order (unless other specific approvals are required).",
+      "page": 13,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Within 120 days of the Effective Date, and thereafter within 30 days after the end of each calendar quarter, the Compliance Committee will submit a written progress report to the Board setting forth in detail the actions taken to comply with this Consent Order, and the results and status of those actions.",
+      "page": 13,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "The Bank must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order, including but not limited to, a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company;",
+      "page": 22,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, and again one year after the Effective Date, the Bank must submit to the Regional Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board, which, at a minimum: Describes in detail the manner and form in which the Bank has complied with this Consent Order;",
+      "page": 23,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": 5000000,
+  "redress_usd": 47900000,
+  "disgorgement_usd": null,
+  "term_years": null
+}

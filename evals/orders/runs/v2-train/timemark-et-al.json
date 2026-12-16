@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of the Telemarketing and Consumer Fraud and Abuse Prevention Act, 15 U.S.C. §§ 6101 et seq., and its implementing rule, the Telemarketing Sales Rule (TSR)",
+      "page": 1,
+      "value": "TSR"
+    },
+    {
+      "quote": "as well as violations of Section 1036(a)(1)(A) of the Consumer Financial Protection Act (CFPA), 12 U.S.C. § 5536(a)(1)(A)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Defendants requested and received payment of fees or consideration from consumers for such services before (1) they had renegotiated, settled, reduced, or otherwise altered the terms of at least one debt",
+      "page": 2,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendants, whether acting directly or indirectly, are permanently restrained from: a. advertising, marketing, promoting, offering for sale, selling, or providing any Debt-Relief Service",
+      "page": 4,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "receiving any remuneration or other consideration from, holding any ownership interest in, providing services to, or working in any capacity for any Person engaged in",
+      "page": 4,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "each Defendant must submit to the Enforcement Director an accurate written compliance progress report sworn to under penalty of perjury (Compliance Report)",
+      "page": 11,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "a judgment for a civil money penalty is entered in favor of the Bureau and against each Defendant, in the amount of $1",
+    "page": 7,
+    "value": 1
+  },
+  "redress_usd": {
+    "quote": "a. Corporate Defendant must pay $5,000; b. Individual Defendant Mark Nagler must pay $7,000; c. Individual Defendant Casey Gassaway must pay $10,000.",
+    "page": 5,
+    "value": 22000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

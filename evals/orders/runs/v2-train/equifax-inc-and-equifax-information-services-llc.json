@@ -1,0 +1,65 @@
+{
+  "laws": [
+    {
+      "quote": "Therefore, Respondent's actions violated section 611(a)(1) of the FCRA, 15 U.S.C. § 1681i(a)(1).",
+      "page": 24,
+      "value": "FCRA"
+    },
+    {
+      "quote": "Respondent therefore engaged in unfair acts and practices, in violation of the CFPA. 12 U.S.C. §§ 5531(c), 5536(a)(1)(B).",
+      "page": 30,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent's flawed Dispute policies and processes as well as other technology failures resulted in inaccurate or incomplete information remaining on Consumer Files to the detriment of millions of consumers.",
+      "page": 3,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Equifax failed in some instances to timely block the reporting of identity-theft related information in consumers' files and failed to provide consumers with required identity theft notifications and information",
+      "page": 4,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate Sections 605B, 607(b), or 611(a)(1-6) of the FCRA, 15 U.S.C. §§ 1681c-2, 1681e(b), 1681i(a)(1)-(6), or Sections 1031 and 1036 of the CFPA",
+      "page": 40,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must establish, implement. and maintain a comprehensive compliance plan designed to ensure that Respondent's conduct regarding (1) the Reinvestigation of Disputes, (2) the monitoring of coding changes",
+      "page": 60,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must retain a qualified third-party consultant with expertise in consumer testing to perform testing to ensure appropriate consumer understanding of the relevant interfaces or communications.",
+      "page": 55,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Processes for ensuring consumers are notified of the reinsertion of any information deleted as a result of a Reinvestigation",
+      "page": 52,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "One year after the Effective Date and yearly thereafter, Respondent must submit to the Supervision Director an accurate written compliance progress report (Compliance Report)",
+      "page": 62,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law described in Section V of this Consent Order, Respondent must pay a civil money penalty of $15 million to the Bureau.",
+    "page": 63,
+    "value": 15000000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Testing Completion Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 73,
+    "value": 5
+  }
+}

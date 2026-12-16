@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of § 1036(a)(1)(B) of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. § 5536(a)(1)(B)",
+      "page": 2,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "may not misrepresent, or Assist Others in misrepresenting, expressly or impliedly, any fact material to consumers, including but not limited to estimated home values to consumers",
+      "page": 5,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not: a. violate §§ 1031 or 1036(a)(1)(B) of the CFPA, 12 U.S.C. §§ 5531, 5536(a)(1)(B)",
+      "page": 5,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "a comprehensive compliance plan designed to ensure that Defendant’s advertising of reverse-mortgage credit products complies with the terms of this Order (Compliance Plan)",
+      "page": 6,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "The Redress Plan must include the process for providing redress totaling $173,400 to Affected Consumers by mailing a certified or bank check.",
+      "page": 9,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "The Redress Plan must include: (1) the form of the letter (Redress Notification Letter) to be sent notifying Affected Consumers of the redress",
+      "page": 9,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Defendant must submit to the Regional Director an accurate written compliance progress report (Compliance Report), sworn to under penalty of perjury",
+      "page": 14,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Defendant must pay a civil money penalty of $1,100,000 to the Bureau.",
+    "page": 11,
+    "value": 1100000
+  },
+  "redress_usd": {
+    "quote": "Defendant must reserve or deposit into a segregated deposit account $173,400 for the purpose of providing redress to Affected Consumers",
+    "page": 9,
+    "value": 173400
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

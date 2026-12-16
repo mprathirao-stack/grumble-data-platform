@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of (1) the Telemarketing and Consumer Fraud and Abuse Prevention Act, 15 U.S.C. §§ 6101–6108, and the Telemarketing Sales Rule (TSR), 16 C.F.R. pt. 310",
+      "page": 1,
+      "value": "TSR"
+    },
+    {
+      "quote": "the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(a), 5536(a)(1)",
+      "page": 2,
+      "value": "CFPA"
+    },
+    {
+      "quote": "the Fair Business Practices Act (FBPA), O.C.G.A. §§ 10-1-390 et seq., in connection with the marketing, sale, and provision of debt-relief and credit-repair services",
+      "page": 2,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "any person who paid an advance fee in alleged violation of 16 C.F.R. § 310.4(a)(2) or (a)(5)(i), or who paid fees in excess of 7.5 percent of the amount paid for distribution to creditors",
+      "page": 3,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "offering, marketing, selling, or providing any Debt-Relief Service or Debt-Adjusting Service; and d. offering, marketing, selling, or providing any Credit-Repair Service",
+      "page": 8,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "are permanently enjoined and restrained from misrepresenting any material aspect of the product or service, whether express or implied",
+      "page": 10,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "each Defendant must submit to the Bureau and the Georgia Department of Law an accurate written compliance progress report sworn to under penalty of perjury (Compliance Report)",
+      "page": 21,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "a judgment for a civil money penalty is entered in favor of the Bureau and against Defendants in the amount of $150,001",
+    "page": 13,
+    "value": 150001
+  },
+  "redress_usd": {
+    "quote": "A judgment for equitable monetary relief is entered in favor of the Plaintiffs and against Defendants, jointly and severally, in the amount of $30,457,853 for the purpose of providing redress to Affected Consumers",
+    "page": 11,
+    "value": 30457853
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

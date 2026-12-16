@@ -1,0 +1,84 @@
+{
+  "laws": [
+    {
+      "quote": "failed to send acknowledgment notices and failed to send resolution letters within the required periods, in violation of the Truth in Lending Act (TILA), 15 U.S.C. §§ 1601 et seq.",
+      "page": 1,
+      "value": "TILA"
+    },
+    {
+      "quote": "by violating TILA and its implementing Regulation Z, violated the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. § 5536(a)(1)(A)",
+      "page": 2,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "engaged in deceptive acts or practices through representations that misled consumers to expect that purchases of Apple devices made with Apple Card would be automatically enrolled in ACMI",
+      "page": 2,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Respondent made hundreds of Adverse Reports to CRAs regarding amounts disputed in Billing Error Notices prior to completing the requirements for Billing Error resolution.",
+      "page": 18,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "These mistakes caused Respondent to fail to send approximately 157,000 Acknowledgment Notices to consumers within the Required Period or to send Acknowledgment Notices at all.",
+      "page": 16,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Through its delay in resolving disputes, Respondent violated the CFPA’s prohibition on unfair acts or practices.",
+      "page": 21,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536; TILA, 15 U.S.C. §§ 1643 and 1666",
+      "page": 25,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, Respondent must create and implement a comprehensive compliance plan designed to ensure that Respondent’s offering of Apple Card complies with all applicable laws",
+      "page": 32,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent shall ensure redress is provided to each Affected Consumer in an amount equal to the total disputed amount of the Transaction at issue in the Redress Dispute",
+      "page": 35,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Provide an additional notice (Reinvestigation Notice) to all Apple Card users who submitted Redress Disputes received by Respondent prior to September 22, 2021",
+      "page": 28,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "One year after the Effective Date, Respondent must submit to the Supervision Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 33,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "All documents and records necessary to demonstrate full compliance with the Compliance Plan, Redress Plan, and each provision of this Consent Order",
+      "page": 46,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law described in Section V of this Consent Order, Respondent must pay a civil money penalty of $45 million to the Bureau.",
+    "page": 41,
+    "value": 45000000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $19.8 million for the purpose of providing redress to Affected Consumers as required by this Section.",
+    "page": 35,
+    "value": 19800000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date",
+    "page": 51,
+    "value": 5
+  }
+}

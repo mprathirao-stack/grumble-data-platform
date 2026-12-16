@@ -1,0 +1,64 @@
+{
+  "laws": [
+    {
+      "quote": "has identified the following violations of the Fair Credit Reporting Act (FCRA), 15 U.S.C. §§ 1681 et seq., its implementing Regulation V, 12 C.F.R. §§ 1022.40-43",
+      "page": 1,
+      "value": "FCRA"
+    },
+    {
+      "quote": "Therefore, Respondent’s violations of the FCRA and Regulation V, described above, constitute violations of section 1036(a)(1)(A) of the CFPA.",
+      "page": 27,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent failed to promptly correct information furnished to Consumer Reporting Agencies (CRAs) after it determined the furnished information was not complete or accurate, in violation of the FCRA",
+      "page": 1,
+      "value": "credit_reporting"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate the CFPA, 12 U.S.C. §§ 5531 and 5536; the FCRA, 15 U.S.C. § 1681s-2; and Regulation V, 12 C.F.R. §§ 1022.42 and 1022.43",
+      "page": 27,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 90 days of the Effective Date, Respondent must create and implement a comprehensive compliance plan",
+      "page": 30,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "The Redress Plan must: a. Provide that Respondent will pay $150 to each Affected Consumer",
+      "page": 34,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "Include the form of the letter and envelope to be sent notifying Affected Consumers who are entitled to redress of their right to redress (Redress Notice)",
+      "page": 34,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "One year after the Effective Date, Respondent must submit to the Supervision Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 31,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law described in Section IV of this Consent Order, Respondent must pay a civil money penalty of $20 million to the Bureau.",
+    "page": 38,
+    "value": 20000000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account $7.76 million for the purpose of providing redress to Affected Consumers as required by this Section.",
+    "page": 33,
+    "value": 7760000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 47,
+    "value": 5
+  }
+}

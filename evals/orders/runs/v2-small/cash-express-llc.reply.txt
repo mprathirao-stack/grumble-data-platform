@@ -1,0 +1,113 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau finds the following: Cash Express is a Tennessee limited liability company with a principal place of business in Cookeville, Tennessee. Respondent offers, provides, and collects on loans to consumers, including high-cost, short-term loans, such as payday and title loans. It also offers and provides check-cashing services to consumers. The loans and check-cashing services that Respondent provides are \"consumer financial product[s] or service[s]\" under the CFPA, 12 U.S.C. § 5481(5), (15)(A)(i), (15)(A)(x). Respondent is a \"covered person\" as that term is defined by 12 U.S.C. § 5481(6).",
+      "page": 5,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Respondent's representations, as described in Paragraphs 9-14, constitute deceptive acts or practices in violation of §§ 1031 (a) and 1036(a)(1)(8) of the CFPA, 12 U.S.C. §§ 5531 (a), 5536(a)(1)(8).",
+      "page": 6,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Respondent's representations, as described in Paragraphs 20-22, constitute deceptive acts or practices in violation of §§ 1031 (a) and 1036(a)(1)(B) of the CFPA, 12 U.S.C. §§ 5531 (a), 5536(a)(1)(B).",
+      "page": 7,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Respondent's acts and practices, as described in Paragraphs 25-31, thus constitute abusive acts and practices in violation of §§ 1031 (d)(2)(A) and 1036(a)(1)(8) of the CFPA. 12 U.S.C. §§ 5531 (d)(2)(A), 5536(a)(1)(B).",
+      "page": 9,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "When consumers defaulted on loans they owed to Respondent, Respondent mailed a series of collections letters to those consumers. Some of the consumers to whom Respondent mailed these letters were consumers with Time-Barred Debt-debts that were past the relevant statute of limitations. Until April 2016, Cash Express employees mailed over 19,000 collection letters to 11,315 consumers who owed Time-Barred Debt. The vast majority of these 19,000 collection letters threatened, directly or implicitly, to take legal action against the consumers in court if the consumers did not pay their past due amount.",
+      "page": 5,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "In fact, at the time these collection letters were sent, the relevant states' limitations periods for enforcing such debts in court had expired. Cash Express only rarely brought suit against consumers over Time-Barred Debt. Specifically, during the Relevant Period, Cash Express sued only 5 consumers out of more than 11,000 to whom it sent letters attempting to collect on Time-Barred Debt.",
+      "page": 6,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "Until at least September 2015, in consumer loan applications, privacy policy disclosures, collection letters, and loan agreements, Respondent represented that Respondent may furnish information about borrowers to CRAs. For example, Cash Express's loan application contained bolded language stating, \"Notice of Furnishing Negative Information,\" informing applicants that \"We may report information about your account to credit bureaus. Late payments, missed payments, or other defaults on your account may be reflected in your credit report.\"",
+      "page": 7,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "In fact, Respondent did not furnish information to CRAs during the Relevant Period. Respondent's statements were likely to mislead consumers acting reasonably under the circumstances into believing that Respondent would report consumers' late payments to CRAs. The representations were material to consumers because such reporting can negatively affect consumers' ability to obtain credit and may also affect the ability of consumers to obtain insurance, employment, or housing.",
+      "page": 7,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "Until at least February 2016, whenever consumers visited Respondent's stores for check-cashing services, Respondent instructed employees to determine whether the consumers owed money to Respondent, for example from a previous loan. If consumers did owe money from previous loans, Respondent's employees were required to exercise Set-off, by keeping some or all of the check proceeds to satisfy consumers' outstanding debt.",
+      "page": 8,
+      "value": "payments_and_transfers"
+    },
+    {
+      "quote": "Respondent's application and deferred presentment and signature agreements contained disclosures that Respondent may exercise Set-off. Consumers signed an acknowledgment in Respondent's application that they had received these disclosures. However, Respondent instructed employees not to disclose, at any time during the check-cashing transaction, that Cash Express would deduct any previously owed amounts from the consumer's check proceeds.",
+      "page": 8,
+      "value": "payments_and_transfers"
+    },
+    {
+      "quote": "Respondent took unreasonable advantage of the consumers' lack of understanding that Respondent would withhold a portion, or the entire amount, of the checks the consumers intended to cash. Respondent capitalized on this misunderstanding by making sure that employees physically kept the check away from the consumer until the transactions (the check-cashing transaction and the debt-payment transaction) were complete. This practice nullified Respondent's Set-off disclosures.",
+      "page": 9,
+      "value": "payments_and_transfers"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "IT IS ORDERED, under §§ 1053 and 1055 of the CFPA, that: Respondent and its officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, may not deduct debt payments from consumers' checks tendered for cashing unless, at the time of the check cashing transaction, Respondent clearly and prominently disclose to the consumer the request for a debt payment and the consumer affirmatively consents to the debt payment in writing before the transaction is completed.",
+      "page": 10,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: Respondent must submit to the Regional Director for review and determination of non-objection, a comprehensive compliance plan designed to ensure that Respondent's offering of loans, debt collection, and check-cashing complies with all applicable laws the Bureau enforces and the terms of this Consent Order (\"Compliance Plan\").",
+      "page": 11,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "IT IS FURTHER ORDERED that: Respondent must notify the Bureau of any development that may affect compliance obligations arising under this Consent Order, including but not limited to, a dissolution, assignment, sale, merger, or other action that would result in the emergence of a successor company; the creation or dissolution of a subsidiary, parent, or affiliate that engages in any acts or practices subject to this Consent Order; the filing of any bankruptcy or insolvency proceeding by or against Respondent; or a change in Respondent's name or address.",
+      "page": 18,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 90 days of receiving notice of non-objection to the Compliance Plan, and again one year after receiving notice of non-objection to the Compliance Plan, Respondent must submit to the Regional Director an accurate written compliance progress report (\"Compliance Report\") that has been approved by the Managers, which, at a minimum: lists each applicable paragraph and subparagraph of the Order and describes in detail the manner and form in which Respondent has complied with each such paragraph and subparagraph of this Consent Order;",
+      "page": 18,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Within 30 days of the Effective Date, Respondent must deliver a copy of this Consent Order to each of its Managers and executive officers, as well as to any managers, employees, service providers, or other agents and representatives who have responsibilities related to the subject matter of this Consent Order.",
+      "page": 20,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "For 5 years from the Effective Date, Respondent must deliver a copy of this Consent Order to any business entity resulting from any change in structure referred to in Section XI, any future Managers members and executive officers, as well as to any managers, employees, service providers, or other agents and representatives who will have responsibilities related to the subject matter of this Consent Order before they assume their responsibilities.",
+      "page": 20,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Under § 1055(c) of the CFPA, 12 U.S.C. § 5565(c), by reason of the violations of law described in Section IV of this Consent Order, and taking into account the factors in 12 U.S.C. § 5565(c)(3), Respondent must pay a civil money penalty of $200,000 to the Bureau.",
+    "page": 16,
+    "value": 200000
+  },
+  "redress_usd": {
+    "quote": "Within 10 days of the Effective Date, Respondent must reserve or deposit into a segregated deposit account $32,012.33, for the purpose of providing redress to Affected Consumers as required by this Section. For any refund previously made, Respondent must provide the Bureau with documentation reflecting the refund.",
+    "page": 13,
+    "value": 32012
+  },
+  "disgorgement_usd": {
+    "quote": "If the Bureau determines, in its sole discretion, that additional redress is wholly or partially impracticable or otherwise inappropriate, or if funds remain after the additional redress is completed, the Bureau will deposit any remaining funds in the U.S. Treasury as disgorgement.",
+    "page": 15,
+    "value": null
+  },
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date. The Consent Order will remain effective and enforceable until such time, except to the extent that any provisions of this Consent Order have been amended, suspended, waived, or terminated in writing by the Bureau or its designated agent.",
+    "page": 23,
+    "value": 5
+  }
+}

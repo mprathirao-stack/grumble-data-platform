@@ -1,0 +1,100 @@
+{
+  "laws": [
+    {
+      "quote": "sections 1031 and 1036 ofthe CFP Act (”Sections 1031 and 1 036”), 12 U.S.C. §§ 5531, 5536 for deceptive debt collection practices",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "The Truth in Lending Act (”TILA”), as amended by the Credit CARD Act of 2009, 15 U.S.C. §§ 1601 et seq., and section 1026.52(b)(1) ofRegulation Z",
+      "page": 2,
+      "value": "TILA"
+    },
+    {
+      "quote": "The Fair Credit Reporting Act (”FCRA”), 15 U.S.C. §§ 1681 et seq., for failing to report certain consumer disputes to consumer reporting agencies (”CRAs”)",
+      "page": 2,
+      "value": "FCRA"
+    },
+    {
+      "quote": "The Equal Credit Opportunity Act (”ECOA”), 15 U.S.C. §§ 1691 et seq., and section 1002.6 ofRegulation B, 12 C.P.R. §1002.6, in connection with the Bank's credit scoring model",
+      "page": 2,
+      "value": "ECOA"
+    },
+    {
+      "quote": "Section 5 of the Federal Trade Commission Act (”Section 5”), 15 U.S.C. § 45(a)(l)",
+      "page": 1,
+      "value": "other"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "AECB misrepresented to certain customers that settlement of Unreported Debt would be reflected on the consumers' credit report and that payment could improve the consumers' credit score",
+      "page": 3,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "In fact, consumers meeting the bonus qualification requirements received only the points but did not receive the $300 bonus advertised.",
+      "page": 3,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "AECB unlawfully charged consumers 2.99% of a portion of their delinquent balance.",
+      "page": 3,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "AECB created a system that failed to report to the CRAs when a consumer disputed information.",
+      "page": 4,
+      "value": "credit_reporting"
+    },
+    {
+      "quote": "AECB used a partially implemented age-split score card that functioned as an improper second look for card applicants age 35 years old and under in violation ofECOA and Regulation B",
+      "page": 4,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "the Bank, its officers, agents, servants and employees immediately cease and desist and the Bank ensure that its Service Providers or other agents immediately cease and desist",
+      "page": 6,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "the Bank shall review, revise, develop and/or implement, as necessary, a sound risk-based Compliance Management System (”CMS”) including a comprehensive written compliance program",
+      "page": 13,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "the Bank shall retain an independent third party (”Compliance Program Consultant”), acceptable to the FDIC Regional Director and the CFPB Regional Director",
+      "page": 14,
+      "value": "independent_review"
+    },
+    {
+      "quote": "The Blue Sky Restitution Plan shall require the Bank to make a payment of $300 to Blue Sky Eligible Consumers.",
+      "page": 26,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "with an advisement of rights under FCRA in a form that is acceptable to the FDIC Regional Director and the CFPB Regional Director",
+      "page": 12,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "the Bank shall provide a written progress report addressing each provision of the Joint Orders and detailing the form, manner, results and dates of any actions taken",
+      "page": 33,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "The Bank shall pay a total civil money penalty of $7,800,000.",
+    "page": 32,
+    "value": 7800000
+  },
+  "redress_usd": {
+    "quote": "the Bank shall reserve or deposit into a segregated deposit account an amount not less than $75,000,000 (”Payment Floor”) for the purpose of providing restitution",
+    "page": 21,
+    "value": 75000000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

@@ -1,0 +1,20 @@
+{
+  "laws": [
+    "Telemarketing Sales Rule, 16 C.F.R. pt. 310",
+    "Consumer Financial Protection Act of 2010, including unfair, deceptive or abusive acts or practices (12 U.S.C. 5531, 5536)"
+  ],
+  "conduct": [
+    "deceptive_marketing"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "independent_review",
+    "consumer_notices",
+    "reporting_to_cfpb"
+  ],
+  "civil_penalty_usd": "25,000",
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

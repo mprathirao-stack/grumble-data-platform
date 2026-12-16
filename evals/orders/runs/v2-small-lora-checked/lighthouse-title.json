@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent entered the marketing services agreements as quid pro quos for the referral of business, and Respondent paid fees undet: the agreements that were set based on the amount of business that the other party had referred or that Respondent anticipated would be referred in the future.",
+      "page": 1,
+      "value": "RESPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent believed that if it did not enter MSAs with these counterparties that the counterparties would refer their business to other companies.",
+      "page": 6,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "must not violate Section 8 ofRESPA.",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must terminate immediately any and all Marketing Services Agreements currently in effect.",
+      "page": 7,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Respondent must create, for at least five (5) years from the Effective Date, the following business records: All documents and records necessary to demonstrate full compliance ·with each provision of this Consent Order, including all submissions to the Bureau.",
+      "page": 12,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must deliver a copy of this Consent Order to each of its board members and executive officers, as well as to any managers, employees, service providers, or other agents and representatives who have responsibilities directly related to the subject matter of the Consent Order.",
+      "page": 11,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $2oo,ooo to the Bureau.",
+    "page": 8,
+    "value": 200000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate five (5) years from the Effective Date or five (5) years from the most recent date that the Bureau initiates an action alleging any violation of the Consent Order by Respondent.",
+    "page": 15,
+    "value": 5
+  }
+}

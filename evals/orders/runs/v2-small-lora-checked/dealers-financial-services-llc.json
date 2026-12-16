@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau has identified violations of sections 1031 and 1036 of the Consumer Financial Protection Act (“CFPA”), 12 U.S.C. §§ 5531 and 5536 (the prohibition on unfair, deceptive, or abusive acts or practices)",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "DFS made deceptive statements regarding the cost of the add-on products and the scope of coverage of the Vehicle Service Contract, which violated the CFPA’s prohibition on deceptive acts and practices",
+      "page": 5,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "DFS shall cease and desist from any further violations of sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536 with respect to Auto Loan Programs Directed to Servicemembers.",
+      "page": 8,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "DFS shall submit to the Regional Director for review and determination of non-objection the name of a proposed qualified independent consultant (“Compliance Plan Consultant”) to assist in the development, revision, review, and implementation of DFS’s compliance plan",
+      "page": 10,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "DFS shall provide redress for the violation identified in Paragraph 22 by providing restitution to Affected Consumers, totaling $3,300,000 in accordance with the provisions set forth below.",
+      "page": 11,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "DFS shall submit to the Regional Director a true and accurate written compliance progress report (“Compliance Report”), which has been approved by the Board",
+      "page": 14,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "quote": "DFS shall provide redress for the violation identified in Paragraph 22 by providing restitution to Affected Consumers, totaling $3,300,000 in accordance with the provisions set forth below.",
+    "page": 11,
+    "value": 3300000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Order shall be effective on the date of issuance, and shall remain effective and enforceable for five years",
+    "page": 16,
+    "value": 5
+  }
+}

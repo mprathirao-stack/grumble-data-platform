@@ -1,0 +1,75 @@
+{
+  "laws": [
+    {
+      "quote": "identified violations of § 1026.24 of Regulation Z, 12 C.F.R. § 1026.24, the implementing regulation of the Truth in Lending Act (TILA), 15 U.S.C. §§ 1601–1667f",
+      "page": 1,
+      "value": "TILA"
+    },
+    {
+      "quote": "§ 1014.3 of the Mortgage Acts and Practices—Advertising Rule (MAP Rule or Regulation N), 12 C.F.R. § 1014.3",
+      "page": 1,
+      "value": "MAP"
+    },
+    {
+      "quote": "Therefore, ClearPath engaged in deceptive acts and practices in violation of the CFPA. 12 U.S.C. §§ 5531(a), 5536(a)(1)(B).",
+      "page": 28,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "ClearPath was responsible for both the content of, and the dissemination of, numerous mortgage advertisements during the Relevant Period that contained false, misleading, and inaccurate statements",
+      "page": 7,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "Many of the advertisements did not include the other disclosures that are required, or did not include them in the manner required.",
+      "page": 13,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "ClearPath advertises these mortgage products to consumers through direct-mail advertising campaigns targeted primarily at United States military servicemembers and veterans.",
+      "page": 2,
+      "value": "servicemembers"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate 12 C.F.R. § 1014.3 and 12 C.F.R. § 1026.24",
+      "page": 29,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 30 days of the Effective Date, Respondent must submit to the Enforcement Director for review and determination of non-objection a comprehensive compliance plan",
+      "page": 37,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "The Advertising Compliance Official and any employees with responsibilities related to designing, developing, or approving the content of Respondent’s mortgage advertisements must participate in annual training",
+      "page": 37,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "the Enforcement Director an accurate written compliance progress report (Compliance Report) that has been approved by Respondent’s executive officers, sworn to under penalty of perjury",
+      "page": 43,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must comply with the recordkeeping requirements of 12 C.F.R. § 1014.5, including but not limited to keeping, for a period of twenty-four months",
+      "page": 45,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $625,000 to the Bureau.",
+    "page": 38,
+    "value": 625000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "All other requirements under this Consent Order will terminate 5 years from the Effective Date.",
+    "page": 51,
+    "value": 5
+  }
+}

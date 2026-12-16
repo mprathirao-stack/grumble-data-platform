@@ -1,0 +1,19 @@
+{
+  "laws": [
+    "CFPA"
+  ],
+  "conduct": [
+    "deceptive_marketing",
+    "debt_collection"
+  ],
+  "changes": [
+    "consumer_remediation",
+    "consumer_notices",
+    "reporting_to_cfpb",
+    "compliance_program"
+  ],
+  "civil_penalty_usd": "1250000",
+  "redress_usd": "1166057",
+  "disgorgement_usd": "null",
+  "term_years": null
+}

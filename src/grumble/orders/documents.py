@@ -22,6 +22,11 @@ from grumble.ingest.bulk import USER_AGENT
 PAUSE_SECONDS = 1.5  # the same pace as the action pages
 SAMPLE_SIZE = 30
 SAMPLE_SEED = 62  # the issue number: fixed, so the sample never changes by accident
+# The fine-tuning set (#79): orders outside the sample, drawn the same way with their own seed.
+# The longest few are left out: a training example holds the whole order, and memory grows with it.
+TRAIN_SEED = 79
+TRAIN_SIZE = 100
+MAX_TRAIN_CHARS = 100_000
 
 # Title words, best first; titles with SKIP words are never the order itself.
 PREFERRED = ("consent order", "stipulated final judgment", "final judgment", "order")

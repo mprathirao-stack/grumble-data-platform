@@ -1,0 +1,65 @@
+{
+  "laws": [
+    {
+      "quote": "In the Complaint, the Bureau alleges that Defendants violated the CFPA, EFTA, and TILA in connection with the offering, provision, servicing, and collection of online, short-term, high-interest loans",
+      "page": 2,
+      "value": "CFPA"
+    },
+    {
+      "quote": "the Truth in Lending Act (“TILA”), 15 U.S.C. §§ 1601-1666j, and its implementing Regulation Z, 12 C.F.R. Part 1026",
+      "page": 2,
+      "value": "TILA"
+    },
+    {
+      "quote": "the Electronic Fund Transfer Act (“EFTA”), 15 U.S.C. §§ 1693-1693r, and its implementing Regulation E, 12 C.F.R. Part 1005",
+      "page": 2,
+      "value": "EFTA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "are hereby permanently restrained and enjoined from, or assisting others in, misrepresenting, or assisting others in misrepresenting, expressly or by implication",
+      "page": 9,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "permanently restrained and enjoined from causing debits to be made from any consumer’s bank or other financial account, and from billing any consumer for any charge, without the consumer’s express, informed consent",
+      "page": 9,
+      "value": "unauthorized_accounts"
+    },
+    {
+      "quote": "Attempting to collect or collecting payments from consumers on an existing loan, whether directly or through a third-party debt collector",
+      "page": 8,
+      "value": "debt_collection"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Settling Defendants, whether acting directly or indirectly, are permanently restrained and enjoined from, or assisting others in, any of the following",
+      "page": 8,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "PERMANENT BAN ON ORIGINATING, OFFERING, SERVICING, COLLECTING OR SELLING LOANS OR OTHER EXTENSIONS OF CREDIT",
+      "page": 8,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Settling Defendants must notify the Bureau of any development that may affect compliance obligations arising under this Order",
+      "page": 18,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Settling Defendants must pay a civil money penalty of one dollar ($1) to the Bureau.",
+    "page": 15,
+    "value": 1
+  },
+  "redress_usd": {
+    "quote": "A judgment for monetary relief is entered in favor of the Bureau and against Settling Defendants, jointly and severally, in the amount of $69,623,528, and for the purpose of providing redress to Affected Consumers",
+    "page": 12,
+    "value": 69623528
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

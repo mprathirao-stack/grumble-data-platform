@@ -1,0 +1,75 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent engaged in unfair acts or practices, in violation of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531(c), 5536(a)(1)(B)",
+      "page": 1,
+      "value": "CFPA"
+    },
+    {
+      "quote": "Respondent engaged in violations of Regulation M (Reg. M), 12 C.F.R. Part 1013.5(b), by failing to provide certain consumers with required disclosures",
+      "page": 1,
+      "value": "CLA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent violated Reg. M, 12 C.F.R. § 1013.5(b), by failing to provide such consumers with required additional disclosures for leases that extended beyond the initial term by six months or more.",
+      "page": 16,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent engaged in unfair acts or practices in violation of the CFPA, 12 U.S.C. §§ 5531(c), 5536(a)(1)(B), by refusing to allow certain consumers to return certain leased consumer products and ancillary services",
+      "page": 1,
+      "value": "other"
+    },
+    {
+      "quote": "Some of those advertisements referenced only certain terms of the transaction, failed to reference other material terms, and buried references to the transaction as a lease in fine print.",
+      "page": 11,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate the Consumer Leasing Act, or Sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536",
+      "page": 17,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent, whether acting directly or indirectly, is permanently restrained from: a. Advertising, marketing, promoting, offering for sale, or selling Consumer Leases",
+      "page": 16,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Respondent shall close each consumer account that it owns or controls, without regard to whether such accounts are in default, and any remaining balance currently owed to Respondent by a consumer shall be deemed by Respondent as satisfied in full.",
+      "page": 17,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "plan (Redress Plan) for notifying each of Respondent's existing lessees that they are entitled to retain the leased products with no further financial obligation",
+      "page": 18,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "submit to the Enforcement Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board, sworn to under penalty of perjury",
+      "page": 27,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "The Board will have the ultimate responsibility for proper and sound management of Respondent and for ensuring that Respondent complies with the laws that the Bureau enforces",
+      "page": 20,
+      "value": "compliance_program"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $2,000,000.00 to the Bureau.",
+    "page": 21,
+    "value": 2000000
+  },
+  "redress_usd": {
+    "quote": "This includes approximately 19,300 leases with an aggregate remaining balance of approximately $33,649,417.",
+    "page": 17,
+    "value": 33649417
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

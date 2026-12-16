@@ -559,6 +559,19 @@ wrong. Considered: one overall score per feature. Rejected because the features 
 different things, and a single number hides how small some of the test sets are. Company summaries
 have no test of their own, and the page says so.
 
+## D49. The small model trains only on open models' labels; the Claude-made key only scores (2026-12-15, accepted)
+
+#79 fine-tunes a small open model (Qwen3-4B-Instruct-2507) to read the enforcement orders. The
+obvious labels are the 30 records in the answer key, but Claude made those (D18), and Anthropic's
+terms restrict using Claude's output to build other models. Rather than judge whether a small
+order reader falls under that, the training labels come only from open models: qwen-fast's
+readings of 100 other orders, keeping the values whose quote is in the order and that Gemma also
+agreed with (914 of 1,020). The answer key stays what it was, a yardstick, so the small model, its
+trained version and qwen-fast are all scored the same way. The cost is that the labels carry
+qwen-fast's mistakes, so the trained model can't be expected to beat it. The 30 key records would
+also have been too few to train on and still keep a held-out set
+([fine-tuning](order-finetune.md)).
+
 ## D50. The weekly review is published without a person reading it, and code decides what it is about (2026-12-15, accepted)
 
 #128 publishes a review of each week written by a local model. The plan first had a person approve each

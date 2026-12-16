@@ -1,0 +1,70 @@
+{
+  "laws": [
+    {
+      "quote": "The First Amended Complaint (“Complaint”) alleges violations of Regulation E, 12 C.F.R. § 1005.17, an implementing regulation of the Electronic Fund Transfer Act",
+      "page": 1,
+      "value": "EFTA"
+    },
+    {
+      "quote": "the prohibitions on deceptive and abusive conduct in the Consumer Financial Protection Act (“CFPA”), 12 U.S.C. §§ 5531(d)(1), 5536",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "“Covered Overdraft Fees” refers to fees assessed for paying ATM or one-time debit card transactions that were subject to the requirements for Overdraft Services set forth in 12 C.F.R. § 1005.17.",
+      "page": 3,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "related to TCF’s efforts to obtain Opt-In decisions from customers for its overdraft services for debit card and ATM transactions",
+      "page": 1,
+      "value": "other"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531 and 5536, with respect to the Opt-In election and terms and conditions of its Overdraft Service",
+      "page": 5,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "TCF will set aside $25 million (twenty-five million dollars) in a segregated deposit account to provide restitution (“Restitution Amount”) to Affected Consumers",
+      "page": 6,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "TCF will contact all consumer reporting agencies to which it furnished information reflecting Covered Overdraft Fees for Affected Consumers within the past seven years and request that the information be corrected",
+      "page": 5,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "TCF will send a letter by United States Postal Service first-class mail, address correction service requested to all current TCF customers who Opted in before May 1, 2015",
+      "page": 4,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "TCF will submit to the Bureau’s Mid-West Regional Director (“Regional Director”) for review and non-objection a comprehensive written plan for providing restitution",
+      "page": 6,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "TCF will create and retain, for at least 5 years from the Effective Date, all documents and records necessary to demonstrate full compliance with each provision of this Stipulated Order",
+      "page": 11,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "a civil money penalty of $5 million is assessed against TCF in favor of the Bureau",
+    "page": 8,
+    "value": 5000000
+  },
+  "redress_usd": {
+    "quote": "TCF will set aside $25 million (twenty-five million dollars) in a segregated deposit account to provide restitution (“Restitution Amount”) to Affected Consumers",
+    "page": 6,
+    "value": 25000000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

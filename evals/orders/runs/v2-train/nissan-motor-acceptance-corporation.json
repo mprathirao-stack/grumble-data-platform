@@ -1,0 +1,79 @@
+{
+  "laws": [
+    {
+      "quote": "These actions violated the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536.",
+      "page": 2,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent wrongfully repossessed some vehicles despite having agreements in place with consumers to prevent repossession",
+      "page": 1,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "Respondent's repossession agents in many instances imposed fees on consumers for holding personal property contained in repossessed vehicles.",
+      "page": 10,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "None of Respondent's consumer-facing materials disclosed the fee amounts for telephonic payments or the considerable price difference between available methods of payment by phone.",
+      "page": 12,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondent's representations were false and misleading and constituted deceptive acts or practices, in violation of the CFPA, 12 U.S.C. §§ 5531(a), 5536(a)(1)(B).",
+      "page": 15,
+      "value": "deceptive_marketing"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not misrepresent, or assist others in misrepresenting, expressly or impliedly: i. That a consumer may not file for bankruptcy",
+      "page": 15,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "a comprehensive compliance plan designed to ensure that Respondent's Account servicing activities comply with the terms of this Consent Order",
+      "page": 19,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent shall retain the ITPA to conduct a review of consumer files to identify all consumers whose vehicles have been Wrongfully Repossessed",
+      "page": 23,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Respondent must provide consumers with remediation for such Wrongful Repossessions, including waiver or refund of all repossession-related fees, correction of the consumer's credit report",
+      "page": 16,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "provide that each Affected Consumer will receive a Redress Notification Letter and provide an exemplar of the Redress Notification Letter",
+      "page": 25,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director an accurate written compliance progress report (Compliance Report)",
+      "page": 32,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $4 million to the Bureau.",
+    "page": 29,
+    "value": 4000000
+  },
+  "redress_usd": {
+    "quote": "Respondent must reserve or deposit into a segregated deposit account an amount not less than $750,000 or greater than $1,000,000, for the purpose of providing Cash Redress to Affected Consumers",
+    "page": 21,
+    "value": 750000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date.",
+    "page": 39,
+    "value": 5
+  }
+}

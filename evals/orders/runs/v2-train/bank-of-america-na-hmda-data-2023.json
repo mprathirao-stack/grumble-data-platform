@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent therefore violated HMDA, 12 U.S.C. § 2803, and Regulation C, 12 C.F.R. §§ 1003.4, 1003.5.",
+      "page": 10,
+      "value": "HMDA"
+    },
+    {
+      "quote": "Respondent's HMDA and Regulation C violations constitute violations of § 1036(a)(1)(A) of the CFPA. 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 10,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Instead, they were wrongly recording on applications that the applicants chose not to provide the information, which Respondent then reported to the government each year.",
+      "page": 7,
+      "value": "data_reporting"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate the Home Mortgage Disclosure Act, 12 U.S.C. §§ 2801-2810, or Regulation C, 12 C.F.R. pt. 1003.",
+      "page": 11,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must develop and implement (to the extent it has not already done so), and maintain policies, procedures, and controls to ensure compliance with HMDA and Regulation C",
+      "page": 11,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "One year after the Effective Date, and yearly thereafter, Respondent must submit to the Supervision Director an accurate written compliance progress report (Compliance Report)",
+      "page": 14,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must create and retain the following business records: a. All documents and records necessary to demonstrate full compliance with the Compliance Plan, each provision of this Consent Order",
+      "page": 21,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "by reason of the violations of law described in Section IV of this Consent Order, Respondent must pay a civil money penalty of $12,000,000 to the Bureau.",
+    "page": 16,
+    "value": 12000000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date",
+    "page": 26,
+    "value": 5
+  }
+}

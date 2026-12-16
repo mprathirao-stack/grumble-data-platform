@@ -1,0 +1,21 @@
+{
+  "laws": [
+    "CFPA"
+  ],
+  "conduct": [
+    "unauthorized_accounts",
+    "missing_disclosures"
+  ],
+  "changes": [
+    "stop_conduct",
+    "compliance_program",
+    "independent_review",
+    "consumer_notices",
+    "reporting_to_cfpb",
+    "recordkeeping"
+  ],
+  "civil_penalty_usd": "3200000",
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": 5
+}

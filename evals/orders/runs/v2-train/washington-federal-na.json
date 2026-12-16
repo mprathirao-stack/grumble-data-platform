@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent’s mortgage-loan data for 2016 and 2017 contained errors in violation of the Home Mortgage Disclosure Act (HMDA), 12 U.S.C. §§ 2801–2810",
+      "page": 1,
+      "value": "HMDA"
+    },
+    {
+      "quote": "Respondent’s HMDA and Regulation C violations, described above, constitute violations of § 1036(a)(1)(A) of the CFPA.",
+      "page": 9,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent continued, after the Bureau’s 2013 consent order, to report inaccurate HMDA data with error rates that exceed applicable thresholds.",
+      "page": 7,
+      "value": "data_reporting"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate § 304(a), (b), or (h) of HMDA, 12 U.S.C. § 2803(a), (b), (h), or §§ 1003.4(a)-(b) or 1003.5(a) of Regulation C",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Within 60 days of the Effective Date, Respondent shall retain one or more independent consultants, with specialized experience in HMDA compliance",
+      "page": 9,
+      "value": "independent_review"
+    },
+    {
+      "quote": "develop and implement a HMDA compliance-management system including policies, procedures, and internal controls to ensure compliance with the data-collection and reporting requirements in HMDA and Regulation C",
+      "page": 10,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "Respondent must submit to the Regional Director for review and determination of non-objection a comprehensive compliance plan designed to ensure that Respondent’s collection, recording, and reporting of HMDA Data",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $200,000 to the Bureau.",
+    "page": 13,
+    "value": 200000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 10 years from the Effective Date or 10 years from the most recent date that the Bureau initiates an action alleging any violation",
+    "page": 22,
+    "value": 10
+  }
+}

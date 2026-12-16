@@ -1,0 +1,65 @@
+{
+  "laws": [
+    {
+      "quote": "engaged in a pattern or practice of unlawful redlining in violation of the Fair Housing Act (“FHA”), 42 U.S.C. §§ 3601–3619, the Equal Credit Opportunity Act (“ECOA”)",
+      "page": 1,
+      "value": "other"
+    },
+    {
+      "quote": "the Equal Credit Opportunity Act (“ECOA”), 15 U.S.C. §§ 1691–1691f, Regulation B, 12 C.F.R. § 1002.1 et seq.",
+      "page": 1,
+      "value": "ECOA"
+    },
+    {
+      "quote": "and the Consumer Financial Protection Act (“CFPA”), 12 U.S.C. § 5536(a)(1)(A), by discriminating on the basis of race, color, and national origin",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Trustmark avoided serving the credit needs of and discouraged those residing or seeking credit in majority-Black and Hispanic census tracts in the Memphis MSA from obtaining mortgage loans",
+      "page": 3,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "is hereby enjoined from engaging in any act or practice that discriminates on the basis of race, color, or national origin that: (a) violates the FHA",
+      "page": 3,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Trustmark must produce a written report (“Fair Lending Status Report and Compliance Plan”) that includes a review of Trustmark’s existing fair lending policies and practices",
+      "page": 4,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "The Community Credit Needs Assessment will be conducted by an independent, qualified third-party consultant selected by Trustmark and subject to non-objection by the Plaintiffs.",
+      "page": 8,
+      "value": "independent_review"
+    },
+    {
+      "quote": "Trustmark will submit annual reports to the Plaintiffs on its progress in complying with the terms of the Consent Order and associated plans and programs.",
+      "page": 17,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Trustmark will invest a minimum of $3.85 million in a loan subsidy fund to increase credit for home mortgage loans, home improvement loans, and home refinance loans",
+      "page": 10,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Trustmark must pay a civil money penalty of $5 million to the Bureau.",
+    "page": 15,
+    "value": 5000000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "The requirements of this Consent Order will remain in effect for five years, except as provided in Paragraph 56.",
+    "page": 20,
+    "value": 5
+  }
+}
