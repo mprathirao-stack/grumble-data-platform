@@ -9,6 +9,7 @@ export const KINDS = {
 	prd: "Product requirement",
 	issue: "Draft issue",
 	change: "Code change",
+	example: "Made-up example",
 } as const;
 
 /** What a draft was written from: a line of text, or words from a page of this project on GitHub.
@@ -24,7 +25,7 @@ export const Evidence = z.union([
 
 export const Draft = z.object({
 	id: z.string(),
-	kind: z.enum(["incident", "prd", "issue", "change"]),
+	kind: z.enum(["incident", "prd", "issue", "change", "example"]),
 	title: z.string(),
 	text: z.string(),
 	evidence: z.array(Evidence),
@@ -107,6 +108,10 @@ const AFTER: Record<Draft["kind"], { yes: string; no: string }> = {
 	change: {
 		yes: "A separate command opens a draft pull request, where the project's tests run on it.",
 		no: "The code stays as it is.",
+	},
+	example: {
+		yes: "The complaints page shows this wording, marked as made up, after the next daily run.",
+		no: "The complaints page shows no example for this kind of complaint.",
 	},
 };
 

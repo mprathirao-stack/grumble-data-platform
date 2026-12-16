@@ -1,7 +1,8 @@
 # Approval desk
 
 Some drafts by a model would lead to an action: open an issue, set a target or change code. Those wait on
-the approval desk until a person decides. Weekly reviews and company summaries don't go through it,
+the approval desk until a person decides. So do the made-up examples on the
+[complaints page](complaint-patterns.md). Weekly reviews and company summaries don't go through it,
 because they change nothing and are published once their checks pass.
 
 ```bash

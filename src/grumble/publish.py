@@ -22,6 +22,7 @@ from grumble import (
     lake,
     metrics,
     paths,
+    patterns,
     quality,
     tables,
     tracking,
@@ -276,6 +277,8 @@ def publish(
     # summaries are written beside the warehouse, in the data folder (grumble summaries)
     written.extend(companies.publish(con, out_dir, warehouse.parent / "summaries"))
     written.append(dashboard.publish(layer, out_dir))
+    # its made-up examples are the ones approved on the desk, in the same data folder
+    written.append(patterns.publish(con, warehouse.parent, out_dir))
     written.extend(tables.publish(con, dbt_target / "manifest.json", out_dir, MAX_FILE_BYTES))
     written.append(quality.publish(paths.EVALS, out_dir))
     written.append(desk.publish(paths.DATA_DIR, out_dir))

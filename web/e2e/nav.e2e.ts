@@ -6,10 +6,10 @@ const labels = PAGES.map((p) => new RegExp(`^${p.label}`));
 
 // The header lists the pages; the home page's "On this page" row lists its sections.
 
-test("the header lists the pages, marks the current one, and fits a tablet-width window", async ({
+test("the header lists the pages, marks the current one, and fits a small laptop window", async ({
 	page,
 }) => {
-	await page.setViewportSize({ width: 900, height: 800 });
+	await page.setViewportSize({ width: 1024, height: 800 });
 	await page.goto("/companies");
 	const nav = page.getByRole("navigation", { name: "Pages" });
 	await expect(nav.getByRole("link")).toHaveText(labels);

@@ -23,6 +23,7 @@ from grumble import (
     match,
     ops,
     paths,
+    patterns,
     prd,
     propose,
     publish,
@@ -360,6 +361,14 @@ def main(argv: list[str] | None = None) -> int:
         "summaries", help="write company page summaries with a local model, numbers checked (#78)"
     )
     summarise.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_SUMMARY_ENDPOINT", summaries.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
+    )
+    made_up = sub.add_parser(
+        "examples", help="draft made-up examples of common complaints onto the desk (#158)"
+    )
+    made_up.add_argument(
         "--endpoint",
         default=os.environ.get("GRUMBLE_SUMMARY_ENDPOINT", summaries.DEFAULT_ENDPOINT),
         help="OpenAI-compatible endpoint of the local model",
@@ -728,6 +737,15 @@ def run(args: argparse.Namespace) -> int:
             print(f"summaries: skipped, no model answered ({type(error).__name__})")
             return 0
         print(f"summaries: {counts}; written to {paths.SUMMARIES}")
+    elif args.step == "examples":
+        import httpx
+
+        with (
+            duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con,
+            httpx.Client(base_url=args.endpoint, timeout=120) as client,
+        ):
+            made = patterns.draft_examples(con, paths.DATA_DIR, client, datetime.now(UTC))
+        print(f"examples: {made}; decide with `grumble desk`")
     elif args.step == "themes":
         from fastembed import TextEmbedding
 

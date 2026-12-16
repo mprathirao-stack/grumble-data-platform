@@ -678,3 +678,13 @@ hours old ([requirements](prds/155.md)), and that is enough: the site keeps its 
 failed run is not urgent. An issue per failure would also need a GitHub token on the machine that does
 the runs, and could not report a run that never started. The cost is that nobody is told unless they
 open the site.
+
+## D60. Examples of common complaints are made up, marked and approved one by one (2026-12-16, accepted)
+
+The [complaints page](complaint-patterns.md) lists the most common kinds of complaint, and a kind means
+little without an example. The consumers' own words would be the obvious source, but the CFPB withdrew
+them and Grumble drops them on load ([requirements](prds/158.md)). So a local model writes a short story
+from the CFPB's label alone, and it stays on the [approval desk](approval-desk.md) until a person
+approves it. The page marks it as made up right beside the text. Where an enforcement action is about the
+same problem, the page also shows that real case with a link, paired by hand after reading the CFPB's
+summary. The cost is upkeep: a kind that newly enters the list has no example until a person approves one.
