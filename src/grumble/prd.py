@@ -9,8 +9,8 @@ model's suggestion. A suggestion may not contain a number, and a target without 
 sources is left for a person to set. Statements that break these rules are dropped.
 
 `grumble prd 132 --render` writes docs/prds/<issue>.md. Each section says whether it is an AI draft
-nobody has accepted, an accepted one, or a person's own words. A section that was sent back is
-drafted again with the reason it was sent back; the others are left alone.
+nobody has accepted, an accepted one, or one that was changed and approved. A section that was sent
+back is drafted again with the reason; the others are left alone.
 """
 
 import json
@@ -283,7 +283,7 @@ def run(
 NOTES = {
     desk.WAITING: "Drafted by an AI model. No person has accepted this section yet.",
     desk.APPROVED: "Drafted by an AI model and accepted by a person.",
-    desk.CHANGED: "Rewritten by a person from an AI draft.",
+    desk.CHANGED: "Drafted by an AI model, then changed and approved by a person.",
     desk.SENT_BACK: "A person sent the AI draft back. This section is still to be written.",
 }
 
