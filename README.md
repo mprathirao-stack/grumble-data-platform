@@ -10,7 +10,7 @@ build data platforms and want to see one done in the open.
 ![The Grumble home page: the headline, 19.7 million complaints on record, and complaints received per day over the last 60 days](docs/img/home-light.png)
 
 **Live site:** [grumble.mprathi.com](https://grumble.mprathi.com) (Cloudflare Workers, free tier) ·
-**[Findings report](https://grumble.mprathi.com/data/findings/)**: what the data shows, every number computed ·
+**[Findings report](https://grumble.mprathi.com/findings)**: what the data shows, every number computed ·
 **[Weekly review](https://grumble.mprathi.com/reviews)**: what happened each week, every number checked ·
 **[AI quality](https://grumble.mprathi.com/quality)**: how every AI feature scores, misses included ·
 **[Approval desk](https://grumble.mprathi.com/desk)**: check an AI draft yourself, with made-up examples ·
@@ -73,7 +73,7 @@ change history, governance, and the product decisions around them.
 | Warehouse | dbt loads 4 seeds, builds 18 models and runs 77 data tests on four snapshots, all passing | ~1 min (DuckDB capped at 16 GB) |
 | Publish | Small files for the site, each checked under 5 MB and against the contract | < 1 s |
 
-What the data showed (the [findings report](https://grumble.mprathi.com/data/findings/) has more,
+What the data showed (the [findings report](https://grumble.mprathi.com/findings) has more,
 rebuilt from the warehouse with every release):
 
 - **Complaints change after publication.** Between Dec 7, 2025 and Dec 9, 2026, 744,811 complaints

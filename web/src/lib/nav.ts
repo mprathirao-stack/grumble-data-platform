@@ -1,14 +1,13 @@
 // The site's navigation in one place: the header and the phone menu list the pages, and the home
 // page's "On this page" row lists its sections.
 
-// `to` is a page of this app (moved to without a reload); `href` is the findings report, a separate
-// static page. `needs` names the published file a page shows (src/lib/published.ts): until it
+// `needs` names the published file a page shows (src/lib/published.ts): until it
 // exists, the link carries a "Coming soon" badge. `also` lists other pages the link counts as current on.
 export const PAGES = [
 	{ label: "Overview", to: "/" },
 	{ label: "Dashboard", to: "/dashboard", needs: "dashboard" },
 	{ label: "Companies", to: "/companies", needs: "companies" },
-	{ label: "Findings", href: "/data/findings/" },
+	{ label: "Findings", to: "/findings" },
 	{ label: "Data", to: "/tables", needs: "tables", also: ["/sql"] },
 	{ label: "Weekly review", to: "/reviews", needs: "reviews", also: ["/quality", "/desk"] },
 	{ label: "Status", to: "/status" },

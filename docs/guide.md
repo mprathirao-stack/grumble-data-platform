@@ -27,7 +27,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [AI quality](https://grumble.mprathi.com/quality) | Test scores for every AI feature, all runs included, with examples each one got wrong |
 | [Approval desk](https://grumble.mprathi.com/desk) | The step where a person checks an AI draft, to try with made-up examples |
 | [Status](https://grumble.mprathi.com/status) | The daily run, its two objectives and every recent run, failures included |
-| [Findings report](https://grumble.mprathi.com/data/findings/) | Six findings, every number computed from the warehouse, with caveats |
+| [Findings report](https://grumble.mprathi.com/findings) | Six findings, every number computed from the warehouse, with caveats |
 | [Warehouse docs (dbt)](https://grumble.mprathi.com/data/dbt/) | Every table and column, its tests, its SQL and the lineage graph |
 | [site.json](https://grumble.mprathi.com/data/site.json), [status.json](https://grumble.mprathi.com/data/status.json) | The raw files the site reads, checked against [the contract](../contracts/) |
 | [Health check](https://grumble.mprathi.com/health) | A machine-readable "is the site up" answer |
@@ -279,7 +279,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 
 | Concept | In plain words | Where to see it in Grumble | Status | Area |
 |---|---|---|---|---|
-| Descriptive analysis | What happened, counted carefully | Six findings in the [report](https://grumble.mprathi.com/data/findings/) ([findings.py](../notebooks/findings.py), [D12](decisions.md)) | Built, v0.5 | Data analysis |
+| Descriptive analysis | What happened, counted carefully | Six findings in the [report](https://grumble.mprathi.com/findings) ([findings.py](../notebooks/findings.py), [D12](decisions.md)) | Built, v0.5 | Data analysis |
 | Normalising | Comparing shares, not raw counts | Growth measured against each company's own history (finding 1) | Built, v0.5 | Data analysis |
 | Stating caveats | Saying what the data cannot show | Each finding's limits, and "complaints are not a sample" | Built, v0.5 | Data analysis |
 | Confidence intervals and effect sizes | How big a difference is and how sure we are | Added to every comparison in the report (`src/grumble/stats.py`) | Built, [#54](https://github.com/mprathirao-stack/grumble-data-platform/issues/54) | Data analysis |
@@ -335,7 +335,7 @@ page, small enough to read in one sitting.
 8. **Running it daily:** [grumble_daily.py](../orchestration/dags/grumble_daily.py), then
    [operations](operations.md) and one [postmortem](postmortems/).
 9. **Showing it:** [publish.py](../src/grumble/publish.py), then the [live site](https://grumble.mprathi.com).
-10. **Analysis:** the [findings report](https://grumble.mprathi.com/data/findings/), then its source
+10. **Analysis:** the [findings report](https://grumble.mprathi.com/findings), then its source
     [findings.py](../notebooks/findings.py).
 11. **What's next:** the [roadmap](roadmap.md) and the [board](https://github.com/users/mprathirao-stack/projects/1).
 

@@ -658,3 +658,14 @@ the public site, with a sign-in for deciding. Rejected because it would put unap
 to change them on the internet, for one person who works on the machine where they are. The cost is
 a small server of about 200 lines to look after. It uses only Python's standard library
 ([approval desk](approval-desk.md)).
+
+## D58. The findings notebook is shown inside the site (2026-12-16, accepted)
+
+The menu used to open the exported notebook ([D12](decisions.md)) by itself, without the site's menu,
+so the only way back was the browser's button. `/findings` now shows the same file in a frame. The
+export stays as it is, and so does the daily run. The page can look inside the frame because the file
+is on this site: it makes the frame as tall as the notebook, so there is one scrollbar, and passes on
+the site's light or dark setting. The cost is a dependence on the names marimo gives its elements, so
+a new marimo version has to be checked on this page. Rewriting the report as site pages was the
+alternative; it would have meant keeping the analysis in two places. The notebook can still be opened
+by itself at `/data/findings/`.

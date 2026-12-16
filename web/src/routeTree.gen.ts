@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DeskRouteImport } from './routes/desk'
 import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as FindingsRouteImport } from './routes/findings'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as QualityRouteImport } from './routes/quality'
 import { Route as ReviewsRouteImport } from './routes/reviews'
@@ -40,6 +41,11 @@ const DeskRoute = DeskRouteImport.update({
 const FeedbackRoute = FeedbackRouteImport.update({
   id: '/feedback',
   path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindingsRoute = FindingsRouteImport.update({
+  id: '/findings',
+  path: '/findings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HealthRoute = HealthRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/desk': typeof DeskRoute
   '/feedback': typeof FeedbackRoute
+  '/findings': typeof FindingsRoute
   '/health': typeof HealthRoute
   '/quality': typeof QualityRoute
   '/reviews': typeof ReviewsRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/desk': typeof DeskRoute
   '/feedback': typeof FeedbackRoute
+  '/findings': typeof FindingsRoute
   '/health': typeof HealthRoute
   '/quality': typeof QualityRoute
   '/reviews': typeof ReviewsRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/desk': typeof DeskRoute
   '/feedback': typeof FeedbackRoute
+  '/findings': typeof FindingsRoute
   '/health': typeof HealthRoute
   '/quality': typeof QualityRoute
   '/reviews': typeof ReviewsRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/desk'
     | '/feedback'
+    | '/findings'
     | '/health'
     | '/quality'
     | '/reviews'
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/desk'
     | '/feedback'
+    | '/findings'
     | '/health'
     | '/quality'
     | '/reviews'
@@ -161,6 +172,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/desk'
     | '/feedback'
+    | '/findings'
     | '/health'
     | '/quality'
     | '/reviews'
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   DeskRoute: typeof DeskRoute
   FeedbackRoute: typeof FeedbackRoute
+  FindingsRoute: typeof FindingsRoute
   HealthRoute: typeof HealthRoute
   QualityRoute: typeof QualityRoute
   ReviewsRoute: typeof ReviewsRoute
@@ -214,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/feedback'
       fullPath: '/feedback'
       preLoaderRoute: typeof FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/findings': {
+      id: '/findings'
+      path: '/findings'
+      fullPath: '/findings'
+      preLoaderRoute: typeof FindingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/health': {
@@ -280,6 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   DeskRoute: DeskRoute,
   FeedbackRoute: FeedbackRoute,
+  FindingsRoute: FindingsRoute,
   HealthRoute: HealthRoute,
   QualityRoute: QualityRoute,
   ReviewsRoute: ReviewsRoute,

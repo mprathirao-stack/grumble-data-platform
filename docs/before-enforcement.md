@@ -3,7 +3,7 @@
 Do complaints against a company rise before the CFPB takes action against it? If they did,
 complaints could work as an early warning. This page describes how Grumble tests that, and what it
 found. The current numbers are on the [site](https://grumble.mprathi.com/#enforcement) and in
-section 7 of the [findings report](https://grumble.mprathi.com/data/findings/); both are rebuilt
+section 7 of the [findings report](https://grumble.mprathi.com/findings); both are rebuilt
 with every daily run from the same code (`src/grumble/before_enforcement.py`).
 
 ## The result

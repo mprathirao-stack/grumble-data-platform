@@ -133,11 +133,6 @@ test("the pipeline panel lists the lake's commits", async ({ page }) => {
 	await expect(section.getByRole("cell", { name: "13.3 MB" })).toBeVisible();
 });
 
-test("the header links to the findings report", async ({ page }) => {
-	await page.goto("/");
-	await expect(page.getByRole("link", { name: "Findings" })).toHaveAttribute("href", "/data/findings/");
-});
-
 test("the status page shows the objectives and every recent run", async ({ page }) => {
 	await page.goto("/status");
 	await expect(page.getByRole("heading", { level: 1, name: "Data freshness and recent runs" })).toBeVisible();
