@@ -23,7 +23,7 @@ export function ChartCard({
 			<div className="mt-5">{children}</div>
 			<details className="mt-4 text-[13px]">
 				<summary className="cursor-pointer text-muted-foreground hover:text-foreground">
-					Show the numbers
+					Show the numbers<span className="sr-only">: {title}</span>
 				</summary>
 				{/* focusable so the table can be scrolled with the keyboard */}
 				<section
