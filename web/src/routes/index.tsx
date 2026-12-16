@@ -9,6 +9,7 @@ import { LatestDays } from "#/components/grumble/latest-days";
 import { LiveFeed } from "#/components/grumble/live-feed";
 import { Monthly } from "#/components/grumble/monthly";
 import { Pipeline } from "#/components/grumble/pipeline";
+import { RunNotice } from "#/components/grumble/run-notice";
 import { SectionNav } from "#/components/grumble/section-nav";
 import { VolumeForecast } from "#/components/grumble/volume-forecast";
 import { Section, SectionHeader } from "#/components/site/section";
@@ -37,6 +38,7 @@ function Home() {
 	useScrollToHashWhenDrawn(data !== null);
 	return (
 		<>
+			<RunNotice />
 			<Hero data={data} />
 			<SectionNav
 				notYet={
