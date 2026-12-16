@@ -73,6 +73,11 @@ export function CompanyTimeline({ company }: { company: Company }) {
 				{MEASURES.map((s, i) => (
 					<div key={s.key}>
 						<p className="text-[13px] font-medium text-muted-foreground">{s.title}</p>
+						{s.key === "timely" && (
+							<p className="mb-1 text-[13px] text-muted-foreground">
+								The CFPB counts a response as on time if the company answers within 15 days.
+							</p>
+						)}
 						<div className={i === MEASURES.length - 1 ? "h-40" : "h-32"}>
 							<ResponsiveContainer width="100%" height="100%">
 								<AreaChart data={months} syncId="company" margin={{ top: 6, right: 8, bottom: 0, left: 0 }}>
