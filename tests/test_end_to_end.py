@@ -72,6 +72,9 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
     jsonschema.validate(quality, json.loads((contracts / "quality.schema.json").read_text()))
     drafts = json.loads((out / "desk.json").read_text())
     jsonschema.validate(drafts, json.loads((contracts / "desk.schema.json").read_text()))
+    # what people complain about: its one full year holds the sample's complaints
+    listed = json.loads((out / "patterns.json").read_text())
+    jsonschema.validate(listed, json.loads((contracts / "patterns.schema.json").read_text()))
     # the sample is far too short for a forecast, which says so rather than guessing
     assert site["forecast"] is None
     # the dashboard: its counts meet the contract and add up to the site's summary

@@ -6,6 +6,7 @@
 export const PAGES = [
 	{ label: "Overview", to: "/" },
 	{ label: "Dashboard", to: "/dashboard", needs: "dashboard" },
+	{ label: "Complaints", to: "/complaints", needs: "patterns" },
 	{ label: "Companies", to: "/companies", needs: "companies" },
 	{ label: "Findings", to: "/findings" },
 	{ label: "Data", to: "/tables", needs: "tables", also: ["/sql"] },

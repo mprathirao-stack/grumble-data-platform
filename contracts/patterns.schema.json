@@ -1,0 +1,311 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"months": {
+			"minItems": 1,
+			"type": "array",
+			"items": {
+				"type": "string"
+			}
+		},
+		"other": {
+			"type": "object",
+			"properties": {
+				"complaints": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"patterns": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"key": {
+								"type": "string"
+							},
+							"name": {
+								"type": "string"
+							},
+							"family": {
+								"type": "string"
+							},
+							"issue": {
+								"type": "string"
+							},
+							"sub_issue": {
+								"type": [
+									"string",
+									"null"
+								]
+							},
+							"complaints": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 9007199254740991
+							},
+							"relief_share": {
+								"anyOf": [
+									{
+										"type": "number",
+										"minimum": 0,
+										"maximum": 1
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"by_month": {
+								"type": "array",
+								"items": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								}
+							},
+							"example": {
+								"anyOf": [
+									{
+										"type": "object",
+										"properties": {
+											"text": {
+												"type": "string"
+											},
+											"model": {
+												"type": "string"
+											},
+											"changed": {
+												"type": "boolean"
+											}
+										},
+										"required": [
+											"text",
+											"model",
+											"changed"
+										],
+										"additionalProperties": false
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"case": {
+								"anyOf": [
+									{
+										"type": "object",
+										"properties": {
+											"title": {
+												"type": "string"
+											},
+											"filed_on": {
+												"type": [
+													"string",
+													"null"
+												]
+											},
+											"url": {
+												"type": "string",
+												"format": "starts_with",
+												"pattern": "^https:\\/\\/www\\.consumerfinance\\.gov\\/.*"
+											},
+											"closed": {
+												"type": "boolean"
+											},
+											"text": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"title",
+											"filed_on",
+											"url",
+											"closed",
+											"text"
+										],
+										"additionalProperties": false
+									},
+									{
+										"type": "null"
+									}
+								]
+							}
+						},
+						"required": [
+							"key",
+							"name",
+							"family",
+							"issue",
+							"sub_issue",
+							"complaints",
+							"relief_share",
+							"by_month",
+							"example",
+							"case"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"complaints",
+				"patterns"
+			],
+			"additionalProperties": false
+		},
+		"credit_reporting": {
+			"type": "object",
+			"properties": {
+				"complaints": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"patterns": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"key": {
+								"type": "string"
+							},
+							"name": {
+								"type": "string"
+							},
+							"family": {
+								"type": "string"
+							},
+							"issue": {
+								"type": "string"
+							},
+							"sub_issue": {
+								"type": [
+									"string",
+									"null"
+								]
+							},
+							"complaints": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 9007199254740991
+							},
+							"relief_share": {
+								"anyOf": [
+									{
+										"type": "number",
+										"minimum": 0,
+										"maximum": 1
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"by_month": {
+								"type": "array",
+								"items": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								}
+							},
+							"example": {
+								"anyOf": [
+									{
+										"type": "object",
+										"properties": {
+											"text": {
+												"type": "string"
+											},
+											"model": {
+												"type": "string"
+											},
+											"changed": {
+												"type": "boolean"
+											}
+										},
+										"required": [
+											"text",
+											"model",
+											"changed"
+										],
+										"additionalProperties": false
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"case": {
+								"anyOf": [
+									{
+										"type": "object",
+										"properties": {
+											"title": {
+												"type": "string"
+											},
+											"filed_on": {
+												"type": [
+													"string",
+													"null"
+												]
+											},
+											"url": {
+												"type": "string",
+												"format": "starts_with",
+												"pattern": "^https:\\/\\/www\\.consumerfinance\\.gov\\/.*"
+											},
+											"closed": {
+												"type": "boolean"
+											},
+											"text": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"title",
+											"filed_on",
+											"url",
+											"closed",
+											"text"
+										],
+										"additionalProperties": false
+									},
+									{
+										"type": "null"
+									}
+								]
+							}
+						},
+						"required": [
+							"key",
+							"name",
+							"family",
+							"issue",
+							"sub_issue",
+							"complaints",
+							"relief_share",
+							"by_month",
+							"example",
+							"case"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": [
+				"complaints",
+				"patterns"
+			],
+			"additionalProperties": false
+		}
+	},
+	"required": [
+		"months",
+		"other",
+		"credit_reporting"
+	],
+	"additionalProperties": false
+}

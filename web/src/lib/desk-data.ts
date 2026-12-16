@@ -9,7 +9,7 @@ const count = z.number().int().nonnegative();
 export const Desk = z.object({
 	kinds: z.array(
 		z.object({
-			kind: z.enum(["incident", "prd", "issue", "change"]),
+			kind: z.enum(["incident", "prd", "issue", "change", "example"]),
 			label: z.string(),
 			waiting: count,
 			approved: count,

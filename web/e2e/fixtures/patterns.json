@@ -1,0 +1,115 @@
+{
+	"months": [
+		"2025-11-01",
+		"2025-12-01",
+		"2026-01-01",
+		"2026-02-01",
+		"2026-03-01",
+		"2026-04-01",
+		"2026-05-01",
+		"2026-06-01",
+		"2026-07-01",
+		"2026-08-01",
+		"2026-09-01",
+		"2026-10-01"
+	],
+	"other": {
+		"complaints": 1000,
+		"patterns": [
+			{
+				"key": "debt-is-not-yours-1",
+				"name": "Asked to pay a debt that isn't theirs",
+				"family": "Debt collection",
+				"issue": "Attempts to collect debt not owed",
+				"sub_issue": "Debt is not yours",
+				"complaints": 360,
+				"relief_share": 0.25,
+				"by_month": [
+					30,
+					30,
+					30,
+					30,
+					30,
+					30,
+					40,
+					40,
+					40,
+					20,
+					20,
+					20
+				],
+				"example": {
+					"text": "A debt collector wrote to Ada about a medical bill of $420. The letter gave a patient name and an address that were not Ada's.",
+					"model": "fake-model",
+					"changed": false
+				},
+				"case": {
+					"title": "Rex Servicing",
+					"filed_on": "2024-06-12",
+					"url": "https://www.consumerfinance.gov/enforcement/actions/example/",
+					"closed": true,
+					"text": "The CFPB alleged that the company collected debts without checking who owed them."
+				}
+			},
+			{
+				"key": "fraud-or-scam-2",
+				"name": "Money sent to a scammer",
+				"family": "Money transfers and virtual currency",
+				"issue": "Fraud or scam",
+				"sub_issue": null,
+				"complaints": 240,
+				"relief_share": 0.1,
+				"by_month": [
+					20,
+					20,
+					20,
+					20,
+					20,
+					20,
+					20,
+					20,
+					20,
+					20,
+					20,
+					20
+				],
+				"example": null,
+				"case": null
+			}
+		]
+	},
+	"credit_reporting": {
+		"complaints": 9000,
+		"patterns": [
+			{
+				"key": "information-belongs-to-someone-else-3",
+				"name": "Someone else's information on their report",
+				"family": "Credit reporting",
+				"issue": "Incorrect information on your report",
+				"sub_issue": "Information belongs to someone else",
+				"complaints": 6000,
+				"relief_share": null,
+				"by_month": [
+					500,
+					500,
+					500,
+					500,
+					500,
+					500,
+					500,
+					500,
+					500,
+					500,
+					500,
+					500
+				],
+				"example": {
+					"text": "Rex found a car loan on a credit report. The loan belonged to someone with the same name.",
+					"model": "fake-model",
+					"changed": false
+				},
+				"case": null
+			}
+		]
+	}
+}

@@ -9,8 +9,9 @@ never rewritten.
 A decision belongs to the exact text it was made on, by its hash. When the text changes, the draft
 waits again. Code that acts on a draft must ask `approved()` for the text to use.
 
-The site gets totals only. The one exception is an incident draft, which is already public: once a
-person has checked it, the status page says so, shows their wording, or drops it.
+The site gets totals only, with two exceptions. An incident draft is already public: once a person
+has checked it, the status page says so, shows their wording, or drops it. A made-up example of a
+kind of complaint (patterns.py) is published once a person approves it, and never before.
 """
 
 import hashlib
@@ -26,6 +27,7 @@ KINDS = {
     "prd": "Product requirement drafts",
     "issue": "Draft issues",
     "change": "Proposed code changes",
+    "example": "Made-up examples",
 }
 APPROVED, CHANGED, SENT_BACK = "approved", "changed", "sent back"
 WAITING = "waiting"

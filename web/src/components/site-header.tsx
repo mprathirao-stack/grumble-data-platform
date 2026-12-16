@@ -54,7 +54,7 @@ export function SiteHeader() {
 					<img src="/brand/grumble-192.png" alt="" width={32} height={32} className="size-8" />
 					Grumble
 				</Link>
-				<nav aria-label="Pages" className="hidden items-center gap-6 text-sm sm:flex">
+				<nav aria-label="Pages" className="hidden items-center gap-6 text-sm lg:flex">
 					{links("font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-8")}
 				</nav>
 				<div className="ml-auto flex items-center gap-1">
@@ -62,7 +62,7 @@ export function SiteHeader() {
 					<Button
 						variant="ghost"
 						size="icon"
-						className="sm:hidden"
+						className="lg:hidden"
 						aria-label={open ? "Close the menu" : "Open the menu"}
 						aria-expanded={open}
 						aria-controls="phone-menu"
@@ -73,7 +73,7 @@ export function SiteHeader() {
 				</div>
 			</div>
 			{open && (
-				<nav id="phone-menu" aria-label="Pages" className="border-t px-6 pt-2 pb-4 sm:hidden">
+				<nav id="phone-menu" aria-label="Pages" className="border-t px-6 pt-2 pb-4 lg:hidden">
 					<div className="flex flex-col">
 						{links("py-2.5 font-medium text-base aria-[current=page]:font-semibold")}
 					</div>

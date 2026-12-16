@@ -64,6 +64,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [Streaming](streaming.md) | Each copy's changes replayed as Kafka events, and a streaming count that matches the batch one |
 | [Lineage](lineage.md) | Lineage from dbt and Airflow as OpenLineage events, shown in OpenMetadata with owners and specs |
 | [Company pages](company-pages.md) | One page per company: complaints, share, timely responses and actions |
+| [What people complain about](complaint-patterns.md) | The most common kinds of complaint, each with its trend and an example |
 | [Fair comparisons](fair-comparisons.md) | States per 100,000 people and banks per $1 billion of deposits |
 | [Early warning](early-warning.md) | A complaint signal backtested against enforcement actions, and why it fails |
 | [Semantic layer](semantic-layer.md) | The metrics defined once with dbt MetricFlow, and how the site reads them |
