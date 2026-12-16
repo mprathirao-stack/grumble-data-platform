@@ -21,6 +21,7 @@ test("the metrics follow the filters, and the filters live in the address", asyn
 	await page.goto("/dashboard");
 	await expect(metric(page, "Complaints")).toHaveText("1,000");
 	await expect(metric(page, "Answered on time")).toHaveText("84%"); // 840 of 1,000, not a mean of rates
+	await expect(page.getByText("answered within 15 days")).toBeVisible();
 	await expect(metric(page, "About the credit bureaus")).toHaveText("40%");
 
 	await page.getByLabel("State", { exact: true }).selectOption("IL");

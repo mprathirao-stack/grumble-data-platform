@@ -178,7 +178,7 @@ function Dashboard({ cube }: { cube: Cube }) {
 				<Metric
 					label="Answered on time"
 					value={pctOrDash(timelyRate(t))}
-					note={`${fmt.full(t.timely)} of ${fmt.full(t.responses)} complaints`}
+					note={`${fmt.full(t.timely)} of ${fmt.full(t.responses)} complaints. On time means answered within 15 days.`}
 				/>
 				<Metric
 					label="About the credit bureaus"
