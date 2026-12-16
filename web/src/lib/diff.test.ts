@@ -16,6 +16,14 @@ test("only the changed words are marked", () => {
 	]);
 });
 
+test("a reworded phrase is the old phrase and then the new one", () => {
+	expect(diff("Cause: the disk was full", "Cause: the file had moved", "words")).toEqual([
+		{ kind: "same", text: "Cause: the " },
+		{ kind: "removed", text: "disk was full" },
+		{ kind: "added", text: "file had moved" },
+	]);
+});
+
 test("code is compared line by line", () => {
 	expect(diff("a\nb\nc\n", "a\nc\nd\n", "lines")).toEqual([
 		{ kind: "same", text: "a\n" },
@@ -32,6 +40,7 @@ test("both texts can be read back from the pieces, however large the change", ()
 		["old", ""],
 		["same", "same"],
 		["a b a b", "b a b a c"],
+		["one two  three\n\nfour", "one 2  3\n\nfive six"],
 		[long("x"), long("y")],
 	] as const) {
 		const pieces = diff(before, after, "words");

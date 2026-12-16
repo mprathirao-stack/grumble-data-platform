@@ -300,12 +300,26 @@ function DraftForm({
 				<section aria-label="Evidence" className="rounded-2xl bg-paper p-5">
 					<h4 className="font-medium text-sm">Evidence the draft was written from</h4>
 					{draft.evidence.length > 0 ? (
-						<ul className="mt-3 grid gap-2 text-sm">
-							{draft.evidence.map((line) => (
-								<li key={line} className="whitespace-pre-wrap break-words">
-									{line}
-								</li>
-							))}
+						<ul className="mt-3 grid gap-3 text-sm">
+							{draft.evidence.map((e) =>
+								typeof e === "string" ? (
+									<li key={e} className="whitespace-pre-wrap break-words">
+										{e}
+									</li>
+								) : (
+									<li key={`${e.url} ${e.text}`} className="break-words">
+										<a
+											href={e.url}
+											target="_blank"
+											rel="noreferrer"
+											className="text-brand underline underline-offset-2"
+										>
+											{e.source}
+										</a>
+										<p className="mt-0.5 whitespace-pre-wrap">{e.text}</p>
+									</li>
+								),
+							)}
 						</ul>
 					) : (
 						<p className="mt-3 text-sm">This draft came with no evidence.</p>

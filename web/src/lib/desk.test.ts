@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { type Decision, type Draft, exampleDesk, groups } from "./desk";
+import { type Decision, type Draft, Evidence, exampleDesk, groups } from "./desk";
 
 function memory(start: Record<string, string> = {}) {
 	const kept = new Map(Object.entries(start));
@@ -82,4 +82,11 @@ test("a document's sections are listed together in reading order, other drafts b
 		["prd-140", "Another: thing", ["Users"]],
 		["prd", "", [example.title]],
 	]);
+});
+
+test("only this project's own pages on GitHub become links in the evidence", () => {
+	const from = (url: string) => Evidence.safeParse({ source: "Issue #7", url, text: "x" }).success;
+	expect(from("https://github.com/mprathirao-stack/grumble-data-platform/issues/7")).toBe(true);
+	expect(from("https://example.com/")).toBe(false);
+	expect(from("javascript:alert(1)")).toBe(false);
 });

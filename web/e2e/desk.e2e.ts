@@ -20,7 +20,7 @@ test("a visitor fixes, sends back and approves the examples, and nothing is sent
 	await expect(page.getByLabel("Title")).toBeFocused();
 	await page.getByLabel("Title").fill("Likely cause: the file had moved");
 	const changes = page.getByRole("region", { name: "Your changes" });
-	await expect(changes.locator("del").first()).toHaveText("disk");
+	await expect(changes.locator("del").first()).toHaveText("disk was full");
 	await page.getByRole("button", { name: "Save my fix and approve" }).click();
 	await expect(page.getByRole("alert")).toContainText("Give a reason");
 

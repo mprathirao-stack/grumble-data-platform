@@ -11,12 +11,23 @@ export const KINDS = {
 	change: "Code change",
 } as const;
 
+/** What a draft was written from: a line of text, or words from a page of this project on GitHub.
+ * Drafts can quote text from outside, so no other address becomes a link. */
+export const Evidence = z.union([
+	z.string(),
+	z.object({
+		source: z.string(),
+		url: z.string().startsWith("https://github.com/mprathirao-stack/grumble-data-platform/"),
+		text: z.string(),
+	}),
+]);
+
 export const Draft = z.object({
 	id: z.string(),
 	kind: z.enum(["incident", "prd", "issue", "change"]),
 	title: z.string(),
 	text: z.string(),
-	evidence: z.array(z.string()),
+	evidence: z.array(Evidence),
 	model: z.string(),
 	drafted_at: z.string(),
 	state: z.enum(["waiting", "approved", "changed", "sent back"]),

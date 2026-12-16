@@ -49,5 +49,32 @@ export function diff(before: string, after: string, by: "words" | "lines"): Piec
 		}
 	}
 	add("same", a.slice(a.length - end).join(""));
-	return pieces;
+	return phrases(pieces);
+}
+
+/** Changed words with only a space between them become one change, so a reworded phrase reads as the
+ * old phrase and then the new one. */
+function phrases(pieces: Piece[]): Piece[] {
+	const joined: Piece[] = [];
+	let removed = "";
+	let added = "";
+	const flush = () => {
+		if (removed) joined.push({ kind: "removed", text: removed });
+		if (added) joined.push({ kind: "added", text: added });
+		removed = added = "";
+	};
+	pieces.forEach((piece, n) => {
+		const between = (removed || added) && n < pieces.length - 1 && /^[^\S\n]+$/.test(piece.text);
+		if (piece.kind === "removed") removed += piece.text;
+		else if (piece.kind === "added") added += piece.text;
+		else if (between) {
+			removed += piece.text;
+			added += piece.text;
+		} else {
+			flush();
+			joined.push(piece);
+		}
+	});
+	flush();
+	return joined;
 }

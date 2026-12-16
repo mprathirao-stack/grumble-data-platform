@@ -47,6 +47,50 @@ def test_a_statement_quotes_its_source_or_is_a_suggestion(statement, must_quote,
     assert prd.wrong(statement, SOURCES, must_quote) == problem
 
 
+PART = """## M9, the product desk (started)
+
+Some **consumer narratives**: the CFPB withdrew them in 2026. Older copies of the
+file contain them, so they are dropped. Is 2.5 one number? Yes.
+
+- The form asks for
+  `no` details
+- Ada reads it (#129). Rex doesn't.
+"""
+
+
+@pytest.mark.parametrize(
+    ("quote", "whole"),
+    [
+        (
+            "withdrew them in 2026. older copies of the file contain them, so",
+            "Some consumer narratives: the CFPB withdrew them in 2026. Older copies of the file "
+            "contain them, so they are dropped.",
+        ),
+        ("Is 2.5 one", "Is 2.5 one number?"),
+        ("asks for no", "The form asks for no details"),
+        ("Rex doesn't.", "Rex doesn't."),
+        ("the product desk", "M9, the product desk (started)"),
+        ("not in the part at all", "not in the part at all"),
+    ],
+)
+def test_a_quote_is_shown_in_whole_sentences(quote: str, whole: str):
+    assert prd.whole_sentences(quote, PART) == whole
+
+
+def test_evidence_names_its_source_and_links_to_it():
+    sources = {"issue": ISSUE["body"], "R18": PART}
+    assert prd.evidence(GOOD, sources, 7) == {
+        "source": "Issue #7",
+        "url": f"https://github.com/{prd.REPO}/issues/7",
+        "text": "“The site has no way for a reader to say what was wrong.”",
+    }
+    shown = prd.evidence(said("x", "[R18]", "Is 2.5 one number"), sources, 7)
+    assert isinstance(shown, dict)
+    assert shown["source"] == "Roadmap: M9, the product desk"
+    assert shown["url"].endswith("/docs/roadmap.md#m9-the-product-desk-started")
+    assert "no source" in str(prd.evidence(said("Ask one question."), sources, 7))
+
+
 def model(reply: Any, asked: list[str]) -> httpx.Client:
     def serve(request: httpx.Request) -> httpx.Response:
         if request.url.path.endswith("/models"):
