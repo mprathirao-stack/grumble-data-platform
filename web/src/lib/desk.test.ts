@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { type Decision, type Draft, exampleDesk } from "./desk";
+import { type Decision, type Draft, exampleDesk, groups } from "./desk";
 
 function memory(start: Record<string, string> = {}) {
 	const kept = new Map(Object.entries(start));
@@ -64,4 +64,22 @@ test("unreadable or blocked storage starts from the examples", async () => {
 	const desk = exampleDesk(blocked);
 	await desk.decide(on(await first(desk), "approved"));
 	expect((await first(desk)).state).toBe("approved");
+});
+
+test("a document's sections are listed together in reading order, other drafts by kind", async () => {
+	const [incident, example] = (await exampleDesk(memory()).load()) as [Draft, Draft];
+	const section = (id: string, title: string): Draft => ({ ...example, id, title });
+	const found = groups([
+		section("prd-132-not-in-scope", "Not in scope: Reader feedback"),
+		incident,
+		section("prd-132-problem", "Problem: Reader feedback"),
+		section("prd-140-users", "Users: Another: thing"),
+		example,
+	]);
+	expect(found.map((g) => [g.key, g.heading, g.rows.map((r) => r.label)])).toEqual([
+		["prd-132", "Reader feedback", ["Problem", "Not in scope"]],
+		["incident", "", [incident.title]],
+		["prd-140", "Another: thing", ["Users"]],
+		["prd", "", [example.title]],
+	]);
 });
