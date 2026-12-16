@@ -11,18 +11,24 @@ import duckdb
 
 from grumble import (
     ask,
+    brief,
     company_links,
+    desk,
     devcopy,
     drive,
+    feedback,
     incident,
     lake,
     late_response,
     match,
     ops,
     paths,
+    prd,
+    propose,
     publish,
     report,
     restore,
+    review,
     scoring,
     segments,
     summaries,
@@ -68,11 +74,115 @@ def run_incident(args: argparse.Namespace) -> int:
     ops.incident_file(paths.DATA_DIR, args.run_id).write_text(
         json.dumps(drafted.as_json(), indent=1) + "\n"
     )
+    desk.add_incidents(paths.DATA_DIR)  # for a person to confirm, fix or send back (#129)
     ops.render_status(paths.DATA_DIR, paths.WEB_DATA, datetime.now(UTC))
     print(
         f"incident: drafted ({drafted.cause}; {len(drafted.claims)} claims kept,"
         f" {drafted.dropped_claims} dropped; tools {', '.join(drafted.tool_calls)})"
     )
+    return 0
+
+
+def run_review(args: argparse.Namespace) -> int:
+    """Write the review of every finished week that has none, and the site's reviews.json. Never
+    fails the run: without a model the week waits for the next run."""
+    import httpx
+
+    from grumble import metrics
+
+    now = datetime.now(UTC)
+    if args.correct:
+        week, text = args.correct
+        review.correct(paths.REVIEWS, date.fromisoformat(week), text, now)
+        print(f"review: correction added to the week of {week}")
+    history = ops._history(paths.DATA_DIR)
+    weeks = review.due(history, paths.REVIEWS, now.date())
+    if weeks and not review.warehouse_ready(history):
+        print("review: waiting for a run whose data passed its tests")
+        weeks = []
+    try:
+        if weeks:
+            with duckdb.connect(str(paths.WAREHOUSE), read_only=True) as con:
+                layer = metrics.SemanticLayer(paths.DBT_TARGET / "semantic_manifest.json", con)
+                numbers = review.from_warehouse(con, layer)
+            with httpx.Client(base_url=args.endpoint, timeout=180) as client:
+                model = client.get("/models").raise_for_status().json()["data"][0]["id"]
+                for week in weeks:
+                    built = review.build(week, history, *numbers)
+                    done = review.write(week, built, paths.REVIEWS, client, model, now)
+                    detail = "; ".join(done["problems"]) or f"attempt {done['attempts']}"
+                    print(f"review: week of {week}: {done['status']} ({detail})")
+    except (httpx.HTTPError, duckdb.Error, OSError, ValueError, LookupError) as error:
+        # ValueError, LookupError: an answer that isn't what the model's server normally sends
+        print(f"review: no new review ({type(error).__name__}); trying again next run")
+    review.render(paths.REVIEWS, args.out)
+    return 0
+
+
+def run_prd(args: argparse.Namespace) -> int:
+    """Draft an issue's requirements onto the approval desk, or write the document as it stands."""
+    import httpx
+
+    asked = prd.issue(args.issue)
+    if args.render:
+        prd.OUT.mkdir(parents=True, exist_ok=True)
+        target = prd.OUT / f"{args.issue}.md"
+        target.write_text(prd.render(args.issue, asked["title"], paths.DATA_DIR))
+        print(f"prd: wrote {target}")
+        return 0
+    docs, now = paths.PROJECT_ROOT / "docs", datetime.now(UTC)
+    with httpx.Client(base_url=args.endpoint, timeout=180) as client:
+        done = prd.run(args.issue, asked, docs, paths.DATA_DIR, client, now)
+    print(f"prd: drafted {', '.join(done['drafted']) or 'nothing new'}; decide with `grumble desk`")
+    for section, problems in done["dropped"].items():
+        print(f"prd: {section}: dropped {len(problems)} ({'; '.join(problems)})")
+    for section in done["empty"]:
+        print(f"prd: {section}: no usable draft; a person has to write it")
+    return 0
+
+
+def run_feedback(args: argparse.Namespace) -> int:
+    """Put AI reviewers' and readers' feedback on the desk as draft issues, or open the approved
+    ones on GitHub."""
+    import httpx
+
+    if args.create:
+        for url in feedback.create(paths.DATA_DIR):
+            print(f"feedback: opened {url}")
+        return 0
+    if args.fetch:
+        print(f"feedback: {feedback.fetch(paths.DATA_DIR)} new answers from readers")
+    if args.visit:
+        kept = feedback.folder(paths.DATA_DIR) / "ai"
+        kept.mkdir(parents=True, exist_ok=True)
+        visited = json.loads(args.visit.read_text())["visited_at"]
+        (kept / f"{visited[:19].replace(':', '')}.json").write_text(args.visit.read_text())
+    with httpx.Client(base_url=args.endpoint, timeout=300) as client:
+        done = feedback.run(paths.DATA_DIR, client, datetime.now(UTC))
+    print(f"feedback: {done['messages']} new messages, {done['drafts']} drafts on the desk")
+    for problem in done["dropped"]:
+        print(f"feedback: dropped a draft ({problem})")
+    return 0
+
+
+def run_propose(args: argparse.Namespace) -> int:
+    """Let the coding agent work on an issue, or open pull requests for the approved changes."""
+    import httpx
+
+    if args.push:
+        for url in propose.push(paths.DATA_DIR, args.base):
+            print(f"propose: opened {url}")
+        return 0
+    if args.issue is None:
+        print("propose: give an issue's number, or --push")
+        return 2
+    asked = prd.issue(args.issue)  # only issues the repository's owner opened
+    with httpx.Client(base_url=args.endpoint, timeout=300) as client:
+        done = propose.run(args.issue, asked, args.base, paths.DATA_DIR, client, datetime.now(UTC))
+    if done["summary"] and done["diff"]:
+        print(f"propose: {done['files']} files, {done['lines']} lines; decide with `grumble desk`")
+    else:
+        print(f"propose: no change ({done['summary'] or 'ran out of steps'})")
     return 0
 
 
@@ -253,6 +363,68 @@ def main(argv: list[str] | None = None) -> int:
         "--endpoint",
         default=os.environ.get("GRUMBLE_SUMMARY_ENDPOINT", summaries.DEFAULT_ENDPOINT),
         help="OpenAI-compatible endpoint of the local model",
+    )
+    morning = sub.add_parser(
+        "brief", help="list what needs attention after the daily run, for the maintainer (#130)"
+    )
+    morning.add_argument("--site", help="the live site, to check that the last deploy reached it")
+    desk_page = sub.add_parser("desk", help="open the approval desk, on this machine only (#129)")
+    desk_page.add_argument("--port", type=int, default=2719)
+    desk_page.add_argument(
+        "--host", default="127.0.0.1", help="another private address of this machine to open it on"
+    )
+    change = sub.add_parser(
+        "propose", help="let a coding agent propose a change for an issue, never running it (#133)"
+    )
+    change.add_argument("issue", type=int, nargs="?", help="the GitHub issue's number")
+    change.add_argument("--base", default="origin/main", help="the commit to start from")
+    change.add_argument(
+        "--push", action="store_true", help="open a draft pull request for each approved change"
+    )
+    change.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_PROPOSE_ENDPOINT", propose.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
+    )
+    said = sub.add_parser(
+        "feedback", help="group feedback into draft issues for a person to approve (#132)"
+    )
+    said.add_argument("--fetch", action="store_true", help="fetch readers' new answers first")
+    said.add_argument("--visit", type=Path, help="add a visit by web/scripts/ai-review.ts first")
+    said.add_argument(
+        "--create", action="store_true", help="open the approved drafts as GitHub issues"
+    )
+    said.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_FEEDBACK_ENDPOINT", feedback.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
+    )
+    requirements = sub.add_parser(
+        "prd", help="draft an issue's requirements for a person to accept or rewrite (#131)"
+    )
+    requirements.add_argument("issue", type=int, help="the GitHub issue's number")
+    requirements.add_argument(
+        "--render", action="store_true", help="write docs/prds/<issue>.md from the desk"
+    )
+    requirements.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_PRD_ENDPOINT", prd.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
+    )
+    weekly = sub.add_parser(
+        "review", help="write the weekly review with a local model, every number checked (#128)"
+    )
+    weekly.add_argument(
+        "--endpoint",
+        default=os.environ.get("GRUMBLE_REVIEW_ENDPOINT", review.DEFAULT_ENDPOINT),
+        help="OpenAI-compatible endpoint of the local model",
+    )
+    weekly.add_argument("--out", type=Path, default=paths.WEB_DATA)
+    weekly.add_argument(
+        "--correct",
+        nargs=2,
+        metavar=("MONDAY", "TEXT"),
+        help="add a correction to the review of the week starting on MONDAY (YYYY-MM-DD)",
     )
     sub.add_parser(
         "themes", help="give each enforcement action a theme from a codebook; not scheduled"
@@ -523,6 +695,23 @@ def run(args: argparse.Namespace) -> int:
         return run_ask(args)
     elif args.step == "incident":
         return run_incident(args)
+    elif args.step == "propose":
+        return run_propose(args)
+    elif args.step == "feedback":
+        return run_feedback(args)
+    elif args.step == "prd":
+        return run_prd(args)
+    elif args.step == "brief":
+        now = datetime.now(UTC)
+        made = brief.build(paths.DATA_DIR, paths.WEB_DATA, now, args.site)
+        brief.save(paths.DATA_DIR, made)
+        print(brief.text(paths.DATA_DIR, now))
+    elif args.step == "desk":
+        from grumble import desk_server
+
+        return desk_server.run(paths.DATA_DIR, args.host, args.port)
+    elif args.step == "review":
+        return run_review(args)
     elif args.step == "summaries":
         import httpx
 

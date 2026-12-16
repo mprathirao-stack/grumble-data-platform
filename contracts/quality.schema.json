@@ -1,0 +1,186 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"features": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"what": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"test_set": {
+						"type": "string"
+					},
+					"caution": {
+						"type": "string"
+					},
+					"doc": {
+						"type": "string"
+					},
+					"runs": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"label": {
+									"type": "string"
+								},
+								"scored_at": {
+									"type": [
+										"string",
+										"null"
+									]
+								},
+								"scores": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"group": {
+												"type": "string",
+												"enum": [
+													"held-out",
+													"development",
+													"all"
+												]
+											},
+											"measure": {
+												"type": "string"
+											},
+											"right": {
+												"type": [
+													"number",
+													"null"
+												]
+											},
+											"total": {
+												"type": [
+													"number",
+													"null"
+												]
+											},
+											"share": {
+												"type": "number"
+											},
+											"low": {
+												"type": [
+													"number",
+													"null"
+												]
+											},
+											"high": {
+												"type": [
+													"number",
+													"null"
+												]
+											}
+										},
+										"required": [
+											"group",
+											"measure",
+											"right",
+											"total",
+											"share",
+											"low",
+											"high"
+										],
+										"additionalProperties": false
+									}
+								}
+							},
+							"required": [
+								"label",
+								"scored_at",
+								"scores"
+							],
+							"additionalProperties": false
+						}
+					},
+					"failures": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"group": {
+									"type": "string",
+									"enum": [
+										"held-out",
+										"development",
+										"all"
+									]
+								},
+								"input": {
+									"type": "string"
+								},
+								"got": {
+									"type": "string"
+								},
+								"expected": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"group",
+								"input",
+								"got",
+								"expected"
+							],
+							"additionalProperties": false
+						}
+					},
+					"failures_total": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"what",
+					"model",
+					"test_set",
+					"caution",
+					"doc",
+					"runs",
+					"failures",
+					"failures_total"
+				],
+				"additionalProperties": false
+			}
+		},
+		"not_scored": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"reason": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name",
+					"reason"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"features",
+		"not_scored"
+	],
+	"additionalProperties": false
+}

@@ -22,10 +22,12 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from airflow.providers.standard.operators.bash import BashOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
 from airflow.sdk import DAG, TriggerRule
 
 ROOT = Path(__file__).resolve().parents[2]  # the checkout this DAG file lives in
 STAGING = "web/.data-next"  # new site data is built here, then swapped in whole
+SITE = "https://grumble.mprathi.com"  # the brief checks that the deploy reached it
 SKIP = 99  # a step that exits with this code is shown as skipped, not failed
 
 UPDATE = """
@@ -181,6 +183,15 @@ with DAG(
         trigger_rule=TriggerRule.ALL_DONE,
         retries=0,  # model errors are skipped inside the step; a failure here is a bug
     )
+    review = BashOperator(
+        task_id="review",
+        doc_md="Once a week is over, a local model writes its review from facts made by code; "
+        "a review with a number that isn't in its facts is held back. Runs after a failed run too, "
+        "and waits for the next run when no model answers.",
+        bash_command=grumble("review"),
+        trigger_rule=TriggerRule.ALL_DONE,
+        retries=0,  # model errors are skipped inside the step; a failure here is a bug
+    )
     deploy = BashOperator(
         task_id="deploy",
         doc_md="Deploy: fresh data after a good run; after a failed one, yesterday's data and "
@@ -188,6 +199,18 @@ with DAG(
         bash_command='[ -n "${GRUMBLE_DEPLOY_COMMAND:-}" ] || exit 99; '
         'GRUMBLE_CHECKOUT="$PWD" bash -c "$GRUMBLE_DEPLOY_COMMAND"',
         trigger_rule=TriggerRule.ALL_DONE,
+    )
+
+    # Airflow judges a run by its last steps. The brief comes after deploy and runs whatever
+    # happened, so without this second last step a failed deploy would count as a good run.
+    deployed = EmptyOperator(task_id="deployed", doc_md="Fails the run when the deploy failed.")
+    brief = BashOperator(
+        task_id="brief",
+        doc_md="A short private list of what needs attention: a failed run, old data, a live site "
+        "that is behind, counts outside their forecast, drafts waiting for a person.",
+        bash_command=grumble("brief") + f" ${{GRUMBLE_DEPLOY_COMMAND:+--site {SITE}}}",
+        trigger_rule=TriggerRule.ALL_DONE,
+        retries=0,
     )
 
     (
@@ -208,4 +231,4 @@ with DAG(
     promote >> drive >> prune
     promote >> score
     promote >> summaries
-    promote >> status >> incident >> deploy
+    promote >> status >> incident >> review >> deploy >> [deployed, brief]

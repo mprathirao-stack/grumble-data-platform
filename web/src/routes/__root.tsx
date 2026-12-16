@@ -1,5 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { PageFeedback } from "#/components/grumble/page-feedback";
 import { NotFound } from "#/components/site/not-found";
 import { SiteHeader } from "#/components/site-header";
 import { SITE_DESCRIPTION, SITE_IMAGE_ALT, SITE_NAME, SITE_URL } from "#/lib/site";
@@ -60,6 +61,7 @@ function RootLayout() {
 			<main>
 				<Outlet />
 			</main>
+			<PageFeedback />
 		</div>
 	);
 }

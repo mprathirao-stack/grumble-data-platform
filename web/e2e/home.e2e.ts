@@ -168,6 +168,20 @@ test("a failed run's incident draft is labelled, closed at first, and shows its 
 	expect(results.violations).toEqual([]);
 });
 
+test("an incident draft a person corrected shows their version first", async ({ page }) => {
+	const status = JSON.parse(readFileSync(new URL("./fixtures/status.json", import.meta.url), "utf8"));
+	const run = status.runs.find((r: { incident?: unknown }) => r.incident);
+	run.incident.person = { decision: "changed", text: "Likely cause: a moved file\nThe address changed." };
+	await page.route("**/data/status.json", (route) => route.fulfill({ json: status }));
+	await page.goto("/status");
+	const summary = page.getByText("Likely cause (checked by a person): a moved file");
+	await summary.click();
+	const draft = page.locator("details", { has: summary });
+	await expect(draft.getByText("The address changed.")).toBeVisible();
+	await expect(draft.getByText("The model's draft")).toBeVisible();
+	await expect(draft).not.toContainText("Not yet confirmed");
+});
+
 test("while the CFPB's bulk file is missing, the status page says so and until when", async ({ page }) => {
 	const fixture = JSON.parse(readFileSync(new URL("./fixtures/status.json", import.meta.url), "utf8"));
 	const outage = {

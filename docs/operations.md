@@ -22,15 +22,17 @@ at 11:30 UTC on an always-on machine. Airflow only schedules and retries: every 
 | report | `grumble report --out web/.data-next` | The findings report, into the same staging folder | 1 |
 | promote | `grumble promote web/.data-next` | Swaps the staging folder in as the site's data, all at once | 1 |
 | status | `grumble status --run-id …` | Writes the status page's data: always runs, even after a failure | 0 |
-| incident | `grumble incident --run-id …` | After a failed run only: a local model drafts the likely cause for the status page, each claim citing the log lines it came from ([incident drafts](incidents.md)); skipped when no model answers, never fails the run | 0 |
+| incident | `grumble incident --run-id …` | After a failed run only: a local model drafts the likely cause for the status page, each claim citing the log lines it came from ([incident drafts](incidents.md)); the draft then waits on the [approval desk](approval-desk.md) for a person to check; skipped when no model answers, never fails the run | 0 |
+| review | `grumble review` | Once a week is over: a local model writes its review from facts worked out by code, held back if a number doesn't match ([weekly review](weekly-review.md)); waits for the next run when no model answers, never fails the run | 0 |
 | deploy | the deploy command | Deploys the site's data (portfolio-ship's `ship-data`) | 1 |
+| brief | `grumble brief` | A private list of what needs attention, kept in the data folder and shown on the approval desk ([morning brief](morning-brief.md)). `deployed`, beside it, has no command: it fails the run when the deploy failed, which a good brief would otherwise hide | 0 |
 | score | `grumble score` | Scores the last 30 days of complaints for late-response risk and checks the inputs for drift; trains a new model version first when one is due. Stays in the data folder | 0 |
 | summaries | `grumble summaries` | Writes a summary for each company page whose facts changed (about monthly) with a local model, keeping only those whose every number is a fact; skipped when no model answers. The next publish shows them | 0 |
 | drive | `grumble drive --keep 8` | Optional: copies downloaded zips to the Google Drive cold archive, keeps the newest 8 | 2 |
 | prune | `grumble prune --keep N` | Optional: deletes downloaded zips already landed in bronze, once the archive step passed or is off | 1 |
 
 **A failed step stops the data.** The steps after it don't run, nothing is promoted, and the live
-site keeps yesterday's data. `status`, `incident` and `deploy` still run, so the status page shows
+site keeps yesterday's data. `status`, `incident`, `review` and `deploy` still run, so the status page shows
 the failure (which step, and its error's last line with local folders removed) and a draft of its
 likely cause.
 
@@ -136,6 +138,10 @@ updates all of it, including the custom domain and its DNS record. Nothing about
 up by hand in Cloudflare's dashboard. To rebuild it in an empty account that holds the domain's
 zone: sign in with `cf`, then `cd web && bun install && bun run deploy`. The site's data comes
 from the pipeline (`grumble publish` writes it into `web/public/data/` before a deploy).
+
+The answers to "Was this page useful?" are in a D1 database named `grumble-feedback`. In a new account, create
+it and its table before the first deploy: `bunx cf d1 create --name grumble-feedback`, then `bunx cf d1
+migrations apply <its id>`. The drill copy has no database.
 
 `bun run recreate-drill` proves this without touching the live site. With `GRUMBLE_DRILL=1` the
 same config describes a copy named `grumble-drill` on a workers.dev address instead of the

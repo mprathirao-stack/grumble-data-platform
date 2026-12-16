@@ -1,0 +1,174 @@
+import { z } from "zod";
+
+// The approval desk (#129). One page, two desks behind it: the maintainer's (src/grumble/desk_server.py,
+// on their machine and behind a password) and the public one, which keeps example drafts in the
+// visitor's browser.
+
+export const KINDS = {
+	incident: "Incident draft",
+	prd: "Product requirement",
+	issue: "Draft issue",
+	change: "Code change",
+} as const;
+
+export const Draft = z.object({
+	id: z.string(),
+	kind: z.enum(["incident", "prd", "issue", "change"]),
+	title: z.string(),
+	text: z.string(),
+	evidence: z.array(z.string()),
+	model: z.string(),
+	drafted_at: z.string(),
+	state: z.enum(["waiting", "approved", "changed", "sent back"]),
+	reason: z.string(),
+	/** Names the exact wording the person read; a decision on any other wording is refused. */
+	seen: z.string(),
+});
+export type Draft = z.infer<typeof Draft>;
+export const Drafts = z.object({ brief: z.string(), drafts: z.array(Draft) });
+
+export type Decision = {
+	id: string;
+	seen: string;
+	decision: "approved" | "changed" | "sent back";
+	title: string;
+	text: string;
+	reason: string;
+	wrong: boolean;
+};
+
+/** Where drafts come from and decisions go. `decide` throws an error with a message to show. */
+export type DeskSource = {
+	load(): Promise<Draft[]>;
+	decide(decision: Decision): Promise<void>;
+};
+
+/** Why a decision can't be made yet, or null. The maintainer's server checks all of it again. */
+export function problem(draft: Draft, d: Decision): string | null {
+	const edited = d.title !== draft.title || d.text !== draft.text;
+	if (d.decision === "approved" && edited) return "You edited the draft. Save your fix instead.";
+	if (d.decision === "changed" && !edited) return "Nothing was changed. Approve the draft instead.";
+	if (d.decision === "changed" && !(d.title.trim() && d.text.trim()))
+		return "A fixed draft needs a title and a text.";
+	if (d.decision !== "approved" && !d.reason.trim()) return "Give a reason, so the next draft can be better.";
+	return null;
+}
+
+const AFTER: Record<Draft["kind"], { yes: string; no: string }> = {
+	incident: {
+		yes: "The public status page now shows this wording and says a person checked it.",
+		no: "The public status page drops the draft.",
+	},
+	prd: {
+		yes: "The section goes into the requirements document, marked as accepted or as a person's words.",
+		no: "The section stays out of the document, and the reason is kept.",
+	},
+	issue: {
+		yes: "A separate command opens this wording as an issue on GitHub.",
+		no: "No issue is opened, and the same feedback isn't drafted again.",
+	},
+	change: {
+		yes: "A separate command opens a draft pull request, where the project's tests run on it.",
+		no: "The code stays as it is.",
+	},
+};
+
+/** What follows from the decision on a draft. */
+export const after = (draft: Draft) => AFTER[draft.kind][draft.state === "sent back" ? "no" : "yes"];
+
+const EXAMPLES = [
+	{
+		id: "incident-example",
+		kind: "incident",
+		title: "Likely cause: the disk was full",
+		text: "The run stopped because there was no space left to save the download.\n\nTo check next:\n- Free some space and run it again.",
+		evidence: [
+			"[log] check failed: the download address answered 404 Not Found",
+			"[disk] 412 GB free when the run started",
+			"[previous run] succeeded the day before with the same code",
+		],
+	},
+	{
+		id: "prd-example",
+		kind: "prd",
+		title: "Targets for the reader form",
+		text: "- 90% of visitors answer the form in the first month.\n- The form asks for 0 personal details.",
+		evidence: [
+			"[issue] Readers can say whether a page was useful and what was confusing.",
+			"[issue] The form must not ask for names or contact details.",
+			"[check] 90% doesn't appear in any source.",
+		],
+	},
+	{
+		id: "issue-example",
+		kind: "issue",
+		title: "Link the findings report back to the site",
+		text: "The findings report opens without the site's menu, so the only way back is the browser's button.\n\nSource: 2 AI reviewers.",
+		evidence: [
+			"[AI reviewer, first visit] I opened Findings and could not see how to return.",
+			"[AI reviewer, keyboard only] No link on this page leads to the other pages.",
+		],
+	},
+	{
+		id: "change-example",
+		kind: "change",
+		title: "Add a link back to the site",
+		text: '--- a/notebooks/findings.py\n+++ b/notebooks/findings.py\n@@ -12,3 +12,4 @@\n def title(mo):\n+    mo.md("[Back to Grumble](/)")\n     mo.md("# Findings")\n     return\n',
+		evidence: [
+			"[issue] Link the findings report back to the site",
+			"[files] 1 file and 1 line changed. The agent may edit this folder.",
+			"[tests] Not run yet. They run on the pull request.",
+		],
+	},
+] as const;
+
+const KEY = "desk-examples";
+const Saved = z.record(z.string(), Draft.pick({ title: true, text: true, state: true, reason: true }));
+type Saved = z.infer<typeof Saved>;
+type Store = Pick<Storage, "getItem" | "setItem">;
+
+function saved(store: Store): Saved {
+	try {
+		return Saved.parse(JSON.parse(store.getItem(KEY) ?? "{}"));
+	} catch {
+		return {}; // blocked or unreadable storage: start from the examples
+	}
+}
+
+/** The public desk: made-up drafts, with decisions kept in this browser only. */
+export function exampleDesk(store: Store): DeskSource & { reset(): void } {
+	let decided = saved(store);
+	const keep = (next: Saved) => {
+		decided = next;
+		try {
+			store.setItem(KEY, JSON.stringify(next));
+		} catch {
+			// without storage the decisions last until the page is closed
+		}
+	};
+	const drafts = (): Draft[] =>
+		EXAMPLES.map((e) => {
+			const draft = {
+				...e,
+				evidence: [...e.evidence],
+				model: "an example",
+				drafted_at: "",
+				state: "waiting" as const,
+				reason: "",
+				...decided[e.id],
+			};
+			return { ...draft, seen: JSON.stringify([draft.title, draft.text]) };
+		});
+	return {
+		load: async () => drafts(),
+		decide: async (d) => {
+			const draft = drafts().find((x) => x.id === d.id);
+			if (!draft) throw new Error("That draft isn't here any more.");
+			const why = problem(draft, d);
+			if (why) throw new Error(why);
+			const { title, text } = d.decision === "changed" ? d : draft;
+			keep({ ...decided, [d.id]: { title, text, state: d.decision, reason: d.reason.trim() } });
+		},
+		reset: () => keep({}),
+	};
+}

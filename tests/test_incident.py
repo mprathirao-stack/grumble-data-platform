@@ -155,7 +155,7 @@ def test_the_status_page_shows_a_draft_only_for_a_failed_run(tmp_path: Path):
     log(data, "bad", "preflight", "RuntimeError: only 3.0 GB free")
     ops.write_status(data, out, "good", NOW)
     ops.write_status(data, out, "bad", NOW)
-    draft = {"cause": "out of disk", "claims": []}
+    draft = {"cause": "out of disk", "claims": [], "person": None}
     ops.incident_file(data, "bad").write_text(json.dumps(draft))
     ops.incident_file(data, "good").write_text(json.dumps(draft))  # ignored: the run succeeded
     status = ops.render_status(data, out, NOW)

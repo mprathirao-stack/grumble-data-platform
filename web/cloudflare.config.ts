@@ -1,4 +1,4 @@
-import { defineConfig } from "cf/config";
+import { bindings, defineConfig } from "cf/config";
 
 // The Cloudflare side of the app: its name, runtime settings, address and bindings. This file is
 // the hosting's code: `cf deploy` creates or updates everything it declares, including the custom
@@ -19,6 +19,11 @@ export default defineConfig(() => {
 			compatibilityFlags: ["nodejs_compat"],
 			entrypoint: "@tanstack/react-start/server-entry",
 			observability: { enabled: true },
+			// Readers' answers to "Was this page useful?" (migrations/). The drill copy has none: it
+			// must leave nothing behind, and the form then says that answers can't be saved.
+			env: (drill ? {} : { FEEDBACK: bindings.d1({ name: "grumble-feedback" }) }) as {
+				FEEDBACK?: ReturnType<typeof bindings.d1>;
+			},
 			// The live site's address (a Custom Domain on the mprathi.com zone; Cloudflare adds the DNS
 			// record). The drill copy has no domain and answers on its workers.dev address instead.
 			...(drill ? { workersDev: true } : { domains: ["grumble.mprathi.com"] }),

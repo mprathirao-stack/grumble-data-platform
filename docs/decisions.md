@@ -548,3 +548,100 @@ neither a failed publish nor a stopped job can make the counts wrong. The daily 
 nothing reads a live stream of Grumble's data, and the broker would be one more process that has to
 be running at 11:30 ([streaming](streaming.md)).
 
+## D48. Every scored run of an AI feature is published, with its misses (2026-12-15, accepted)
+
+#127 puts the AI features' scores on [one page](https://grumble.mprathi.com/quality). The page reads
+them from the results files in `evals/`, so a score can't be typed in or go stale, and a missing file
+fails the build. It shows every run, not the latest: three identical runs of the plain-English
+questions got 7, 7 and 5 of 9 held-out questions right, and any one of them alone would mislead.
+Held-out scores come first, counts carry a 95% interval, and each feature shows examples it got
+wrong. Considered: one overall score per feature. Rejected because the features are measured on
+different things, and a single number hides how small some of the test sets are. Company summaries
+have no test of their own, and the page says so.
+
+## D50. The weekly review is published without a person reading it, and code decides what it is about (2026-12-15, accepted)
+
+#128 publishes a review of each week written by a local model. The plan first had a person approve each
+one. They are automatic instead: a review changes nothing, and a weekly approval would mostly delay it.
+What replaces the approval is a set of checks: every sentence cites facts worked out by code, every
+number must be in those facts, and a review that fails three times is held back with a note on the page.
+Corrections are added to a review, never written over it. Drafts that lead to an action, such as a
+GitHub issue, will still need a person's approval (#129). The model chose the main point at first and
+got 6 of 8 held-out weeks right. The order is a fixed rule, so code applies it now and the model only
+writes ([weekly review](weekly-review.md)).
+
+## D51. A person's approval belongs to one exact text, and the site shows only totals (2026-12-15, accepted; the page was replaced in D57)
+
+#129 adds a desk where drafts that would lead to an action wait for a person. Every decision stores a
+hash of the title and text it was made on, so a draft that changes afterwards waits again, and code
+that acts on drafts can only get approved text. The desk is a marimo page on the maintainer's machine,
+which the project already uses for its findings. It opens on 127.0.0.1 with an access token, since
+`marimo run` has none by default and other accounts on the machine could otherwise approve drafts.
+Considered: GitHub issues or labels as the queue. Rejected because the drafts would be public before
+anyone had read them. The site gets counts per kind. Incident drafts are the exception: they are
+already public, so the status page says when a person has checked one, shows their wording if they
+corrected it, and drops a draft they sent back ([approval desk](approval-desk.md)).
+
+## D52. The morning brief is a rule-based list, and stays quiet about one odd day (2026-12-15, accepted)
+
+#130 lists what needs attention after each daily run. Every item comes from a fixed rule, so no model
+writes it. Complaint counts are compared with the forecast as it was published before those days were
+complete, which means each run now saves its forecast. The range is built to hold 80% of days, so about
+one day in five falls outside it when nothing is wrong. The brief mentions counts only when at least 4
+of the newest 7 complete days are outside. If days were independent, that would happen by chance in
+about 3% of weeks; real days are not independent, so it may happen more often. The brief runs after the
+deploy to check that the live site has the new data. Airflow judges a run by its last steps, so a second
+last step, `deployed`, keeps a failed deploy from being marked as a good run
+([morning brief](morning-brief.md)).
+
+## D53. A product requirement draft is accepted section by section, and the model sets no targets (2026-12-15, accepted)
+
+#131 drafts a feature's requirements from its issue, the one-pager, the roadmap and this log. Each
+section is a separate draft on the approval desk, because accepting a whole page at once would mark text
+as read that nobody read. Every statement quotes its source word for word, which code checks, or is
+labelled as the model's suggestion, and a suggestion with a number in it is dropped. A target gets a
+number only when a source gives one; otherwise the draft says a person has to set it. Changing a target
+later needs a reason, and the document lists it. Considered: marking AI text sentence by sentence.
+Rejected because a person rarely rewrites one sentence without touching its neighbours, and the marks
+would stop meaning much ([product requirements](prd-partner.md)).
+
+## D54. AI reviewers give the first feedback, under their own label, and only as drafts (2026-12-15, accepted)
+
+#132 needs feedback before Grumble has many visitors, so AI reviewers try tasks on the live site first.
+Their findings are labelled, counted separately and never called feedback from people. Each must quote
+words from the page it names, and code checks them. Messages can contain orders to the model, so the
+model that groups them has no tools, and code writes the list of sources, refuses links and mentions, and
+opens an issue only from a draft a person approved. The first visits produced a false report caused by the
+tool itself, which is the case the approval is there for. Considered: opening issues directly with an
+"AI" label. Rejected for the same reason ([feedback](feedback.md)).
+
+## D55. The coding agent never runs code, and its tests run on GitHub (2026-12-15, accepted)
+
+#133 lets a local model propose changes. Running its code here would give it the maintainer's access to
+the data, the deploy and GitHub. A sandbox was tried first: bubblewrap is installed, but this machine's
+security settings block the network isolation it needs, and loosening those for one feature is the
+wrong trade. So the agent only reads tracked files and returns text edits, which become a diff. It can't
+touch the CI, the packages, the test sets or the approval desk. A person approves the diff before a
+branch exists, and only then do the tests run, on GitHub, where the workflows hold no secrets. The cost is
+that the agent can't see a failing test and try again, so it suits small changes
+([coding agent](coding-agent.md)).
+
+## D56. Readers' answers go to a D1 database with a daily limit and nothing that identifies them (2026-12-15, accepted)
+
+The reader form of #132 is the first thing on the site that stores what a visitor sends. It uses
+Cloudflare's D1 on the free plan, next to the Worker that already serves the site. Only the page, yes or
+no, the day and an optional comment are saved. Spam is limited by the insert itself, which stops at 200
+answers a day. Considered: Cloudflare's rate limits per IP address. Rejected because they mean handling
+addresses, many readers can share one, and Cloudflare's own documentation advises against using them as
+keys. The account's other projects share the same free daily allowance, so the limit protects them too
+([feedback](feedback.md)).
+
+## D57. The approval desk is one page with a public example and a private server (2026-12-15, accepted)
+
+Replaces the notebook from D51. The notebook was quick to build but didn't look like the site, and
+visitors could only read about the approval step. Now the site has the page with made-up drafts, and
+the maintainer runs the same page with the real ones behind a password. Considered: real drafts on
+the public site, with a sign-in for deciding. Rejected because it would put unapproved drafts and a way
+to change them on the internet, for one person who works on the machine where they are. The cost is
+a small server of about 200 lines to look after. It uses only Python's standard library
+([approval desk](approval-desk.md)).

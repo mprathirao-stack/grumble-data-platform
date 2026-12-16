@@ -368,6 +368,37 @@
 									},
 									"drafted_at": {
 										"type": "string"
+									},
+									"person": {
+										"default": null,
+										"anyOf": [
+											{
+												"type": "object",
+												"properties": {
+													"decision": {
+														"type": "string",
+														"enum": [
+															"approved",
+															"changed"
+														]
+													},
+													"text": {
+														"type": [
+															"string",
+															"null"
+														]
+													}
+												},
+												"required": [
+													"decision",
+													"text"
+												],
+												"additionalProperties": false
+											},
+											{
+												"type": "null"
+											}
+										]
 									}
 								},
 								"required": [
@@ -379,7 +410,8 @@
 									"dropped_claims",
 									"tool_calls",
 									"model",
-									"drafted_at"
+									"drafted_at",
+									"person"
 								],
 								"additionalProperties": false
 							},

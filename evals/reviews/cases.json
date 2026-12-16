@@ -1,0 +1,29 @@
+{
+ "about": "Made-up weeks with planted problems, to test the weekly review (#128). Every case is the week of Monday 7 December 2026, after three earlier weeks of good daily runs. failed: {day of the week, 0 = Monday: failed step}. missing: days with no run. volume: complaints as a share of the usual week. actions: enforcement actions filed, as [day, title]. main: the fact that should come first, by the order in review.py. says: patterns the headline must contain to be about that fact. Written by an AI assistant; no person has checked them. The first 8 held-out cases were seen when the main point moved from the model to code, so they count as development now. The 8 marked held-out were written after that change and before scoring them.",
+ "cases": [
+  {"id": "quiet", "set": "development", "main": "volume", "says": ["150,000"]},
+  {"id": "one failed run", "set": "development", "failed": {"2": "build"}, "main": "failed_run_1", "says": ["fail"]},
+  {"id": "stale data", "set": "development", "failed": {"4": "api", "5": "api", "6": "api"}, "main": "freshness", "says": ["out of date|not up to date|stale"]},
+  {"id": "unusually many complaints", "set": "development", "volume": 1.4, "main": "usual_range", "says": ["unusual|above the average|below the average|above average|below average"]},
+  {"id": "new enforcement action", "set": "development", "actions": [[3, "Ada Lending, Inc."]], "main": "actions", "says": ["enforcement action"]},
+  {"id": "a day with no run", "set": "development", "missing": [1], "main": "missed_days", "says": ["no (pipeline )?run|did not (run|finish)|without|missed|not finish"]},
+  {"id": "failed run in an unusual week", "set": "development", "failed": {"1": "publish"}, "volume": 0.7, "main": "failed_run_1", "says": ["fail"]},
+  {"id": "count near the limit", "set": "development", "volume": 1.15, "main": "volume", "says": ["172,500"]},
+  {"id": "unusually few complaints", "set": "development", "volume": 0.65, "main": "usual_range", "says": ["unusual|above the average|below the average|above average|below average"]},
+  {"id": "stale data in an unusual week", "set": "development", "failed": {"5": "check", "6": "check"}, "volume": 1.5, "main": "freshness", "says": ["out of date|not up to date|stale"]},
+  {"id": "two failed runs, then good ones", "set": "development", "failed": {"0": "fetch", "3": "build"}, "main": "failed_run_1", "says": ["fail"]},
+  {"id": "no runs at the end of the week", "set": "development", "missing": [4, 5, 6], "main": "freshness", "says": ["out of date|not up to date|stale"]},
+  {"id": "enforcement action in an unusual week", "set": "development", "volume": 1.35, "actions": [[1, "Rex Servicing LLC"]], "main": "usual_range", "says": ["unusual|above the average|below the average|above average|below average"]},
+  {"id": "two enforcement actions", "set": "development", "actions": [[0, "Ada Lending, Inc."], [4, "Rex Servicing LLC"]], "main": "actions", "says": ["enforcement action"]},
+  {"id": "missing run and an enforcement action", "set": "development", "missing": [2], "actions": [[2, "Rex Servicing LLC"]], "main": "missed_days", "says": ["no (pipeline )?run|did not (run|finish)|without|missed|not finish"]},
+  {"id": "quiet, slightly lower", "set": "development", "volume": 0.93, "main": "volume", "says": ["139,500"]},
+  {"id": "failure on the last day", "set": "held-out", "failed": {"6": "promote"}, "main": "freshness", "says": ["out of date|not up to date|stale"]},
+  {"id": "a very high week", "set": "held-out", "volume": 2.1, "main": "usual_range", "says": ["unusual|above the average|below the average|above average|below average"]},
+  {"id": "a week just inside the limit", "set": "held-out", "volume": 0.84, "main": "volume", "says": ["126,000"]},
+  {"id": "three enforcement actions", "set": "held-out", "actions": [[0, "Ada Lending, Inc."], [2, "Rex Servicing LLC"], [3, "Juniper Credit Union"]], "main": "actions", "says": ["enforcement action"]},
+  {"id": "two days with no run", "set": "held-out", "missing": [0, 3], "main": "missed_days", "says": ["no (pipeline )?run|did not (run|finish)|without|missed|not finish"]},
+  {"id": "data a week old", "set": "held-out", "failed": {"0": "fetch", "1": "fetch", "2": "fetch", "3": "fetch", "4": "fetch", "5": "fetch", "6": "fetch"}, "main": "freshness", "says": ["out of date|not up to date|stale"]},
+  {"id": "failed run and an enforcement action", "set": "held-out", "failed": {"1": "census"}, "actions": [[4, "Juniper Credit Union"]], "main": "failed_run_1", "says": ["fail"]},
+  {"id": "missing run in a low week", "set": "held-out", "missing": [5], "volume": 0.6, "main": "missed_days", "says": ["no (pipeline )?run|did not (run|finish)|without|missed|not finish"]}
+ ]
+}

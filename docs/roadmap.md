@@ -282,6 +282,23 @@ Sizes are rough estimates in working days.
   questions and the optional fine-tuning comparison, each with an evaluation.
 - **M8, platform at scale (about 9 days).** Spark, S3-style storage and a catalog service, lineage
   and a metadata catalog, Kafka, change-only storage, a benchmark.
+- **M9, product desk (started).** The product work around the AI. The
+  [AI quality page](https://grumble.mprathi.com/quality) shows every AI feature's scores and misses
+  (done, [#127](https://github.com/mprathirao-stack/grumble-data-platform/issues/127)). The
+  [weekly review](https://grumble.mprathi.com/reviews) is written from Grumble's own numbers and checked
+  by code before it is published (done, [weekly review](weekly-review.md),
+  [#128](https://github.com/mprathirao-stack/grumble-data-platform/issues/128)). Drafts that would lead to an action wait
+  on a private [approval desk](approval-desk.md) for a person's decision (done,
+  [#129](https://github.com/mprathirao-stack/grumble-data-platform/issues/129)). A private [morning
+  brief](morning-brief.md) lists what needs attention after each run (done,
+  [#130](https://github.com/mprathirao-stack/grumble-data-platform/issues/130)). A model drafts a feature's
+  [product requirements](prd-partner.md) and a person accepts or rewrites each section (built,
+  [#131](https://github.com/mprathirao-stack/grumble-data-platform/issues/131)). AI reviewers
+  try the live site, and their findings are [grouped into draft issues](feedback.md) together with
+  readers' answers to "Was this page useful?" (built, [#132](https://github.com/mprathirao-stack/grumble-data-platform/issues/132)).
+  A [coding agent](coding-agent.md) proposes a change for an
+  issue, which a person approves before any test runs or branch exists (built,
+  [#133](https://github.com/mprathirao-stack/grumble-data-platform/issues/133)).
 
 The order follows what each step adds: first the operations gaps a reviewer would notice, then a
 first AI slice on the enforcement orders, because the orders are the richest text Grumble holds and

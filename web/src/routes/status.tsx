@@ -201,16 +201,28 @@ function IncidentDraft({ incident }: { incident: Incident }) {
 	return (
 		<details className="mt-2 max-w-xl text-xs">
 			<summary className="cursor-pointer font-medium text-foreground">
-				Likely cause (draft): {incident.cause}
+				Likely cause ({incident.person ? "checked by a person" : "draft"}):{" "}
+				{incident.person?.text
+					? (incident.person.text.split("\n")[0] ?? "").replace(/^Likely cause: /, "")
+					: incident.cause}
 			</summary>
 			<div className="mt-2 space-y-3 rounded-2xl border bg-muted/40 p-4">
 				<p className="text-muted-foreground leading-relaxed">
-					Drafted by a local AI model from this run's logs, using tools that can only read. Not yet confirmed
-					by a person. Each statement shows the log lines it came from; statements that cited lines the model
-					never saw, or numbers that aren't in those lines, were removed
+					Drafted by a local AI model from this run's logs, using tools that can only read.{" "}
+					{incident.person
+						? incident.person.text
+							? "A person corrected it; their version comes first."
+							: "A person checked it and agreed."
+						: "Not yet confirmed by a person."}{" "}
+					Each statement shows the log lines it came from; statements that cited lines the model never saw, or
+					numbers that aren't in those lines, were removed
 					{incident.dropped_claims > 0 && ` (${incident.dropped_claims} here)`}. It looked at:{" "}
 					{incident.tool_calls.join(", ")}.
 				</p>
+				{incident.person?.text && (
+					<p className="whitespace-pre-line text-sm leading-relaxed">{incident.person.text}</p>
+				)}
+				{incident.person?.text && <p className="font-medium">The model's draft</p>}
 				{incident.cause_text && <p className="text-sm leading-relaxed">{incident.cause_text}</p>}
 				<Cited evidence={incident.cause_evidence} />
 				{incident.claims.length > 0 && (
