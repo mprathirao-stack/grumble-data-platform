@@ -45,12 +45,51 @@ body,
 }
 
 /* marimo's cells: no boxes of their own, and no gap for the ones that only compute */
-#App .marimo-cell {
+#App .marimo-cell,
+#App .marimo-cell .tray,
+#App .marimo-cell div:has(> .output-area),
+#App .marimo-cell .output-area:not(:has(.vega-embed)) {
   background: none;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#App .marimo-cell .console-output-area {
+  display: none;
 }
 #App .marimo-cell:empty,
-#App .marimo-cell:not(:has(.output-area > *)) {
+body:not(.show-code) #App .marimo-cell:not(:has(.output-area > *)) {
   display: none;
+}
+
+/* The code comes with the report and stays out of sight until the site's "Show the code" button
+   puts show-code on the body. Opened or printed by itself, the report is the findings alone. */
+body:not(.show-code) .marimo-cell .tray > div:has(.cm-editor),
+[data-testid="static-notebook-banner"] {
+  display: none;
+}
+.show-code .marimo-cell .tray > div:has(.cm-editor) {
+  background: var(--f-card);
+  border: 1px solid var(--f-line);
+  border-radius: 1rem;
+  margin: 0.75rem 0;
+  padding: 0.5rem 0;
+}
+.show-code .cm-editor,
+.show-code .cm-editor :is(.cm-gutters, .cm-activeLine, .cm-activeLineGutter) {
+  background: none !important;
+}
+.show-code .cm-editor .cm-content {
+  white-space: pre; /* long lines scroll sideways: wrapped code is hard to read on a phone */
+}
+.show-code .cm-editor .cm-gutterElement {
+  color: #666;
+}
+.show-code .cm-editor {
+  filter: brightness(0.85); /* marimo's grey for comments is a little too light */
+}
+/* marimo colours the code for a light page only; this turns the same colours light */
+body.dark.show-code .cm-editor {
+  filter: brightness(0.85) invert(1) hue-rotate(180deg);
 }
 
 /* Text */

@@ -19,113 +19,6 @@ def _():
     return alt, duckdb, mo, paths, stats
 
 
-@app.function
-def num(n: float | int | None) -> str:
-    """12,345 (or a dash when there is nothing to count)."""
-    return "\u2013" if n is None else f"{round(n):,}"
-
-
-@app.function
-def pct(part: float | int | None, whole: float | int | None, digits: int = 1) -> str:
-    """part / whole as a percentage, or a dash when the whole is zero."""
-    if not whole or part is None:
-        return "\u2013"
-    return f"{100 * part / whole:.{digits}f}%"
-
-
-@app.function
-def points(x: float) -> str:
-    """A difference of two shares in percentage points: +3.2 points."""
-    return f"{100 * x:+.1f} points"
-
-
-@app.function
-def span(low: float, high: float, unit: str = "%") -> str:
-    """A 95% interval for a share, as "10.80% to 10.87%": the fewest decimals (1 to 3) at which the
-    two ends differ. With unit="points", a signed change in percentage points."""
-    for digits in (1, 2, 3):
-        a, b = f"{100 * low:.{digits}f}", f"{100 * high:.{digits}f}"
-        if a != b:
-            break
-    if unit == "points":
-        return f"{float(a):+.{digits}f} to {float(b):+.{digits}f} points"
-    return f"{a}% to {b}%"
-
-
-@app.function
-def times(x: float) -> str:
-    """A ratio: 1.98, or 0.004 when it is small."""
-    return f"{x:.2f}" if x >= 0.1 else f"{x:.3f}"
-
-
-@app.function
-def method(text: str) -> str:
-    """The line under a finding that names how its interval was computed."""
-    return f'<p class="method">Method: {text}</p>'
-
-
-@app.function
-def from_iso(iso: str):
-    """A date from its ISO text."""
-    from datetime import date
-
-    return date.fromisoformat(iso)
-
-
-@app.function
-def day(d) -> str:
-    """Dec 9, 2026."""
-    return "\u2013" if d is None else f"{d:%b} {d.day}, {d.year}"
-
-
-@app.function
-def prose(text: str) -> str:
-    """Join each paragraph's lines into one, so a computed number that happens to start a line
-    ("2024. Any ...") is never read as a numbered list. Bullets, tables and headings are kept."""
-    blocks = []
-    for block in text.strip().split("\n\n"):
-        lines = [line.strip() for line in block.strip().splitlines()]
-        if any(line.startswith(("- ", "|", "#")) for line in lines):
-            blocks.append("\n".join(lines))
-        else:
-            blocks.append(" ".join(lines))
-    return "\n\n".join(blocks)
-
-
-@app.function
-def table(name: str, head: list[str], align: list[str], rows: list[list[str]]) -> str:
-    """A table named for screen readers, in a box that scrolls when the screen is too narrow for it;
-    align is "l" or "r" per column."""
-    from html import escape
-
-    def line(tag: str, cells: list[str]) -> str:
-        kinds = [' class="number"' if a == "r" else "" for a in align]
-        return "".join(f"<{tag}{k}>{escape(c)}</{tag}>" for k, c in zip(kinds, cells, strict=True))
-
-    body = "".join(f"<tr>{line('td', r)}</tr>" for r in rows)
-    return (
-        f'<div class="table-box" role="region" aria-label="{escape(name)}" tabindex="0"><table>'
-        f"<thead><tr>{line('th', head)}</tr></thead><tbody>{body}</tbody></table></div>"
-    )
-
-
-@app.function
-def chart_title(text: str) -> str:
-    """The title of the chart in the next cell."""
-    return f'<p class="chart-title">{text}</p>'
-
-
-@app.function
-def figures(*items: tuple[str, str]) -> str:
-    """The key numbers of a finding, side by side: each a number and what it counts."""
-    from html import escape
-
-    boxes = "".join(
-        f"<div><b>{escape(n)}</b><span>{escape(what)}</span></div>" for n, what in items
-    )
-    return f'<div class="figures">{boxes}</div>'
-
-
 @app.cell
 def _(alt):
     # The site's own colours, named in findings.css so that light and dark each have theirs: teal
@@ -988,6 +881,113 @@ def _(mo):
         [github.com/mprathirao-stack/grumble-data-platform](https://github.com/mprathirao-stack/grumble-data-platform).
         """)
     )
+
+
+@app.function
+def num(n: float | int | None) -> str:
+    """12,345 (or a dash when there is nothing to count)."""
+    return "\u2013" if n is None else f"{round(n):,}"
+
+
+@app.function
+def pct(part: float | int | None, whole: float | int | None, digits: int = 1) -> str:
+    """part / whole as a percentage, or a dash when the whole is zero."""
+    if not whole or part is None:
+        return "\u2013"
+    return f"{100 * part / whole:.{digits}f}%"
+
+
+@app.function
+def points(x: float) -> str:
+    """A difference of two shares in percentage points: +3.2 points."""
+    return f"{100 * x:+.1f} points"
+
+
+@app.function
+def span(low: float, high: float, unit: str = "%") -> str:
+    """A 95% interval for a share, as "10.80% to 10.87%": the fewest decimals (1 to 3) at which the
+    two ends differ. With unit="points", a signed change in percentage points."""
+    for digits in (1, 2, 3):
+        a, b = f"{100 * low:.{digits}f}", f"{100 * high:.{digits}f}"
+        if a != b:
+            break
+    if unit == "points":
+        return f"{float(a):+.{digits}f} to {float(b):+.{digits}f} points"
+    return f"{a}% to {b}%"
+
+
+@app.function
+def times(x: float) -> str:
+    """A ratio: 1.98, or 0.004 when it is small."""
+    return f"{x:.2f}" if x >= 0.1 else f"{x:.3f}"
+
+
+@app.function
+def method(text: str) -> str:
+    """The line under a finding that names how its interval was computed."""
+    return f'<p class="method">Method: {text}</p>'
+
+
+@app.function
+def from_iso(iso: str):
+    """A date from its ISO text."""
+    from datetime import date
+
+    return date.fromisoformat(iso)
+
+
+@app.function
+def day(d) -> str:
+    """Dec 9, 2026."""
+    return "\u2013" if d is None else f"{d:%b} {d.day}, {d.year}"
+
+
+@app.function
+def prose(text: str) -> str:
+    """Join each paragraph's lines into one, so a computed number that happens to start a line
+    ("2024. Any ...") is never read as a numbered list. Bullets, tables and headings are kept."""
+    blocks = []
+    for block in text.strip().split("\n\n"):
+        lines = [line.strip() for line in block.strip().splitlines()]
+        if any(line.startswith(("- ", "|", "#")) for line in lines):
+            blocks.append("\n".join(lines))
+        else:
+            blocks.append(" ".join(lines))
+    return "\n\n".join(blocks)
+
+
+@app.function
+def table(name: str, head: list[str], align: list[str], rows: list[list[str]]) -> str:
+    """A table named for screen readers, in a box that scrolls when the screen is too narrow for it;
+    align is "l" or "r" per column."""
+    from html import escape
+
+    def line(tag: str, cells: list[str]) -> str:
+        kinds = [' class="number"' if a == "r" else "" for a in align]
+        return "".join(f"<{tag}{k}>{escape(c)}</{tag}>" for k, c in zip(kinds, cells, strict=True))
+
+    body = "".join(f"<tr>{line('td', r)}</tr>" for r in rows)
+    return (
+        f'<div class="table-box" role="region" aria-label="{escape(name)}" tabindex="0"><table>'
+        f"<thead><tr>{line('th', head)}</tr></thead><tbody>{body}</tbody></table></div>"
+    )
+
+
+@app.function
+def chart_title(text: str) -> str:
+    """The title of the chart in the next cell."""
+    return f'<p class="chart-title">{text}</p>'
+
+
+@app.function
+def figures(*items: tuple[str, str]) -> str:
+    """The key numbers of a finding, side by side: each a number and what it counts."""
+    from html import escape
+
+    boxes = "".join(
+        f"<div><b>{escape(n)}</b><span>{escape(what)}</span></div>" for n, what in items
+    )
+    return f'<div class="figures">{boxes}</div>'
 
 
 if __name__ == "__main__":

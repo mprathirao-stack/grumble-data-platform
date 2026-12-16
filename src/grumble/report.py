@@ -22,7 +22,7 @@ def export(out_dir: Path, data_dir: Path | None = None) -> Path:
     if data_dir is not None:
         env["CFPB_DATA_DIR"] = str(data_dir)
     result = subprocess.run(
-        [str(marimo), "export", "html", str(NOTEBOOK), "-o", str(target), "--no-include-code"],
+        [str(marimo), "export", "html", str(NOTEBOOK), "-o", str(target), "--include-code"],
         capture_output=True,
         text=True,
         check=False,

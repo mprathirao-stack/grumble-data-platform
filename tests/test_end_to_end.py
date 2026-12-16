@@ -165,6 +165,8 @@ def test_the_findings_report_runs_on_the_sample(built: tuple[Path, Path], tmp_pa
     assert "--f-bureaus" in html and "/fonts/instrument-sans.woff2" in html
     assert (ROOT / "web" / "public" / "fonts" / "instrument-sans.woff2").exists()
     assert "var(--f-others)" in html
+    # with its code, for the "Show the code" button
+    assert "agg_monthly_by_family" in html
     assert "What the complaints show" in html
     assert "The API pull checked against the bulk file" in html
 

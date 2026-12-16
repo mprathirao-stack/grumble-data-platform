@@ -1,3 +1,4 @@
+import { Code } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { NotYet } from "#/components/grumble/coming-soon";
 import { Button } from "#/components/ui/button";
@@ -24,6 +25,8 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 	const [state, setState] = useState<"loading" | "ready" | "slow" | "missing">("loading");
 	const [height, setHeight] = useState<number | null>(null);
 	const [round, setRound] = useState(0);
+	const [hasCode, setHasCode] = useState(false);
+	const [code, setCode] = useState(false);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: a new round starts everything again
 	useEffect(() => {
@@ -57,6 +60,7 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 				inside.head.appendChild(style);
 				dress();
 				const fit = () => {
+					setHasCode(inside.querySelector(".cm-editor") !== null);
 					// measured inside the scrolling box, so it can also become shorter
 					const box = content.parentElement;
 					if (box) setHeight(Math.ceil(content.getBoundingClientRect().bottom + box.scrollTop));
@@ -74,6 +78,15 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 			theme.disconnect();
 		};
 	}, [src, round]);
+
+	// the notebook's own stylesheet (notebooks/findings.css) hides the code without this class
+	useEffect(() => {
+		const body = frame.current?.contentDocument?.body;
+		if (state !== "ready" || !body) return;
+		body.classList.toggle("show-code", code);
+		// marimo leaves its code boxes without a name for screen readers
+		for (const box of body.querySelectorAll(".cm-content")) box.setAttribute("aria-label", "Code");
+	}, [code, state]);
 
 	if (state === "missing") return <NotYet>The report arrives with the next daily run.</NotYet>;
 	return (
@@ -93,6 +106,12 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 						Try again
 					</Button>
 				</div>
+			)}
+			{state === "ready" && hasCode && (
+				<Button variant="outline" className="mb-8" aria-pressed={code} onClick={() => setCode(!code)}>
+					<Code aria-hidden="true" />
+					Show the code
+				</Button>
 			)}
 			<iframe
 				key={round}
