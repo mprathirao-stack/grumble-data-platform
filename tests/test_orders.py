@@ -163,3 +163,27 @@ def test_a_reading_is_reused_only_for_the_same_document_prompt_and_model(tmp_pat
     assert library.stored(tmp_path, "acme", library.ReadingKey("abc", "prompt-2", "qwen")) is None
     assert library.stored(tmp_path, "acme", library.ReadingKey("abc", "prompt-1", "gemma")) is None
     assert library.stored(tmp_path, "acme", library.ReadingKey("xyz", "prompt-1", "qwen")) is None
+
+
+def test_the_verifier_is_asked_again_after_a_server_error(monkeypatch):
+    monkeypatch.setattr(verify.time, "sleep", lambda _s: None)
+    answers = iter([500, 502, 200])
+
+    def reply(_request: httpx.Request) -> httpx.Response:
+        code = next(answers)
+        body = {"choices": [{"message": {"content": '{"supported": true, "reason": "ok"}'}}]}
+        return httpx.Response(code, json=body if code == 200 else {})
+
+    with httpx.Client(transport=httpx.MockTransport(reply), base_url="http://box") as client:
+        assert verify._post(client, {}).status_code == 200
+
+
+def test_the_verifier_gives_up_after_its_retries(monkeypatch):
+    monkeypatch.setattr(verify.time, "sleep", lambda _s: None)
+    with (
+        httpx.Client(
+            transport=httpx.MockTransport(lambda _r: httpx.Response(500)), base_url="http://box"
+        ) as client,
+        pytest.raises(httpx.HTTPStatusError),
+    ):
+        verify._post(client, {})
