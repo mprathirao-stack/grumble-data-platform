@@ -107,8 +107,63 @@ def parts(asked: dict[str, str], docs: Path) -> dict[str, str]:
     return found
 
 
+def _plain(text: str) -> str:
+    return " ".join(text.replace("*", "").replace("`", "").split())
+
+
 def _flat(text: str) -> str:
-    return " ".join(text.replace("*", "").replace("`", "").split()).lower()
+    return _plain(text).lower()
+
+
+def whole_sentences(quote: str, part: str) -> str:
+    """The quote with the rest of the sentences it was cut from. The model may quote half of one."""
+    flat, starts = "", [0]
+    # a heading, paragraph, list item or table row ends a sentence even without a full stop
+    for block in re.split(r"\n\s*\n|\n(?=\s*(?:[-*|#]|\d+\.)\s)", part):
+        block = _plain(block)
+        marker = re.match(r"(?:[-#|]+|\d+\.) ", block)
+        ends = re.finditer(r"""[.!?][)"'”]*\s+(?=[A-Z"“(\[])""", block)
+        starts += [len(flat), *(len(flat) + m.end() for m in ([marker] if marker else []))]
+        starts += [len(flat) + m.end() for m in ends]
+        flat += block + " "
+    found = re.search(re.escape(_plain(quote)), flat, re.IGNORECASE)
+    if not found:
+        return quote
+    start = max(s for s in starts if s <= found.start())
+    end = min((s for s in starts if s >= found.end()), default=len(flat))
+    return flat[start:end].strip()
+
+
+DOCUMENTS = {
+    "P": ("One-pager", "one-pager"),
+    "R": ("Roadmap", "roadmap"),
+    "D": ("Decision log", "decisions"),
+}
+
+
+def named(source_id: str, part: str, number: int) -> dict[str, str]:
+    """What to call a part on the desk, and where to read it on GitHub."""
+    if source_id == "issue":
+        return {"source": f"Issue #{number}", "url": f"https://github.com/{REPO}/issues/{number}"}
+    name, file = DOCUMENTS[source_id[0]]
+    heading = part.splitlines()[0].lstrip("#").strip()
+    # GitHub's own rule for a heading's address
+    anchor = re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
+    return {
+        # without the closing "(date, status)", which the address keeps
+        "source": f"{name}: {re.sub(r' *[(][^()]*[)]$', '', _plain(heading))}",
+        "url": f"https://github.com/{REPO}/blob/main/docs/{file}.md#{anchor}",
+    }
+
+
+def evidence(statement: dict[str, str], sources: dict[str, str], number: int) -> desk.Evidence:
+    """What the desk shows beside a statement: its source, or that it has none."""
+    source_id = statement["source"].strip().strip("[]")
+    if not source_id:
+        return f"The model's suggestion, with no source: {statement['text'].strip()}"
+    part = sources[source_id]
+    words = whole_sentences(statement["quote"].strip(), part)
+    return {**named(source_id, part, number), "text": f"“{words}”"}
 
 
 def wrong(statement: dict[str, str], sources: dict[str, str], must_quote: bool) -> str | None:
@@ -211,19 +266,13 @@ def run(
         if not kept:
             result["empty"].append(section)
             continue
-        evidence = [
-            f"[{s['source'].strip('[]')}] “{s['quote'].strip()}”"
-            if s["source"].strip()
-            else f"The model's suggestion, with no source: {s['text'].strip()}"
-            for s in kept
-        ]
         desk.add(
             data_dir,
             "prd",
             draft_id(number, section),
             f"{heading}: {asked['title']}",
             "\n".join(f"- {s['text'].strip()}" for s in kept),
-            evidence,
+            [evidence(s, sources, number) for s in kept],
             model,
             now,
         )

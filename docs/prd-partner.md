@@ -18,7 +18,8 @@ not in scope, targets, risks and open questions.
 
 Code checks every statement before it reaches the desk:
 
-- A statement with a source must quote it word for word. The desk shows the quote beside the draft.
+- A statement with a source must quote it word for word. The desk
+  names and links the source, and shows the whole sentences the quote was cut from.
 - A number must be in the quote.
 - A statement without a source is labelled as the model's suggestion and can't contain a number.
 - The problem and users sections can't contain suggestions.

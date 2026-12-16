@@ -31,6 +31,10 @@ APPROVED, CHANGED, SENT_BACK = "approved", "changed", "sent back"
 WAITING = "waiting"
 FILE = "desk.json"
 
+# one thing a draft was written from: a line of text, or {"source", "url", "text"} when the source
+# is a public page of this project. Only our own code makes the address, never a model.
+type Evidence = str | dict[str, str]
+
 
 def folder(data_dir: Path) -> Path:
     return data_dir / "desk"
@@ -59,7 +63,7 @@ def add(
     draft_id: str,
     title: str,
     text: str,
-    evidence: Sequence[str],
+    evidence: Sequence[Evidence],
     model: str,
     now: datetime,
 ) -> bool:
