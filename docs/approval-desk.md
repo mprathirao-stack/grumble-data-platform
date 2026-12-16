@@ -12,8 +12,13 @@ CFPB_DATA_DIR=… uv run grumble desk   # prints the address and where the passw
 folder. The page shows one draft with the evidence it came from, and three choices:
 
 - **Approve** the draft as it is.
-- **Save my fix and approve**: change the title or text, and say why.
-- **Send back**, with a reason.
+- **Edit** it, then save the fix and approve: change the title or text, and say why. The page marks what
+  you removed and added.
+- **Send back**, saying whether it is wrong or just not wanted, with a reason.
+
+The sections of one requirements document are listed together, in reading order. A fix you have started
+is kept while you look at another draft, until the page is closed. There is no way to approve several
+drafts at once, because each one is there to be read.
 
 ## The public copy
 

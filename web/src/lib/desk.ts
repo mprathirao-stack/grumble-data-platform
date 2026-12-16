@@ -43,6 +43,32 @@ export type DeskSource = {
 	decide(decision: Decision): Promise<void>;
 };
 
+// the order a requirements document is read in, the same as SECTIONS in src/grumble/prd.py
+const PRD_SECTIONS = ["problem", "users", "scope", "not-in-scope", "targets", "risks", "questions"];
+
+export type Group = { key: string; kind: string; heading: string; rows: { draft: Draft; label: string }[] };
+
+/** The list as it is shown: the sections of one requirements document together and in reading order,
+ * and every other draft under its kind. Groups keep the order their first draft came in. */
+export function groups(drafts: Draft[]): Group[] {
+	const found = new Map<string, Group>();
+	const place = (draft: Draft) => PRD_SECTIONS.indexOf(draft.id.replace(/^prd-\d+-/, ""));
+	for (const draft of drafts) {
+		const document = draft.kind === "prd" && place(draft) >= 0 ? /^prd-\d+/.exec(draft.id)?.[0] : undefined;
+		const key = document ?? draft.kind;
+		// a section's title is "Problem: the document's title"
+		const [, section, title] = (document && /^([^:]+): (.+)$/s.exec(draft.title)) || [];
+		const group = found.get(key) ?? { key, kind: KINDS[draft.kind], heading: title ?? "", rows: [] };
+		group.heading ||= title ?? "";
+		group.rows.push({ draft, label: section ?? draft.title });
+		found.set(key, group);
+	}
+	for (const group of found.values())
+		if (group.key !== "prd" && group.key.startsWith("prd"))
+			group.rows.sort((a, b) => place(a.draft) - place(b.draft));
+	return [...found.values()];
+}
+
 /** Why a decision can't be made yet, or null. The maintainer's server checks all of it again. */
 export function problem(draft: Draft, d: Decision): string | null {
 	const edited = d.title !== draft.title || d.text !== draft.text;
