@@ -31,5 +31,6 @@ export const isMissingScript = (error: unknown) =>
 
 /** Runs in <head>. Scripts are watched only until React has started: after that one can fail while
  * someone is typing, and the page must not reload under them. A stylesheet can fail before this runs,
- * so those are checked once, when the page has finished loading: a missing one is there but empty. */
-export const stalePageScript = `(function(){var again=${loadAgain.toString()};var asked=false;function ask(){if(!asked){asked=true;again(${TRIES},${WITHIN})}}addEventListener("error",function(e){var t=e.target;if(t instanceof HTMLScriptElement&&t.src.indexOf(location.origin+"/")===0&&!document.documentElement.classList.contains("hydrated"))ask()},true);addEventListener("load",function(){document.querySelectorAll('link[rel="stylesheet"]').forEach(function(l){if(!l.sheet||!l.sheet.cssRules.length)ask()})})})()`;
+ * so that is checked once, when the page has finished loading: without the site's styles (styles.css)
+ * its accent colour isn't set. */
+export const stalePageScript = `(function(){var again=${loadAgain.toString()};var asked=false;function ask(){if(!asked){asked=true;again(${TRIES},${WITHIN})}}addEventListener("error",function(e){var t=e.target;if(t instanceof HTMLScriptElement&&t.src.indexOf(location.origin+"/")===0&&!document.documentElement.classList.contains("hydrated"))ask()},true);addEventListener("load",function(){if(!getComputedStyle(document.documentElement).getPropertyValue("--brand"))ask()})})()`;

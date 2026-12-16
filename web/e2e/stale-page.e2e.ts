@@ -36,3 +36,31 @@ test("a page whose main script never comes back stops after three tries", async 
 	expect(loads()).toBe(4);
 	await expect(page.getByRole("heading", { level: 1 })).toBeVisible(); // still there to read
 });
+
+test("a page without its styles loads itself again", async ({ page }) => {
+	let missing = 1;
+	await page.route(/styles[^/]*\.css/, (route) =>
+		missing-- > 0 ? route.fulfill({ status: 404, body: "" }) : route.continue(),
+	);
+	await page.goto("/desk");
+	await expect
+		.poll(
+			() =>
+				page
+					.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--brand"))
+					.catch(() => ""), // asked while the page was loading again
+			{ timeout: 15_000 },
+		)
+		.not.toBe("");
+});
+
+test("a page that loaded well is never loaded again", async ({ page }) => {
+	let loads = 0;
+	page.on("request", (request) => {
+		if (request.isNavigationRequest()) loads++;
+	});
+	await page.goto("/desk");
+	await page.locator("html.hydrated").waitFor();
+	await page.waitForTimeout(2500); // longer than the first pause
+	expect(loads).toBe(1);
+});
