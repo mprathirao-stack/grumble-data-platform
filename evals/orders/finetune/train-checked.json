@@ -1,0 +1,37 @@
+{
+  "base": "Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c0",
+  "examples": 100,
+  "tokens": 1443897,
+  "epochs": 2,
+  "optimizer_steps": 50,
+  "learning_rate": 0.0001,
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "trainable_parameters": 33030144,
+  "share_trained": 0.0081,
+  "loss_by_epoch": [
+    0.215,
+    0.1085
+  ],
+  "seconds": 4531,
+  "peak_memory_gb": 52.3,
+  "prompt": "v2",
+  "prompt_fingerprint": "18ca8afb7e16",
+  "labels": "checked",
+  "label_values": {
+    "orders": 100,
+    "values_read": 1020,
+    "values_kept": 914
+  }
+}

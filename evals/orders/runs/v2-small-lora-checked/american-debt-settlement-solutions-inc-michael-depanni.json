@@ -1,0 +1,51 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau has commenced this action tmder sections1031(a), 1036(a)(1), 1054(a), and 1061 of the CFPA, 12 U.S.C. jj 5531(a), 5536(a)(1), 55644*, 5581, and under the Telemarketing and Consumer Fraud and Abuse Prevention Act, 15 U.S.C. jj 6102(c)(2), 6105(d).",
+      "page": 6,
+      "value": "CFPA"
+    },
+    {
+      "quote": "ADSS'S acts or practices violate the TSR, 16 C.F.R.j 310.4(a)(5)(i), because, from October 27, 2010 to February 28, 2013, ADSS charged fees in consideration for debt-relief services in advance of settling consumers' debts.",
+      "page": 7,
+      "value": "TSR"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "ADSS'S acts or practices are deceptive acts or practices in telemarketing that violate the TSR, 16 C.F.R. j 310.3(a)(2)(ii), (x), because, from late 2008 to February 28, 2013, ADSS routinely represented, directly or indirectly, expressly or by implication, that it will likely renegotiate, settle, reduce, or otherwise alter the terms of consumers' debts within the srst three to six months after con",
+      "page": 8,
+      "value": "deceptive_marketing"
+    },
+    {
+      "quote": "ADSS'S acts or practices are abusive acts or practices that violate the CFPA, 12 U.S.C. j 5536(a)(1)(B), because, from late 2008 to February 28, 2013, ADSS has knowingly enrolled in its debt-relief programs consumers whose financial conditions make it highly unlikely that they can complete the programs, and ADSS has nonetheless collected fees from conslzmers who had inadequate income to complete t",
+      "page": 8,
+      "value": "unlawful_fees"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Defendants are permanently restrained and enjoined from: a. Advertising, marketing, promoting, offering for sale, or selling any debt-relief product or service; and b. Assisting others engaged in advertising, marketing, promoting, offering for sale, or selling any debt-relief product or service.",
+      "page": 9,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "for a period of two (2) years from the date of entry of this Order, ADSS agrees to be subject to the Bureau's supervisory authority under 12 U.S.C. j 5514.",
+      "page": 14,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "for a period of two (2) years from the date of entry of this Order, the Defendants must submit a compliance notice, sworn under penalty of perjury, within fourteen (14) days of: a. for ADSS, any change in: (i) any designated point of contact; (ii) the structure of ADSS that may affect compliance obligations arising under this Order",
+      "page": 15,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "judgment for a civil penalty is entered tmder section 1055(c) of the CFPA, 12 U.S.C. j 5565/), against Defendants and in favor of the Bureau in the amount of tmeen thousand dollars ($15,000.00)",
+    "page": 10,
+    "value": 15000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

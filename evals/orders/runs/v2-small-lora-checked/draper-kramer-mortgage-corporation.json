@@ -1,0 +1,50 @@
+{
+  "laws": [
+    {
+      "quote": "The Bureau alleges that DKMC unlawfully discriminated by redlining Majority-Black and Hispanic Census Tracts in the Chicago and Boston MSAs in its residential mortgage lending.",
+      "page": 1,
+      "value": "ECOA"
+    },
+    {
+      "quote": "in connection with DKMC’s mortgage lending in the Chicago-Naperville-Elgin, IL-IN-WI Metropolitan Statistical Area (Chicago MSA) and the Boston-Cambridge-Newton, MA-NH Metropolitan Statistical Area (Boston MSA).  The Bureau alleges that DKMC unlawfully discriminated by redlining Majority-Black and Hispanic Census Tracts in the Chicago and Boston MSAs in its residential mortgage lending.",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The Bureau alleges that DKMC unlawfully discriminated by redlining Majority-Black and Hispanic Census Tracts in the Chicago and Boston MSAs in its residential mortgage lending.",
+      "page": 1,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are permanently restrained and enjoined from engaging in any act or practice that discriminates on the basis of race, color, or national origin in violation of the Equal Credit Opportunity Act, 15 U.S.C. § 1691-1691f; Regulation B, 12 C.F.R. part 1002; or the Consumer Financial Protection Act of 2010, 12 U.S.C. § 5536(a)(1)(A).",
+      "page": 4,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "DKMC’s Board has the ultimate responsibility for ensuring that DKMC complies with this Order.",
+      "page": 7,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "DKMC must create, or if already created, must retain all documents and records necessary to demonstrate full compliance with this Order",
+      "page": 9,
+      "value": "reporting_to_cfpb"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "DKMC must pay a civil money penalty of $1,500,000 to the Bureau.",
+    "page": 5,
+    "value": 1500000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "all other provisions of this Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of the Order",
+    "page": 10,
+    "value": 5
+  }
+}

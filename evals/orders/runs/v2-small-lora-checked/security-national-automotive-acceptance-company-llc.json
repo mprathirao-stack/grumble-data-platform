@@ -1,0 +1,46 @@
+{
+  "laws": [
+    {
+      "quote": "SNAAC had engaged in the unfair, deceptive, and abusive acts and practices alleged in the complaint.",
+      "page": 4,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "SNAAC threatened to contact delinquent borrowers’ commanding officers and did in fact contact their commanding officers, disclosing details about borrowers’ debts and delinquencies",
+      "page": 2,
+      "value": "debt_collection"
+    },
+    {
+      "quote": "SNAAC made misleading statements regarding the potential impacts on borrowers’ military careers and tax liability if they remained delinquent",
+      "page": 2,
+      "value": "servicemembers"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "SNAAC must submit to the Enforcement Director for review and non-objection a comprehensive written plan for (a) providing $372,157 in account credits to Credit-Redress Consumers as specified in Paragraph 36 and (b) ensuring that Pending-Settlement Consumers receive the benefit of credits issued under the 2015 Consent Order",
+      "page": 12,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "SNAAC must submit to the Enforcement Director for review and non-objection a comprehensive written plan for providing redress consistent with this Consent Order",
+      "page": 12,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "SNAAC must submit to the Enforcement Director for review and non-objection a comprehensive written plan for providing redress consistent with this Consent Order",
+      "page": 12,
+      "value": "consumer_remediation"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "SNAAC must pay a civil money penalty of $1,250,000 to the Bureau.",
+    "page": 14,
+    "value": 1250000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": null
+}

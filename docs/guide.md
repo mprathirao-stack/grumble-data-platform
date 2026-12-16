@@ -51,7 +51,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Forty-seven decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Fifty-seven decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
@@ -60,6 +60,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [Reading the orders](order-reading.md) | The local model that reads the orders, and its evaluation |
 | [Searching the orders](order-search.md) | Keyword, meaning and combined search, and their scores |
 | [Asking the orders](order-answers.md) | Cited answers from a local model, and their scores |
+| [Fine-tuning a small model](order-finetune.md) | A small model trained with LoRA to read the orders, against prompting it and the large model |
 | [Streaming](streaming.md) | Each copy's changes replayed as Kafka events, and a streaming count that matches the batch one |
 | [Lineage](lineage.md) | Lineage from dbt and Airflow as OpenLineage events, shown in OpenMetadata with owners and specs |
 | [Company pages](company-pages.md) | One page per company: complaints, share, timely responses and actions |
@@ -301,7 +302,7 @@ the [roadmap](roadmap.md#what-grumble-covers-in-each-area) has the same view by 
 | Retrieval-augmented generation (RAG) | A model answering only from passages it retrieved, and citing them | Cited answers about the enforcement orders ([results](order-answers.md)) | Done, [#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76) | AI engineering |
 | Hallucination checks | Testing whether a model's answer is supported by its sources, and whether it admits when it doesn't know | Unanswerable questions in the RAG evaluation ([results](order-answers.md)); every number in the company summaries checked against the page ([company pages](company-pages.md#the-written-summary)) | Built, [#76](https://github.com/mprathirao-stack/grumble-data-platform/issues/76), [#78](https://github.com/mprathirao-stack/grumble-data-platform/issues/78) | AI engineering |
 | Agents with tools | A model that calls tools (read logs, run a query) to work something out | Draft incident summaries when a check fires | Planned, [#77](https://github.com/mprathirao-stack/grumble-data-platform/issues/77) | AI engineering, platform |
-| Fine-tuning (LoRA) | Training a small set of extra weights so a model gets better at one task | A small model against prompting alone on reading the orders | Planned, [#79](https://github.com/mprathirao-stack/grumble-data-platform/issues/79) | AI engineering, ML engineering |
+| Fine-tuning (LoRA) | Training a small set of extra weights so a model gets better at one task | A 4-billion-parameter model trained on 100 orders, scored against itself untrained and the large model ([results](order-finetune.md)) | Done, [#79](https://github.com/mprathirao-stack/grumble-data-platform/issues/79) | AI engineering, ML engineering |
 
 ### Running it as a program
 

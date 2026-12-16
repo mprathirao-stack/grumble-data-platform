@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "Chime violated §§ 1031 and 1036 of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Chime’s failure to return consumer funds in a reasonable amount of time caused or was likely to cause substantial injury in the form of the lost use of funds.",
+      "page": 6,
+      "value": "payments_and_transfers"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate §§ 1031 and 1036 of the CFPA, and are prohibited from unfairly failing to provide refund checks for closed accounts within a reasonable amount of time.",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent must create and implement a comprehensive compliance plan designed to ensure that Respondent’s post-closure account-refund practices comply with all applicable laws that the Bureau enforces",
+      "page": 8,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "One year after the Effective Date, Respondent must submit to the Enforcement Director an accurate written compliance progress report that has been approved by the Board",
+      "page": 8,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent must mail all initial redress checks and Redress Notices no later than 60 days after the Enforcement Director has made a determination of non-objection to the Redress Plan.",
+      "page": 14,
+      "value": "consumer_notices"
+    },
+    {
+      "quote": "Respondent must pay redress to each Affected Consumer as follows: a. $25 to each Affected Consumer whose balance 14 days after closure was less than or equal to $10",
+      "page": 14,
+      "value": "consumer_remediation"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "Respondent must pay a civil money penalty of $3.25 million to the Bureau.",
+    "page": 16,
+    "value": 3250000
+  },
+  "redress_usd": null,
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate on the later of 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action",
+    "page": 26,
+    "value": 5
+  }
+}

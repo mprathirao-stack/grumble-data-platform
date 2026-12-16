@@ -1,0 +1,60 @@
+{
+  "laws": [
+    {
+      "quote": "The Bank is a national bank chartered in Cincinnati, Ohio and headquartered in Minneapolis, Minnesota. As of March 31, 2014, the Bank had approximately $367 billion in assets.",
+      "page": 4,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "The Bank’s compliance monitoring, Service Provider management and quality assurance failed to prevent, identify, or correct the billing for services that were not provided.",
+      "page": 7,
+      "value": "payments_and_transfers"
+    },
+    {
+      "quote": "The Bank’s compliance monitoring, Service Provider management and quality assurance failed to prevent, identify, or correct the billing for services that were not provided.",
+      "page": 7,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "The Bank and its officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, may not violate, and must take reasonable measures to ensure that its Service Providers, affiliates, and other agents do not violate, Sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531, 5536",
+      "page": 7,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "The Bank must submit to the Regional Director a comprehensive compliance plan (Compliance Plan) designed to ensure that the Bank’s marketing, servicing, and billing of Identity Protection Products or other similar Add-On Products providing credit monitoring or credit report retrieval services comply with all applicable Federal consumer financial laws and the terms of this Consent Order.",
+      "page": 8,
+      "value": "compliance_program"
+    },
+    {
+      "quote": "The Bank must submit to the Regional Director an accurate written compliance progress report (Compliance Report) that has been approved by the Board",
+      "page": 23,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "The Bank must provide a credit posted to the account, regardless of whether the crediting of an Affected Customer’s account results in a credit balance.",
+      "page": 15,
+      "value": "consumer_remediation"
+    },
+    {
+      "quote": "The Bank must mail a certified or Bank check to any Affected Customer.",
+      "page": 15,
+      "value": "consumer_notices"
+    }
+  ],
+  "civil_penalty_usd": {
+    "quote": "the Bank must pay a civil money penalty of $5,000,000 to the Bureau.",
+    "page": 20,
+    "value": 5000000
+  },
+  "redress_usd": {
+    "quote": "the Bank must reserve or deposit into a segregated deposit account $47,900,000 (Estimated Redress), which represents the approximate amount of Customer injury caused by the practices described in Section V",
+    "page": 14,
+    "value": 47900000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}

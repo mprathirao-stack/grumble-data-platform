@@ -1,0 +1,45 @@
+{
+  "laws": [
+    {
+      "quote": "Respondent violated the ECOA and Regulation B by permitting dealers to charge higher interest rates to consumer auto loan borrowers on the basis of race and national origin.",
+      "page": 1,
+      "value": "ECOA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondent's specific policy and practice of allowing dealers to mark up a consumer's interest rate above Respondent's established buy rate and then compensating dealers from that increased interest revenue without adequate controls and monitoring is not justified by legitimate business need and constitutes discrimination against applicants with respect to credit transactions on the basis of race ",
+      "page": 8,
+      "value": "discrimination"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "may not violate section 701 of the ECOA, 15 U.S.C. § 1691(a)(1), and Regulation B, 12 C.F.R. pt. 1002, by engaging in any act or practice that discriminates on the basis of race or national origin in any aspect of Dealer Discretion in the pricing of automobile loans.",
+      "page": 9,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondent shall submit data on its indirect auto lending portfolio to the Fair Lending Director and the DOJ, at their request, no less often than semiannually for analysis and monitoring.",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondent shall implement a dealer compensation policy conforming with one (1) of the three (3) options detailed below.",
+      "page": 9,
+      "value": "compliance_program"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "quote": "Respondent shall deposit into an interest-bearing escrow account nineteen million, nine hundred thousand dollars ($19,900,000)",
+    "page": 16,
+    "value": 19900000
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate three (3) years from the Effective Date, unless Respondent conducts a portfolio-wide analysis, as described in this paragraph, that yields dealer markup disparities based on race or national origin below the agreed upon target for both African-American and Asian and/or Pacific Islander borrowers, in which case the Consent Order shall terminate two (2) years after ",
+    "page": 27,
+    "value": 3
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "laws": [
+    {
+      "quote": "Respondents’ failure adequately to disclose Residual-Balance Fees before charging them and failure to notify Servicemembers when they incurred such fees caused substantial injuries to Servicemembers that were not reasonably avoidable or outweighed by any countervailing benefits to consumers or to competition.",
+      "page": 7,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "Respondents routinely charged various monthly fees against excess allotment funds that had accumulated in Servicemembers’ accounts.",
+      "page": 1,
+      "value": "unlawful_fees"
+    },
+    {
+      "quote": "Respondents did not adequately disclose the Residual-Balance Fees.",
+      "page": 1,
+      "value": "missing_disclosures"
+    },
+    {
+      "quote": "Respondents sent monthly letters to Servicemembers who had accumulated Residual Balances, informing them of the amounts of the Residual Balances and providing instructions on how to retrieve the funds. But, until April 2014, the letters did not state the amounts or types of Residual-Balance Fees to which Servicemembers would be subject.",
+      "page": 6,
+      "value": "missing_disclosures"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "Respondents, and their officers, agents, servants, employees, and attorneys who have actual notice of this Consent Order, whether acting directly or indirectly, may not violate Sections 1031 and 1036 of the CFPA, 12 U.S.C. §§ 5531, 5536, including as follows:",
+      "page": 8,
+      "value": "stop_conduct"
+    },
+    {
+      "quote": "Respondents must create, for at least 5 years from the Effective Date, all documents and records necessary to demonstrate full compliance with each provision of this Consent Order, including all submissions to the Bureau.",
+      "page": 13,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Respondents must deliver a copy of this Consent Order to each of its board members and executive officers, as well as to any managers, employees, or other agents and representatives who have responsibilities related to the subject matter of the Consent Order.",
+      "page": 12,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "quote": "A judgment for equitable monetary relief is entered in favor of the Bureau and against the Respondents in the amount of $3,065,149.55.",
+    "page": 10,
+    "value": 3065149
+  },
+  "disgorgement_usd": null,
+  "term_years": {
+    "quote": "This Consent Order will terminate 5 years from the Effective Date or 5 years from the most recent date that the Bureau initiates an action alleging any violation of the Consent Order by Respondents.",
+    "page": 15,
+    "value": 5
+  }
+}

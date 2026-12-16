@@ -1,0 +1,46 @@
+{
+  "laws": [
+    {
+      "quote": "The Complaint alleges violations of the Consumer Financial Protection Act of 2010 (CFPA), 12 U.S.C. §§ 5531, 5536(a), 5564, 5565",
+      "page": 1,
+      "value": "CFPA"
+    }
+  ],
+  "conduct": [
+    {
+      "quote": "misrepresenting to consumers that the contracts are valid and enforceable when, in fact, the contracts are void from inception because federal law prohibits agreements under which another person acquires the right to receive a veteran’s pension payments",
+      "page": 1,
+      "value": "servicemembers"
+    }
+  ],
+  "changes": [
+    {
+      "quote": "are permanently restrained from engaging in, and Assisting Others in engaging in: brokering, offering, or arranging purported sales or assignments of pensions and disability benefits",
+      "page": 5,
+      "value": "industry_ban"
+    },
+    {
+      "quote": "Defendants, and their officers, agents, servants, employees, and attorneys and all other Persons in active concert or participation with any of them, who receive actual notice of this Order, whether acting directly or indirectly, may not: a. disclose, use, or benefit from customer information",
+      "page": 6,
+      "value": "other"
+    },
+    {
+      "quote": "Defendants must submit to Plaintiffs an accurate written compliance progress report sworn to under penalty of perjury (Compliance Report)",
+      "page": 10,
+      "value": "reporting_to_cfpb"
+    },
+    {
+      "quote": "Defendants must create all documents and business records necessary to demonstrate full compliance with each provision of the Order",
+      "page": 12,
+      "value": "other"
+    }
+  ],
+  "civil_penalty_usd": null,
+  "redress_usd": {
+    "quote": "A judgment for equitable monetary relief is entered in favor of the Bureau and against Defendants, jointly and severally, in the amount of $725,000.",
+    "page": 7,
+    "value": 725000
+  },
+  "disgorgement_usd": null,
+  "term_years": null
+}
