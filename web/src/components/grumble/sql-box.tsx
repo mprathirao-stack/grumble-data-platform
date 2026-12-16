@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { SqlEditor } from "#/lib/sql-editor";
 import type { TableIndex } from "#/lib/table-data";
 import { cn } from "#/lib/utils";
@@ -42,7 +43,7 @@ export function SqlBox({
 				editor.current = made;
 				// someone may already be typing in the text box: carry on at the same place
 				const typingAt = document.activeElement === plain.current ? plain.current?.selectionStart : null;
-				setReady(true);
+				flushSync(() => setReady(true)); // in one step, so there are never two boxes
 				if (typeof typingAt === "number") requestAnimationFrame(() => made.focus(typingAt));
 			})
 			.catch((error: unknown) => console.warn("the SQL editor didn't load; using a plain text box", error));
