@@ -140,3 +140,53 @@ test("the Data tabs switch between downloading and querying", async ({ page, con
 		page.getByRole("navigation", { name: "Pages" }).getByRole("link", { name: /^Data/ }),
 	).toHaveAttribute("aria-current", "page");
 });
+
+test("the editor suggests tables, their columns and SQL words, and colours the query", async ({
+	page,
+	context,
+}) => {
+	await serveEngine(context);
+	await page.goto("/sql");
+	const editor = page.locator(".cm-content");
+	await expect(editor).toBeVisible();
+	const list = page.getByRole("listbox");
+	const write = async (sql: string) => {
+		await editor.fill("");
+		await editor.pressSequentially(sql, { delay: 15 });
+	};
+
+	await write("select * from dim_c");
+	await expect(list.getByRole("option", { name: /^dim_company/ })).toBeVisible();
+	await page.waitForTimeout(150); // the list ignores keys for a moment, so it can't surprise anyone
+	await page.keyboard.press("Enter");
+	await expect(editor).toHaveText("select * from dim_company");
+	await editor.pressSequentially(" c where c.", { delay: 15 });
+	await expect(list.getByRole("option", { name: /^company_name/ })).toBeVisible(); // by its short name
+	expect((await new AxeBuilder({ page }).include("main").analyze()).violations).toEqual([]);
+	await page.keyboard.press("Escape");
+	await expect(list).toBeHidden();
+
+	await write("select 1 from dim_company where company_n");
+	await expect(list.getByRole("option", { name: /^company_name/ })).toBeVisible(); // without the table
+	await write("sel");
+	await expect(list.getByRole("option", { name: "select" })).toBeVisible();
+
+	await write("select 'a' ");
+	const colour = (text: string) =>
+		editor.locator("span", { hasText: text }).evaluate((el) => getComputedStyle(el).color);
+	expect(await colour("select")).not.toBe(await colour("'a'"));
+	await page.keyboard.press("Tab"); // the keyboard can leave the editor
+	await expect(page.getByRole("button", { name: "Run", exact: true })).toBeFocused();
+});
+
+test("without the editor, the plain text box still runs queries", async ({ page, context }) => {
+	await serveEngine(context);
+	await context.route(/sql-editor/, (route) => route.abort());
+	await page.goto("/sql");
+	await expect(page.getByText("Query engine ready.")).toBeVisible({ timeout: 30_000 });
+	await expect(page.locator(".cm-content")).toHaveCount(0);
+	await runQuery(page, "select 1 + 1 as two");
+	await expect(
+		page.getByRole("table", { name: "Query result" }).getByRole("cell", { name: "2", exact: true }),
+	).toBeVisible();
+});

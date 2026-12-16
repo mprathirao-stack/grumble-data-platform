@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { NotYet } from "#/components/grumble/coming-soon";
 import { DataTabs } from "#/components/grumble/data-tabs";
+import { SqlBox } from "#/components/grumble/sql-box";
 import { Eyebrow } from "#/components/site/eyebrow";
 import { Section } from "#/components/site/section";
 import { Button } from "#/components/ui/button";
@@ -147,28 +148,14 @@ function Workbench({ index }: { index: TableIndex }) {
 					</div>
 				</div>
 				<div>
-					<label htmlFor="sql" className="font-medium text-[13px] text-muted-foreground">
-						SQL
-					</label>
-					<textarea
-						id="sql"
-						value={sql}
-						onChange={(e) => setSql(e.target.value)}
-						onKeyDown={(e) => {
-							if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-								e.preventDefault();
-								submit();
-							}
-						}}
-						spellCheck={false}
-						rows={9}
-						className="mt-2 w-full rounded-2xl border bg-card p-4 font-mono text-sm leading-relaxed shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-					/>
+					<SqlBox value={sql} onChange={setSql} onRun={submit} index={index} />
 					<div className="mt-3 flex flex-wrap items-center gap-3">
 						<Button onClick={submit} disabled={engine.status === "failed" || running || queued}>
 							{running ? "Running…" : queued ? "Will run when ready" : "Run"}
 						</Button>
-						<span className="text-[13px] text-muted-foreground">or Ctrl+Enter (⌘+Enter on a Mac)</span>
+						<span className="text-[13px] text-muted-foreground">
+							or Ctrl+Enter (⌘+Enter on a Mac). Ctrl+Space shows suggestions.
+						</span>
 					</div>
 				</div>
 				<Outcome outcome={outcome} />
