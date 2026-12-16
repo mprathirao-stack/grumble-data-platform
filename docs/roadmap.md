@@ -47,7 +47,7 @@ per-record "last updated" field, so changes are found by comparing snapshots.
 | ML engineering | Experiment tracking in MLflow, a model registry, a model card, daily scoring with retraining, calibration and drift checks | |
 | AI engineering | Not yet | Language-model extraction with an evaluation, semantic search, cited answers, incident drafts, themes, plain-English questions |
 | Data governance | Contracts, specs, reviewed corrections and matches, freshness, reconciliation and volume tests | Lineage, a metadata catalog |
-| Platform | Runs from releases only, dev and production data, objectives, a status page, postmortems, an archive and a restore drill, cost per run, the hosting as code | Alerts |
+| Platform | Runs from releases only, dev and production data, objectives, a status page, postmortems, an archive and a restore drill, cost per run, the hosting as code, a home page notice after a failed or late run | |
 | Streaming | Not yet | Daily changes replayed as events through Kafka |
 | Product and program | One-pager, roadmap, decision log, milestones and issues, release notes, results against each milestone's goal | Nothing open |
 
@@ -227,11 +227,8 @@ Shows today:
 - A cold archive on Google Drive with least-privilege access, and a restore drill that proves a
   copy comes back intact.
 - Free hosting.
-
-Ideas:
-
-- An alert when a run fails
-  ([#47](https://github.com/mprathirao-stack/grumble-data-platform/issues/47)).
+- A notice on the home page after a failed or late run
+  ([#155](https://github.com/mprathirao-stack/grumble-data-platform/issues/155)), in place of a direct alert (D59).
 
 ### Streaming
 
@@ -267,10 +264,10 @@ Sizes are rough estimates in working days.
 - **M3, operations (v0.6 to v0.17, done; [results](milestone-results.md#m3-operations-10-to-14-december-2026)).**
   A daily Airflow run from released code, objectives and a status page, postmortems, a cold
   archive, table specs, a row-count check, a rerun test, dev and production data, a restore drill,
-  headline numbers from each day's file, cost per run, the hosting as code. Alerts are on hold.
+  headline numbers from each day's file, cost per run, the hosting as code. A home page notice later took the place of alerts.
 - **M7, first slice: reading and searching the orders (v0.18 to v0.21, done).** Reading the orders
   with a language model and its evaluation, search by meaning, and cited answers (#62, #75, #76).
-  The incident draft (#77) came later and goes on the status page, since the alert (#47) is parked.
+  The incident draft (#77) came later and goes on the status page, since there is no direct alert (#47).
 - **M4, enforcement and analysis (v0.11, v0.19 and v0.22 to v0.25, done; [results](milestone-results.md#m4-enforcement-and-analysis-14-december-2026)).**
   The 386 enforcement actions read into records and matched to complaint companies
   ([enforcement actions](enforcement.md)); complaints before enforcement, company pages,

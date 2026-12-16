@@ -669,3 +669,12 @@ the site's light or dark setting. The cost is a dependence on the names marimo g
 a new marimo version has to be checked on this page. Rewriting the report as site pages was the
 alternative; it would have meant keeping the analysis in two places. The notebook can still be opened
 by itself at `/data/findings/`.
+
+## D59. A failed run is said on the page, not sent to anyone (2026-12-16, accepted)
+
+The plan in #47 was a GitHub issue opened by each failed run and closed by the next good one. It was built
+on a branch and never merged. The home page now has a notice when the newest run failed or is more than 30
+hours old ([requirements](prds/155.md)), and that is enough: the site keeps its last good data, so a
+failed run is not urgent. An issue per failure would also need a GitHub token on the machine that does
+the runs, and could not report a run that never started. The cost is that nobody is told unless they
+open the site.

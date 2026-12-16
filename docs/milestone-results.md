@@ -85,8 +85,8 @@ remaining work was estimated at about three days.
 **Slipped, and why.**
 
 - **Alerts ([#47](https://github.com/mprathirao-stack/grumble-data-platform/issues/47)).** Built,
-  then put on hold by choice; the work is kept on a branch. Until then, a failed run shows on the
-  status page.
+  then put on hold by choice; a failed run showed only on the
+  status page. Since v0.54.0 the home page says it too, and that replaced the plan for alerts (D59).
 - **The engine benchmark.** In the first plan for M3, it moved to M8
   ([#33](https://github.com/mprathirao-stack/grumble-data-platform/issues/33)), with the other
   work on running at larger scale.
