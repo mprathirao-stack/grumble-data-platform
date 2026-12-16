@@ -44,6 +44,15 @@ body,
   font-family: var(--f-font);
 }
 
+/* marimo's cells: no boxes of their own, and no gap for the ones that only compute */
+#App .marimo-cell {
+  background: none;
+}
+#App .marimo-cell:empty,
+#App .marimo-cell:not(:has(.output-area > *)) {
+  display: none;
+}
+
 /* Text */
 .markdown.prose {
   color: var(--f-ink);
