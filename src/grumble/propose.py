@@ -243,9 +243,14 @@ def work(space: Workspace, asked: dict[str, str], client: httpx.Client, model: s
         except json.JSONDecodeError:
             result = "not done: the step was cut off; make a smaller change"
         else:
-            if step["step"] == "finish":
-                return step["text"].strip()
-            result = take(space, step)
+            if step["step"] == "finish" and (summary := step["text"].strip()):
+                return summary
+            # a change without a summary can't be judged, so ask for it instead of losing the work
+            result = (
+                "not done: say in `text` what you changed and why, or why not, then finish again"
+                if step["step"] == "finish"
+                else take(space, step)
+            )
             print(
                 f"propose: {step['step']} {step['path']}: {result.splitlines()[0][:100]}",
                 flush=True,

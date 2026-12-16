@@ -157,6 +157,13 @@ def test_an_unfinished_change_never_reaches_the_desk(repo, tmp_path, monkeypatch
     assert desk.drafts(tmp_path / "data") == []
 
 
+def test_a_change_finished_without_a_summary_is_asked_for_one(repo, tmp_path, monkeypatch):
+    steps = [FIX, step("finish"), step("finish", text="It now says hello.")]
+    run(repo, tmp_path / "data", steps, monkeypatch)
+    [draft] = desk.waiting(tmp_path / "data")
+    assert "It now says hello." in draft["evidence"][0]
+
+
 def test_an_approved_change_goes_to_its_own_branch_and_a_draft_pull_request(
     repo: Path, tmp_path: Path, monkeypatch
 ):
