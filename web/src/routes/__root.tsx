@@ -59,9 +59,16 @@ function RootDocument({ children }: { children: ReactNode }) {
 function RootLayout() {
 	return (
 		<div className="min-h-screen">
+			{/* The first thing Tab reaches on every page, and only visible then */}
+			<a
+				href="#content"
+				className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:rounded-full focus:bg-brand focus:px-5 focus:py-2.5 focus:font-medium focus:text-brand-foreground focus:text-sm focus:ring-2 focus:ring-brand focus:ring-offset-2 focus:ring-offset-background"
+			>
+				Skip to content
+			</a>
 			<SiteHeader />
 			{/* Full width: each page sets its own width (the landing spans the page, forms stay narrow). */}
-			<main>
+			<main id="content" tabIndex={-1} className="scroll-mt-16 outline-none">
 				<Outlet />
 			</main>
 			<PageFeedback />

@@ -16,7 +16,9 @@ test("the forecast shows its chart and its test against last week's numbers", as
 	await page.goto("/#forecast");
 	const section = page.locator("#forecast");
 	await expect(section.getByRole("heading", { level: 2 })).toBeVisible();
-	await expect(section.getByText("Complaints per day: recent counts and the forecast")).toBeVisible();
+	await expect(
+		section.getByText("Complaints per day: recent counts and the forecast", { exact: true }),
+	).toBeVisible();
 	const scores = section.getByRole("table", { name: /Forecast errors/ });
 	await expect(scores.getByRole("columnheader", { name: "Weekly and yearly patterns (MSTL)" })).toBeVisible();
 	await expect(scores.getByRole("row", { name: /Error, all days/ })).toContainText("6%");

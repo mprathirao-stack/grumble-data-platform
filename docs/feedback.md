@@ -23,7 +23,9 @@ drives a real browser for up to 14 steps, then reports whether it finished and w
 - It reads each page as a screen reader would, so it can't judge colours or layout.
 - A finding must name a page and quote words from it. Code drops a finding if the reviewer never saw those
   words on that page.
-- It can only read pages of this site. The browser blocks every other request.
+- It can only read pages of this site, plus the two libraries' addresses that those pages load files from.
+  It can't open another site or send anything.
+- Code also drops a finding about a control that only the tool failed to use.
 
 The first visits, on 15 December 2026, showed why a person has to check the findings. One reviewer reported
 that the keyboard didn't work at all. The fault was in the tool: the model had put the key's name in the
@@ -31,6 +33,12 @@ wrong field, so no key was pressed. Each kind of reviewer now has its own form, 
 told that a failed step of the tool isn't a problem with the site. On the second round that claim was gone,
 and the keyboard reviewer reached the Dashboard. A useful finding remained: someone who reads only the home
 page can't tell that the newest run failed.
+
+The visits on 16 December led to five draft issues. A person approved one, after rewriting it with an AI
+assistant's help: [a link that skips the menu](https://github.com/mprathirao-stack/grumble-data-platform/issues/149).
+The other four were wrong, and all came from the tool. It blocked the site that the SQL engine loads from,
+couldn't open a chart's numbers or a table's columns, cut the long home page off before the part a link led
+to, and read pages that were still loading. Those are fixed.
 
 AI reviewers don't replace people. They find words without an explanation and steps that don't work. They
 can't say whether anyone wants a feature.

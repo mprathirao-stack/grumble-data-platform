@@ -73,7 +73,11 @@ function DashboardPage() {
 				</p>
 			</div>
 			<div className="mt-10">
-				{cube.status === "loading" && <p className="text-muted-foreground">Loading the data…</p>}
+				{cube.status === "loading" && (
+					<p role="status" className="text-muted-foreground">
+						Loading the data…
+					</p>
+				)}
 				{cube.status === "missing" && <NotYet>The dashboard's data arrives with the next daily run.</NotYet>}
 				{cube.status === "error" && (
 					<p role="alert" className="text-destructive">

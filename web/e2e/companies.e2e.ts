@@ -27,7 +27,8 @@ test("the company list filters by name and links to a company's page", async ({ 
 	expect(await rows.count()).toBeLessThanOrEqual(before);
 	await page.getByRole("link", { name }).click();
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
-	await expect(page.getByText("Complaints, share and timely responses")).toBeVisible();
+	await expect(page.getByText("Complaints, share and timely responses", { exact: true })).toBeVisible();
+	await expect(page.getByText("answers within 15 days")).toBeVisible();
 	await expect(page.getByRole("table", { name: "Enforcement actions" })).toBeVisible();
 	const scan = await new AxeBuilder({ page }).analyze();
 	expect(scan.violations).toEqual([]);

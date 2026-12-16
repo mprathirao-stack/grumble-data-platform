@@ -94,7 +94,7 @@ function TableList({ index }: { index: TableIndex }) {
 						</div>
 						<details className="mt-4">
 							<summary className="cursor-pointer text-muted-foreground text-sm hover:text-foreground">
-								{t.columns.length} columns
+								{t.columns.length} columns<span className="sr-only"> of {t.name}</span>
 							</summary>
 							<div className="mt-3 overflow-x-auto">
 								<table className="w-full text-left text-sm">
