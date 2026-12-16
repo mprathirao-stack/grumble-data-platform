@@ -99,6 +99,17 @@ async function ask<T>(messages: Message[], schema: z.ZodType<T>, name: string): 
 
 async function look(page: Page, keyboard: boolean) {
 	await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});
+	// After a click inside the site the line above returns at once, so also wait, up to 20 seconds, for
+	// messages such as "Loading the data…" to go. A reader would wait too.
+	await page.waitForTimeout(500);
+	await page
+		.waitForFunction(
+			// biome-ignore lint/performance/useDomNodeTextContent: only what is shown counts, not scripts
+			() => !/(Loading|Downloading|Running|Starting)[^\n]*…/.test(document.body.innerText),
+			undefined,
+			{ timeout: 20_000 },
+		)
+		.catch(() => {});
 	let tree = await page.locator("body").ariaSnapshot();
 	// the findings report is a page inside the page
 	for (const frame of page.frames().slice(1))

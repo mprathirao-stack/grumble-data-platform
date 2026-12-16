@@ -37,8 +37,8 @@ page can't tell that the newest run failed.
 The visits on 16 December led to five draft issues. A person approved one, after rewriting it with an AI
 assistant's help: [a link that skips the menu](https://github.com/mprathirao-stack/grumble-data-platform/issues/149).
 The other four were wrong, and all came from the tool. It blocked the site that the SQL engine loads from,
-couldn't open a chart's numbers or a table's columns, and cut the long home page off before the part a link led to.
-Those are fixed.
+couldn't open a chart's numbers or a table's columns, cut the long home page off before the part a link led
+to, and read pages that were still loading. Those are fixed.
 
 AI reviewers don't replace people. They find words without an explanation and steps that don't work. They
 can't say whether anyone wants a feature.
