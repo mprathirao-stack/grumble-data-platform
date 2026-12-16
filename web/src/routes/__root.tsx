@@ -4,6 +4,7 @@ import { PageFeedback } from "#/components/grumble/page-feedback";
 import { NotFound } from "#/components/site/not-found";
 import { SiteHeader } from "#/components/site-header";
 import { SITE_DESCRIPTION, SITE_IMAGE_ALT, SITE_NAME, SITE_URL } from "#/lib/site";
+import { stalePageScript } from "#/lib/stale-page";
 import { themeScript } from "#/lib/theme";
 import appCss from "../styles.css?url";
 
@@ -43,6 +44,8 @@ function RootDocument({ children }: { children: ReactNode }) {
 			<head>
 				{/* Sets light/dark before the page paints; rendered on the server only, then removes itself */}
 				<ScriptOnce>{themeScript}</ScriptOnce>
+				{/* Loads the page again if its scripts are missing, as they can be right after a release */}
+				<ScriptOnce>{stalePageScript}</ScriptOnce>
 				<HeadContent />
 			</head>
 			<body>
