@@ -21,7 +21,8 @@ build data platforms and want to see one done in the open.
 **[Download the tables](https://grumble.mprathi.com/tables)** as Parquet and CSV, or
 **[query them with SQL](https://grumble.mprathi.com/sql)** in the browser.
 
-New here? The [guide](docs/guide.md) links every page and shows where each data concept appears in the project.
+New to data? [Grumble explained from scratch](docs/from-scratch.md) starts from zero and explains each step, tool and
+concept in plain words. The [guide](docs/guide.md) links every page and shows where each data concept appears in the project.
 
 ## Why I built this
 

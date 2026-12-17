@@ -59,7 +59,9 @@ select
     company_response_to_consumer in (
         'Closed with monetary relief', 'Closed with non-monetary relief', 'Closed with relief'
     )                                                 as is_closed_with_relief,
-    timely_response = 'Yes'                           as is_timely,
+    -- any other value stays blank, so the not_null test stops the build instead of counting it as late
+    case timely_response when 'Yes' then true when 'No' then false end
+                                                      as is_timely,
     nullif(company_public_response, '')               as company_public_response,
     _snapshot_date                                    as snapshot_date
 from latest

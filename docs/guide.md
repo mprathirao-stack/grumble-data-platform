@@ -3,7 +3,8 @@
 This page links every part of Grumble in one place. It explains how the pieces work together and
 where each data concept appears in the project, for both built and planned work. It is written for
 anyone learning these concepts who wants a real example of each one, or who wants to see how one
-part of the project works.
+part of the project works. If data work is new to you, read
+[Grumble explained from scratch](from-scratch.md) first.
 
 How to read it: start with [Every page](#every-page) to know where things are, then
 [How it fits together](#how-it-fits-together) for the whole picture, then look up any concept in
@@ -49,10 +50,11 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | Document | What it answers |
 |---|---|
 | [README](../README.md) | What Grumble is, the results, how to run it |
+| [Explained from scratch](from-scratch.md) | The whole project for someone new to data: each step, tool and concept, with links to learn more |
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Sixty-one decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Sixty-two decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |
