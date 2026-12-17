@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { NotYet } from "#/components/grumble/coming-soon";
 import { ReviewTabs } from "#/components/grumble/review-tabs";
-import { Eyebrow } from "#/components/site/eyebrow";
+import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
+import { modelName } from "#/lib/model-name";
 import { citations, type Review, useReviews, weekLabel } from "#/lib/review-data";
 
 export const Route = createFileRoute("/reviews")({
@@ -23,18 +24,14 @@ function ReviewsPage() {
 	const state = useReviews();
 	return (
 		<Section>
-			<div className="max-w-3xl">
-				<Eyebrow>Weekly review</Eyebrow>
-				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					What happened each week
-				</h1>
-				<p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-					Code works out the facts and the scorecard. An AI model writes the sentences, and each number in
-					them is checked against the facts it cites. Nobody reads a review before it is published, so a
-					mistake found later is added as a correction.
-				</p>
+			<PageHeader
+				eyebrow="Weekly review"
+				title="What happened each week"
+				lead="A short summary of each week: how many complaints came in, what the CFPB did and whether Grumble's own daily runs worked."
+				how="Code works out the facts and the scorecard, and an AI model writes the sentences. Each number in them is checked against the facts it cites, and a review that fails is not published. Nobody reads a review before it is published, so a mistake found later is added as a correction."
+			>
 				<ReviewTabs />
-			</div>
+			</PageHeader>
 			<div className="mt-10">
 				{state.status === "loading" && <p className="text-muted-foreground">Loading…</p>}
 				{(state.status === "missing" || (state.status === "ready" && state.data.reviews.length === 0)) && (
@@ -111,7 +108,8 @@ function ReviewCard({ review }: { review: Review }) {
 				</ol>
 			</details>
 			<p className="mt-5 text-muted-foreground text-sm leading-relaxed">
-				{text ? `Written by an AI model (${review.model}). ` : ""}Complaints are not proof of wrongdoing.{" "}
+				{text ? `Written by an AI model (${modelName(review.model)}). ` : ""}Complaints are not proof of
+				wrongdoing.{" "}
 				<Link to="/quality" className="underline underline-offset-4">
 					How the reviews score
 				</Link>

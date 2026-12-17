@@ -113,7 +113,7 @@ test("the daily pull is checked against the bulk file and shows arrival times", 
 test("the pipeline panel lists the lake's commits", async ({ page }) => {
 	await page.goto("/");
 	const section = page.locator("#pipeline");
-	await expect(section.getByText("Iceberg table commits")).toBeVisible();
+	await expect(section.getByText("Saved copies of the CFPB file")).toBeVisible();
 	await expect(section.getByText("Apache Iceberg v2", { exact: false })).toBeVisible();
 	// the sample has two releases: the first stored in full, the next as its changes (#32)
 	await expect(section.getByRole("cell", { name: /Dec 9, 2026/ })).toBeVisible();

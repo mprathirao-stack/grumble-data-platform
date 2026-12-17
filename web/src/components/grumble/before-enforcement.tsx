@@ -58,6 +58,11 @@ export function BeforeEnforcement({ study }: { study: Study }) {
 				{collapsed.length > 0 &&
 					` The average, ${signed(study.before.mean)}, is lower because the complaints of ${collapsed.length} ${collapsed.length === 1 ? "company" : "companies"} fell by more than half: ${collapsed.map((e) => tidyName(e.company)).join("; ")}. The data doesn't say why; a company winding down, or complaints filed under a name the match doesn't cover, would both look like this.`}
 			</p>
+			<p className="reveal max-w-3xl text-[13px] text-muted-foreground leading-relaxed">
+				Peers are the similar companies that faced no action. The 95% interval shows how far an average could
+				move by chance alone: when it includes 0%, there may be no real change. The median is the company in
+				the middle, which a few extreme cases can't pull up or down.
+			</p>
 			<div className="grid gap-5 md:grid-cols-2">
 				<Stat label="The year before the action" change={study.before} events={study.events} />
 				<Stat label="The year after the action" change={study.after} events={study.events} />

@@ -30,6 +30,12 @@ export function VolumeForecast({ forecast: f }: { forecast: Forecast }) {
 	const { model, baseline } = f.test;
 	const comparison = (m: number, b: number) =>
 		Math.abs(m - b) < TIE * b ? "about as good as" : m < b ? "better than" : "worse than";
+	const near = comparison(model.wape_day_1, baseline.wape_day_1);
+	const far = comparison(model.wape_day_28, baseline.wape_day_28);
+	const ahead =
+		near === far
+			? `That holds both one day and four weeks ahead: ${near} repeating last week.`
+			: `One day ahead it was ${near} repeating last week, and four weeks ahead ${far} it.`;
 	return (
 		<div className="space-y-6">
 			<ChartCard
@@ -144,7 +150,7 @@ export function VolumeForecast({ forecast: f }: { forecast: Forecast }) {
 			>
 				<ScoreTable model={f.model} scores={model} baseline={baseline} />
 				<p className="mt-4 text-muted-foreground text-sm">
-					{`Overall the forecast was ${comparison(model.wape, baseline.wape)} repeating last week (${fmt.pct(model.wape)} against ${fmt.pct(baseline.wape)}). A day ahead it was ${comparison(model.wape_day_1, baseline.wape_day_1)} it, and four weeks ahead ${comparison(model.wape_day_28, baseline.wape_day_28)} it. Holidays are not modelled, so a holiday's forecast is too high.`}
+					{`Overall the forecast was ${comparison(model.wape, baseline.wape)} repeating last week: it missed by ${fmt.pct(model.wape)} on average, against ${fmt.pct(baseline.wape)}. ${ahead} Holidays are not modelled, so a holiday's forecast is too high.`}
 				</p>
 			</ChartCard>
 		</div>

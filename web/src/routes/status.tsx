@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, CircleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { RunCost } from "#/components/grumble/run-cost";
-import { Eyebrow } from "#/components/site/eyebrow";
+import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import { fmt } from "#/lib/format";
 import { useReveal } from "#/lib/motion";
@@ -37,18 +37,12 @@ function StatusPage() {
 	const state = useStatusData();
 	return (
 		<Section>
-			<div className="max-w-3xl">
-				<Eyebrow>Status</Eyebrow>
-				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					Data freshness and recent runs
-				</h1>
-				<p className="mt-5 text-lg text-muted-foreground leading-relaxed md:text-xl">
-					A scheduled run starts every day at 11:30 UTC. It pulls the last 30 days from the CFPB API, stores
-					the day's bulk file as its changes, rebuilds the warehouse and runs every data test. The site's data
-					changes only if every test passes. This page is rewritten at the end of every run, including runs
-					that fail.
-				</p>
-			</div>
+			<PageHeader
+				eyebrow="Status"
+				title="Data freshness and recent runs"
+				lead="Whether the data on this site is up to date, and how each daily run went, including the ones that failed."
+				how="A run starts by itself every day at 11:30 UTC. It collects the new data, rebuilds the tables and runs every data test, and the site's data changes only if no test fails (a few only give a warning). The targets below say what counts as good enough."
+			/>
 			<div className="mt-12">
 				{state.status === "loading" && <Note role="status">Loading the run history…</Note>}
 				{state.status === "empty" && (
@@ -120,7 +114,7 @@ function Objective(props: { met: boolean; title: string; target: string; value: 
 
 function Runs({ runs }: { runs: Run[] }) {
 	return (
-		<div className="reveal overflow-x-auto rounded-3xl border bg-card shadow-sm">
+		<div className="reveal relative overflow-x-auto rounded-3xl border bg-card shadow-sm">
 			<table className="w-full text-sm">
 				<caption className="px-7 pt-6 pb-2 text-left font-semibold text-lg tracking-tight">
 					Recent runs{" "}

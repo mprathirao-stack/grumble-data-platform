@@ -24,7 +24,7 @@ test("the forecast shows its chart and its test against last week's numbers", as
 	await expect(scores.getByRole("row", { name: /Error, all days/ })).toContainText("6%");
 	await expect(scores.getByRole("row", { name: /Error, all days/ })).toContainText("5%");
 	await expect(section.getByText(/Overall the forecast was worse than repeating last week/)).toBeVisible();
-	await expect(section.getByText(/A day ahead it was better than it/)).toBeVisible();
+	await expect(section.getByText(/One day ahead it was better than repeating last week/)).toBeVisible();
 	await section.getByText("Show the numbers").first().click();
 	await expect(section.getByRole("cell", { name: "still filling" }).first()).toBeVisible();
 	const scan = await new AxeBuilder({ page }).include("#forecast").analyze();

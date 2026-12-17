@@ -1,13 +1,13 @@
 """A small open model fine-tuned to read the orders, against prompting it and the large model (#79).
 
-#62 reads each order with Qwen4-35B-A3B (qwen-fast): 35 billion parameters, of which about 3
+#62 reads each order with Qwen4-35B-A3B: 35 billion parameters, of which about 3
 billion work on each token (a mixture of experts). This asks whether a dense 4-billion-parameter
 model, small enough to run anywhere, can do the same job once trained on examples. The small model
 is Qwen3-4B-Instruct-2507 (Apache 2.0). It is scored three ways, on the same 30 evaluation orders
 and the same answer key:
 
 - **prompted**: the same prompt the large model gets, no training;
-- **trained on raw readings**: LoRA-tuned on qwen-fast's readings of 100 other orders, keeping
+- **trained on raw readings**: LoRA-tuned on the large model's readings of 100 other orders, keeping
   only values whose quote is in the order;
 - **trained on checked readings**: the same, keeping only values Gemma also agreed with.
 

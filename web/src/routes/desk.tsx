@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ApprovalDesk } from "#/components/grumble/desk";
 import { ReviewTabs } from "#/components/grumble/review-tabs";
-import { Eyebrow } from "#/components/site/eyebrow";
+import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import { Button } from "#/components/ui/button";
 import { exampleDesk } from "#/lib/desk";
@@ -34,18 +34,14 @@ function DeskPage() {
 	useEffect(() => setDesk(exampleDesk(window.localStorage)), []);
 	return (
 		<Section>
-			<div className="max-w-3xl">
-				<Eyebrow>Approval desk</Eyebrow>
-				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					Check an AI draft before it is used
-				</h1>
-				<p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-					AI drafts that would open an issue, set a target or change code wait here for a person. These four
-					are made-up examples, and you can decide on them. Read the evidence first, because not every draft
-					agrees with it.
-				</p>
+			<PageHeader
+				eyebrow="Approval desk"
+				title="Check an AI draft before it is used"
+				lead="When an AI draft would lead to an action, such as opening an issue (a logged task) or changing code, a person has to approve it first. Try that step here: read the evidence, then decide. These four drafts are made-up examples, and not all of them match their evidence."
+				how="Each draft names the evidence it used, and code checks the draft before anyone sees it. An approval covers only the exact text that was approved, so a later edit needs a new decision."
+			>
 				<ReviewTabs />
-			</div>
+			</PageHeader>
 			<ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 				{STEPS.map((step, n) => (
 					<li key={step.name} className="rounded-2xl border bg-card p-5">

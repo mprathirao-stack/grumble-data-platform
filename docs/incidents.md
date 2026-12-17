@@ -79,7 +79,7 @@ one case alone:
 Then the four held-out faults were written (a download timeout, a renamed API field, a disk filling
 up during the enforcement step, a bug in the report) and scored once, with nothing changed after.
 
-**What this does and doesn't show.** The model is qwen-fast, a local open model, at temperature 0. The
+**What this does and doesn't show.** The model is Qwen4-35B-A3B, a local open model, at temperature 0. The
 cases are small and each has one clear cause, while a real failure can have two at once or none
 that the logs show. Four held-out cases are too few to estimate an error rate; they show the changes
 weren't fitted to the tuning cases alone. The second postmortem, false differences in the

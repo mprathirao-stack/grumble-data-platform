@@ -13,7 +13,7 @@ import {
 import { z } from "zod";
 import { ChartCard, NumbersTable, Tip } from "#/components/grumble/chart-bits";
 import { NotYet } from "#/components/grumble/coming-soon";
-import { Eyebrow } from "#/components/site/eyebrow";
+import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import {
 	breakdown,
@@ -61,17 +61,12 @@ function DashboardPage() {
 	const cube = useCube();
 	return (
 		<Section>
-			<div className="max-w-3xl">
-				<Eyebrow>Dashboard</Eyebrow>
-				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					Complaints by year, product, state and company
-				</h1>
-				<p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-					The site's three metrics for any selection. Each is defined once in the semantic layer, so these
-					numbers match the rest of the site. Rates are worked out from the counts of what is selected, never
-					averaged.
-				</p>
-			</div>
+			<PageHeader
+				eyebrow="Dashboard"
+				title="Complaints by year, product, state and company"
+				lead="Pick a year, product, state or company to see how many complaints it has, how many were answered on time and what share are about a credit bureau."
+				how="Each of the three measures is defined once, in a shared set of definitions called a semantic layer. The rest of the site uses the same ones, so two pages can't disagree about a number. Rates are worked out from the counts you select, because averaging ready-made rates would weigh small groups the same as large ones."
+			/>
 			<div className="mt-10">
 				{cube.status === "loading" && (
 					<p role="status" className="text-muted-foreground">

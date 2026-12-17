@@ -26,10 +26,9 @@ export function Hero({ data }: { data: SiteData | null }) {
 						className="rise mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed md:text-xl"
 						style={stagger(2, 110, 160)}
 					>
-						Grumble reads the Consumer Financial Protection Bureau's complaint database every day, keeps a
-						full copy each week to track what changes, and pulls the newest complaints from its API. It checks
-						one against the other, models them into a warehouse and publishes what changed, with open-source
-						tools: dlt, Apache Iceberg, DuckDB, dbt, marimo and Airflow.
+						The Consumer Financial Protection Bureau (CFPB) is the US agency that takes complaints about
+						financial companies. Grumble collects those complaints every day, checks them, keeps track of how
+						they change and turns them into the charts, reports and downloads on this site.
 					</p>
 					<div className="rise mt-8 flex flex-wrap gap-3" style={stagger(3, 110, 160)}>
 						<a

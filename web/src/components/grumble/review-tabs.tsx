@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-/** Switches between the weekly review, how the AI features score and the approval desk. */
+/** Switches between the weekly review, how well the AI does each job and the approval desk. */
 export function ReviewTabs() {
 	const tab =
 		"whitespace-nowrap rounded-full px-2.5 py-1.5 sm:px-4 font-medium text-sm text-muted-foreground hover:text-foreground aria-[current=page]:bg-foreground aria-[current=page]:text-background";

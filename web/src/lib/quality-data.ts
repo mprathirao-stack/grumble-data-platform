@@ -46,8 +46,8 @@ export const useQuality = () => useJson("/data/quality.json", Quality);
 
 export const GROUP_LABELS = {
 	"held-out": "Held-out test",
-	development: "Used during development",
-	all: "Whole test set",
+	development: "Practice test",
+	all: "Whole test",
 } as const;
 
 /** "7 of 9", or "83%" when the score isn't a count. */

@@ -12,10 +12,11 @@ build data platforms and want to see one done in the open.
 **Live site:** [grumble.mprathi.com](https://grumble.mprathi.com) (Cloudflare Workers, free tier) ·
 **[Findings report](https://grumble.mprathi.com/findings)**: what the data shows, every number computed ·
 **[Weekly review](https://grumble.mprathi.com/reviews)**: what happened each week, every number checked ·
-**[AI quality](https://grumble.mprathi.com/quality)**: how every AI feature scores, misses included ·
+**[AI quality](https://grumble.mprathi.com/quality)**: how well the AI does each of its jobs, mistakes included ·
 **[Approval desk](https://grumble.mprathi.com/desk)**: check an AI draft yourself, with made-up examples ·
 **[Status](https://grumble.mprathi.com/status)**: the daily run, its objectives and every recent run ·
 **[Dashboard](https://grumble.mprathi.com/dashboard)**: the metrics filtered by year, product, state and company ·
+**[From raw to finished](https://grumble.mprathi.com/journey)**: real complaints followed from the CFPB's file to the site's numbers ·
 **[Download the tables](https://grumble.mprathi.com/tables)** as Parquet and CSV, or
 **[query them with SQL](https://grumble.mprathi.com/sql)** in the browser.
 

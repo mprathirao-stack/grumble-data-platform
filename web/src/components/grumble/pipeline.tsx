@@ -5,11 +5,21 @@ import type { SiteData } from "#/lib/site-data";
 import { LakeCommits } from "./lake-commits";
 
 const STAGES = [
-	{ name: "Download", detail: "CFPB bulk file, only when it changed; size and SHA-256 recorded" },
-	{ name: "Bronze", detail: "Every row as published, all text, in an Iceberg table: one commit per release" },
-	{ name: "Silver", detail: "Typed and cleaned: the current state of each complaint" },
-	{ name: "Gold", detail: "Star schema: complaints fact, company, product and date dimensions" },
-	{ name: "Publish", detail: "Small files for this page, each under 5 MB" },
+	{
+		name: "Download",
+		detail:
+			"Fetch the CFPB's file when it has changed, and record its fingerprint (a SHA-256 code computed from its contents) to prove which file was used",
+	},
+	{
+		name: "Bronze",
+		detail: "Keep every row exactly as published, so nothing is lost if a later step turns out to be wrong",
+	},
+	{ name: "Silver", detail: "Clean it: real dates, yes or no values, and empty cells marked as missing" },
+	{
+		name: "Gold",
+		detail: "Organize it into linked tables of complaints, companies, products and dates (a star schema)",
+	},
+	{ name: "Publish", detail: "Write small files, each under 5 MB, that this site can load quickly" },
 ];
 
 /** The pipeline control room: the last run's numbers, its stages, and every dbt model and test. */
@@ -57,7 +67,13 @@ export function Pipeline({ data }: { data: SiteData }) {
 
 			<div className="reveal overflow-hidden rounded-3xl border bg-card shadow-sm">
 				<div className="flex flex-wrap items-baseline justify-between gap-2 border-b px-6 py-4">
-					<p className="font-semibold">Last warehouse build</p>
+					<div>
+						<p className="font-semibold">Last warehouse build</p>
+						<p className="mt-1 text-[13px] text-muted-foreground">
+							The warehouse is the set of cleaned and finished tables. Each row is one table, with how long it
+							took to build.
+						</p>
+					</div>
 					<p className="text-[13px] text-muted-foreground">
 						Finished <time dateTime={p.finished_at}>{fmt.date(p.finished_at)}</time> · dbt on DuckDB ·{" "}
 						<a href="/data/dbt/" className="font-semibold text-brand underline-offset-4 hover:underline">

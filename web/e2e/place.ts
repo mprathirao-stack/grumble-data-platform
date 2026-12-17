@@ -8,7 +8,7 @@ const data = new URL("../public/data/", import.meta.url);
 const fixtures = new URL("./fixtures/", import.meta.url);
 
 mkdirSync(data, { recursive: true });
-for (const name of ["site.json", "status.json"]) {
+for (const name of ["site.json", "status.json", "journey.json"]) {
 	if (!existsSync(new URL(name, data))) copyFileSync(new URL(name, fixtures), new URL(name, data));
 }
 for (const name of ["companies/", "tables/"]) {

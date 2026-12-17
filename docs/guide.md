@@ -16,15 +16,16 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 
 | Page | What it shows |
 |---|---|
-| [Home](https://grumble.mprathi.com) | The headline numbers and five sections, listed below |
+| [Home](https://grumble.mprathi.com) | What Grumble does in four steps, the headline numbers and the sections listed below |
 | [Latest days](https://grumble.mprathi.com/#latest) | Complaints received per day, recent days shaded because they are still arriving |
 | [Trends](https://grumble.mprathi.com/#history) | Complaints per month since 2011, by product family |
 | [Enforcement](https://grumble.mprathi.com/#enforcement) | Whether complaints rise before an enforcement action, against peer companies |
 | [Changes](https://grumble.mprathi.com/#changes) | How complaints change after they are published (from the history table) |
 | [Daily pull](https://grumble.mprathi.com/#feed) | The daily API pull compared with the bulk file |
 | [Pipeline](https://grumble.mprathi.com/#pipeline) | How today's numbers were made: models built, tests passed, timings |
+| [From raw to finished](https://grumble.mprathi.com/journey) | Real complaints followed from the CFPB's file to the site's numbers, with every change made on the way |
 | [Weekly review](https://grumble.mprathi.com/reviews) | What happened each week, written by an AI model from facts worked out by code, with the sources of every sentence |
-| [AI quality](https://grumble.mprathi.com/quality) | Test scores for every AI feature, all runs included, with examples each one got wrong |
+| [AI quality](https://grumble.mprathi.com/quality) | Test scores for every job the AI does, all runs included, with examples of what it got wrong |
 | [Approval desk](https://grumble.mprathi.com/desk) | The step where a person checks an AI draft, to try with made-up examples |
 | [Status](https://grumble.mprathi.com/status) | The daily run, its two objectives and every recent run, failures included |
 | [Findings report](https://grumble.mprathi.com/findings) | Eight findings, every number computed from the warehouse, with caveats |
@@ -51,7 +52,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [One-pager](one-pager.md) | The problem, the users, success metrics and scope |
 | [About the data](about-the-data.md) | What the CFPB database contains, every field, what it leaves out, and how to read it fairly |
 | [Roadmap](roadmap.md) | What Grumble covers in each area of data work, the plans for each, milestones M1 to M8 |
-| [Decision log](decisions.md) | Fifty-seven decisions, each with the alternatives and the reason |
+| [Decision log](decisions.md) | Sixty-one decisions, each with the alternatives and the reason |
 | [Operations](operations.md) | The daily run, its objectives, settings, and what to do when it fails |
 | [Postmortems](postmortems/) | What went wrong, why, and what changed afterwards |
 | [Table specs](table-specs.md) | What each table the site reads promises, and what counts as a breaking change |

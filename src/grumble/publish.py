@@ -19,6 +19,7 @@ from grumble import (
     desk,
     fair,
     forecast,
+    journey,
     lake,
     metrics,
     paths,
@@ -279,6 +280,7 @@ def publish(
     written.append(dashboard.publish(layer, out_dir))
     # its made-up examples are the ones approved on the desk, in the same data folder
     written.append(patterns.publish(con, warehouse.parent, out_dir))
+    written.append(journey.publish(con, warehouse.parent, out_dir))
     written.extend(tables.publish(con, dbt_target / "manifest.json", out_dir, MAX_FILE_BYTES))
     written.append(quality.publish(paths.EVALS, out_dir))
     written.append(desk.publish(paths.DATA_DIR, out_dir))

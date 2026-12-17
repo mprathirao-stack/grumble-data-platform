@@ -1,0 +1,348 @@
+{
+	"fields": [
+		{
+			"name": "Date received",
+			"columns": [
+				"date_received"
+			],
+			"rule": "Text becomes a real date, so days can be counted."
+		},
+		{
+			"name": "Product",
+			"columns": [
+				"product"
+			],
+			"rule": "Kept as published. A reviewed list adds a stable product group."
+		},
+		{
+			"name": "Sub-product",
+			"columns": [
+				"sub_product"
+			],
+			"rule": "Kept as published. Nothing filled in is marked as missing."
+		},
+		{
+			"name": "Issue",
+			"columns": [
+				"issue"
+			],
+			"rule": "Kept as published."
+		},
+		{
+			"name": "Sub-issue",
+			"columns": [
+				"sub_issue"
+			],
+			"rule": "Kept as published. Nothing filled in is marked as missing."
+		},
+		{
+			"name": "Company public response",
+			"columns": [
+				"company_public_response"
+			],
+			"rule": "Kept as published. Nothing filled in is marked as missing."
+		},
+		{
+			"name": "Company",
+			"columns": [
+				"company"
+			],
+			"rule": "Kept as published. A list of the three credit bureaus flags them."
+		},
+		{
+			"name": "State",
+			"columns": [
+				"state"
+			],
+			"rule": "Kept as published. Nothing filled in is marked as missing."
+		},
+		{
+			"name": "ZIP code",
+			"columns": [
+				"zip5",
+				"zip3"
+			],
+			"rule": "Split in two: the full code when there is one, and its first three digits. The CFPB hides the last two in areas with few people."
+		},
+		{
+			"name": "Tags",
+			"columns": [
+				"is_older_american",
+				"is_servicemember"
+			],
+			"rule": "One list in a single cell becomes a yes or no for each tag."
+		},
+		{
+			"name": "Submitted via",
+			"columns": [
+				"submitted_via"
+			],
+			"rule": "Kept as published."
+		},
+		{
+			"name": "Date sent to company",
+			"columns": [
+				"date_sent_to_company",
+				"days_to_company"
+			],
+			"rule": "Text becomes a real date, and the days since the complaint came in are worked out."
+		},
+		{
+			"name": "Company response to consumer",
+			"columns": [
+				"company_response",
+				"is_in_progress",
+				"is_closed_with_relief"
+			],
+			"rule": "Kept as published, plus two yes or no answers that the charts count."
+		},
+		{
+			"name": "Timely response?",
+			"columns": [
+				"is_timely"
+			],
+			"rule": "The word Yes or No becomes true or false."
+		},
+		{
+			"name": "Complaint ID",
+			"columns": [
+				"complaint_id"
+			],
+			"rule": "Text becomes a number. No two rows may share one."
+		}
+	],
+	"examples": [
+		{
+			"key": "tags",
+			"title": "Two facts in one cell",
+			"why": "The file puts both tags in a single cell and leaves another cell empty.",
+			"complaint_id": 1001,
+			"copy": "2026-12-17",
+			"line": "2012-05-21,Bank account or service,Checking account,Problems caused by my funds being low,,,\"ADA LENDING, LLC\",TX,60601,\"Older American, Servicemember\",Phone,2012-06-18,Closed with explanation,Yes,1001",
+			"raw": [
+				"2012-05-21",
+				"Bank account or service",
+				"Checking account",
+				"Problems caused by my funds being low",
+				null,
+				null,
+				"ADA LENDING, LLC",
+				"TX",
+				"60601",
+				"Older American, Servicemember",
+				"Phone",
+				"2012-06-18",
+				"Closed with explanation",
+				"Yes",
+				"1001"
+			],
+			"cleaned": [
+				[
+					{
+						"column": "date_received",
+						"value": "2012-05-21"
+					}
+				],
+				[
+					{
+						"column": "product",
+						"value": "Bank account or service"
+					}
+				],
+				[
+					{
+						"column": "sub_product",
+						"value": "Checking account"
+					}
+				],
+				[
+					{
+						"column": "issue",
+						"value": "Problems caused by my funds being low"
+					}
+				],
+				[
+					{
+						"column": "sub_issue",
+						"value": null
+					}
+				],
+				[
+					{
+						"column": "company_public_response",
+						"value": null
+					}
+				],
+				[
+					{
+						"column": "company",
+						"value": "ADA LENDING, LLC"
+					}
+				],
+				[
+					{
+						"column": "state",
+						"value": "TX"
+					}
+				],
+				[
+					{
+						"column": "zip5",
+						"value": "60601"
+					},
+					{
+						"column": "zip3",
+						"value": "606"
+					}
+				],
+				[
+					{
+						"column": "is_older_american",
+						"value": "true"
+					},
+					{
+						"column": "is_servicemember",
+						"value": "true"
+					}
+				],
+				[
+					{
+						"column": "submitted_via",
+						"value": "Phone"
+					}
+				],
+				[
+					{
+						"column": "date_sent_to_company",
+						"value": "2012-06-18"
+					},
+					{
+						"column": "days_to_company",
+						"value": "28"
+					}
+				],
+				[
+					{
+						"column": "company_response",
+						"value": "Closed with explanation"
+					},
+					{
+						"column": "is_in_progress",
+						"value": "false"
+					},
+					{
+						"column": "is_closed_with_relief",
+						"value": "false"
+					}
+				],
+				[
+					{
+						"column": "is_timely",
+						"value": "true"
+					}
+				],
+				[
+					{
+						"column": "complaint_id",
+						"value": "1001"
+					}
+				]
+			],
+			"counted": {
+				"product_family": "Bank accounts",
+				"taxonomy_era": "2012-2017",
+				"company_name": "ADA LENDING, LLC",
+				"is_credit_bureau": false,
+				"month": "2012-05-01",
+				"complaints": 20,
+				"timely": 18,
+				"closed_with_relief": 5
+			},
+			"history": [
+				{
+					"seen_from": "2025-12-07",
+					"company_response": "Closed with explanation",
+					"is_timely": true,
+					"product": "Bank account or service"
+				}
+			],
+			"last_seen": "2026-12-17",
+			"removed": false
+		},
+		{
+			"key": "removed",
+			"title": "A complaint that was removed",
+			"why": "It was in an earlier file and is gone from the newest one. Grumble stops counting it but keeps its history.",
+			"complaint_id": 2002,
+			"copy": "2026-12-16",
+			"line": "2026-12-16,Credit reporting or other personal consumer reports,Credit reporting,Problem with a company's investigation into an existing problem,Their investigation did not fix an error on your report,,\"REX CREDIT BUREAU, INC.\",OH,43215,,Web,2026-12-16,In progress,Yes,2002",
+			"raw": [
+				"2026-12-16",
+				"Credit reporting or other personal consumer reports",
+				"Credit reporting",
+				"Problem with a company's investigation into an existing problem",
+				"Their investigation did not fix an error on your report",
+				null,
+				"REX CREDIT BUREAU, INC.",
+				"OH",
+				"43215",
+				null,
+				"Web",
+				"2026-12-16",
+				"In progress",
+				"Yes",
+				"2002"
+			],
+			"cleaned": null,
+			"counted": null,
+			"history": [
+				{
+					"seen_from": "2026-12-16",
+					"company_response": "In progress",
+					"is_timely": true,
+					"product": "Credit reporting or other personal consumer reports"
+				}
+			],
+			"last_seen": "2026-12-16",
+			"removed": true
+		}
+	],
+	"totals": {
+		"complaints": 1000,
+		"short_zip": 50,
+		"no_zip": 10,
+		"tagged": 40,
+		"no_sub_issue": 30,
+		"copy": "2026-12-17",
+		"copies": 2,
+		"versions": 1200,
+		"companies": 2,
+		"product_names": 21,
+		"product_groups": 12,
+		"monthly_rows": 60
+	},
+	"sources": [
+		{
+			"name": "CFPB enforcement pages",
+			"what": "Web pages about the actions the CFPB took, written for people to read.",
+			"use": "Company pages, and the study of complaints before an action",
+			"rows": 386,
+			"before": [
+				{
+					"name": "Sentence on the page",
+					"value": "It also imposes a $500,000 civil money penalty."
+				}
+			],
+			"after": [
+				{
+					"name": "kind",
+					"value": "civil_penalty"
+				},
+				{
+					"name": "usd",
+					"value": "500000"
+				}
+			]
+		}
+	]
+}

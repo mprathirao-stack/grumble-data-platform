@@ -36,7 +36,7 @@ test("the tabs lead to the AI quality page and the header marks the section", as
 	await page.goto("/reviews");
 	await page.getByRole("navigation", { name: "Review" }).getByRole("link", { name: "AI quality" }).click();
 	await expect(page).toHaveURL(/\/quality$/);
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("How Grumble's AI features score");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText("How well the AI does each job");
 });
 
 test("with no review yet the page says when the first one comes", async ({ page }) => {

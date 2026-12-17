@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { NotYet } from "#/components/grumble/coming-soon";
 import { DataTabs } from "#/components/grumble/data-tabs";
 import { SqlBox } from "#/components/grumble/sql-box";
-import { Eyebrow } from "#/components/site/eyebrow";
+import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import { Button } from "#/components/ui/button";
 import { fmt } from "#/lib/format";
@@ -29,18 +29,21 @@ function SqlPage() {
 	const tables = useTables();
 	return (
 		<Section>
-			<div className="max-w-3xl">
-				<Eyebrow>Data</Eyebrow>
-				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					Query the tables with SQL
-				</h1>
-				<p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-					DuckDB runs here, in your browser, on the same Parquet files as the downloads. Queries never leave
-					this page. Name a table on its own (<code className="font-mono text-base">dim_company</code>) or
-					with its schema (<code className="font-mono text-base">gold.dim_company</code>).
-				</p>
+			<PageHeader
+				eyebrow="Data"
+				title="Query the tables with SQL"
+				lead="Ask your own questions of the data in SQL, the standard language for querying databases. Start with one of the examples below. You don't need to install anything or create an account."
+				how={
+					<>
+						The database engine, DuckDB, runs inside your browser on the same files as the downloads, so your
+						queries never leave this page. Name a table on its own (
+						<code className="font-mono text-sm">dim_company</code>) or with its schema, the group it belongs
+						to (<code className="font-mono text-sm">gold.dim_company</code>).
+					</>
+				}
+			>
 				<DataTabs />
-			</div>
+			</PageHeader>
 			<div className="mt-10">
 				{tables.status === "loading" && <p className="text-muted-foreground">Loading the list of tables…</p>}
 				{tables.status === "missing" && <NotYet>The tables to query arrive with the next daily run.</NotYet>}

@@ -2,7 +2,7 @@
 
 `uv run grumble ask "Which three companies had the most mortgage complaints in 2024?"` answers
 from the warehouse, and shows how it got the answer. It needs a local open model behind an
-OpenAI-compatible endpoint (`GRUMBLE_ASK_ENDPOINT`; the tests here used qwen-fast, a Qwen 35B
+OpenAI-compatible endpoint (`GRUMBLE_ASK_ENDPOINT`; the tests here used Qwen4-35B-A3B, a
 mixture-of-experts model served with vLLM). It is a command, not part of the site, because the
 site has no model to call.
 

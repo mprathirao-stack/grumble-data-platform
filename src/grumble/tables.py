@@ -24,7 +24,7 @@ NOT_PUBLISHED = {
         "bulk file, or build the warehouse with the commands in the README."
     ),
     "dim_complaint_history": (
-        "One row per complaint and stored copy, over 20 million rows: too big to host here. "
+        "One row per version of a complaint, over 20 million rows: too big to host here. "
         "Build the warehouse with the commands in the README."
     ),
 }

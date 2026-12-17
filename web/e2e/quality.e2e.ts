@@ -9,11 +9,13 @@ test.beforeEach(async ({ page }) => {
 	await page.route(/\/data\/quality\.json$/, (route) => route.fulfill({ json: quality }));
 });
 
-test("every feature shows all its runs, its misses and what isn't scored", async ({ page }) => {
+test("every job shows all its runs, its misses and what isn't scored", async ({ page }) => {
 	await page.goto("/quality");
-	const features = page.getByRole("list", { name: "AI features" }).locator(":scope > li");
+	const features = page.getByRole("list", { name: "Jobs the AI does" }).locator(":scope > li");
 	await expect(features).toHaveCount(quality.features.length);
-	const ask = features.filter({ has: page.getByRole("heading", { name: "Plain-English questions" }) });
+	const ask = features.filter({
+		has: page.getByRole("heading", { name: "Answering questions about the data" }),
+	});
 	// the same test run three times: all three held-out scores are shown, the weakest included
 	const heldOut = ask.getByRole("row").filter({ hasText: "Answered right" }).first();
 	await expect(heldOut).toContainText("Held-out test");
@@ -33,7 +35,7 @@ test("every feature shows all its runs, its misses and what isn't scored", async
 test("on a phone the page doesn't scroll sideways", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 800 });
 	await page.goto("/quality");
-	await expect(page.getByRole("list", { name: "AI features" })).toBeVisible();
+	await expect(page.getByRole("list", { name: "Jobs the AI does" })).toBeVisible();
 	const [scroll, client] = await page.evaluate(() => [
 		document.documentElement.scrollWidth,
 		document.documentElement.clientWidth,

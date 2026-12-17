@@ -9,12 +9,13 @@ export const PAGES = [
 	{ label: "Complaints", to: "/complaints", needs: "patterns" },
 	{ label: "Companies", to: "/companies", needs: "companies" },
 	{ label: "Findings", to: "/findings" },
-	{ label: "Data", to: "/tables", needs: "tables", also: ["/sql"] },
+	{ label: "Data", to: "/journey", needs: "journey", also: ["/tables", "/sql"] },
 	{ label: "Weekly review", to: "/reviews", needs: "reviews", also: ["/quality", "/desk"] },
 	{ label: "Status", to: "/status" },
 ] as const;
 
 export const SECTIONS = [
+	{ id: "about", label: "About" },
 	{ id: "latest", label: "Latest days" },
 	{ id: "forecast", label: "Forecast" },
 	{ id: "history", label: "Trends" },

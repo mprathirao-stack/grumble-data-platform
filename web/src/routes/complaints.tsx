@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NumbersTable } from "#/components/grumble/chart-bits";
 import { NotYet } from "#/components/grumble/coming-soon";
-import { Eyebrow } from "#/components/site/eyebrow";
+import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import { fmt } from "#/lib/format";
 import { covered, type Pattern, type Patterns, recent, usePatterns } from "#/lib/pattern-data";
@@ -31,17 +31,12 @@ function ComplaintsPage() {
 	const state = usePatterns();
 	return (
 		<Section>
-			<div className="max-w-3xl">
-				<Eyebrow>Complaints</Eyebrow>
-				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					What people complain about
-				</h1>
-				<p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-					The most common kinds of complaint over the last 12 full months, each with an example. People pick
-					the kind themselves, from the CFPB's list. A complaint is a claim, not proof that a company did
-					something wrong.
-				</p>
-			</div>
+			<PageHeader
+				eyebrow="Complaints"
+				title="What people complain about"
+				lead="The problems people report most often, in plain English, each with a made-up example or a similar real case. People choose the kind of problem from the CFPB's list when they complain. A complaint is a claim, not proof that a company did something wrong."
+				how="The counts cover the last 12 full months. The newest months are left out because some of their complaints haven't been published yet, and the missing ones would look like a fall."
+			/>
 			<div className="mt-12">
 				{state.status === "loading" && <p className="text-muted-foreground">Loading…</p>}
 				{state.status === "missing" && <NotYet>The list arrives with the next daily run.</NotYet>}

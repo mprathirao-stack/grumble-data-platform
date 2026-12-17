@@ -10,7 +10,7 @@ const site = JSON.parse(readFileSync(new URL("./fixtures/site.json", import.meta
 
 async function withoutNewData(page: Page) {
 	await page.route(
-		/\/data\/((companies|tables)\/index|dashboard\/cube|quality|reviews|patterns)\.json$/,
+		/\/data\/((companies|tables)\/index|dashboard\/cube|quality|reviews|patterns|journey)\.json$/,
 		(route) => route.fulfill({ status: 404 }),
 	);
 	await page.route(/\/data\/site\.json$/, (route) =>
@@ -55,7 +55,7 @@ test("a page whose data isn't published says when it arrives", async ({ page }) 
 test("once the data is published no badge is shown", async ({ page }) => {
 	await page.route(/\/data\/site\.json$/, (route) => route.fulfill({ json: site }));
 	await page.route(
-		/\/data\/((companies|tables)\/index|dashboard\/cube|quality|reviews|patterns)\.json$/,
+		/\/data\/((companies|tables)\/index|dashboard\/cube|quality|reviews|patterns|journey)\.json$/,
 		(route) =>
 			route.fulfill({
 				json: {
