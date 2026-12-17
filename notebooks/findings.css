@@ -1,0 +1,295 @@
+/* The findings report in the site's own style: its font, its colours and its cards (web/src/styles.css),
+   in light and dark. The charts use the same variables, so they change with the rest. */
+@font-face {
+  font-family: "Instrument Sans Variable";
+  src: url("/fonts/instrument-sans.woff2") format("woff2-variations");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+body {
+  --f-page: oklch(0.99 0.006 80);
+  --f-card: oklch(1 0 0);
+  --f-ink: oklch(0.22 0.012 50);
+  --f-muted: oklch(0.48 0.015 55);
+  --f-line: oklch(0.91 0.012 70);
+  --f-tint: oklch(0.965 0.01 75);
+  --f-brand: oklch(0.52 0.12 60);
+  --f-others: oklch(0.6 0.12 185);
+  --f-bureaus: oklch(0.56 0.2 290);
+  --f-late: oklch(0.6 0.14 235);
+  --f-font: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --marimo-text-font: var(--f-font);
+  --marimo-heading-font: var(--f-font);
+}
+
+body.dark,
+.dark body {
+  --f-page: oklch(0.18 0.008 60);
+  --f-card: oklch(0.215 0.01 60);
+  --f-ink: oklch(0.96 0.008 80);
+  --f-muted: oklch(0.72 0.015 70);
+  --f-line: oklch(1 0 0 / 12%);
+  --f-tint: oklch(0.26 0.012 60);
+  --f-brand: oklch(0.78 0.13 70);
+  --f-others: oklch(0.69 0.12 185);
+  --f-bureaus: oklch(0.7 0.18 290);
+  --f-late: oklch(0.72 0.13 235);
+}
+
+body,
+#App {
+  background: var(--f-page);
+  color: var(--f-ink);
+  font-family: var(--f-font);
+}
+
+/* marimo's cells: no boxes of their own, and no gap for the ones that only compute */
+#App .marimo-cell,
+#App .marimo-cell .tray,
+#App .marimo-cell div:has(> .output-area),
+#App .marimo-cell .output-area:not(:has(.vega-embed)) {
+  background: none;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#App .marimo-cell .console-output-area {
+  display: none;
+}
+#App .marimo-cell:empty,
+body:not(.show-code) #App .marimo-cell:not(:has(.output-area > *)) {
+  display: none;
+}
+
+/* The code comes with the report and stays out of sight until the site's "Show the code" button
+   puts show-code on the body. Opened or printed by itself, the report is the findings alone. */
+body:not(.show-code) .marimo-cell .tray > div:has(.cm-editor),
+[data-testid="static-notebook-banner"] {
+  display: none;
+}
+.show-code .marimo-cell .tray > div:has(.cm-editor) {
+  background: var(--f-card);
+  border: 1px solid var(--f-line);
+  border-radius: 1rem;
+  margin: 0.75rem 0;
+  padding: 0.5rem 0;
+}
+.show-code .cm-editor,
+.show-code .cm-editor :is(.cm-gutters, .cm-activeLine, .cm-activeLineGutter) {
+  background: none !important;
+}
+.show-code .cm-editor .cm-content {
+  white-space: pre; /* long lines scroll sideways: wrapped code is hard to read on a phone */
+}
+.show-code .cm-editor .cm-gutterElement {
+  color: #666;
+}
+.show-code .cm-editor {
+  filter: brightness(0.85); /* marimo's grey for comments is a little too light */
+}
+/* marimo colours the code for a light page only; this turns the same colours light */
+body.dark.show-code .cm-editor {
+  filter: brightness(0.85) invert(1) hue-rotate(180deg);
+}
+
+/* Text */
+.markdown.prose {
+  color: var(--f-ink);
+  font-family: var(--f-font);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: none;
+}
+.markdown.prose :is(p, li, .paragraph) {
+  max-width: 46rem;
+}
+.markdown.prose :is(h1, h2) {
+  color: var(--f-ink);
+  font-family: var(--f-font);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.markdown.prose h1 {
+  font-size: 2rem;
+  margin: 0 0 1.25rem;
+}
+.markdown.prose h2 {
+  border-top: 1px solid var(--f-line);
+  font-size: 1.65rem;
+  margin: 1.25rem 0 1rem;
+  padding-top: 2.5rem;
+}
+.markdown.prose strong {
+  color: inherit;
+  font-weight: 600;
+}
+.markdown.prose a {
+  color: var(--f-brand);
+  font-weight: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.markdown.prose li::marker {
+  color: var(--f-muted);
+}
+.markdown.prose code {
+  background: var(--f-tint);
+  border-radius: 0.3rem;
+  color: inherit;
+  padding: 0.1rem 0.35rem;
+}
+.markdown.prose .method {
+  color: var(--f-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* The key numbers of a finding */
+.markdown.prose .figures {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  margin: 1.25rem 0;
+}
+.markdown.prose .figures > div {
+  background: var(--f-card);
+  border: 1px solid var(--f-line);
+  border-radius: 1.25rem;
+  padding: 1.1rem 1.25rem;
+}
+.markdown.prose .figures b {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.markdown.prose .figures span {
+  color: var(--f-muted);
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  margin-top: 0.25rem;
+}
+
+/* Tables: as wide as the report; on a phone they scroll by themselves */
+.markdown.prose .table-box {
+  background: var(--f-card);
+  border: 1px solid var(--f-line);
+  border-radius: 1.25rem;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+.markdown.prose .table-box:focus-visible {
+  outline: 2px solid var(--f-brand);
+  outline-offset: 2px;
+}
+.markdown.prose table {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  display: table;
+  margin: 0;
+  width: 100% !important; /* over marimo's own table styles */
+}
+.markdown.prose :is(thead, tr) {
+  border-color: var(--f-line);
+}
+.markdown.prose tbody tr:nth-child(n) {
+  background: none !important;
+  border-bottom: 1px solid var(--f-line);
+}
+.markdown.prose tbody tr:last-child {
+  border-bottom: 0;
+}
+.markdown.prose :is(th, td) {
+  background: none;
+  color: var(--f-ink);
+  padding: 0.6rem 1.1rem;
+  text-align: left;
+  vertical-align: baseline;
+}
+.markdown.prose th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.markdown.prose :is(th, td).number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Charts */
+.output-area {
+  padding: 0 !important;
+}
+.output-area:has(.vega-embed) {
+  background: var(--f-card);
+  border: 1px solid var(--f-line);
+  border-radius: 1.25rem;
+  margin: 0.25rem 0 0.5rem;
+  padding: 1.25rem !important;
+}
+.markdown.prose .chart-title {
+  font-weight: 600;
+  margin: 1.75rem 0 0;
+}
+.output-area .vega-embed {
+  padding: 0;
+  width: 100%;
+}
+#vg-tooltip-element {
+  background: var(--f-card);
+  border: 1px solid var(--f-line);
+  border-radius: 0.75rem;
+  color: var(--f-ink);
+  font-family: var(--f-font);
+}
+#vg-tooltip-element table tr td.key {
+  color: var(--f-muted);
+}
+
+@media (max-width: 640px) {
+  .markdown.prose h1 {
+    font-size: 1.6rem;
+  }
+  .markdown.prose h2 {
+    font-size: 1.35rem;
+    margin-top: 0.75rem;
+    padding-top: 2rem;
+  }
+  .markdown.prose .figures {
+    gap: 0.5rem;
+    grid-template-columns: 1fr;
+  }
+  .markdown.prose .figures > div {
+    align-items: center;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 7rem 1fr;
+    padding: 0.7rem 1rem;
+  }
+  .markdown.prose .figures b {
+    font-size: 1.25rem;
+  }
+  .markdown.prose .figures span {
+    margin: 0;
+  }
+  .output-area:has(.vega-embed) {
+    padding: 0.75rem !important;
+  }
+}
+
+@media print {
+  .markdown.prose :is(.figures, .table-box),
+  .output-area:has(.vega-embed) {
+    break-inside: avoid;
+  }
+}
+
+/* marimo's badge at the end: its green is too light to read easily in light mode */
+body:not(.dark) a[href*="marimo"] .text-sm > span,
+body:not(.dark) a[href*="marimo"].text-sm > span {
+  color: oklch(0.42 0.12 150);
+}

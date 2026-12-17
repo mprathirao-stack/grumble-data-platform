@@ -1,17 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { placeFolder } from "./place";
 
 // The company pages use the synthetic fixtures (Ada Lending, Rex Servicing) unless real published company
 // files are already there (local runs after `grumble publish`).
-test.beforeAll(() => {
-	placeFolder(
-		new URL("./fixtures/companies/", import.meta.url),
-		new URL("../public/data/companies/", import.meta.url),
-		["index.json", "ada-lending.json"],
-	);
-});
-
 test("the company list filters by name and links to a company's page", async ({ page }) => {
 	// reduced motion: nothing mid-fade when axe measures colour contrast at the end
 	await page.emulateMedia({ reducedMotion: "reduce" });

@@ -9,6 +9,8 @@ const NOTEBOOK = `<!doctype html><html lang="en"><head><title>Notebook</title><s
 </style></head><body class="light light-theme"><div id="App"><div>bar</div><div>
 	<div class="marimo-cell" style="height: 300px"></div>
 	<button class="print:hidden">menu</button>
+	<style>body:not(.show-code) .tray { display: none }</style>
+	<div class="tray"><div class="cm-editor"><div class="cm-content" style="height: 500px">import duckdb</div></div></div>
 	<h1>What the complaints show</h1><div style="height: 3000px">Text</div><p>The end</p>
 </div></div></body></html>`;
 
@@ -28,6 +30,15 @@ test("the report opens inside the site and scrolls with the page", async ({ page
 	await expect(report.getByRole("button", { name: "menu" })).toBeHidden();
 	await expect(report.locator(".marimo-cell")).toBeHidden();
 
+	// on the page itself, not in a box of another colour
+	const colours = await page
+		.locator("iframe")
+		.evaluate((f: HTMLIFrameElement) => [
+			getComputedStyle(f.contentDocument?.body as HTMLElement).backgroundColor,
+			getComputedStyle(document.body).backgroundColor,
+		]);
+	expect(colours[0]).toBe(colours[1]);
+
 	// as tall as the notebook, so it has no scrollbar of its own
 	const heights = () =>
 		page.locator("iframe").evaluate((f: HTMLIFrameElement) => {
@@ -43,6 +54,25 @@ test("the report opens inside the site and scrolls with the page", async ({ page
 	// the site's part of the page: what is inside the frame here is only a stand-in
 	const scan = await new AxeBuilder({ page }).include("main").exclude("iframe").analyze();
 	expect(scan.violations).toEqual([]);
+});
+
+test("the code behind the report can be shown and hidden", async ({ page }) => {
+	await withReport(page);
+	await page.goto("/findings");
+	const code = page.frameLocator("iframe").getByText("import duckdb");
+	const button = page.getByRole("button", { name: "Show the code" });
+	await expect(button).toHaveAttribute("aria-pressed", "false");
+	await expect(code).toBeHidden();
+	const height = () => page.locator("iframe").evaluate((f) => f.clientHeight);
+	const before = await height();
+	await button.click();
+	await expect(button).toHaveAttribute("aria-pressed", "true");
+	await expect(code).toBeVisible();
+	await expect(code).toHaveAttribute("aria-label", "Code");
+	await expect.poll(height).toBe(before + 500); // the frame grows with it, and shrinks again
+	await button.click();
+	await expect(code).toBeHidden();
+	await expect.poll(height).toBe(before);
 });
 
 test("the report follows the site's light or dark setting", async ({ page }) => {

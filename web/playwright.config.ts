@@ -15,7 +15,7 @@ export default defineConfig({
 	webServer: {
 		// vite directly, not `bun run dev` (cf dev): cf hands off to vite in a way that keeps
 		// Playwright waiting forever for the server to stop once the tests are done.
-		command: `PORT=${port} bunx vite dev`,
+		command: `bun e2e/place.ts && PORT=${port} bunx vite dev`,
 		url: `http://localhost:${port}/health`,
 		reuseExistingServer: !process.env.CI,
 		timeout: 120_000,

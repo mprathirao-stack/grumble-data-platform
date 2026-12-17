@@ -1,3 +1,4 @@
+import { Code } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { NotYet } from "#/components/grumble/coming-soon";
 import { Button } from "#/components/ui/button";
@@ -6,12 +7,13 @@ import { cn } from "#/lib/utils";
 const PATIENCE = 20_000; // ms before the page offers another way to read it
 
 // What changes inside the notebook. The page scrolls, not the notebook: one that can still scroll would
-// keep the mouse wheel. marimo's menu and floating outline are for a window of its own, and its empty
-// setup cells would leave a gap at the top.
+// keep the mouse wheel. marimo's menu and floating outline are for a window of its own, its empty setup
+// cells would leave a gap at the top, and the page around it already has margins.
 const FITTED = `
 	#App { overflow: hidden !important }
-	body, #App { background: var(--site-card) !important }
-	#App .marimo-cell, #App .output-area { background: none !important }
+	body, #App { background: var(--site-page) !important }
+	#App .marimo-cell { background: none !important }
+	#App > div:last-child, #App > div:last-child > div { max-width: none !important; min-width: 0 !important; padding: 0 !important }
 	#App [class*="print:hidden"], #App .marimo-cell:empty { display: none !important }
 `;
 
@@ -23,6 +25,8 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 	const [state, setState] = useState<"loading" | "ready" | "slow" | "missing">("loading");
 	const [height, setHeight] = useState<number | null>(null);
 	const [round, setRound] = useState(0);
+	const [hasCode, setHasCode] = useState(false);
+	const [code, setCode] = useState(false);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: a new round starts everything again
 	useEffect(() => {
@@ -35,7 +39,7 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 			const dark = document.documentElement.classList.contains("dark");
 			for (const name of ["dark", "dark-theme"]) body.classList.toggle(name, dark);
 			for (const name of ["light", "light-theme"]) body.classList.toggle(name, !dark);
-			body.style.setProperty("--site-card", getComputedStyle(frame.current).backgroundColor);
+			body.style.setProperty("--site-page", getComputedStyle(frame.current).backgroundColor);
 		};
 		const theme = new MutationObserver(dress);
 		theme.observe(document.documentElement, { attributeFilter: ["class"] });
@@ -56,6 +60,7 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 				inside.head.appendChild(style);
 				dress();
 				const fit = () => {
+					setHasCode(inside.querySelector(".cm-editor") !== null);
 					// measured inside the scrolling box, so it can also become shorter
 					const box = content.parentElement;
 					if (box) setHeight(Math.ceil(content.getBoundingClientRect().bottom + box.scrollTop));
@@ -73,6 +78,15 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 			theme.disconnect();
 		};
 	}, [src, round]);
+
+	// the notebook's own stylesheet (notebooks/findings.css) hides the code without this class
+	useEffect(() => {
+		const body = frame.current?.contentDocument?.body;
+		if (state !== "ready" || !body) return;
+		body.classList.toggle("show-code", code);
+		// marimo leaves its code boxes without a name for screen readers
+		for (const box of body.querySelectorAll(".cm-content")) box.setAttribute("aria-label", "Code");
+	}, [code, state]);
 
 	if (state === "missing") return <NotYet>The report arrives with the next daily run.</NotYet>;
 	return (
@@ -93,16 +107,19 @@ export function NotebookFrame({ src, title }: { src: string; title: string }) {
 					</Button>
 				</div>
 			)}
+			{state === "ready" && hasCode && (
+				<Button variant="outline" className="mb-8" aria-pressed={code} onClick={() => setCode(!code)}>
+					<Code aria-hidden="true" />
+					Show the code
+				</Button>
+			)}
 			<iframe
 				key={round}
 				ref={frame}
 				src={src}
 				title={title}
 				style={{ height: height ?? undefined }}
-				className={cn(
-					"box-content block w-[calc(100%-2px)] rounded-3xl border bg-card",
-					state !== "ready" && "invisible absolute h-[80vh]",
-				)}
+				className={cn("block w-full bg-background", state !== "ready" && "invisible absolute h-[80vh]")}
 			/>
 		</>
 	);

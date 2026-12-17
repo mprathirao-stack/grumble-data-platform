@@ -1,20 +1,20 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 
-// Test workers run in parallel and set up the same fixtures in public/data. Each file is written under a
-// temporary name and renamed into place, so no worker ever serves a half-written file.
+// Run by playwright.config.ts just before the dev server starts. Files added while it runs are only
+// served once it has noticed them, which on a busy machine can be after a test has asked for them.
+// Real published data (local runs after `grumble publish`) is left as it is.
 
-/** Put one fixture file in place, unless a file (perhaps real published data) is already there. */
-export function place(from: URL, to: URL) {
-	if (existsSync(to)) return;
-	const part = new URL(`${to.href}.${process.pid}.part`);
-	copyFileSync(from, part);
-	renameSync(part, to);
+const data = new URL("../public/data/", import.meta.url);
+const fixtures = new URL("./fixtures/", import.meta.url);
+
+mkdirSync(data, { recursive: true });
+for (const name of ["site.json", "status.json"]) {
+	if (!existsSync(new URL(name, data))) copyFileSync(new URL(name, fixtures), new URL(name, data));
 }
-
-/** Put a folder of fixtures in place, index.json last: once it exists, the rest are there too. */
-export function placeFolder(fixtures: URL, folder: URL, names: string[] = readdirSync(fixtures)) {
-	if (existsSync(new URL("index.json", folder))) return;
-	mkdirSync(folder, { recursive: true });
-	const ordered = [...names.filter((n) => n !== "index.json"), ...names.filter((n) => n === "index.json")];
-	for (const name of ordered) place(new URL(name, fixtures), new URL(name, folder));
+for (const name of ["companies/", "tables/"]) {
+	const from = new URL(name, fixtures);
+	const to = new URL(name, data);
+	if (existsSync(new URL("index.json", to))) continue;
+	mkdirSync(to, { recursive: true });
+	for (const file of readdirSync(from)) copyFileSync(new URL(file, from), new URL(file, to));
 }
