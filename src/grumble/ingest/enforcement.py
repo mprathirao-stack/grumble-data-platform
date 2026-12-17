@@ -152,7 +152,12 @@ def _distinct(amounts: list[Amount]) -> list[Amount]:
 
 # --- amounts -----------------------------------------------------------------------------------
 
-_MONEY = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)(?:\s+(million|billion|trillion))?", re.IGNORECASE)
+# Ends on a digit, so the comma after an amount stays in the sentence. One page has a stray space
+# inside a number ("$111,135, 620 in civil money penalties"), which is read as one number.
+_MONEY = re.compile(
+    r"\$\s?(\d(?:[\d,]*\d)?(?:, \d{3}(?= in civil))?(?:\.\d+)?)(?:\s+(million|billion|trillion))?",
+    re.IGNORECASE,
+)
 _SCALE = {None: 1, "million": 10**6, "billion": 10**9, "trillion": 10**12}
 # Checked in this order: "disgorgement" and "penalty" are more specific than money paid back.
 _KINDS: list[tuple[Kind, re.Pattern[str]]] = [
@@ -170,6 +175,8 @@ _SENTENCE_END = re.compile(r"(?<![A-Z]\.)(?<=[.!?])\s+(?=[A-Z\"“])")
 _CLAUSE_BREAK = re.compile(r",|;|\band\b|\$")
 # "penalties of $64,235 and $100,000": an amount right after another takes the same kind
 _JUST_A_LIST = re.compile(r"^\s*(?:,|and|or|,\s*and)\s*$")
+# "a suspended judgment of $3 million": said before its amount, it is about the next one
+_SUSPENDED_NEXT = re.compile(r"\b(?:an?|the)\s+suspended\s+\w+", re.IGNORECASE)
 WINDOW = 60  # characters on each side of an amount that can say what it is for
 
 
@@ -184,7 +191,7 @@ def find_amounts(text: str) -> list[Amount]:
         matches = list(_MONEY.finditer(sentence))
         for i, m in enumerate(matches):
             scale = _SCALE[m.group(2).lower() if m.group(2) else None]
-            usd = round(float(m.group(1).replace(",", "")) * scale)
+            usd = round(float(re.sub(r"[, ]", "", m.group(1))) * scale)
             after = _CLAUSE_BREAK.split(sentence[m.end() : m.end() + WINDOW])[0]
             before = _CLAUSE_BREAK.split(sentence[max(0, m.start() - WINDOW) : m.start()])[-1]
             kind = _kind(after) or _kind(before)
@@ -194,9 +201,15 @@ def find_amounts(text: str) -> list[Amount]:
                 and _JUST_A_LIST.match(sentence[matches[i - 1].end() : m.start()])
             ):
                 kind = found[-1].kind
-            # "suspended" anywhere before the next amount in the sentence
+            # "suspended" anywhere before the next amount, unless it describes that next one
+            since = matches[i - 1].end() if i else 0
             upto = matches[i + 1].start() if i + 1 < len(matches) else len(sentence)
-            suspended = "suspend" in sentence[m.end() : upto].lower()
+            following = sentence[m.end() : upto]
+            if i + 1 < len(matches):
+                following = _SUSPENDED_NEXT.sub("", following)
+            suspended = "suspend" in following.lower() or bool(
+                _SUSPENDED_NEXT.search(sentence[since : m.start()])
+            )
             found.append(
                 Amount(
                     kind=kind or "other", usd=usd, suspended=suspended, sentence=sentence.strip()
