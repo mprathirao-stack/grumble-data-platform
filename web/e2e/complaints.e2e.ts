@@ -14,7 +14,7 @@ test("each kind shows its count, trend, relief and example, with credit reportin
 }) => {
 	await page.goto("/complaints");
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText("What people complain about");
-	await expect(page.getByText("A complaint is a claim, not proof")).toBeVisible();
+	await expect(page.getByText("A complaint is one person's account")).toBeVisible();
 	const products = page.getByRole("region", { name: "Banks, cards, loans and debt collection" });
 	const credit = page.getByRole("region", { name: "Credit reporting" });
 	await expect(products.locator("ol > li")).toHaveCount(2);
@@ -32,14 +32,14 @@ test("an example is marked as made up beside its text, and a real case links to 
 	page,
 }) => {
 	await page.goto("/complaints");
-	const first = page.locator("ol > li", { hasText: "Asked to pay a debt that isn't theirs" });
+	const first = page.locator("ol > li", { hasText: "A debt they say isn't theirs" });
 	const example = first.getByText("Made-up example").locator("..");
 	await expect(example).toContainText("A debt collector wrote to Ada");
 	const link = first.getByRole("link", { name: "CFPB action: Rex Servicing" });
 	await expect(link).toHaveAttribute("href", /^https:\/\/www\.consumerfinance\.gov\//);
 	await expect(first).toContainText("now lists it as expired, terminated or dismissed");
 	// no approved example yet: nothing stands in for it
-	const second = page.locator("ol > li", { hasText: "Money sent to a scammer" });
+	const second = page.locator("ol > li", { hasText: "A transfer they say was a scam" });
 	await expect(second.getByText("Made-up example")).toHaveCount(0);
 });
 

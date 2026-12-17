@@ -21,7 +21,7 @@ export function WhatItDoes({ tests }: { tests?: number }) {
 		},
 		{
 			name: "Answers questions with it",
-			text: "The charts below show what is rising and who gets the most complaints for their size. The findings report goes further, with the method and the limits of each answer.",
+			text: "The charts below show how complaint numbers change over time and how states and banks compare once their size is counted. The findings report goes further, with the method and the limits of each answer.",
 			to: "/findings",
 			link: "Read the findings",
 		},

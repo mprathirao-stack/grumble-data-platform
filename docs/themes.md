@@ -1,8 +1,8 @@
 # Themes in the enforcement actions
 
-What kinds of conduct has the CFPB acted against, and how has that changed? Each of the 386
+What kinds of conduct do the CFPB's enforcement actions describe, and how has that changed? Each of the 386
 enforcement actions with a summary on the CFPB's site gets one of twelve themes, plus "conduct
-not described" for summaries that don't say what the company did, and a second theme, since many
+not described" for summaries that don't say what the CFPB found or alleged, and a second theme, since many
 actions involve two. The code is in [`src/grumble/themes.py`](../src/grumble/themes.py); run it
 with `uv run grumble themes`. It writes each action's themes and the counts below to the data
 folder's `themes/`. It is not part of the daily run.
@@ -56,10 +56,10 @@ themes from the ones it was judged with, the check counts it as stale, to be rea
 
 Most of the wrong ones fall into one of three patterns:
 - **Collection read as debt relief.** Debt collectors' cases sometimes go to "debt relief and
-  credit repair scams".
+  credit repair".
 - **Fees read as something else.** Overcharging servicemembers, or add-on products that weren't
   cancelled.
-- **No theme fits.** A data breach, or a payment processor that worked for scammers.
+- **No theme fits.** A data breach, or a payment processor's work for other companies.
 
 **Against the CFPB's tags.** The CFPB tags each action with products, and a few tags name a kind
 of conduct. The assignment never sees the tags.
@@ -67,11 +67,11 @@ of conduct. The assignment never sees the tags.
 | Tag | Actions | Expected theme | First theme | First or second |
 |---|---|---|---|---|
 | Remittances | 9 | Payments, transfers and account errors | 9 | 9 |
-| Debt Relief | 33 | Debt relief and credit repair scams | 29 | 30 |
-| Fair Lending | 27 | Lending discrimination | 18 | 23 |
+| Debt Relief | 33 | Debt relief and credit repair | 29 | 30 |
+| Fair Lending | 27 | Fair lending | 18 | 23 |
 | Mortgage Servicing | 22 | Mortgage servicing and foreclosure | 11 | 16 |
-| Debt Collection | 68 | Debt collection abuse | 27 | 36 |
-| Furnishing | 34 | Credit reporting errors | 10 | 18 |
+| Debt Collection | 68 | Debt collection practices | 27 | 36 |
+| Furnishing | 34 | Credit reporting accuracy | 10 | 18 |
 | Student Loan Servicing | 15 | Student loans | 2 | 4 |
 
 The tags where agreement is low are about the product, not the conduct. "Debt Collection" is on
@@ -85,16 +85,16 @@ Actions by the year they were filed:
 
 | Theme | 2012–14 | 2015–17 | 2018–20 | 2021–22 | 2023–25 | Total |
 |---|---|---|---|---|---|---|
-| Debt relief and credit repair scams | 16 | 23 | 15 | 8 | 5 | 67 |
+| Debt relief and credit repair | 16 | 23 | 15 | 8 | 5 | 67 |
 | Payments, transfers and account errors | 5 | 5 | 11 | 11 | 17 | 49 |
-| Lending discrimination | 6 | 15 | 5 | 5 | 8 | 39 |
+| Fair lending | 6 | 15 | 5 | 5 | 8 | 39 |
 | Kickbacks and referral fees | 17 | 18 | 0 | 0 | 1 | 36 |
-| Debt collection abuse | 3 | 18 | 6 | 4 | 5 | 36 |
-| Deceptive advertising and marketing | 2 | 17 | 11 | 2 | 1 | 33 |
+| Debt collection practices | 3 | 18 | 6 | 4 | 5 | 36 |
+| Advertising and marketing | 2 | 17 | 11 | 2 | 1 | 33 |
 | Data reporting and record keeping | 4 | 8 | 11 | 2 | 7 | 32 |
 | Mortgage servicing and foreclosure | 3 | 9 | 3 | 0 | 7 | 22 |
-| Illegal fees and charges | 6 | 5 | 4 | 2 | 4 | 21 |
-| Credit reporting errors | 1 | 2 | 8 | 1 | 7 | 19 |
+| Fees and charges | 6 | 5 | 4 | 2 | 4 | 21 |
+| Credit reporting accuracy | 1 | 2 | 8 | 1 | 7 | 19 |
 | Conduct not described | 0 | 11 | 2 | 1 | 3 | 17 |
 | Student loans | 1 | 3 | 3 | 0 | 1 | 8 |
 | Servicemember protections | 3 | 0 | 2 | 2 | 0 | 7 |
@@ -107,7 +107,7 @@ What stands out:
 - **Kickback cases stopped after 2017.** 35 of the 36 were filed up to 2017. 27 of the 36
   summaries mention referrals or kickbacks in so many words; the other 9 are short summaries
   that may be mis-themed.
-- **Debt relief scams declined.** From 23 in 2015–17 to 5 in 2023–25.
+- **Debt relief cases declined.** From 23 in 2015–17 to 5 in 2023–25.
 - **Advertising cases came in waves.** 17 in 2015–17 and 11 in 2018–20 (many of those are the
   2020 sweep of mailers for VA-guaranteed mortgages), then 3 since.
 

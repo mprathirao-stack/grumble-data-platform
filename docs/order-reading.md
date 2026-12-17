@@ -1,8 +1,8 @@
 # Reading the enforcement orders
 
 The CFPB's enforcement action pages state the money ordered. The orders themselves, signed PDFs of
-about 25 pages each, state much more: which laws the case was about, what the company did, and what
-it must change. Grumble reads them with a local open-weights model, checks every value with a
+about 25 pages each, state much more: which laws the case was about, what the CFPB found or alleged, and what
+the company must change. Grumble reads them with a local open-weights model, checks every value with a
 second model, and scores the result against an answer key. No person is in the loop. This page
 covers how that works and how well it does.
 
@@ -13,7 +13,7 @@ Each order becomes a record with fixed fields ([field guide](../evals/orders/fie
 | Field | What it holds |
 |---|---|
 | laws | The laws the case was about, from a list of 15 (CFPA, TILA, FCRA, FDCPA and so on) |
-| conduct | What the company did, from 12 kinds (deceptive marketing, unlawful fees, debt collection and so on) |
+| conduct | What the CFPB found or alleged, from 12 kinds (deceptive marketing, unlawful fees, debt collection and so on) |
 | changes | What the order requires, from 7 kinds (stop the conduct, a compliance program, refunds and so on) |
 | civil_penalty_usd, redress_usd, disgorgement_usd | Whole dollars as ordered |
 | term_years | How long the order stays in force, when it says |
@@ -113,6 +113,9 @@ as unverified. "–" means the order states none. The order links go to the CFPB
 row can be checked against its source. Conduct and laws are the fixed kinds from the
 [field guide](../evals/orders/field-guide.md); "CFPA" is the Consumer Financial Protection Act.
 The table is made by `uv run python evals/orders/examples.py . v2`.
+
+The conduct column gives the kind of conduct the CFPB found or alleged in each order. Many companies settle without
+admitting or denying it.
 
 | Year | Order | Laws | Conduct | Penalty | Redress | Term |
 |---|---|---|---|---|---|---|

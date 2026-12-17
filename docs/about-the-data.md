@@ -16,8 +16,8 @@ numbers from Grumble's copy of the data.
   to 9 December 2026 (Grumble's copy of 9 December 2026).
 - **How often it changes:** "The database generally updates daily."
 - **What it is not:** "This database is not a statistical sample of consumers' experiences in the
-  marketplace." A complaint is one person's account, not a finding that a company did anything
-  wrong.
+  marketplace." A complaint is one person's account, not a finding about the
+  company.
 - **Who may use it:** the CFPB says "All complaint data we publish is freely available for anyone to
   use, analyze, and build on." As a work of the US government, it is generally in the public domain
   in the United States.
@@ -134,7 +134,7 @@ documentation's [overview](https://cfpb.github.io/api/ccdb/),
 
 | Limit | Why it matters | What Grumble does |
 |---|---|---|
-| Not a sample | Counts show who complains, not how often things go wrong | Never ranks "worst companies"; findings say what the data cannot show |
+| Not a sample | Counts show who complains, not how often problems happen | Never ranks companies; findings say what the data cannot show |
 | Big companies get more complaints | The CFPB asks readers to "consider company size and market share" | Compares a company with its own history, and the largest banks per $1 billion of deposits ([fair comparisons](fair-comparisons.md)) |
 | Big states get more complaints | The CFPB asks readers to consider "the size of the population" | Compares states per 100,000 people ([fair comparisons](fair-comparisons.md)) |
 | Recent days are incomplete | Complaints are published up to 15 days after they arrive; comparing snapshots, a day's count is final about 21 days after filing | The site shades the last 21 days instead of hiding them, and the forecast estimates where they will end up |

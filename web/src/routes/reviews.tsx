@@ -109,8 +109,8 @@ function ReviewCard({ review }: { review: Review }) {
 				</ol>
 			</details>
 			<p className="mt-5 text-muted-foreground text-sm leading-relaxed">
-				{text ? `Written by a local AI model (${modelName(review.model)}). ` : ""}Complaints are not proof of
-				wrongdoing.{" "}
+				{text ? `Written by a local AI model (${modelName(review.model)}). ` : ""}A complaint is one person's
+				account, not a finding about a company.{" "}
 				<Link to="/quality" className="underline underline-offset-4">
 					How the reviews score
 				</Link>

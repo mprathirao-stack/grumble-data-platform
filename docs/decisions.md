@@ -709,3 +709,18 @@ models read leaves the machine, a test can be rerun at no charge, and scores sta
 model changes only when the project changes it. The costs are keeping the machine running and using
 smaller models than the largest paid ones. The tests are outside the rule: an AI assistant, Claude, wrote
 most of the questions and right answers, and the page says an outside assistant did.
+
+## D63. The wording is neutral, as in a news report (2026-12-17, accepted)
+
+Some sentences stated fault as fact: a company "that breaks the law", someone "treated badly", a debt "that
+isn't theirs". The data can't support that. A complaint is one person's account, and most of the CFPB's orders
+say the company settled without admitting the findings. So the site and the docs now follow four rules:
+
+- What a person reports is attributed to them ("a debt they say isn't theirs").
+- What the CFPB states is attributed to it ("found" or "alleged", as its own page says).
+- Labels name the subject, not the fault ("Fees and charges", not "Illegal fees").
+- Companies are never ranked or judged, and a closed action is not described as if it were open.
+
+`tests/test_wording.py` fails if a listed phrase comes back. The CFPB's own category names, quoted test questions
+and earlier decisions keep their original words. The theme names changed, but not the descriptions the model
+compares with, so the theme scores are the same.
