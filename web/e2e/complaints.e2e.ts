@@ -35,7 +35,7 @@ test("an example is marked as made up beside its text, and a real case links to 
 	const first = page.locator("ol > li", { hasText: "A debt they say isn't theirs" });
 	const example = first.getByText("Made-up example").locator("..");
 	await expect(example).toContainText("A debt collector wrote to Ada");
-	const link = first.getByRole("link", { name: "CFPB action: Rex Servicing" });
+	const link = first.getByRole("link", { name: /^CFPB action filed / });
 	await expect(link).toHaveAttribute("href", /^https:\/\/www\.consumerfinance\.gov\//);
 	await expect(first).toContainText("now lists it as expired, terminated or dismissed");
 	// no approved example yet: nothing stands in for it

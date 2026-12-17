@@ -195,7 +195,7 @@ NAMES: dict[Label, str] = {
 
 # CFPB actions about the same problem, read and paired by hand: the action's id and what the CFPB
 # found or alleged, from its own summary. Date, link and status come from the data. A pattern with
-# no close match has none.
+# no close match has none. The text names no company or product.
 CASES: dict[Label, tuple[str, str]] = {
     ("Debt collection", "Attempts to collect debt not owed", "Debt is not yours"): (
         "portfolio-recovery-associates",
@@ -226,7 +226,7 @@ CASES: dict[Label, tuple[str, str]] = {
         "Credit card company isn't resolving a dispute about a purchase on your statement",
     ): (
         "goldman-sachs-bank-usa",
-        "The CFPB found that the bank failed to reasonably investigate some Apple Card disputes"
+        "The CFPB found that the bank failed to reasonably investigate some credit card disputes"
         " and to send the required letters about them on time.",
     ),
     ("Credit cards", "Getting a credit card", "Card opened without my consent or knowledge"): (
@@ -245,8 +245,8 @@ CASES: dict[Label, tuple[str, str]] = {
     ),
     ("Money transfers and virtual currency", "Fraud or scam", None): (
         "block-inc",
-        "The CFPB found that the company behind Cash App didn't take timely and effective measures"
-        " to prevent, detect and address fraud on the app.",
+        "The CFPB found that a payment app's owner didn't take timely and effective measures to"
+        " prevent, detect and address fraud on the app.",
     ),
     (
         "Student loans",
@@ -374,19 +374,20 @@ def chosen(con: duckdb.DuckDBPyConnection, months: list[str]) -> list[dict[str, 
 
 
 def case(con: duckdb.DuckDBPyConnection, label: Label) -> dict[str, Any] | None:
-    """The real case paired with a pattern, if the enforcement data still has it."""
+    """The real case paired with a pattern, if the enforcement data still has it. It is there to
+    show a subject, not a company, so it carries no name; the link leads to the CFPB's page."""
     if label not in CASES:
         return None
     action, text = CASES[label]
     found = con.execute(
-        "select action_title, filed_on::varchar, url, is_closed"
+        "select filed_on::varchar, url, is_closed"
         " from gold.fct_enforcement_actions where action_id = ?",
         [action],
     ).fetchall()
     if not found:
         return None
-    [(title, filed_on, url, closed)] = found
-    return {"title": title, "filed_on": filed_on, "url": url, "closed": closed, "text": text}
+    [(filed_on, url, closed)] = found
+    return {"filed_on": filed_on, "url": url, "closed": closed, "text": text}
 
 
 def company_names(con: duckdb.DuckDBPyConnection) -> list[str]:

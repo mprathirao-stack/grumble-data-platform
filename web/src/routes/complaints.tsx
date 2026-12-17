@@ -64,7 +64,8 @@ function Lists({ data }: { data: Patterns }) {
 					<strong>made-up example</strong> was written by a local AI model from the CFPB's label alone, and a
 					person approved it. A <strong>CFPB action on a similar subject</strong> is a real case. Its text
 					says what the CFPB found or alleged, and many companies settle without admitting it. It is not one
-					of the complaints counted here.
+					of the complaints counted here. The company isn't named, because the case is there to show the
+					subject. The link leads to the CFPB's page.
 				</p>
 			</div>
 			<Part
@@ -148,10 +149,9 @@ function Card({ pattern: p, rank, months }: { pattern: Pattern; rank: number; mo
 							<p className="mt-1 leading-relaxed">{p.case.text}</p>
 							<p className="mt-1 text-[13px] text-muted-foreground">
 								<a className="text-brand underline underline-offset-4" href={p.case.url}>
-									CFPB action: {p.case.title}
+									CFPB action{p.case.filed_on && ` filed ${fmt.date(p.case.filed_on)}`}
 								</a>
-								{p.case.filed_on && `, ${fmt.date(p.case.filed_on)}`}.
-								{p.case.closed && " The CFPB now lists it as expired, terminated or dismissed."}
+								.{p.case.closed && " The CFPB now lists it as expired, terminated or dismissed."}
 							</p>
 						</div>
 					)}
