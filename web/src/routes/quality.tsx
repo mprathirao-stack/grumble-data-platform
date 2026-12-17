@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NotYet } from "#/components/grumble/coming-soon";
+import { LocalModels } from "#/components/grumble/local-models";
 import { ReviewTabs } from "#/components/grumble/review-tabs";
 import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
@@ -36,7 +37,7 @@ function QualityPage() {
 				code="quality"
 				eyebrow="AI quality"
 				title="How well the AI does each job"
-				lead="Grumble gives AI models several jobs, such as writing the weekly review and pulling penalties out of legal orders. AI makes mistakes, so this page shows how each job was tested, every score and real examples of what went wrong. Jobs without a test are listed at the end."
+				lead="Grumble gives AI models on its own machine several jobs, such as writing the weekly review and pulling penalties out of legal orders. AI makes mistakes, so this page shows how each job was tested, every score and real examples of what went wrong. Jobs without a test are listed at the end."
 				how="The AI's answers are compared with known right answers. A practice test is used while the AI's instructions are being improved. A held-out test is kept aside until that work is done, so it shows how the AI does on questions nobody tuned it for. It is the fairer score and comes first."
 			>
 				<ReviewTabs />
@@ -58,6 +59,7 @@ function QualityPage() {
 function Scores({ quality }: { quality: Quality }) {
 	return (
 		<>
+			<LocalModels />
 			<div className="mb-8 max-w-3xl">
 				<h2 className="font-medium text-2xl tracking-tight">How to read the scores</h2>
 				<p className="mt-3 text-muted-foreground leading-relaxed">
@@ -146,7 +148,7 @@ function FeatureCard({ feature }: { feature: Feature }) {
 			<h2 className="font-medium text-2xl tracking-tight">{feature.name}</h2>
 			<p className="mt-2 max-w-3xl leading-relaxed">{feature.what}</p>
 			<p className="mt-2 max-w-3xl text-muted-foreground text-sm leading-relaxed">
-				Tested on {feature.test_set} AI model: {modelName(feature.model)}.
+				Tested on {feature.test_set} AI model, run locally: {modelName(feature.model)}.
 			</p>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling table needs keyboard access */}
 			<section className="mt-5 overflow-x-auto" aria-label={`${feature.name}: scores`} tabIndex={0}>

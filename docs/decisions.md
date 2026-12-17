@@ -699,3 +699,13 @@ consumers' narratives, which Grumble drops on load. Each example is the first co
 written rule ([`journey.py`](../src/grumble/journey.py)), so nobody picks a person or a company to show.
 The values are read from the stored copies and the warehouse, not worked out again for the page. The cost
 is that an example can change when the data does: the removed complaint is always the newest one to go.
+
+## D62. Every AI job runs on open models on the project's own machine (2026-12-17, accepted)
+
+[D17 and later](order-reading.md) chose a local model one job at a time. This makes it the rule: the jobs
+on the [AI quality page](https://grumble.mprathi.com/quality) use open models (Qwen4-35B-A3B, Gemma 4 26B
+and bge-small-en-v1.5) hosted on one local machine, and none calls an outside AI service. Nothing the
+models read leaves the machine, a test can be rerun at no charge, and scores stay comparable because a
+model changes only when the project changes it. The costs are keeping the machine running and using
+smaller models than the largest paid ones. The tests are outside the rule: an AI assistant, Claude, wrote
+most of the questions and right answers, and the page says an outside assistant did.

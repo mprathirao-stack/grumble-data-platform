@@ -2,12 +2,13 @@
 
 [![ci](https://github.com/mprathirao-stack/grumble-data-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/mprathirao-stack/grumble-data-platform/actions/workflows/ci.yml)
 
-Grumble turns the CFPB's public complaint database (19.7 million rows, 8,259 companies) into a tested
-lakehouse, a star-schema warehouse and a public website. The daily pipeline uses only open-source tools.
+Grumble turns the CFPB's public complaint database (19.9 million rows, 8,271 companies) into a tested
+lakehouse, a star-schema warehouse and a public website. The daily pipeline uses only open-source tools,
+and every AI job runs on open models hosted on the project's own machine, with no outside AI service.
 It is built for anyone who wants to see what consumers complain about, and for the people who
 build data platforms and want to see one done in the open.
 
-![The Grumble home page: the headline, 19.7 million complaints on record, and complaints received per day over the last 60 days](docs/img/home-light.png)
+![The Grumble home page: what the project is, 19.9 million complaints on record, and what it does in four steps, the last being that it runs its own AI models](docs/img/home-light.png)
 
 **Live site:** [grumble.mprathi.com](https://grumble.mprathi.com) (Cloudflare Workers, free tier) ·
 **[Findings report](https://grumble.mprathi.com/findings)**: what the data shows, every number computed ·
@@ -16,7 +17,7 @@ build data platforms and want to see one done in the open.
 **[Approval desk](https://grumble.mprathi.com/desk)**: check an AI draft yourself, with made-up examples ·
 **[Status](https://grumble.mprathi.com/status)**: the daily run, its objectives and every recent run ·
 **[Dashboard](https://grumble.mprathi.com/dashboard)**: the metrics filtered by year, product, state and company ·
-**[From raw to finished](https://grumble.mprathi.com/journey)**: real complaints followed from the CFPB's file to the site's numbers ·
+**[From raw to finished](https://grumble.mprathi.com/journey)**: real complaints followed from the CFPB's file to the site's numbers, and the harder steps explained ·
 **[Download the tables](https://grumble.mprathi.com/tables)** as Parquet and CSV, or
 **[query them with SQL](https://grumble.mprathi.com/sql)** in the browser.
 
@@ -60,6 +61,13 @@ change history, governance, and the product decisions around them.
 8. **Be honest about late data.** The CFPB publishes a complaint only once the company responds or
    15 days pass, so recent days always look low. Grumble shades them as "still arriving" instead of
    hiding them, and leaves the partial month out of long-run charts.
+9. **Self-host the AI.** Qwen4-35B-A3B reads legal orders, writes the weekly review and explains
+   failed runs; Gemma 4 26B checks what it read; bge-small-en-v1.5 does the searching by meaning. All
+   three are open models on one local machine, so nothing they read leaves it, a test costs nothing to
+   rerun, and scores stay comparable because the model changes only when I change it. The cost is
+   running the machine, and a smaller model than the largest paid ones. An outside AI assistant
+   wrote the tests' right answers, and the [AI quality](https://grumble.mprathi.com/quality) page
+   says so.
 
 ## Results so far (real data, Dec 2025 to Dec 2026)
 
@@ -83,7 +91,7 @@ rebuilt from the warehouse with every release):
 - **The two sources agree.** All 624,255 complaints received Nov 10 to Dec 8, 2026 appear in both
   the API pull and the bulk file, with the same date and the same company response.
 - **Enforcement actions, read and matched.** The CFPB's 386 public actions (July 2012 to August
-  2025) state $5.25 billion in civil penalties and $11.9 billion in redress ordered. 215 of them
+  2025) state $5.36 billion in civil penalties and $11.9 billion in redress ordered. 215 of them
   match at least one of 177 complaint companies. A data test caught a typo in the source: one
   page says "$950,000 million" where the court's order says $950,000.
 - **Complaints arrive on a weekly rhythm.** About 26,000 a weekday (31,500 on Tuesdays) against
@@ -95,6 +103,7 @@ Timings are from local runs and vary by machine.
 
 Python 3.14 with uv, ruff and ty · DuckDB · Polars · dbt-core + dbt-duckdb · dlt · Apache Iceberg
 (PyIceberg) · Apache Airflow · Beautiful Soup + Pydantic · marimo + Altair · Parquet · pytest ·
+vLLM with Qwen4-35B-A3B and Gemma 4 26B, self-hosted ·
 TypeScript, TanStack Start, React, Tailwind and shadcn/ui on Cloudflare Workers · Recharts · zod ·
 Playwright + axe · GitHub Actions.
 

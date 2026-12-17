@@ -39,7 +39,7 @@ function DeskPage() {
 				eyebrow="Approval desk"
 				title="Check an AI draft before it is used"
 				lead="When an AI draft would lead to an action, such as opening an issue (a logged task) or changing code, a person has to approve it first. Try that step here: read the evidence, then decide. These four drafts are made-up examples, and not all of them match their evidence."
-				how="Each draft names the evidence it used, and code checks the draft before anyone sees it. An approval covers only the exact text that was approved, so a later edit needs a new decision."
+				how="The drafts come from a local AI model. Each one names the evidence it used, and code checks the draft before anyone sees it. An approval covers only the exact text that was approved, so a later edit needs a new decision."
 			>
 				<ReviewTabs />
 			</PageHeader>

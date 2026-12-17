@@ -28,6 +28,9 @@ test("every job shows all its runs, its misses and what isn't scored", async ({ 
 			.first(),
 	).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Not scored" })).toBeVisible();
+	await expect(page.getByRole("region", { name: "The AI runs on the project's own machine" })).toContainText(
+		"Qwen4-35B-A3B",
+	);
 	const scan = await new AxeBuilder({ page }).analyze();
 	expect(scan.violations).toEqual([]);
 });

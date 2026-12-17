@@ -78,7 +78,7 @@ function Form({ page }: { page: string }) {
 								/>
 								<p id="feedback-note" className="mt-1 text-muted-foreground text-sm">
 									Please leave out names and contact details. The site keeps your answer, the page and the
-									day. An AI model helps sort the comments.
+									day. A local AI model helps sort the comments.
 								</p>
 								<button
 									type="submit"

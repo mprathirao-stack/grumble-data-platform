@@ -30,7 +30,8 @@ export function Hero({ data }: { data: SiteData | null }) {
 					>
 						The Consumer Financial Protection Bureau (CFPB) is the US agency that takes complaints about
 						financial companies. Grumble collects those complaints every day, checks them, keeps track of how
-						they change and turns them into the charts, reports and downloads on this site.
+						they change and turns them into the charts, reports and downloads on this site. Its AI runs on
+						open models on the project's own machine.
 					</p>
 					<div className="rise mt-8 flex flex-wrap gap-3" style={stagger(3, 110, 160)}>
 						<a

@@ -26,8 +26,8 @@ export function WhatItDoes({ tests }: { tests?: number }) {
 			link: "Read the findings",
 		},
 		{
-			name: "Uses AI for some jobs",
-			text: "AI models pull penalties out of legal orders, write the weekly review and explain failed runs. Their answers are tested against known right ones, and a person approves any draft that would lead to an action.",
+			name: "Runs its own AI models",
+			text: "Open AI models on the project's own machine pull penalties out of legal orders, write the weekly review and explain failed runs. None of these jobs uses an outside AI service. The models' answers are tested against known right ones, and a person approves any draft that would lead to an action.",
 			to: "/quality",
 			link: "See how well the AI does each job",
 		},
