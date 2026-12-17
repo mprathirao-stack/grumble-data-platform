@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ApprovalDesk } from "#/components/grumble/desk";
+import { DeskPoints, DeskStory } from "#/components/grumble/desk-explained";
 import { ReviewTabs } from "#/components/grumble/review-tabs";
 import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import { Button } from "#/components/ui/button";
-import { exampleDesk } from "#/lib/desk";
+import { EXAMPLE_GUIDES, exampleDesk } from "#/lib/desk";
 
 export const Route = createFileRoute("/desk")({
 	head: () => ({
@@ -13,18 +14,18 @@ export const Route = createFileRoute("/desk")({
 			{ title: "Approval desk · Grumble" },
 			{
 				name: "description",
-				content: "Try the step where a person checks an AI draft before anything is done with it.",
+				content:
+					"How AI helps run this project, and how a person checks its drafts before anything is done with them.",
 			},
 		],
 	}),
 	component: DeskPage,
 });
 
-const STEPS = [
-	{ name: "A model writes a draft", what: "It gets a fixed set of evidence and says what it used." },
-	{ name: "Code checks it", what: "A draft that fails the checks never reaches the desk." },
-	{ name: "A person decides", what: "They approve it, fix it or send it back with a reason." },
-	{ name: "The approved text is used", what: "If the wording changes later, it needs a new decision." },
+const CHOICES = [
+	{ name: "Approve", what: "The draft matches its evidence and is worth doing." },
+	{ name: "Edit", what: "The idea is right but the draft isn't. Correct it and say why." },
+	{ name: "Send back", what: "It is wrong, or you don't want it. Give a reason." },
 ];
 
 function DeskPage() {
@@ -37,30 +38,36 @@ function DeskPage() {
 			<PageHeader
 				code="desk"
 				eyebrow="Approval desk"
-				title="Check an AI draft before it is used"
-				lead="When an AI draft would lead to an action, such as opening an issue (a logged task) or changing code, a person has to approve it first. Try that step here: read the evidence, then decide. These four drafts are made-up examples, and not all of them match their evidence."
-				how="The drafts come from a local AI model. Each one names the evidence it used, and code checks the draft before anyone sees it. An approval covers only the exact text that was approved, so a later edit needs a new decision."
+				title="How a person checks the AI's drafts"
+				lead="AI can write something that sounds right and is wrong. AI models help run this project: they explain failures, suggest what to build, write up tasks and propose code. When a draft would lead to an action, it waits on the approval desk until a person has compared it with its evidence and decided."
+				how="This way of working is often called “human in the loop”. The drafts come from AI models on the project's own machine. Each draft names its evidence, and code checks it before anyone sees it. An approval covers only the exact text that was approved, so a later edit needs a new decision."
 			>
 				<ReviewTabs />
 			</PageHeader>
-			<ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-				{STEPS.map((step, n) => (
-					<li key={step.name} className="rounded-2xl border bg-card p-5">
-						<p className="font-medium">
-							{n + 1}. {step.name}
-						</p>
-						<p className="mt-1 text-muted-foreground text-sm">{step.what}</p>
-					</li>
-				))}
-			</ol>
-			<div className="mt-12">
-				<h2 className="sr-only">Example drafts</h2>
+			<DeskStory />
+			<DeskPoints />
+			<section className="mt-16" aria-labelledby="desk-try">
+				<h2 id="desk-try" className="font-medium text-3xl tracking-tight">
+					Try the desk yourself
+				</h2>
+				<p className="mt-3 max-w-3xl text-muted-foreground leading-relaxed">
+					This is a working copy of the real desk with four made-up drafts, one for each point above. Some of
+					them don't match their evidence. Read a draft, compare it with the evidence under it, then choose:
+				</p>
+				<dl className="mt-5 mb-10 grid gap-4 sm:grid-cols-3">
+					{CHOICES.map((c) => (
+						<div key={c.name} className="rounded-2xl border bg-card p-5">
+							<dt className="font-semibold">{c.name}</dt>
+							<dd className="mt-1 text-muted-foreground text-sm">{c.what}</dd>
+						</div>
+					))}
+				</dl>
 				{desk ? (
-					<ApprovalDesk key={round} source={desk} />
+					<ApprovalDesk key={round} source={desk} guides={EXAMPLE_GUIDES} />
 				) : (
 					<p className="text-muted-foreground">Loading…</p>
 				)}
-			</div>
+			</section>
 			<div className="mt-10 flex max-w-3xl flex-wrap items-center gap-4">
 				<p className="text-muted-foreground text-sm">
 					Your decisions stay in this browser. Nothing is sent, and no issue or pull request is opened. The

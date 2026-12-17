@@ -24,6 +24,9 @@ drafts at once, because each one is there to be read.
 ## The public copy
 
 Anyone can try the same page on [the site](https://grumble.mprathi.com/desk) with four made-up drafts.
+For someone new to this, the page starts with a draft that really went through the desk and the counts of
+decisions so far. Each made-up draft says what it is and what to check, then what its evidence shows once
+the visitor has decided. The private desk has no such help.
 Decisions there stay in the visitor's browser and nothing is sent. Both pages use the same component
 (`web/src/components/grumble/desk.tsx`). Only where the drafts come from differs.
 

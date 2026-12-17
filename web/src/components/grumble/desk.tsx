@@ -3,7 +3,16 @@ import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import { Label } from "#/components/ui/label";
-import { after, type Decision, type DeskSource, type Draft, groups, KINDS, problem } from "#/lib/desk";
+import {
+	after,
+	type Decision,
+	type DeskSource,
+	type Draft,
+	type Guide,
+	groups,
+	KINDS,
+	problem,
+} from "#/lib/desk";
 import { diff } from "#/lib/diff";
 import { modelName } from "#/lib/model-name";
 import { cn } from "#/lib/utils";
@@ -36,8 +45,8 @@ const untouched = (draft: Draft): Work => ({
 const workKey = (draft: Draft) => `${draft.id} ${draft.seen}`; // new wording starts afresh
 
 /** The drafts and the decision on one of them. Drafts can quote text from outside, so everything
- * here is shown as plain text. */
-export function ApprovalDesk({ source }: { source: DeskSource }) {
+ * here is shown as plain text. The public page's examples come with `guides` for beginners. */
+export function ApprovalDesk({ source, guides }: { source: DeskSource; guides?: Record<string, Guide> }) {
 	const [drafts, setDrafts] = useState<Draft[] | null>(null);
 	const [chosen, setChosen] = useState<string | null>(null);
 	const [listOpen, setListOpen] = useState(false); // on a phone; a wide window always shows it
@@ -81,6 +90,7 @@ export function ApprovalDesk({ source }: { source: DeskSource }) {
 	const position = inOrder.findIndex((d) => d.id === chosen);
 	const draft = inOrder[position];
 	if (!draft) return <p>No drafts need a decision.</p>;
+	const guide = guides?.[draft.id];
 	const waiting = drafts.filter((d) => d.state === "waiting").length;
 	// the next one still waiting, starting again from the top after the last
 	const next = [...inOrder.slice(position + 1), ...inOrder.slice(0, position)].find(
@@ -163,7 +173,20 @@ export function ApprovalDesk({ source }: { source: DeskSource }) {
 					{draft.state !== "waiting" && (
 						<div className="mb-6 rounded-2xl border bg-paper p-5">
 							<p className="font-medium">{STATES[draft.state]}</p>
-							<p className="mt-1">{after(draft)}</p>
+							{guide && (
+								<p className="mt-2">
+									<span className="font-medium">
+										{guide.fits.includes(draft.state)
+											? "Your decision fits the evidence. "
+											: "Look at the evidence again. "}
+									</span>
+									{guide.answer}
+								</p>
+							)}
+							<p className="mt-2">
+								{guide && <span className="font-medium">What this does on the real desk: </span>}
+								{after(draft)}
+							</p>
 							{draft.reason && <p className="mt-1 text-muted-foreground">Reason: {draft.reason}</p>}
 							{next && (
 								<Button variant="outline" size="sm" className="mt-4" onClick={() => choose(next.id)}>
@@ -182,6 +205,18 @@ export function ApprovalDesk({ source }: { source: DeskSource }) {
 						{step(1)}
 					</div>
 				</div>
+				{guide && (
+					<dl className="mb-4 grid gap-3 rounded-2xl border border-brand/25 bg-brand/5 p-5 text-sm leading-relaxed sm:grid-cols-2">
+						<div>
+							<dt className="font-semibold">What this draft is</dt>
+							<dd className="mt-1">{guide.about}</dd>
+						</div>
+						<div>
+							<dt className="font-semibold">What to check</dt>
+							<dd className="mt-1">{guide.check}</dd>
+						</div>
+					</dl>
+				)}
 				<DraftForm
 					key={workKey(draft)}
 					draft={draft}
