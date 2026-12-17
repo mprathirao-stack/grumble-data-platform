@@ -5,8 +5,8 @@ comparisons" section scales them to size with two more public sources:
 
 - **States per 100,000 people**, for the newest year with a Census Bureau estimate, on a tile map
   (one square per state, roughly where it lies, so small states are as visible as large ones). A
-  switch shows the rate with and without the three credit bureaus; with them, a few states'
-  credit-repair traffic swamps everything else.
+  switch shows the rate with and without the three credit bureaus; with them, high numbers
+  of credit bureau complaints in a few states hide the differences elsewhere.
 - **The 25 largest banks per $1 billion of deposits**, over the last 12 full months of complaints,
   against each bank's deposits in the FDIC's newest quarterly figures.
 
@@ -48,9 +48,9 @@ fewer matched complaints usually mean the complaints are filed under a name the 
   customers and products; a bank that mostly issues credit cards has few deposits for its size as
   a lender.
 - **Only the largest banks.** The CFPB handles complaints about banks with more than $10 billion in
-  assets; smaller banks' complaints go mostly to other regulators, so they would look falsely good.
+  assets; smaller banks' complaints go mostly to other regulators, so their rates would be too low to compare.
 - **Names can be missed.** Complaints filed under a name neither rule links are not counted, which
-  makes a bank look better than it is.
+  makes a bank's rate too low.
 - **The state is the one the consumer gave**, and population estimates are for July 1; a year of
   complaints is set against one day's population.
 - **Complaints are not a sample** (see [about the data](about-the-data.md)); a high rate shows where

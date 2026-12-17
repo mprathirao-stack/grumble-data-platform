@@ -46,9 +46,9 @@ against how many of the key's values it found.
   numbers where the record needs an object with the quote and page, so 26 of 30 replies failed
   the schema. After training, 28 of 30 were valid; the other 2 broke the JSON syntax, one by copying a
   quotation mark from the order without escaping it.
-- **The large model is still clearly better**, most of all on what the company did (conduct) and on
+- **The large model is still clearly better**, most of all on the conduct the CFPB found or alleged and on
   redress. Conduct is the field that needs the most judgement: choosing among 12 kinds of
-  misconduct from long passages.
+  conduct from long passages.
 - **The small model isn't faster here.** It uses about a fifth of the memory, but plain
   transformers generates one token at a time with no batching, while the large model's server
   (vLLM) is built for speed. A serving engine would close much of that gap; it wasn't tried.

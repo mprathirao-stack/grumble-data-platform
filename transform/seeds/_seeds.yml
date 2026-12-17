@@ -31,7 +31,8 @@ seeds:
     config:
       column_types: {reported_usd: bigint, corrected_usd: bigint}
     description: >
-      Reviewed fixes for dollar amounts that an enforcement action's page states wrongly. Each row
+      Reviewed fixes for dollar amounts where an enforcement action's page differs from its order, or
+      gives an amount that belongs to another company's order (corrected to 0). Each row
       names the source that shows the right amount (usually the order itself) and why. The test
       enforcement_amounts_plausible fails on a new implausible amount until it is checked and either
       added here or found to be right.

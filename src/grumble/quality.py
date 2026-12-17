@@ -207,8 +207,8 @@ def search(evals: Path) -> dict[str, Any]:
                 {
                     "group": "all",
                     "input": q["query"],
-                    "got": "First result: " + top[0],
-                    "expected": "Not in the top 5: " + ", ".join(missing),
+                    "got": "Other orders came first",
+                    "expected": f"Right orders missing from the top 5: {len(missing)}",
                 }
             )
     return {
@@ -234,7 +234,7 @@ def orders(evals: Path) -> dict[str, Any]:
     sample = _json(folder / "sample.json")["orders"]
     lists = {
         "laws": "Laws cited in the order",
-        "conduct": "Kinds of conduct described",
+        "conduct": "Kinds of conduct the CFPB described",
         "changes": "Changes the company must make",
     }
     runs = [
@@ -275,7 +275,7 @@ def orders(evals: Path) -> dict[str, Any]:
             conduct.append(
                 {
                     "group": "all",
-                    "input": f"{order['company']}: conduct",
+                    "input": f"{order['company']}: conduct the CFPB described",
                     "got": _tags(got["conduct"]),
                     "expected": _tags(want["conduct"]),
                 }
@@ -379,7 +379,7 @@ def themes(evals: Path) -> dict[str, Any]:
                 "group": "held-out",
                 "input": r["slug"].replace("-", " "),
                 "got": f"{r['theme']}, then {r['second_theme']}",
-                "expected": r["note"],
+                "expected": f"By the CFPB's description: {r['note']}",
             }
             for r in held
             if r["verdict"] == "wrong"

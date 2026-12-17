@@ -89,13 +89,13 @@ and the company itself 5%.
 - **It mostly predicts the company.** A complaint's own details add little. Two complaints to the
   same company in the same month get nearly the same risk.
 - **It misses the start of a new episode.** The recent rate is two months old, so the first weeks of
-  a company falling behind look normal.
+  a rise in a company's late rate look normal.
 - **It is too confident at the top.** Above 50% it predicts 88% on average and 78% were late. In
   daily use its probabilities pass through a correction fitted on the test months. Checked on a
   held-out month, the correction brought the top band to 79% predicted against 74% actual, but
   made the 5% to 20% band worse ([scoring every day](late-response.md#scoring-every-day)).
 - **It must be retrained.** It was tested as retrained on the four months just before; a version
-  left unchanged for longer will do worse as companies catch up or fall behind.
+  left unchanged for longer will do worse as companies' late rates change.
 - **Outcomes arrive late.** The newest test month ends about three months before the run, so the
   scores describe the model of a quarter ago.
 

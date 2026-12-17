@@ -120,8 +120,8 @@ report, fair comparisons, and an early-warning backtest. Estimated at about 6 da
 
 | Measure | Result |
 |---|---|
-| Complaints before an action, against peers | No sign of a rise: median -4% over 76 actions; mean -14% (95% interval -27% to -1%), pulled down by 5 collapses |
-| Early-warning signal (a doubling of a company's share) | Caught 5 of 185 actions, and an alert made an action less likely than the base rate, at all three thresholds |
+| Complaints before an action, against peers | No sign of a rise: median -4% over 76 actions; mean -14% (95% interval -27% to -1%), pulled down by 5 companies whose complaints fell sharply |
+| Early-warning signal (a doubling of a company's share) | Caught 5 of 185 actions, and actions followed alerts less often than the base rate, at all three thresholds |
 | Tests at the end | 183 Python, 23 browser |
 
 **Slipped, and why.**

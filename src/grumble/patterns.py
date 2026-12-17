@@ -60,7 +60,7 @@ NAMES: dict[Label, str] = {
         "Debt collection",
         "Written notification about debt",
         "Didn't receive enough information to verify debt",
-    ): "Wanting more information about a debt",
+    ): "Not enough information, they say, to verify a debt",
     (
         "Debt collection",
         "False statements or representation",
@@ -75,7 +75,7 @@ NAMES: dict[Label, str] = {
         "Debt collection",
         "Written notification about debt",
         "Didn't receive notice of right to dispute",
-    ): "Notice of the right to dispute a debt",
+    ): "Not told, they say, of the right to dispute a debt",
     (
         "Debt collection",
         "Written notification about debt",
@@ -105,12 +105,12 @@ NAMES: dict[Label, str] = {
         "Bank accounts",
         "Managing an account",
         "Deposits and withdrawals",
-    ): "Trouble putting money in or taking it out",
+    ): "Trouble they report putting money in or taking it out",
     (
         "Bank accounts",
         "Managing an account",
         "Problem using a debit or ATM card",
-    ): "Trouble using a debit or ATM card",
+    ): "Trouble they report using a debit or ATM card",
     (
         "Bank accounts",
         "Problem with a lender or other company charging your account",
@@ -150,7 +150,7 @@ NAMES: dict[Label, str] = {
         "Vehicle and consumer loans",
         "Managing the loan or lease",
         "Billing problem",
-    ): "A billing question on a car loan or lease",
+    ): "A billing problem they report on a car loan or lease",
     (
         "Prepaid cards",
         "Problem with a purchase or transfer",
@@ -170,7 +170,7 @@ NAMES: dict[Label, str] = {
         CREDIT,
         "Improper use of your report",
         "Reporting company used your report improperly",
-    ): "How their report was used or shared",
+    ): "A use of their report they say was improper",
     (
         CREDIT,
         "Incorrect information on your report",

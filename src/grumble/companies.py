@@ -55,6 +55,11 @@ def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:80] or "company"
 
 
+def several_parties(title: str) -> bool:
+    """Whether an action names more than one company or person, so its amounts may be shared."""
+    return "et al" in title.lower() or len({match.key(p) for p in match.parties(title)}) > 1
+
+
 def build(con: duckdb.DuckDBPyConnection) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
     """The list of companies and one record per company, keyed by slug."""
     matches = con.sql(
@@ -88,7 +93,8 @@ def build(con: duckdb.DuckDBPyConnection) -> tuple[list[dict[str, Any]], dict[st
         r[0]: r
         for r in con.sql(
             """
-            select action_id, action_title, filed_on, url, civil_penalty_usd, redress_usd
+            select action_id, action_title, filed_on, url, civil_penalty_usd, redress_usd,
+                   is_closed, status
             from gold.fct_enforcement_actions
             """
         ).fetchall()
@@ -137,8 +143,12 @@ def build(con: duckdb.DuckDBPyConnection) -> tuple[list[dict[str, Any]], dict[st
                     "url": url,
                     "civil_penalty_usd": penalty,
                     "redress_usd": redress,
+                    "closed": bool(closed),
+                    "status": status,
+                    # the amounts are the whole action's, and may be another party's to pay
+                    "several_parties": several_parties(title),
                 }
-                for a, title, filed_on, url, penalty, redress in filed
+                for a, title, filed_on, url, penalty, redress, closed, status in filed
             ],
         }
         pages[slug] = record

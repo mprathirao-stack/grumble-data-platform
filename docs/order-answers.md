@@ -31,8 +31,8 @@ found the penalty paragraphs of other orders, and the model rightly said it coul
 40 questions ([questions.json](../evals/answers/questions.json)):
 
 - **30 answerable,** one about each order in the [#62 sample](../evals/orders/sample.json):
-  penalties and redress, how long a ban lasts, how many consumers were affected, which law was
-  broken, and what the company must stop doing.
+  penalties and redress, how long a ban lasts, how many consumers were affected, which law the
+  CFPB found or alleged was violated, and what the company must stop doing.
 - **10 not answerable from the orders:** a company's share price or revenue, what its chief
   executive said, whether consumers sued later, and two companies with no CFPB order at all.
 

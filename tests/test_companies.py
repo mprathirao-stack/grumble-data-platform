@@ -82,8 +82,10 @@ def warehouse() -> duckdb.DuckDBPyConnection:
     con.execute(
         """
         create table gold.fct_enforcement_actions as select * from (values
-            ('a1', 'Ada Lending, LLC', date '2024-01-20', 'https://example.com/a1', 1000, null)
-        ) t(action_id, action_title, filed_on, url, civil_penalty_usd, redress_usd)
+            ('a1', 'Ada Lending, LLC', date '2024-01-20', 'https://example.com/a1', 1000, null,
+             true, 'Expired/Terminated/Dismissed')
+        ) t(action_id, action_title, filed_on, url, civil_penalty_usd, redress_usd, is_closed,
+            status)
         """
     )
     return con
@@ -101,6 +103,8 @@ def test_build_sums_names_and_leaves_out_the_newest_month():
     ]
     assert page["complaints"] == 40
     assert page["actions"][0]["filed_on"] == "2024-01-20"
+    assert page["actions"][0]["closed"] is True
+    assert page["actions"][0]["several_parties"] is False
     assert listing[0]["last_action"] == "2024-01-20"
 
 
@@ -108,3 +112,9 @@ def test_build_with_no_complaints_is_empty():
     con = warehouse()
     con.execute("delete from gold.agg_company_month")
     assert companies.build(con) == ([], {})
+
+
+def test_an_action_naming_several_parties_is_marked():
+    assert companies.several_parties("Ada Lending, LLC and Rex Servicing, Inc.")
+    assert companies.several_parties("Ada Lending, LLC, et al.")
+    assert not companies.several_parties("Ada Lending, LLC")

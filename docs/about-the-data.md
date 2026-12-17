@@ -134,7 +134,7 @@ documentation's [overview](https://cfpb.github.io/api/ccdb/),
 
 | Limit | Why it matters | What Grumble does |
 |---|---|---|
-| Not a sample | Counts show who complains, not how often problems happen | Never ranks companies; findings say what the data cannot show |
+| Not a sample | Counts show who complains, not how often problems happen | Never ranks companies by conduct; findings say what the data cannot show |
 | Big companies get more complaints | The CFPB asks readers to "consider company size and market share" | Compares a company with its own history, and the largest banks per $1 billion of deposits ([fair comparisons](fair-comparisons.md)) |
 | Big states get more complaints | The CFPB asks readers to consider "the size of the population" | Compares states per 100,000 people ([fair comparisons](fair-comparisons.md)) |
 | Recent days are incomplete | Complaints are published up to 15 days after they arrive; comparing snapshots, a day's count is final about 21 days after filing | The site shades the last 21 days instead of hiding them, and the forecast estimates where they will end up |

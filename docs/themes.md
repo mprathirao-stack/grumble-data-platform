@@ -57,8 +57,8 @@ themes from the ones it was judged with, the check counts it as stale, to be rea
 Most of the wrong ones fall into one of three patterns:
 - **Collection read as debt relief.** Debt collectors' cases sometimes go to "debt relief and
   credit repair".
-- **Fees read as something else.** Overcharging servicemembers, or add-on products that weren't
-  cancelled.
+- **Fees read as something else.** Cases about fees charged to servicemembers, or about cancelling
+  add-on products.
 - **No theme fits.** A data breach, or a payment processor's work for other companies.
 
 **Against the CFPB's tags.** The CFPB tags each action with products, and a few tags name a kind
@@ -104,7 +104,7 @@ What stands out:
 - **Payments and accounts became the main theme.** It went from 5 actions in each of the first
   two periods to 17 in 2023–25, a quarter of that period's actions. Those cases cover
   remittances, payment apps, prepaid cards and unauthorized debits.
-- **Kickback cases stopped after 2017.** 35 of the 36 were filed up to 2017. 27 of the 36
+- **Nearly all kickback and referral-fee cases were filed by 2017.** 35 of the 36 were filed up to 2017. 27 of the 36
   summaries mention referrals or kickbacks in so many words; the other 9 are short summaries
   that may be mis-themed.
 - **Debt relief cases declined.** From 23 in 2015–17 to 5 in 2023–25.

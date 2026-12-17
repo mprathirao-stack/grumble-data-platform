@@ -67,11 +67,14 @@ function CompanyBody({ company }: { company: Company }) {
 					<h2 id="summary-heading" className="font-semibold text-base">
 						Summary
 					</h2>
-					<p className="mt-2 text-base leading-relaxed">{company.summary.text}</p>
+					<p className="mt-2 text-base leading-relaxed">
+						{company.summary.text} {company.summary.by_code}
+					</p>
 					<p className="mt-3 text-[13px] text-muted-foreground leading-relaxed">
-						Written by a local AI model from this page's numbers through {company.summary.through}. Every
-						number in it was checked against them before it was published. A complaint is one person's
-						account, not a finding about the company.
+						The sentences on complaint counts were written by a local AI model from this page's numbers
+						through {company.summary.through}, and every number was checked before it was published.
+						{company.summary.by_code && " The other sentences are filled in by code from the CFPB's records."}{" "}
+						A complaint is one person's account, not a finding about the company.
 					</p>
 				</section>
 			)}
@@ -85,6 +88,7 @@ function CompanyBody({ company }: { company: Company }) {
 						<tr className="border-b">
 							<th className="px-5 py-3 font-semibold">Filed</th>
 							<th className="px-5 py-3 font-semibold">Action</th>
+							<th className="px-5 py-3 font-semibold">CFPB status</th>
 							<th className="px-5 py-3 text-right font-semibold">Civil penalty</th>
 							<th className="px-5 py-3 text-right font-semibold">Redress</th>
 						</tr>
@@ -98,6 +102,7 @@ function CompanyBody({ company }: { company: Company }) {
 										{a.title}
 									</a>
 								</td>
+								<td className="px-5 py-2.5">{a.status?.replaceAll("/", " / ") ?? "–"}</td>
 								<td className="px-5 py-2.5 text-right">{money(a.civil_penalty_usd)}</td>
 								<td className="px-5 py-2.5 text-right">{money(a.redress_usd)}</td>
 							</tr>
@@ -107,8 +112,10 @@ function CompanyBody({ company }: { company: Company }) {
 			</div>
 			<p className="mt-6 max-w-3xl text-[13px] text-muted-foreground leading-relaxed">
 				Complaints are matched to actions by company name, so complaints filed under a name the match missed
-				are not counted. Complaint counts reflect who chooses to complain, not how a company treats consumers
-				overall.
+				are not counted. Complaint counts show how many people complained. They are not a measure of a
+				company's conduct.
+				{company.actions.some((a) => a.several_parties) &&
+					" Where an action names several parties, the amounts are for the whole action and may be shared or apply to another party."}
 				{responded.length < company.months.length && " Months with no response yet show no on-time rate."}
 			</p>
 		</>

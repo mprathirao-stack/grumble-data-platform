@@ -2,7 +2,7 @@
 
 Grumble ingests every public CFPB consumer complaint (about 19.7 million rows, updated daily), keeps
 the history the CFPB doesn't, models it into a tested warehouse and publishes a fast, free website.
-The question it works toward: **do complaints against a company rise before the CFPB takes action?**
+The question it works toward: **do complaints about a company rise before the CFPB takes action?**
 
 The project covers the whole range of data work on one dataset, from the pipeline to the dashboard,
 the analysis, the models and the AI on top. This page shows what Grumble covers in each area of data
@@ -20,7 +20,7 @@ Next, Later or Done. Decisions and their reasons are in the [decision log](decis
 - Coverage depends on when each product was added, and complaints referred to other regulators are
   not in the data.
 - The tone is neutral, as in a news report: a complaint is one person's account, what the CFPB found or
-  alleged is attributed to it, and companies are never ranked ([D63](decisions.md)).
+  alleged is attributed to it, and companies are never ranked by conduct ([D63](decisions.md)).
 
 ## Sources (all public domain)
 
@@ -357,7 +357,7 @@ not open source.
 
 ## Risks
 
-- **The source may shrink or stop.** The database has faced funding cuts and legal challenges.
+- **The source may shrink or stop.** The CFPB could change the file or stop publishing it.
   Freshness tests flag a stale source, the site shows when it was last updated, and Grumble's own
   snapshots become the record.
 - **Upstream changes.** The CFPB changed the dataset several times in 2026. Missing columns fail the

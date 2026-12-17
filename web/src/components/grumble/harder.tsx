@@ -123,7 +123,7 @@ function MatchedNames({ matching: m }: { matching: NonNullable<Harder["matching"
 		<Transformation
 			id="harder-matching"
 			title="Matching company names across sources"
-			why="Legal actions and complaints share no company ID, only names, and the names are written differently. A wrong match would attach one company's record to another, so a close match is never accepted by rule alone."
+			why="Legal actions and complaints share no company ID, only names, and the names are written differently. A wrong match would attach one company's complaints or actions to another, so a close match is never accepted by rule alone."
 			before={{
 				title: "The names in the two sources",
 				content: (

@@ -40,6 +40,13 @@ export const Company = z.object({
 			url: z.string(),
 			civil_penalty_usd: z.number().nullable(),
 			redress_usd: z.number().nullable(),
+			/** The CFPB lists it as expired, terminated or dismissed. Optional, as is the next: files published
+			 * before they existed must still read. */
+			closed: z.boolean().optional(),
+			/** The status in the CFPB's own words. */
+			status: z.string().nullable().optional(),
+			/** It names more than one company or person, so the amounts may be shared or another party's. */
+			several_parties: z.boolean().optional(),
 		}),
 	),
 	/** A short written summary by a local AI model (#78), every number checked against the page's; null when
@@ -47,6 +54,8 @@ export const Company = z.object({
 	summary: z
 		.object({
 			text: z.string(),
+			/** The sentences on timely answers and enforcement actions, written by code and not by the model. */
+			by_code: z.string().optional(),
 			/** The last month its numbers cover, such as "November 2026". */
 			through: z.string(),
 			model: z.string(),

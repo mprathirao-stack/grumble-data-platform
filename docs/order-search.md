@@ -66,7 +66,7 @@ orders returned, averaged over the searches.
 - **Meaning search alone did worse than keywords,** even on everyday wording. A small model reading
   150-word windows of legal text loses details that one rare word catches. A larger embedding
   model is the obvious next test.
-- **Three searches fail every way.** Two are about breaking an earlier order, which is a
+- **Three searches fail every way.** Two are about alleged or found violations of an earlier order, which is a
   relationship between two documents, not something one passage says. One relies on a state that
   the order mentions only as where the court sits.
 

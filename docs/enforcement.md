@@ -57,6 +57,15 @@ source: Climb Credit's page says "$950,000 million in civil money penalties", wh
 order says $950,000. Such fixes go in `transform/seeds/enforcement_amount_corrections.csv`, each
 with the document that shows the right amount.
 
+A second test, `enforcement_amounts_counted_once`, fails when the same amount is counted under two
+actions filed on the same day. The CFPB sometimes announces several companies' orders in one text
+and uses it on each action's page. Until December 2026, Grumble gave every company in such a text
+all of its amounts: two law firms were shown with a $3 million penalty that was Citibank's, where
+their own orders say $15,000 and $65,000. Nine groups of actions, 22 in all, were corrected from
+their orders. Two other actions had an amount removed because it was another regulator's penalty or
+part of a total already counted. The test can't see an amount that appears under only one action but
+belongs to someone else, so the CFPB's page, linked from each action, remains the reference.
+
 ## How actions are matched to complaint companies
 
 An action's title names its parties: "TransUnion Rental Screening Solutions, Inc. and Trans Union

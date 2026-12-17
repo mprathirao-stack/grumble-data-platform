@@ -2,9 +2,9 @@
 
 A local open model writes two or three sentences for each company page, for readers who don't read
 charts. It is given only that company's facts, already formatted, taken from the page itself:
-complaints in total, from when, the busiest month, the last 12 months against the 12 before, the
-on-time response rate, and the enforcement actions with their penalties. The facts run to the end
-of the last complete month, so they change once a month, not every day.
+complaints in total, from when, the busiest month, and the last 12 months against the 12 before.
+The facts run to the end of the last complete month, so they change once a month, not every day.
+Code writes the sentences on timely answers and on enforcement actions (`on_time`, `named_in`).
 
 Every number in a summary is checked against the facts before it is kept: a summary with a number
 that isn't one of them is written again (twice at most) or left out. The site build checks again:
@@ -73,6 +73,15 @@ def dollars(n: float) -> list[str]:
     return forms
 
 
+def rate(share: float) -> str:
+    """A whole percentage, without rounding up to "100%" or down to "0%"."""
+    if 0.995 <= share < 1:
+        return "more than 99%"
+    if 0 < share < 0.005:
+        return "less than 1%"
+    return f"{share:.0%}"
+
+
 def facts(page: dict[str, Any], before: str) -> dict[str, Any] | None:
     """The facts a summary may use, from complete months only (before `before`, YYYY-MM-01)."""
     months = [m for m in page["months"] if m["month"][:10] < before and m["complaints"] > 0]
@@ -86,22 +95,6 @@ def facts(page: dict[str, Any], before: str) -> dict[str, Any] | None:
     two_years_ago = end.replace(year=end.year - 2).isoformat()
     recent = sum(m["complaints"] for m in months if m["month"][:10] >= year_ago)
     earlier = sum(m["complaints"] for m in months if two_years_ago <= m["month"][:10] < year_ago)
-    answered = [m for m in months if m["timely"] is not None]
-    on_time = (
-        sum(m["timely"] * m["complaints"] for m in answered)
-        / sum(m["complaints"] for m in answered)
-        if answered
-        else None
-    )
-    actions = [
-        {
-            "filed": month_name(a["filed_on"]) if a["filed_on"] else "date not given",
-            "title": a["title"],
-            "civil_penalty": dollars(a["civil_penalty_usd"])[0] if a["civil_penalty_usd"] else None,
-            "redress": dollars(a["redress_usd"])[0] if a["redress_usd"] else None,
-        }
-        for a in page["actions"]
-    ]
     return {
         "company": page["name"],
         "through": month_name(previous_month(before)),
@@ -112,9 +105,6 @@ def facts(page: dict[str, Any], before: str) -> dict[str, Any] | None:
         "busiest_month_complaints": f"{peak['complaints']:,}",
         "complaints_in_the_last_12_months": f"{recent:,}",
         "complaints_in_the_12_months_before": f"{earlier:,}",
-        "answered_on_time": f"{on_time:.0%}" if on_time is not None else None,
-        "number_of_enforcement_actions": str(len(actions)),
-        "enforcement_actions": actions,
     }
 
 
@@ -179,19 +169,50 @@ Rules:
 - Use only the facts given. Copy every number exactly as it is written there.
 - Say what the numbers are, not what they mean: no causes, no judgements of the company, no \
 predictions, no advice.
-- Say a company "has been named in" enforcement actions, never that it "faces" them.
+- Complaints are "about" a company, never "against" it.
 - Don't write "the company" when you can use its name, and don't add any other number.
 """
 
 
-# "faces 2 enforcement actions" reads as if they were still open; most are closed
-FACES = re.compile(
-    r"\b(?:has faced|has also faced|faces|faced)(?= (?:\d+|an?|one) (?:CFPB )?enforcement)"
-)
-
-
 def neutral(text: str) -> str:
-    return FACES.sub("has been named in", text)
+    """Complaints are about a company, and it has them: no "against", no "accumulated"."""
+    return text.replace("complaints against", "complaints about").replace("has accumulated", "has")
+
+
+def on_time(page: dict[str, Any], before: str) -> str | None:
+    """The sentence on timely answers, for the whole period. Code writes it because a model put this
+    rate beside the last 12 months' count, which the number check can't see."""
+    answered = [m for m in page["months"] if m["month"][:10] < before and m["timely"] is not None]
+    complaints = sum(m["complaints"] for m in answered)
+    if not complaints:
+        return None
+    share = sum(m["timely"] * m["complaints"] for m in answered) / complaints
+    return f"Over the whole period, the CFPB marked {rate(share)} of its answers as on time."
+
+
+def named_in(actions: list[dict[str, Any]]) -> str | None:
+    """The sentences on enforcement actions, written by code so that they say only what the CFPB's
+    list says. No amounts: an action's amounts can belong to another company named in it."""
+    if not actions:
+        return None
+    dates = list(dict.fromkeys(month_name(a["filed_on"]) for a in actions if a["filed_on"]))
+    many = len(actions) > 1
+    text = f"It was named in {len(actions)} CFPB enforcement action{'s' if many else ''}"
+    if len(dates) == 1:
+        text += f", filed in {dates[0]}"
+    elif dates:
+        text += f", filed from {dates[0]} to {dates[-1]}"
+    closed = sum(a["closed"] for a in actions)
+    if closed:
+        which = (
+            f"{closed} of them"
+            if closed < len(actions)
+            else (("both" if closed == 2 else "all") + " of them")
+            if many
+            else "it"
+        )
+        text += f". The CFPB now lists {which} as expired, terminated or dismissed"
+    return text + "."
 
 
 def write(client: httpx.Client, model: str, fact_set: dict[str, Any]) -> str:
@@ -269,6 +290,7 @@ def attach(pages: dict[str, dict[str, Any]], before: str, folder: Path) -> int:
             raise SummaryMismatch(f"{slug}: numbers not in the facts: {wrong}")
         page["summary"] = {
             "text": neutral(entry["text"]),
+            "by_code": " ".join(s for s in (on_time(page, before), named_in(page["actions"])) if s),
             "through": entry["through"],
             "model": entry["model"],
         }

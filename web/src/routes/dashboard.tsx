@@ -65,7 +65,7 @@ function DashboardPage() {
 				code="dashboard"
 				eyebrow="Dashboard"
 				title="Complaints by year, product, state and company"
-				lead="Pick a year, product, state or company to see how many complaints it has, how many were answered on time and what share are about a credit bureau."
+				lead="Pick a year, product, state or company to see how many complaints it has, how many were answered on time and what share are about a credit bureau. A complaint is one person's account, not a finding about a company."
 				how="Each of the three measures is defined once, in a shared set of definitions called a semantic layer. The rest of the site uses the same ones, so two pages can't disagree about a number. Rates are worked out from the counts you select, because averaging ready-made rates would weigh small groups the same as large ones."
 			/>
 			<div className="mt-10">
@@ -211,7 +211,7 @@ function Dashboard({ cube }: { cube: Cube }) {
 						cube={cube}
 						filters={filters}
 						by="state"
-						title="Top states"
+						title="States by number of complaints"
 						selected={pick(filters.state)}
 						top={12}
 					/>
@@ -219,7 +219,7 @@ function Dashboard({ cube }: { cube: Cube }) {
 						cube={cube}
 						filters={filters}
 						by="company"
-						title="Top companies"
+						title="Companies by number of complaints"
 						selected={pick(filters.company)}
 						top={12}
 						show={(name) => shortName(tidyName(name))}

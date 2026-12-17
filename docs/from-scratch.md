@@ -55,7 +55,7 @@ this page walks through them in the order the data moves.
 
 | Word | What it means |
 |---|---|
-| **Data** | Recorded facts. Here, mostly complaints. |
+| **Data** | Recorded information. Here, mostly complaints and how companies answered them. |
 | **Table** | Facts arranged in a grid, like a spreadsheet. |
 | **Row** and **column** | A row is one thing (one complaint). A column is one fact about every thing (the date). |
 | **File** | A document on a computer. The CFPB's is a CSV file: plain text, with commas between the values. |
@@ -155,7 +155,7 @@ information about your loan,,MOHELA,IL,60607,,Web,2025-10-20,Closed with explana
 5. **Filed.** "Student loan" goes into the group "Student loans", which keeps its name even if the CFPB renames the
    product. The list that says which name belongs to which group is called a **mapping table**.
 6. **Counted.** It is one of 1,302 student loan complaints received in October 2025. Of those, 1,027 were
-   answered on time. This one wasn't.
+   marked as answered on time. This one was marked late.
 7. **Shown.** That monthly count is one point on a chart on the [home page](https://grumble.mprathi.com/#history).
 
 The [From raw to finished](https://grumble.mprathi.com/journey) page shows this with every column, and four more complaints.
@@ -320,7 +320,7 @@ anyone sees them.
 | **Data tests** | Are the values possible? | Every complaint number appears once and is never blank |
 | **Volume check** | Did we get all of it? | A file with over 1% fewer complaints than the last one is refused |
 | **Reconciliation** | Do two sources agree? | The API's complaints are compared with the file's, one by one |
-| **Plausibility** | Is this number believable? | A penalty above $3 billion fails. This caught a CFPB page that said "$950,000 million" |
+| **Plausibility** | Is this number believable? | A penalty above $3 billion fails. This caught a typing error on a source page: "$950,000 million" for $950,000 |
 | **Freshness** | Is it recent? | The site's data must be less than 30 hours old |
 | **Idempotency** | Does running it twice give the same result? | A test runs the same day twice and compares everything |
 
@@ -609,7 +609,7 @@ for whom, and how to tell whether it worked.
 |---|---|
 | [One-pager](one-pager.md) | What is the problem, who has it and what does success look like? |
 | [Roadmap](roadmap.md) | What comes in what order, and what will not be done? |
-| [Decision log](decisions.md) | Why was it done this way, and what else was considered? There are 63 entries |
+| [Decision log](decisions.md) | Why was it done this way, and what else was considered? There are 64 entries |
 | [Requirements](prds/) | What must a new feature do before it counts as finished? |
 | [Milestone results](milestone-results.md) | Did each stage deliver what it promised? What slipped? |
 | [Issues](https://github.com/mprathirao-stack/grumble-data-platform/issues) and [board](https://github.com/users/mprathirao-stack/projects/1) | What is being worked on? |
