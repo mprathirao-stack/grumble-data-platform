@@ -23,7 +23,6 @@ export const Pattern = z.object({
 	/** A CFPB enforcement action about the same problem, where one fits. */
 	case: z
 		.object({
-			title: z.string(),
 			filed_on: z.string().nullable(),
 			url: z.string().startsWith("https://www.consumerfinance.gov/"),
 			closed: z.boolean(),

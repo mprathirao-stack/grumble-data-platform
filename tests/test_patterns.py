@@ -1,5 +1,6 @@
 """What people complain about (#158): which patterns are listed, and what an example may say."""
 
+import csv
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -8,6 +9,7 @@ import httpx
 import pytest
 
 from grumble import desk, patterns
+from grumble.sample import ROOT
 
 NOW = datetime(2026, 12, 16, tzinfo=UTC)
 GOOD = "Ada got a letter from a debt collector about a bill that belonged to somebody else."
@@ -103,10 +105,16 @@ def test_every_paired_case_has_a_name_and_a_known_action(con: duckdb.DuckDBPyCon
     assert set(patterns.CASES) <= set(patterns.NAMES)
     assert len({patterns.key(label) for label in patterns.NAMES}) == len(patterns.NAMES)
     found = patterns.case(con, ("Money transfers and virtual currency", "Fraud or scam", None))
-    assert found and found["title"] == "Block, Inc." and "Cash App" in found["text"]
+    assert found and "title" not in found and "payment app" in found["text"]
     # an action that is not in the data is left out, not linked blindly
     missing = ("Debt collection", "Attempts to collect debt not owed", "Debt is not yours")
     assert patterns.case(con, missing) is None
+
+
+def test_no_paired_case_names_a_company():
+    with (ROOT / "transform" / "seeds" / "enforcement_company_matches.csv").open() as f:
+        names = [r["company_name"] for r in csv.DictReader(f)]
+    assert {t: n for _, t in patterns.CASES.values() if (n := patterns.named(t, names))} == {}
 
 
 @pytest.mark.parametrize(

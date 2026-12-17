@@ -37,7 +37,7 @@ still has to read each example.
 
 **CFPB actions on a similar subject** are real enforcement actions on a similar subject, described by what the CFPB found or alleged and paired by hand in `CASES` after reading
 the CFPB's summary. The date, the link and whether the action is still open come from the enforcement data.
-A kind with no close match has none. A case shows what the problem can look like; it is not one of the
+A kind with no close match has none. No company is named on the page: a case shows what the problem can look like, and the link leads to the CFPB's own page; it is not one of the
 complaints counted.
 
 ## Limits
