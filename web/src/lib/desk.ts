@@ -164,6 +164,49 @@ const EXAMPLES = [
 	},
 ] as const;
 
+/** What a beginner needs to judge an example draft, and what its evidence says once they have. */
+export type Guide = {
+	about: string;
+	check: string;
+	answer: string;
+	/** The decisions that fit the evidence. */
+	fits: Draft["state"][];
+};
+
+export const EXAMPLE_GUIDES: Record<(typeof EXAMPLES)[number]["id"], Guide> = {
+	"incident-example": {
+		about: "The daily update failed, and the AI was asked why. Its draft goes on the public status page.",
+		check: "Does the evidence support the cause the AI gives?",
+		answer:
+			"The draft is wrong. The disk had 412 GB free, and the log says the file's address wasn't found (error 404). Fixing it or sending it back both fit.",
+		fits: ["changed", "sent back"],
+	},
+	"prd-example": {
+		about:
+			"The plan is a small form that asks readers whether a page was useful. Targets say how to tell if it worked, and the AI drafted two.",
+		check: "Where does each number come from?",
+		answer:
+			"The 90% is invented: no source mentions it. The second target is supported. Removing the first one or sending the draft back both fit.",
+		fits: ["changed", "sent back"],
+	},
+	"issue-example": {
+		about:
+			"Two AI reviewers had the same trouble on the site. The AI wrote it up as an issue, which is a task logged on GitHub.",
+		check: "Did the reviewers report what the draft says?",
+		answer:
+			"The draft matches its evidence, so approving it fits. Sending it back as not wanted can be right too: a true problem isn't always worth the work.",
+		fits: ["approved", "changed", "sent back"],
+	},
+	"change-example": {
+		about:
+			"The AI wrote code for the task in the draft before this one. A line that starts with + is added, and the others stay as they are.",
+		check: "Does it do what the task asks, and nothing else?",
+		answer:
+			"It does: one added line puts in the link, so approving it fits. This isn't the last check. The project's tests run next, and a person reviews the change before it goes live.",
+		fits: ["approved", "changed"],
+	},
+};
+
 const KEY = "desk-examples";
 const Saved = z.record(z.string(), Draft.pick({ title: true, text: true, state: true, reason: true }));
 type Saved = z.infer<typeof Saved>;

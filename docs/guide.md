@@ -26,7 +26,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [From raw to finished](https://grumble.mprathi.com/journey) | Real complaints followed from the CFPB's file to the site's numbers, with every change made on the way, then the three harder steps: rebuilding history, matching company names and reading amounts out of legal text |
 | [Weekly review](https://grumble.mprathi.com/reviews) | What happened each week, written by an AI model from facts worked out by code, with the sources of every sentence |
 | [AI quality](https://grumble.mprathi.com/quality) | Test scores for every job the AI does, all runs included, with examples of what it got wrong |
-| [Approval desk](https://grumble.mprathi.com/desk) | The step where a person checks an AI draft, to try with made-up examples |
+| [Approval desk](https://grumble.mprathi.com/desk) | How AI helps run the project and a person checks its drafts: a real example, the counts so far, and made-up drafts to try |
 | [Status](https://grumble.mprathi.com/status) | The daily run, its two objectives and every recent run, failures included |
 | [Findings report](https://grumble.mprathi.com/findings) | Eight findings, every number computed from the warehouse, with caveats |
 | [Warehouse docs (dbt)](https://grumble.mprathi.com/data/dbt/) | Every table and column, its tests, its SQL and the lineage graph |

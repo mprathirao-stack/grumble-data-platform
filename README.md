@@ -14,7 +14,7 @@ build data platforms and want to see one done in the open.
 **[Findings report](https://grumble.mprathi.com/findings)**: what the data shows, every number computed ·
 **[Weekly review](https://grumble.mprathi.com/reviews)**: what happened each week, every number checked ·
 **[AI quality](https://grumble.mprathi.com/quality)**: how well the AI does each of its jobs, mistakes included ·
-**[Approval desk](https://grumble.mprathi.com/desk)**: check an AI draft yourself, with made-up examples ·
+**[Approval desk](https://grumble.mprathi.com/desk)**: how AI drafts tasks, requirements and code, and how a person checks them  ·
 **[Status](https://grumble.mprathi.com/status)**: the daily run, its objectives and every recent run ·
 **[Dashboard](https://grumble.mprathi.com/dashboard)**: the metrics filtered by year, product, state and company ·
 **[From raw to finished](https://grumble.mprathi.com/journey)**: real complaints followed from the CFPB's file to the site's numbers, and the harder steps explained ·
