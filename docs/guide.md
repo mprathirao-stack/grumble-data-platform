@@ -23,7 +23,7 @@ words, where to see it in Grumble, and whether it is built or planned (with the 
 | [Changes](https://grumble.mprathi.com/#changes) | How complaints change after they are published (from the history table) |
 | [Daily pull](https://grumble.mprathi.com/#feed) | The daily API pull compared with the bulk file |
 | [Pipeline](https://grumble.mprathi.com/#pipeline) | How today's numbers were made: models built, tests passed, timings |
-| [From raw to finished](https://grumble.mprathi.com/journey) | Real complaints followed from the CFPB's file to the site's numbers, with every change made on the way |
+| [From raw to finished](https://grumble.mprathi.com/journey) | Real complaints followed from the CFPB's file to the site's numbers, with every change made on the way, then the three harder steps: rebuilding history, matching company names and reading amounts out of legal text |
 | [Weekly review](https://grumble.mprathi.com/reviews) | What happened each week, written by an AI model from facts worked out by code, with the sources of every sentence |
 | [AI quality](https://grumble.mprathi.com/quality) | Test scores for every job the AI does, all runs included, with examples of what it got wrong |
 | [Approval desk](https://grumble.mprathi.com/desk) | The step where a person checks an AI draft, to try with made-up examples |

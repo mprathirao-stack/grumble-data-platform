@@ -2,7 +2,8 @@
 
 Writes journey.json: a few complaints as the CFPB published them, the same complaints after
 cleaning, the published monthly number each is counted in, and how each changed between copies;
-then the same steps for the whole file, and one record from each of the other sources.
+then the same steps for the whole file, the three harder
+transformations (history, matching names, reading amounts) and one record from each other source.
 
 Nothing is made up or recomputed here: the raw values come from the lake (bronze keeps every value
 as text), the cleaned ones from the warehouse. Each example is the first complaint that fits a
@@ -12,12 +13,13 @@ rule in `EXAMPLES`, so the choice doesn't depend on who it is about.
 import csv
 import io
 import json
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
-from grumble import paths
+from grumble import match, paths
 from grumble.ingest import bronze
 
 FILE = "journey.json"
@@ -365,11 +367,168 @@ def sources(con: duckdb.DuckDBPyConnection) -> list[dict[str, Any]]:
     return found
 
 
+def history(con: duckdb.DuckDBPyConnection, data_dir: Path) -> dict[str, Any] | None:
+    """One complaint in every saved copy of the file, and the versions built by comparing them."""
+    copies = _rows(
+        con,
+        "select snapshot_date::varchar as copy, complaints, added, changed, removed"
+        " from silver.stg_copies order by snapshot_date",
+    )
+    found = con.execute(EXAMPLES[0][3]).fetchall()
+    files = [str(c.path) for c in bronze.copies(data_dir / paths.BRONZE.name)]
+    if len(copies) < 2 or not found or not files:
+        return None
+    complaint_id = found[0][0]
+    stored = {
+        row["copy"]: row["response"]
+        for row in _rows(
+            con,
+            f"""
+            select _snapshot_date::varchar as copy, company_response_to_consumer as response
+            from {bronze.READ_MANY} where complaint_id = ?::varchar
+            """,  # nosec: our own constant; files and the id are parameters
+            [files, complaint_id],
+        )
+    }
+    # a later copy is stored as its changes, so a copy without a row says what the last one said
+    said: str | None = None
+    in_copies = []
+    for c in copies:
+        said = stored.get(c["copy"], said)
+        in_copies.append({"copy": c["copy"], "response": said})
+    return {
+        "complaint_id": complaint_id,
+        "in_copies": in_copies,
+        "versions": _rows(
+            con,
+            """
+            select valid_from::varchar as seen_from, valid_to::varchar as replaced_in,
+                   company_response as response
+            from gold.dim_complaint_history where complaint_id = ? order by version
+            """,
+            [complaint_id],
+        ),
+        "rows_compared": sum(c["complaints"] for c in copies),
+        "changed": sum(c["changed"] for c in copies),
+        "removed": sum(c["removed"] for c in copies),
+        "versions_total": con.execute("select count(*) from gold.dim_complaint_history").fetchall()[
+            0
+        ][0],
+    }
+
+
+def matching(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
+    """Company names from legal actions against the names in complaints: three telling decisions.
+
+    Shown are the same name written least alike, the accepted match that looks least alike and the
+    rejected one that looks most alike.
+    """
+    if not con.execute("select count(*) from silver.stg_enforcement_actions").fetchall()[0][0]:
+        return None
+    rows = _rows(
+        con,
+        """
+        select m.action_id, a.action_title as action, m.party, m.company_name as company,
+               m.method, m.decision, m.note
+        from reference.enforcement_company_matches m
+        join gold.fct_enforcement_actions a using (action_id)
+        order by a.filed_on desc, m.action_id, m.party, m.company_name
+        """,
+    )
+
+    def alike(row: dict[str, Any]) -> float:
+        if row["method"] == "exact":
+            return SequenceMatcher(None, row["party"].lower(), row["company"].lower()).ratio()
+        return SequenceMatcher(None, match.key(row["party"]), match.key(row["company"])).ratio()
+
+    same = [r for r in rows if r["method"] == "exact" and r["decision"] == "accept"]
+    accepted = [r for r in rows if r["method"] != "exact" and r["decision"] == "accept"]
+    rejected = [r for r in rows if r["decision"] == "reject"]
+    if not (same and accepted and rejected):
+        return None
+    close = [r for r in rejected if r["method"] != "exact"] or rejected
+    shown = [
+        ("same", min(same, key=alike)),
+        ("accepted", min(accepted, key=alike)),
+        ("rejected", max(close, key=alike)),
+    ]
+    return {
+        "pairs": [
+            {
+                "outcome": outcome,
+                **{k: r[k] for k in ("action", "party", "company", "note")},
+                "party_key": match.key(r["party"]),
+                "company_key": match.key(r["company"]),
+            }
+            for outcome, r in shown
+        ],
+        "same": len(same),
+        "accepted": len(accepted),
+        "rejected": len(rejected),
+        "actions": con.execute("select count(*) from gold.fct_enforcement_actions").fetchall()[0][
+            0
+        ],
+        "linked": len({r["action_id"] for r in same + accepted}),
+    }
+
+
+def amounts(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
+    """Money read out of a legal summary: the shortest sentence with a paid and a waived amount."""
+    found = _rows(
+        con,
+        """
+        select action_id, sentence from silver.stg_enforcement_amounts
+        where not is_corrected
+        group by action_id, sentence
+        having bool_or(is_suspended) and bool_or(not is_suspended)
+           and count(*) = 2 and bool_and(kind in ('civil_penalty', 'redress'))
+        order by length(sentence), action_id limit 1
+        """,
+    )
+    if not found:
+        return None
+    [example] = found
+    [action] = _rows(
+        con,
+        "select action_title as action, url from gold.fct_enforcement_actions where action_id = ?",
+        [example["action_id"]],
+    )
+    [totals_row] = _rows(
+        con,
+        """
+        select count(*) as found, count(distinct action_id) as actions,
+               count(*) filter (where kind = 'civil_penalty') as penalties,
+               count(*) filter (where kind = 'redress') as redress,
+               count(*) filter (where is_suspended) as suspended
+        from silver.stg_enforcement_amounts
+        """,
+    )
+    return {
+        **action,
+        "sentence": example["sentence"],
+        "read": _rows(
+            con,
+            """
+            select kind, usd::bigint as usd, is_suspended as suspended
+            from silver.stg_enforcement_amounts
+            where action_id = ? and sentence = ? order by amount_number
+            """,
+            [example["action_id"], example["sentence"]],
+        ),
+        **totals_row,
+    }
+
+
 def build(con: duckdb.DuckDBPyConnection, data_dir: Path) -> dict[str, Any]:
     return {
         "fields": [{"name": n, "columns": c, "rule": r} for n, c, r in FIELDS],
         "examples": examples(con, data_dir),
         "totals": totals(con),
+        "harder": {
+            "history": history(con, data_dir),
+            "matching": matching(con),
+            "amounts": amounts(con),
+        },
         "sources": sources(con),
     }
 

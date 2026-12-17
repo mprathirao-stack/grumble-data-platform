@@ -12,7 +12,7 @@ import duckdb
 import jsonschema
 import pytest
 
-from grumble import publish, report
+from grumble import journey, publish, report
 from grumble.ingest import bronze
 from grumble.sample import EARLIER, ROOT, dbt_build, fixture_api_hits, land, pull_api
 from grumble.sample import TODAY as FIXTURE
@@ -84,6 +84,8 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
     # complaint 1005 is only in the older copy, which had more columns than today's file
     [gone] = [e for e in steps["examples"] if e["removed"]]
     assert (gone["complaint_id"], gone["cleaned"], gone["counted"]) == (1005, None, None)
+    # the sample has no complaint with three answers and no enforcement actions
+    assert steps["harder"] == {"history": None, "matching": None, "amounts": None}
     assert [s["name"] for s in steps["sources"]] == ["CFPB search service (API)"]
     # the sample is far too short for a forecast, which says so rather than guessing
     assert site["forecast"] is None
@@ -117,6 +119,28 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
     assert [s["snapshot_date"] for s in history["snapshots"]] == ["2026-11-25", "2026-12-09"]
     assert history["changes"][0]["removed"] == 1
     assert history["transitions"][0]["to_response"] == "Closed with explanation"
+
+
+def test_the_history_shown_on_the_site_follows_from_the_copies(
+    built: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch
+):
+    data, _ = built
+    answered = """select complaint_id from gold.dim_complaint_history group by complaint_id
+                  having count(distinct company_response) = 2 order by complaint_id limit 1"""
+    monkeypatch.setattr(journey, "EXAMPLES", [("changed", "", "", answered)])
+    with duckdb.connect(str(data / "warehouse.duckdb"), read_only=True) as con:
+        shown = journey.history(con, data)
+    assert shown is not None
+    # read from the stored copies and from the history table: the two must tell the same story
+    for version in shown["versions"]:
+        covered = [
+            c["response"]
+            for c in shown["in_copies"]
+            if c["copy"] >= version["seen_from"]
+            and (version["replaced_in"] is None or c["copy"] < version["replaced_in"])
+        ]
+        assert covered and set(covered) == {version["response"]}
+    assert len(shown["versions"]) == 2
 
 
 def test_history_records_every_kind_of_change(built: tuple[Path, Path]):

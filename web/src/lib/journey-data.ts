@@ -65,6 +65,67 @@ export const Journey = z.object({
 		product_groups: count,
 		monthly_rows: count,
 	}),
+	/** The three transformations that take the most work; null until their data is loaded. */
+	harder: z.object({
+		history: z
+			.object({
+				complaint_id: z.number().int(),
+				/** What each saved copy said the company's answer was; null when it wasn't in the copy yet. */
+				in_copies: z.array(z.object({ copy: z.string(), response: z.string().nullable() })),
+				versions: z.array(
+					z.object({
+						seen_from: z.string(),
+						replaced_in: z.string().nullable(),
+						response: z.string().nullable(),
+					}),
+				),
+				rows_compared: count,
+				changed: count,
+				removed: count,
+				versions_total: count,
+			})
+			.nullable(),
+		matching: z
+			.object({
+				pairs: z.array(
+					z.object({
+						outcome: z.enum(["same", "accepted", "rejected"]),
+						action: z.string(),
+						party: z.string(),
+						company: z.string(),
+						party_key: z.string(),
+						company_key: z.string(),
+						note: z.string().nullable(),
+					}),
+				),
+				same: count,
+				accepted: count,
+				rejected: count,
+				actions: count,
+				linked: count,
+			})
+			.nullable(),
+		amounts: z
+			.object({
+				action: z.string(),
+				url: z.string().startsWith("https://www.consumerfinance.gov/"),
+				sentence: z.string(),
+				read: z.array(
+					z.object({
+						kind: z.enum(["civil_penalty", "redress", "disgorgement", "other"]),
+						usd: count,
+						/** Ordered but not expected to be paid, so left out of the totals. */
+						suspended: z.boolean(),
+					}),
+				),
+				found: count,
+				actions: count,
+				penalties: count,
+				redress: count,
+				suspended: count,
+			})
+			.nullable(),
+	}),
 	sources: z.array(
 		z.object({
 			name: z.string(),

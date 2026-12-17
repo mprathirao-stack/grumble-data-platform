@@ -17,6 +17,7 @@ export const CODE = {
 	companies: "src/grumble/match.py",
 	findings: "notebooks/findings.py",
 	journey: "src/grumble/journey.py",
+	amounts: "src/grumble/ingest/enforcement.py",
 	cleaning: "transform/models/staging/stg_complaints.sql",
 	tables: "src/grumble/tables.py",
 	sql: "web/src/lib/sql-engine.ts",
