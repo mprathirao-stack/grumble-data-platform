@@ -70,8 +70,8 @@ function CompanyBody({ company }: { company: Company }) {
 					<p className="mt-2 text-base leading-relaxed">{company.summary.text}</p>
 					<p className="mt-3 text-[13px] text-muted-foreground leading-relaxed">
 						Written by a local AI model from this page's numbers through {company.summary.through}. Every
-						number in it was checked against them before it was published. Complaints are not proof that a
-						company did anything wrong.
+						number in it was checked against them before it was published. A complaint is one person's
+						account, not a finding about the company.
 					</p>
 				</section>
 			)}

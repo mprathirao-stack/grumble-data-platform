@@ -18,7 +18,7 @@
 		"patterns": [
 			{
 				"key": "debt-is-not-yours-1",
-				"name": "Asked to pay a debt that isn't theirs",
+				"name": "A debt they say isn't theirs",
 				"family": "Debt collection",
 				"issue": "Attempts to collect debt not owed",
 				"sub_issue": "Debt is not yours",
@@ -53,7 +53,7 @@
 			},
 			{
 				"key": "fraud-or-scam-2",
-				"name": "Money sent to a scammer",
+				"name": "A transfer they say was a scam",
 				"family": "Money transfers and virtual currency",
 				"issue": "Fraud or scam",
 				"sub_issue": null,
@@ -83,7 +83,7 @@
 		"patterns": [
 			{
 				"key": "information-belongs-to-someone-else-3",
-				"name": "Someone else's information on their report",
+				"name": "Report information they say belongs to someone else",
 				"family": "Credit reporting",
 				"issue": "Incorrect information on your report",
 				"sub_issue": "Information belongs to someone else",

@@ -42,24 +42,24 @@ MAX_SENTENCES = 4
 NOT_DESCRIBED = "Conduct not described"
 
 CODEBOOK = {
-    "Deceptive advertising and marketing": "Advertising or marketing that misled consumers:"
+    "Advertising and marketing": "Advertising or marketing that misled consumers:"
     " misstating the annual percentage rate or the cost of loans, false claims in mailers,"
     " implying government approval, or deceptive marketing of add-on products and credit scores.",
-    "Illegal fees and charges": "Charging consumers fees, interest or premiums they did not owe or"
+    "Fees and charges": "Charging consumers fees, interest or premiums they did not owe or"
     " agree to: unauthorized charges, add-on products they never received, force-placed"
     " insurance, or interest above legal limits.",
-    "Debt collection abuse": "Collecting or trying to collect debts by threatening prosecution or"
-    " lawsuits, harassing people, collecting money they did not owe or loans that were void,"
+    "Debt collection practices": "Collecting or trying to collect debts by threatening prosecution"
+    " or lawsuits, harassing people, collecting money they did not owe or loans that were void,"
     " suing with false court documents, or selling debts with wrong balances.",
-    "Debt relief and credit repair scams": "Companies selling debt relief, debt settlement, credit"
+    "Debt relief and credit repair": "Companies selling debt relief, debt settlement, credit"
     " repair or foreclosure rescue services that charged upfront fees before doing the work"
     " and falsely promised to cut consumers' debts or fix their credit.",
     "Mortgage servicing and foreclosure": "Mortgage servicers mishandling payments, forbearance,"
     " loss mitigation and loan modification applications, or foreclosing while borrowers sought"
     " help.",
-    "Credit reporting errors": "Furnishing inaccurate information to credit reporting agencies,"
+    "Credit reporting accuracy": "Furnishing inaccurate information to credit reporting agencies,"
     " mishandling credit report disputes, or improperly obtaining or selling consumer reports.",
-    "Lending discrimination": "Discrimination in lending on race, national origin or sex:"
+    "Fair lending": "Discrimination in lending on race, national origin or sex:"
     " redlining, discriminatory pricing or denying credit, under fair lending laws.",
     "Kickbacks and referral fees": "Illegal kickbacks or payments for referrals of mortgage or"
     " settlement business, fee splitting or marketing-services agreements.",
@@ -81,12 +81,12 @@ CODEBOOK = {
 
 # CFPB product tags that name a kind of conduct, and the theme each should mostly land in
 TAG_CHECKS = {
-    "Fair Lending": "Lending discrimination",
-    "Debt Relief": "Debt relief and credit repair scams",
+    "Fair Lending": "Fair lending",
+    "Debt Relief": "Debt relief and credit repair",
     "Remittances": "Payments, transfers and account errors",
     "Mortgage Servicing": "Mortgage servicing and foreclosure",
-    "Debt Collection": "Debt collection abuse",
-    "Furnishing": "Credit reporting errors",
+    "Debt Collection": "Debt collection practices",
+    "Furnishing": "Credit reporting accuracy",
     "Student Loan Servicing": "Student loans",
 }
 

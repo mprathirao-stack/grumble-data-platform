@@ -10,7 +10,7 @@ Every number in a summary is checked against the facts before it is kept: a summ
 that isn't one of them is written again (twice at most) or left out. The site build checks again:
 a summary is published only while its facts are still the page's facts, and a published summary
 with a number that doesn't match fails the build. The page shows it as written by an AI model,
-with the site's caveat that complaints are not proof of wrongdoing.
+with the site's caveat that a complaint is one person's account.
 """
 
 from __future__ import annotations
@@ -179,8 +179,19 @@ Rules:
 - Use only the facts given. Copy every number exactly as it is written there.
 - Say what the numbers are, not what they mean: no causes, no judgements of the company, no \
 predictions, no advice.
+- Say a company "has been named in" enforcement actions, never that it "faces" them.
 - Don't write "the company" when you can use its name, and don't add any other number.
 """
+
+
+# "faces 2 enforcement actions" reads as if they were still open; most are closed
+FACES = re.compile(
+    r"\b(?:has faced|has also faced|faces|faced)(?= (?:\d+|an?|one) (?:CFPB )?enforcement)"
+)
+
+
+def neutral(text: str) -> str:
+    return FACES.sub("has been named in", text)
 
 
 def write(client: httpx.Client, model: str, fact_set: dict[str, Any]) -> str:
@@ -197,7 +208,7 @@ def write(client: httpx.Client, model: str, fact_set: dict[str, Any]) -> str:
             "chat_template_kwargs": {"enable_thinking": False},
         },
     ).raise_for_status()
-    return " ".join(reply.json()["choices"][0]["message"]["content"].split())
+    return neutral(" ".join(reply.json()["choices"][0]["message"]["content"].split()))
 
 
 def run(
@@ -257,7 +268,7 @@ def attach(pages: dict[str, dict[str, Any]], before: str, folder: Path) -> int:
         if wrong := unmatched(entry["text"], fact_set):
             raise SummaryMismatch(f"{slug}: numbers not in the facts: {wrong}")
         page["summary"] = {
-            "text": entry["text"],
+            "text": neutral(entry["text"]),
             "through": entry["through"],
             "model": entry["model"],
         }

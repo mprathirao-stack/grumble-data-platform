@@ -54,4 +54,4 @@ fewer matched complaints usually mean the complaints are filed under a name the 
 - **The state is the one the consumer gave**, and population estimates are for July 1; a year of
   complaints is set against one day's population.
 - **Complaints are not a sample** (see [about the data](about-the-data.md)); a high rate shows where
-  people complain, not where companies behave worst.
+  people complain, not how companies behave.

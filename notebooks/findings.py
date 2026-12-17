@@ -78,8 +78,9 @@ def _(first, latest, mo, snapshots, total):
         Every number below is computed from Grumble's warehouse when this report is built; none is
         typed in by hand. The source is the
         [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/)
-        (public domain). Complaints are not a statistical sample, and a complaint is not proof that
-        a company did anything wrong: these findings describe the database, not the companies in it.
+        (public domain). Complaints are not a statistical sample, and a complaint is one person's
+        account, not a finding about a company: these findings describe the database, not the
+        companies in it.
 
         Each comparison gives its size with a 95% interval, and a line under it names the method.
         The intervals treat each complaint as an independent draw from the process that produced
@@ -830,7 +831,7 @@ def _(mo, warning):
                     "The signal at three thresholds",
                     [
                         "Share rise",
-                        "Actions caught",
+                        "Actions with an alert before",
                         "Alerts",
                         "Followed by an action",
                         "Against the base rate",

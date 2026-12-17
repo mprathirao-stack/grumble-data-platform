@@ -94,3 +94,14 @@ def test_publishing_attaches_current_summaries_and_fails_on_a_wrong_number(tmp_p
     (tmp_path / summaries.FILE).write_text(json.dumps(stored))
     with pytest.raises(summaries.SummaryMismatch):
         summaries.attach({"ada-lending": dict(PAGE)}, BEFORE, tmp_path)
+
+
+def test_a_company_is_named_in_actions_rather_than_facing_them():
+    assert (
+        summaries.neutral("Rex Bank answered 100% on time and faces 2 enforcement actions.")
+        == "Rex Bank answered 100% on time and has been named in 2 enforcement actions."
+    )
+    assert summaries.neutral("It has faced 1 enforcement action.") == (
+        "It has been named in 1 enforcement action."
+    )
+    assert summaries.neutral("It faced delays.") == "It faced delays."

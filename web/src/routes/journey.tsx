@@ -82,8 +82,8 @@ function Ready({ data }: { data: Journey }) {
 					<p className="mt-4 max-w-3xl leading-relaxed" aria-live="polite">
 						{example.why}{" "}
 						<span className="text-muted-foreground">
-							Complaint {example.complaint_id}. A complaint is a claim, not proof that the company did
-							something wrong.
+							Complaint {example.complaint_id}. A complaint is one person's account, not a finding about the
+							company.
 						</span>
 					</p>
 					<Steps example={example} data={data} />

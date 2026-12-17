@@ -27,7 +27,7 @@ them (185 of them).
 
 ## Results
 
-| Share rise | Actions caught | Alerts | Followed by an action | Against the base rate (8.8%) |
+| Share rise | Actions with an alert before | Alerts | Followed by an action | Against the base rate (8.8%) |
 |---|---|---|---|---|
 | 1.5 times | 21 of 185 | 492 | 4.7% | 0.53 times (0.35 to 0.79) |
 | 2 times | 5 of 185 | 239 | 2.5% | 0.28 times (0.13 to 0.63) |

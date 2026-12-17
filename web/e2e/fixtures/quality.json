@@ -349,7 +349,7 @@
   {
    "id": "answers",
    "name": "Answering questions about legal orders",
-   "what": "When the CFPB penalizes a company, it publishes a legal order. The AI answers questions about these orders, such as how large a penalty was, and names the page it used so the answer can be checked.",
+   "what": "The CFPB publishes the legal orders from its enforcement actions. The AI answers questions about these orders, such as how large a penalty was, and names the page it used so the answer can be checked.",
    "model": "qwen-fast",
    "test_set": "40 questions. An AI assistant wrote the test and its answers, and no person has checked them.",
    "caution": "This job has no held-out test.",
@@ -438,7 +438,7 @@
    "what": "A keyword search misses an order that uses different words from yours. This search also uses a small AI model that compares meanings, so a search for a car loan can find an order about auto finance.",
    "model": "BAAI/bge-small-en-v1.5",
    "test_set": "30 searches with known right orders. An AI assistant wrote the test and its answers, and no person has checked them.",
-   "caution": "This job has no held-out test. Between the two runs, the company's name was added to each passage of text.",
+   "caution": "This job has no held-out test. Between the two runs, the company's name was added to each passage of text. The test searches are worded as a person might type them, and are not Grumble's description of any company.",
    "doc": "https://github.com/mprathirao-stack/grumble-data-platform/blob/main/docs/order-search.md",
    "runs": [
     {
@@ -545,7 +545,7 @@
   {
    "id": "orders",
    "name": "Pulling facts out of legal orders",
-   "what": "The orders are long legal documents. The AI reads each one and fills in a form: the penalty, the money owed to customers, the laws broken. It must quote the sentence each value came from.",
+   "what": "The orders are long legal documents. The AI reads each one and fills in a form: the penalty, the money owed to customers, the laws cited. It must quote the sentence each value came from.",
    "model": "qwen-fast",
    "test_set": "30 orders with an answer key. An AI assistant wrote the test and its answers, and no person has checked them.",
    "caution": "The AI's instructions were improved after reading its mistakes on these same orders, so the second score is likely higher than it would be on new ones. The scores shown only as a percentage are for lists (a measure called F1): they drop when the AI misses an item and when it adds a wrong one.",
@@ -593,7 +593,7 @@
       },
       {
        "group": "all",
-       "measure": "Laws broken",
+       "measure": "Laws cited in the order",
        "right": null,
        "total": null,
        "share": 0.98,
@@ -602,7 +602,7 @@
       },
       {
        "group": "all",
-       "measure": "Kinds of wrongdoing",
+       "measure": "Kinds of conduct described",
        "right": null,
        "total": null,
        "share": 0.867,
@@ -662,7 +662,7 @@
       },
       {
        "group": "all",
-       "measure": "Laws broken",
+       "measure": "Laws cited in the order",
        "right": null,
        "total": null,
        "share": 0.97,
@@ -671,7 +671,7 @@
       },
       {
        "group": "all",
-       "measure": "Kinds of wrongdoing",
+       "measure": "Kinds of conduct described",
        "right": null,
        "total": null,
        "share": 0.818,
@@ -782,7 +782,7 @@
   {
    "id": "themes",
    "name": "Sorting enforcement actions by type",
-   "what": "Each CFPB action is about some kind of wrongdoing, such as hidden fees. A small AI model that compares meanings picks the closest of twelve kinds, so actions can be counted by type.",
+   "what": "Each CFPB action describes some kind of conduct, such as how fees were charged. A small AI model that compares meanings picks the closest of twelve kinds, so actions can be counted by type.",
    "model": "BAAI/bge-small-en-v1.5",
    "test_set": "120 actions read and judged. An AI assistant wrote the test and its answers, and no person has checked them.",
    "caution": "The descriptions of the twelve kinds were revised after reading the first set of actions. The held-out actions were drawn afterwards.",
@@ -841,31 +841,31 @@
     {
      "group": "held-out",
      "input": "affinion",
-     "got": "Debt collection abuse, then Conduct not described",
+     "got": "Debt collection practices, then Conduct not described",
      "expected": "charged for monitoring products not delivered: fees"
     },
     {
      "group": "held-out",
      "input": "brightspeed solutions inc and kevin howard",
-     "got": "Debt relief and credit repair scams, then Deceptive advertising and marketing",
-     "expected": "payment processor for scams: no theme fits"
+     "got": "Debt relief and credit repair, then Advertising and marketing",
+     "expected": "payment processing: no theme fits"
     },
     {
      "group": "held-out",
      "input": "portfolio recovery associates llc",
-     "got": "Lending discrimination, then Credit reporting errors",
+     "got": "Fair lending, then Credit reporting accuracy",
      "expected": "debt collector"
     },
     {
      "group": "held-out",
      "input": "usa service finance llc",
-     "got": "Debt relief and credit repair scams, then Deceptive advertising and marketing",
+     "got": "Debt relief and credit repair, then Advertising and marketing",
      "expected": "overcharging servicemembers"
     },
     {
      "group": "held-out",
      "input": "edmiston et al",
-     "got": "Payments, transfers and account errors, then Debt relief and credit repair scams",
+     "got": "Payments, transfers and account errors, then Debt relief and credit repair",
      "expected": "misstated the cost of credit: advertising"
     }
    ],

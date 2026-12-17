@@ -246,7 +246,7 @@ affiliated with the CFPB.
 - A complaint is published after the company responds or after 15 days, whichever comes first.
   Complaints the CFPB refers to other regulators (such as those about banks under $10 billion in
   assets) are never published.
-- It is not a statistical sample, and a complaint is not proof that a company did anything wrong.
+- It is not a statistical sample, and a complaint is one person's account, not a finding about a company.
 - The CFPB removed consumer narratives in 2026; Grumble never stores them.
 
 [About the data](docs/about-the-data.md) explains every field, how a complaint gets into the

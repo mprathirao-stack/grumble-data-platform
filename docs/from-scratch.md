@@ -33,9 +33,10 @@ You don't need to know how to code. Every technical word is explained the first 
 
 ## 1. Grumble in one minute
 
-When a bank, lender or credit bureau treats someone badly, that person can complain to a US government
-agency, the Consumer Financial Protection Bureau (CFPB). The CFPB sends the complaint to the company and
-later publishes it, without the person's name, in one big public file.
+When someone has a problem or a disagreement with a bank, lender or credit bureau, they can send a complaint to a US
+government agency, the Consumer Financial Protection Bureau (CFPB). The CFPB sends the complaint to the company for an
+answer and later publishes it, without the person's name, in one big public file. A complaint is one person's account of
+what happened, not a finding about the company.
 
 That file holds 19.9 million complaints about 8,271 companies. It is free, but hard to use:
 
@@ -275,8 +276,8 @@ order by complaints desc
 limit 5
 ```
 
-This works on the [query page](https://grumble.mprathi.com/sql) too. The counts say who gets the most complaints,
-and nothing about who is worst: a bigger company has more customers to complain. [Section 11](#11-finding-things-out-from-it) returns to this.
+This works on the [query page](https://grumble.mprathi.com/sql) too. The counts show how many complaints each
+company received, and say nothing about how well it treats people: a bigger company has more customers. [Section 11](#11-finding-things-out-from-it) returns to this.
 
 ### The hard part: facts that no source states
 
@@ -524,7 +525,7 @@ assistant wrote most of the questions and right answers, and no person has check
 | Job | The concept | How it works, simply | Score on its test |
 |---|---|---|---|
 | [Read legal orders](order-reading.md) | **Extraction** | Fill in a form from a long document, with a quote for each answer. A second model checks it | Penalty right in 30 of 30 |
-| [Search the orders](order-search.md) | **Embeddings**, semantic search | Turn text into numbers so that similar meanings sit close together. "Charged for nothing" can find "illegal fees" | 83% of right orders in the top five |
+| [Search the orders](order-search.md) | **Embeddings**, semantic search | Turn text into numbers so that similar meanings sit close together. "A charge I didn't expect" can find "unauthorized fee" | 83% of right orders in the top five |
 | [Answer questions about them](order-answers.md) | **Retrieval-augmented generation** (RAG) | An open-book exam: find the passages first, answer only from them, and say which ones | 26 of 30 right. It also refused all 10 extra questions that had no answer |
 | [Ask Grumble](ask.md) | **Natural language to SQL** | The AI fills in a form, never SQL. The definitions from section 7 do the rest | 5 of 9 on questions kept aside |
 | [Explain a failed run](incidents.md) | **Agents with tools** | The AI may look at logs using tools that can only read, and must cite the lines | 4 of 4 causes right |
@@ -608,7 +609,7 @@ for whom, and how to tell whether it worked.
 |---|---|
 | [One-pager](one-pager.md) | What is the problem, who has it and what does success look like? |
 | [Roadmap](roadmap.md) | What comes in what order, and what will not be done? |
-| [Decision log](decisions.md) | Why was it done this way, and what else was considered? There are 62 entries |
+| [Decision log](decisions.md) | Why was it done this way, and what else was considered? There are 63 entries |
 | [Requirements](prds/) | What must a new feature do before it counts as finished? |
 | [Milestone results](milestone-results.md) | Did each stage deliver what it promised? What slipped? |
 | [Issues](https://github.com/mprathirao-stack/grumble-data-platform/issues) and [board](https://github.com/users/mprathirao-stack/projects/1) | What is being worked on? |

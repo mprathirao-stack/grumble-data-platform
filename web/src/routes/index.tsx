@@ -138,7 +138,7 @@ function Home() {
 					eyebrow="Enforcement"
 					code="enforcement"
 					title="Do complaints rise before the CFPB acts?"
-					lead="The CFPB can take action against a company that breaks the law, for example with a fine or a lawsuit. If complaints climbed beforehand, they could work as an early warning. This section tests that idea."
+					lead="The CFPB can take action against a company it believes has broken a consumer finance law, for example by filing a lawsuit or agreeing an order with a penalty. If complaints climbed beforehand, they could work as an early warning. This section tests that idea."
 					how="Each company is compared with others of about the same size that faced no action, over the same months, so a rise across the whole industry isn't mistaken for a warning. Even a clear rise would not prove that complaints led to the action."
 				/>
 				<div className="mt-12">
@@ -159,7 +159,7 @@ function Home() {
 					eyebrow="Changes"
 					code="changes"
 					title="Complaints keep changing after they're published"
-					lead="Companies answer late, categories are corrected and some complaints are removed. The CFPB's file shows only the latest version, so a download today can't show what it said before. Grumble keeps that history."
+					lead="Companies update their answers, categories are corrected and some complaints are removed. The CFPB's file shows only the latest version, so a download today can't show what it said before. Grumble keeps that history."
 					how="Grumble saves a copy of the file each day, adds older copies kept by the Internet Archive and compares them. For each new copy it stores only what changed since the last one, and keeps that only if the full file can be rebuilt from it exactly."
 				/>
 				<div className="mt-12">{data ? <HistorySection history={data.history} /> : <Placeholder />}</div>
@@ -209,8 +209,8 @@ function Home() {
 						(public domain, CC0). Grumble is not affiliated with the CFPB.
 					</p>
 					<p>
-						Complaints are not a statistical sample and are not proof that a company did anything wrong.
-						Compare companies only with their size in mind.
+						A complaint is one person's account, not a finding about a company, and complaints are not a
+						statistical sample. Compare companies only with their size in mind.
 					</p>
 				</div>
 			</footer>

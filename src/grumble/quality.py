@@ -170,7 +170,7 @@ def answers(evals: Path) -> dict[str, Any]:
     return {
         "id": "answers",
         "name": "Answering questions about legal orders",
-        "what": "When the CFPB penalizes a company, it publishes a legal order. The AI answers "
+        "what": "The CFPB publishes the legal orders from its enforcement actions. The AI answers "
         "questions about these orders, such as how large a penalty was, and names the page it "
         "used so the answer can be checked.",
         "model": results[-1]["model"],
@@ -220,7 +220,8 @@ def search(evals: Path) -> dict[str, Any]:
         "model": results[-1]["model"],
         "test_set": f"{len(queries)} searches with known right orders. {WRITER}",
         "caution": "This job has no held-out test. Between the two runs, the company's name was "
-        "added to each passage of text.",
+        "added to each passage of text. The test searches are worded as a person might type them, "
+        "and are not Grumble's description of any company.",
         "doc": DOCS + "order-search.md",
         "runs": runs,
         "failures": misses,
@@ -232,8 +233,8 @@ def orders(evals: Path) -> dict[str, Any]:
     results = _lines(folder / "results.jsonl")
     sample = _json(folder / "sample.json")["orders"]
     lists = {
-        "laws": "Laws broken",
-        "conduct": "Kinds of wrongdoing",
+        "laws": "Laws cited in the order",
+        "conduct": "Kinds of conduct described",
         "changes": "Changes the company must make",
     }
     runs = [
@@ -283,7 +284,7 @@ def orders(evals: Path) -> dict[str, Any]:
         "id": "orders",
         "name": "Pulling facts out of legal orders",
         "what": "The orders are long legal documents. The AI reads each one and fills in a form: "
-        "the penalty, the money owed to customers, the laws broken. It must quote the sentence "
+        "the penalty, the money owed to customers, the laws cited. It must quote the sentence "
         "each value came from.",
         "model": results[-1]["model"],
         "test_set": f"{len(sample)} orders with an answer key. {WRITER}",
@@ -341,9 +342,9 @@ def themes(evals: Path) -> dict[str, Any]:
     return {
         "id": "themes",
         "name": "Sorting enforcement actions by type",
-        "what": "Each CFPB action is about some kind of wrongdoing, such as hidden fees. A small "
-        "AI model that compares meanings picks the closest of twelve kinds, so actions can be "
-        "counted by type.",
+        "what": "Each CFPB action describes some kind of conduct, such as how fees were charged. "
+        "A small AI model that compares meanings picks the closest of twelve kinds, so actions can "
+        "be counted by type.",
         "model": "BAAI/bge-small-en-v1.5",
         "test_set": f"{len(rows)} actions read and judged. {WRITER}",
         "caution": "The descriptions of the twelve kinds were revised after reading the first "

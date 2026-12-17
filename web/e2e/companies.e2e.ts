@@ -43,7 +43,7 @@ test("a company page shows its written summary, labelled as written by an AI mod
 	await expect(summary).toBeVisible();
 	await expect(summary).toContainText("1,679 complaints");
 	await expect(summary).toContainText("Written by a local AI model");
-	await expect(summary).toContainText("not proof that a company did anything wrong");
+	await expect(summary).toContainText("not a finding about the company");
 	const scan = await new AxeBuilder({ page }).analyze();
 	expect(scan.violations).toEqual([]);
 });

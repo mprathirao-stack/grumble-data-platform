@@ -31,7 +31,7 @@ function CompaniesPage() {
 				code="companies"
 				eyebrow="Companies"
 				title="Companies named in enforcement actions"
-				lead="The CFPB can take action against a company that breaks the law, for example with a fine or an order to pay customers back. Each company here has a page that shows its complaints over time beside the dates of those actions."
+				lead="The CFPB can take action against a company it believes has broken a consumer finance law, for example by filing a lawsuit or agreeing an order to pay customers back. Many companies settle without admitting what the CFPB said. Each company here has a page that shows its complaints over time beside the dates of those actions."
 				how="Complaints and actions come from two separate sources with no shared ID, and companies are often spelled differently in each. Two names are matched if they differ only in capitals or endings such as Inc. A close match is used only after it has been reviewed."
 			/>
 			<div className="mt-10 max-w-md">

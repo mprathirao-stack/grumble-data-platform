@@ -35,7 +35,7 @@ function ComplaintsPage() {
 				code="complaints"
 				eyebrow="Complaints"
 				title="What people complain about"
-				lead="The problems people report most often, in plain English, each with a made-up example or a similar real case. People choose the kind of problem from the CFPB's list when they complain. A complaint is a claim, not proof that a company did something wrong."
+				lead="The subjects people complain about most often, in plain English, each with a made-up example or a similar real case. People choose the subject from the CFPB's list when they complain, so each name below describes their view. A complaint is one person's account, not a finding about a company."
 				how="The counts cover the last 12 full months. The newest months are left out because some of their complaints haven't been published yet, and the missing ones would look like a fall."
 			/>
 			<div className="mt-12">
@@ -63,7 +63,8 @@ function Lists({ data }: { data: Patterns }) {
 					The CFPB no longer publishes what people wrote, so nothing here quotes a real complaint. A{" "}
 					<strong>made-up example</strong> was written by a local AI model from the CFPB's label alone, and a
 					person approved it. A <strong>real case</strong> is an action the CFPB took against a company over a
-					similar problem. It is not one of the complaints counted here.
+					similar subject. Its text says what the CFPB found or alleged, and many companies settle without
+					admitting it. It is not one of the complaints counted here.
 				</p>
 			</div>
 			<Part

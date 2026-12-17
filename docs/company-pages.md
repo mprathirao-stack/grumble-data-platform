@@ -39,7 +39,7 @@ site build checks again: a summary is shown only while its facts are still the p
 shown summary with a number that isn't one of them fails the build.
 
 The page labels it as written by a local AI model from the page's numbers, and repeats the site's
-caveat that complaints are not proof that a company did anything wrong. In the first full run, 170
+caveat that a complaint is one person's account, not a finding about the company. In the first full run, 170
 of 172 summaries passed the check; the other two companies have no summary.
 
 The check covers numbers only. A summary could still order facts in a misleading way, or say

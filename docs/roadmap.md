@@ -19,8 +19,8 @@ Next, Later or Done. Decisions and their reasons are in the [decision log](decis
 - Any "rise before enforcement" finding is a correlation, and the site says so next to it.
 - Coverage depends on when each product was added, and complaints referred to other regulators are
   not in the data.
-- The tone stays neutral and factual: complaints are not proof of wrongdoing, and there are no
-  "worst company" rankings.
+- The tone is neutral, as in a news report: a complaint is one person's account, what the CFPB found or
+  alleged is attributed to it, and companies are never ranked ([D63](decisions.md)).
 
 ## Sources (all public domain)
 
