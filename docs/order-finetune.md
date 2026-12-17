@@ -1,8 +1,11 @@
 # Fine-tuning a small model to read the orders
 
-Grumble reads the CFPB's enforcement orders with qwen-fast, a large open model
+Grumble reads the CFPB's enforcement orders with Qwen4-35B-A3B, a large open model
 ([reading the orders](order-reading.md)). This page asks whether a model small enough to run on an
 ordinary machine can do the same job once it has been trained on examples, and what that costs.
+
+The saved evaluation files call the large model `qwen-fast`, which is the name its server answers to. The
+model is Qwen4-35B-A3B.
 
 Grumble doesn't need the answer: there are about 300 orders, each is read once, and the large model
 already does the job well. This is an exercise in fine-tuning and in comparing models fairly, run
@@ -14,7 +17,7 @@ on the same orders and answer key as the large model ([#79](https://github.com/m
 |---|---|
 | Untrained small model | Qwen3-4B-Instruct-2507 (4 billion parameters, Apache 2.0), given the large model's prompt |
 | Trained small model | The same model with a LoRA adapter trained on 100 other orders |
-| qwen-fast | Qwen4-35B-A3B: 35 billion parameters, of which about 3 billion work on each token |
+| Qwen4-35B-A3B | The large model: 35 billion parameters, of which about 3 billion work on each token |
 
 The large model's server holds its reply to the record's JSON schema, so it can't return a record
 in the wrong shape. The small model runs in plain transformers, which can't do that, so its prompt
@@ -27,7 +30,7 @@ used for the large model
 ([D18](decisions.md#d18-a-model-made-answer-key-and-a-second-model-as-the-check-2026-12-14-accepted)). F1 balances how many of a reader's values are right
 against how many of the key's values it found.
 
-| | Untrained small | Trained small | qwen-fast |
+| | Untrained small | Trained small | Qwen4-35B-A3B |
 |---|---|---|---|
 | Valid records | 4 of 30 | 28 of 30 | 30 of 30 |
 | Laws, F1 | 0.21 | 0.84 | 0.98 |
@@ -55,9 +58,9 @@ against how many of the key's values it found.
 ## How it was trained
 
 - **Training orders:** 100 orders drawn at random (seed 79) from those outside the 30-order
-  sample, read by qwen-fast with the same prompt. A test checks that the two sets never overlap.
+  sample, read by Qwen4-35B-A3B with the same prompt. A test checks that the two sets never overlap.
 - **Labels from open models only.** Each training record keeps only the values whose quote is in
-  the order and that Gemma, the second model that checks qwen-fast, agreed with: 914 of 1,020
+  the order and that Gemma, the second model that checks Qwen4-35B-A3B, agreed with: 914 of 1,020
   values. The answer key, which Claude made, is used for scoring and never for training ([D49](decisions.md)).
 - **LoRA:** small low-rank matrices added to every attention and MLP projection (rank 16, alpha
   32), 33 million trainable parameters, 0.8% of the model. The original weights stay frozen.

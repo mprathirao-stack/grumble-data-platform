@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { NotYet } from "#/components/grumble/coming-soon";
-import { Eyebrow } from "#/components/site/eyebrow";
+import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import { Input } from "#/components/ui/input";
 import { useCompanies } from "#/lib/company-data";
@@ -27,17 +27,13 @@ function CompaniesPage() {
 	const needle = query.trim().toLowerCase();
 	return (
 		<Section>
-			<div className="max-w-3xl">
-				<Eyebrow>Companies</Eyebrow>
-				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					Companies named in enforcement actions
-				</h1>
-				<p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-					Each company the CFPB acted against that also appears in the complaint data, matched by name. A
-					company's page puts its complaints, its share of all complaints, its timely responses and its
-					actions on one timeline.
-				</p>
-			</div>
+			<PageHeader
+				code="companies"
+				eyebrow="Companies"
+				title="Companies named in enforcement actions"
+				lead="The CFPB can take action against a company that breaks the law, for example with a fine or an order to pay customers back. Each company here has a page that shows its complaints over time beside the dates of those actions."
+				how="Complaints and actions come from two separate sources with no shared ID, and companies are often spelled differently in each. Two names are matched if they differ only in capitals or endings such as Inc. A close match is used only after it has been reviewed."
+			/>
 			<div className="mt-10 max-w-md">
 				<label htmlFor="company-filter" className="text-[13px] font-medium text-muted-foreground">
 					Find a company

@@ -18,7 +18,7 @@ export function LakeCommits({ lake }: { lake: Lake }) {
 	return (
 		<div className="reveal overflow-hidden rounded-3xl border bg-card shadow-sm">
 			<div className="flex flex-wrap items-baseline justify-between gap-2 border-b px-6 py-4">
-				<p className="font-semibold">Iceberg table commits</p>
+				<p className="font-semibold">Saved copies of the CFPB file</p>
 				<p className="text-[13px] text-muted-foreground">
 					<span className="font-mono">{lake.table}</span> · Apache Iceberg v{lake.format_version} ·{" "}
 					{lake.columns} columns · {lake.schemas} schema version{lake.schemas === 1 ? "" : "s"} · partitioned
@@ -72,10 +72,11 @@ export function LakeCommits({ lake }: { lake: Lake }) {
 				</tbody>
 			</table>
 			<p className="border-t px-6 py-3 text-[12px] text-muted-foreground">
-				Each commit adds the Parquet file for one copy of the bulk file without rewriting earlier files. The
-				first copy is stored in full; later ones as their changes: the complaints that are new or changed, and
-				one row for each removed. Any copy can be rebuilt exactly from them, and each change file was checked
-				that way before it was kept. Copies stored before changes were kept this way stay full.
+				Each row is one saved copy. Apache Iceberg, the storage format, logs every addition as a commit, so an
+				older state of the data can always be found again. The first copy is stored in full; later ones as
+				their changes: the complaints that are new or changed, and one row for each removed. Any copy can be
+				rebuilt exactly from them, and each change file was checked that way before it was kept. Copies stored
+				before changes were kept this way stay full.
 			</p>
 		</div>
 	);

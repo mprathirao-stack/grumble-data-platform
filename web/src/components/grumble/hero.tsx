@@ -1,8 +1,10 @@
 import { ArrowDown } from "lucide-react";
 import { Backdrop } from "#/components/site/backdrop";
 import { Eyebrow } from "#/components/site/eyebrow";
+import { GitHubIcon } from "#/components/site/github-icon";
 import { fmt } from "#/lib/format";
 import { stagger } from "#/lib/motion";
+import { REPO } from "#/lib/repo";
 import type { SiteData } from "#/lib/site-data";
 
 /** The first screen: what Grumble is, the one hero number, and the mascot holding today's figures. */
@@ -26,10 +28,9 @@ export function Hero({ data }: { data: SiteData | null }) {
 						className="rise mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed md:text-xl"
 						style={stagger(2, 110, 160)}
 					>
-						Grumble reads the Consumer Financial Protection Bureau's complaint database every day, keeps a
-						full copy each week to track what changes, and pulls the newest complaints from its API. It checks
-						one against the other, models them into a warehouse and publishes what changed, with open-source
-						tools: dlt, Apache Iceberg, DuckDB, dbt, marimo and Airflow.
+						The Consumer Financial Protection Bureau (CFPB) is the US agency that takes complaints about
+						financial companies. Grumble collects those complaints every day, checks them, keeps track of how
+						they change and turns them into the charts, reports and downloads on this site.
 					</p>
 					<div className="rise mt-8 flex flex-wrap gap-3" style={stagger(3, 110, 160)}>
 						<a
@@ -39,10 +40,10 @@ export function Hero({ data }: { data: SiteData | null }) {
 							See the latest days <ArrowDown className="size-4" aria-hidden="true" />
 						</a>
 						<a
-							href="#pipeline"
-							className="inline-flex items-center rounded-full border bg-background px-5 py-2.5 font-semibold text-[13px] transition hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+							href={REPO}
+							className="inline-flex items-center gap-2 rounded-full border bg-background px-5 py-2.5 font-semibold text-[13px] transition hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 						>
-							How the pipeline runs
+							<GitHubIcon className="size-4" /> See the code on GitHub
 						</a>
 					</div>
 				</div>

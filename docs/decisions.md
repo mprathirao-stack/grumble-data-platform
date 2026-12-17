@@ -564,11 +564,11 @@ have no test of their own, and the page says so.
 #79 fine-tunes a small open model (Qwen3-4B-Instruct-2507) to read the enforcement orders. The
 obvious labels are the 30 records in the answer key, but Claude made those (D18), and Anthropic's
 terms restrict using Claude's output to build other models. Rather than judge whether a small
-order reader falls under that, the training labels come only from open models: qwen-fast's
+order reader falls under that, the training labels come only from open models: Qwen4-35B-A3B's
 readings of 100 other orders, keeping the values whose quote is in the order and that Gemma also
 agreed with (914 of 1,020). The answer key stays what it was, a yardstick, so the small model, its
-trained version and qwen-fast are all scored the same way. The cost is that the labels carry
-qwen-fast's mistakes, so the trained model can't be expected to beat it. The 30 key records would
+trained version and Qwen4-35B-A3B are all scored the same way. The cost is that the labels carry
+Qwen4-35B-A3B's mistakes, so the trained model can't be expected to beat it. The 30 key records would
 also have been too few to train on and still keep a held-out set
 ([fine-tuning](order-finetune.md)).
 
@@ -688,3 +688,14 @@ from the CFPB's label alone, and it stays on the [approval desk](approval-desk.m
 approves it. The page marks it as made up right beside the text. Where an enforcement action is about the
 same problem, the page also shows that real case with a link, paired by hand after reading the CFPB's
 summary. The cost is upkeep: a kind that newly enters the list has no example until a person approves one.
+
+## D61. The raw-to-finished page shows real complaints, chosen by rule (2026-12-17, accepted)
+
+The Data page offered the finished tables but not what they were made from. A
+[new page](https://grumble.mprathi.com/journey) follows five complaints from the CFPB's line of text to
+the monthly number each is counted in. Made-up examples would have been easier to arrange, but they
+can't show that the pipeline really does this. The records are the CFPB's own public ones, without the
+consumers' narratives, which Grumble drops on load. Each example is the first complaint that fits a
+written rule ([`journey.py`](../src/grumble/journey.py)), so nobody picks a person or a company to show.
+The values are read from the stored copies and the warehouse, not worked out again for the page. The cost
+is that an example can change when the data does: the removed complaint is always the newest one to go.

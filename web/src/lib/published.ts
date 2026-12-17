@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 export const DATA_FILES = {
 	companies: "/data/companies/index.json",
-	tables: "/data/tables/index.json",
+	journey: "/data/journey.json",
 	patterns: "/data/patterns.json",
 	dashboard: "/data/dashboard/cube.json",
 	reviews: "/data/reviews.json",

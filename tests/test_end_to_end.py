@@ -75,6 +75,16 @@ def test_dbt_build_passes_and_site_data_meets_the_contract(
     # what people complain about: its one full year holds the sample's complaints
     listed = json.loads((out / "patterns.json").read_text())
     jsonschema.validate(listed, json.loads((contracts / "patterns.schema.json").read_text()))
+    # real rows followed from the file to the tables: a current one's line is in the file as shown
+    steps = json.loads((out / "journey.json").read_text())
+    jsonschema.validate(steps, json.loads((contracts / "journey.schema.json").read_text()))
+    assert steps["examples"] and steps["totals"]["complaints"] == site["summary"]["complaints"]
+    current = [e for e in steps["examples"] if not e["removed"]]
+    assert current and all(e["line"] in FIXTURE.read_text().splitlines() for e in current)
+    # complaint 1005 is only in the older copy, which had more columns than today's file
+    [gone] = [e for e in steps["examples"] if e["removed"]]
+    assert (gone["complaint_id"], gone["cleaned"], gone["counted"]) == (1005, None, None)
+    assert [s["name"] for s in steps["sources"]] == ["CFPB search service (API)"]
     # the sample is far too short for a forecast, which says so rather than guessing
     assert site["forecast"] is None
     # the dashboard: its counts meet the contract and add up to the site's summary

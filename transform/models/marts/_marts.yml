@@ -11,7 +11,7 @@ models:
           used_by:
             - "site: Latest days chart (product family)"
           breaking_changes: docs/table-specs.md
-    description: One row per product name the CFPB has used, mapped to a stable product family.
+    description: Every product name the CFPB has used, with the stable family it belongs to, so a renamed product can be followed over time.
     columns:
       - name: product_key
         description: "{{ doc('product_key') }}"
@@ -37,7 +37,7 @@ models:
           used_by:
             - "site: the company count in the hero"
           breaking_changes: docs/table-specs.md
-    description: One row per company name in the newest snapshot, with first and last complaint dates.
+    description: The companies people complained about, each with its first and last complaint dates and its total.
     columns:
       - name: company_key
         description: "{{ doc('company_key') }}"
@@ -66,7 +66,7 @@ models:
             - "models: agg_company_month, agg_monthly_by_family"
             - "semantic layer: the calendar MetricFlow fills and rolls up days from"
           breaking_changes: docs/table-specs.md
-    description: One row per calendar day, from the first complaint to the snapshot date.
+    description: A calendar, with the year, month and weekday of each day, for grouping complaints by date.
     # the semantic layer's calendar (MetricFlow fills and rolls up days from it)
     time_spine:
       standard_granularity_column: date_day
@@ -182,7 +182,7 @@ models:
             - "site: company pages"
             - "findings report"
           breaking_changes: docs/table-specs.md
-    description: Complaints per company and month, with responses and timely responses. Its total matches fct_complaints.
+    description: Complaints per company and month, with how many were answered and how many on time. The company pages use it. A test checks that it adds up to the full list of complaints.
     data_tests:
       - total_matches:
           arguments:
@@ -222,7 +222,7 @@ models:
             - "site: Trends charts"
             - "findings report"
           breaking_changes: docs/table-specs.md
-    description: Complaints per month, product family and credit-bureau flag. Its total matches fct_complaints.
+    description: Complaints per month and product family, with the credit bureaus apart. The monthly charts use it. A test checks that it adds up to the full list of complaints.
     data_tests:
       - total_matches:
           arguments:
@@ -317,7 +317,7 @@ models:
           used_by:
             - "site: Changes section"
           breaking_changes: docs/table-specs.md
-    description: One row per pair of consecutive snapshots, counting the complaints added, removed and changed between them.
+    description: "What changed from one stored copy of the CFPB's file to the next: how many complaints were added, removed or changed."
     columns:
       - name: from_snapshot
         description: "{{ doc('from_snapshot') }}"
@@ -355,7 +355,7 @@ models:
           used_by:
             - "site: Changes section"
           breaking_changes: docs/table-specs.md
-    description: Company-response moves between consecutive snapshots, e.g. In progress -> Closed.
+    description: How company responses changed from one stored copy of the CFPB's file to the next, for example from In progress to Closed.
     data_tests:
       - unique_combination:
           arguments:

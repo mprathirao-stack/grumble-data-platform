@@ -1,0 +1,371 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"type": "object",
+	"properties": {
+		"fields": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"columns": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"rule": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name",
+					"columns",
+					"rule"
+				],
+				"additionalProperties": false
+			}
+		},
+		"examples": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"key": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"why": {
+						"type": "string"
+					},
+					"complaint_id": {
+						"type": "integer",
+						"minimum": -9007199254740991,
+						"maximum": 9007199254740991
+					},
+					"copy": {
+						"type": "string"
+					},
+					"line": {
+						"type": "string"
+					},
+					"raw": {
+						"type": "array",
+						"items": {
+							"type": [
+								"string",
+								"null"
+							]
+						}
+					},
+					"cleaned": {
+						"anyOf": [
+							{
+								"type": "array",
+								"items": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"column": {
+												"type": "string"
+											},
+											"value": {
+												"type": [
+													"string",
+													"null"
+												]
+											}
+										},
+										"required": [
+											"column",
+											"value"
+										],
+										"additionalProperties": false
+									}
+								}
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"counted": {
+						"anyOf": [
+							{
+								"type": "object",
+								"properties": {
+									"product_family": {
+										"type": "string"
+									},
+									"taxonomy_era": {
+										"type": "string"
+									},
+									"company_name": {
+										"type": "string"
+									},
+									"is_credit_bureau": {
+										"type": "boolean"
+									},
+									"month": {
+										"type": "string"
+									},
+									"complaints": {
+										"type": "integer",
+										"minimum": 0,
+										"maximum": 9007199254740991
+									},
+									"timely": {
+										"type": "integer",
+										"minimum": 0,
+										"maximum": 9007199254740991
+									},
+									"closed_with_relief": {
+										"type": "integer",
+										"minimum": 0,
+										"maximum": 9007199254740991
+									}
+								},
+								"required": [
+									"product_family",
+									"taxonomy_era",
+									"company_name",
+									"is_credit_bureau",
+									"month",
+									"complaints",
+									"timely",
+									"closed_with_relief"
+								],
+								"additionalProperties": false
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"history": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"seen_from": {
+									"type": "string"
+								},
+								"company_response": {
+									"type": [
+										"string",
+										"null"
+									]
+								},
+								"is_timely": {
+									"type": [
+										"boolean",
+										"null"
+									]
+								},
+								"product": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"seen_from",
+								"company_response",
+								"is_timely",
+								"product"
+							],
+							"additionalProperties": false
+						}
+					},
+					"last_seen": {
+						"type": "string"
+					},
+					"removed": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"key",
+					"title",
+					"why",
+					"complaint_id",
+					"copy",
+					"line",
+					"raw",
+					"cleaned",
+					"counted",
+					"history",
+					"last_seen",
+					"removed"
+				],
+				"additionalProperties": false
+			}
+		},
+		"totals": {
+			"type": "object",
+			"properties": {
+				"complaints": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"short_zip": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"no_zip": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"tagged": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"no_sub_issue": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"copy": {
+					"type": [
+						"string",
+						"null"
+					]
+				},
+				"copies": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"versions": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"companies": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"product_names": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"product_groups": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				},
+				"monthly_rows": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 9007199254740991
+				}
+			},
+			"required": [
+				"complaints",
+				"short_zip",
+				"no_zip",
+				"tagged",
+				"no_sub_issue",
+				"copy",
+				"copies",
+				"versions",
+				"companies",
+				"product_names",
+				"product_groups",
+				"monthly_rows"
+			],
+			"additionalProperties": false
+		},
+		"sources": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"what": {
+						"type": "string"
+					},
+					"use": {
+						"type": "string"
+					},
+					"rows": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 9007199254740991
+					},
+					"before": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"name": {
+									"type": "string"
+								},
+								"value": {
+									"type": [
+										"string",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"name",
+								"value"
+							],
+							"additionalProperties": false
+						}
+					},
+					"after": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"name": {
+									"type": "string"
+								},
+								"value": {
+									"type": [
+										"string",
+										"null"
+									]
+								}
+							},
+							"required": [
+								"name",
+								"value"
+							],
+							"additionalProperties": false
+						}
+					}
+				},
+				"required": [
+					"name",
+					"what",
+					"use",
+					"rows",
+					"before",
+					"after"
+				],
+				"additionalProperties": false
+			}
+		}
+	},
+	"required": [
+		"fields",
+		"examples",
+		"totals",
+		"sources"
+	],
+	"additionalProperties": false
+}

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NotYet } from "#/components/grumble/coming-soon";
 import { DataTabs } from "#/components/grumble/data-tabs";
-import { Eyebrow } from "#/components/site/eyebrow";
+import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import { fmt } from "#/lib/format";
 import { fileSize, type TableIndex, useTables } from "#/lib/table-data";
@@ -24,18 +24,15 @@ function TablesPage() {
 	const state = useTables();
 	return (
 		<Section>
-			<div className="max-w-3xl">
-				<Eyebrow>Data</Eyebrow>
-				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					Download the tables
-				</h1>
-				<p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-					Every table the site is built from, rebuilt each day, as Parquet (for DuckDB, Polars, pandas or
-					Spark) and CSV (for a spreadsheet). Each comes with what one row means, how fresh it is and what its
-					columns hold.
-				</p>
+			<PageHeader
+				code="tables"
+				eyebrow="Data"
+				title="Download the tables"
+				lead="The finished tables behind this site, free to download and rebuilt each day. Open one in a spreadsheet, or use it in your own analysis."
+				how="The start of a table's name says what kind it is: dim is a list, such as companies; fct has one row per event; agg holds totals ready for a chart; and bridge links two tables. Each table states what one row means, how fresh it is and what every column holds. CSV opens in a spreadsheet. Parquet is a smaller format for data tools such as DuckDB, Polars, pandas and Spark."
+			>
 				<DataTabs />
-			</div>
+			</PageHeader>
 			<div className="mt-10">
 				{state.status === "loading" && <p className="text-muted-foreground">Loading…</p>}
 				{state.status === "missing" && <NotYet>The tables arrive with the next daily run.</NotYet>}
@@ -55,15 +52,15 @@ function TableList({ index }: { index: TableIndex }) {
 		<>
 			<ul className="grid gap-5" aria-label="Tables">
 				{index.tables.map((t) => (
-					<li key={`${t.schema}.${t.name}`} className="rounded-3xl border bg-card p-6 shadow-sm">
+					<li key={`${t.schema}.${t.name}`} className="min-w-0 rounded-3xl border bg-card p-6 shadow-sm">
 						<div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-							<h2 className="font-mono font-semibold text-base">
+							<h2 className="min-w-0 break-words font-mono font-semibold text-base">
 								<span className="text-muted-foreground">{t.schema}.</span>
 								{t.name}
 							</h2>
 							<p className="text-muted-foreground text-sm tabular-nums">{fmt.full(t.rows)} rows</p>
 						</div>
-						{t.description && <p className="mt-2 max-w-3xl leading-relaxed">{t.description}</p>}
+						{t.description && <p className="mt-2 max-w-3xl break-words leading-relaxed">{t.description}</p>}
 						<dl className="mt-3 grid max-w-3xl gap-1 text-sm">
 							{t.grain && (
 								<div>

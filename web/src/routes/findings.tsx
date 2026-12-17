@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NotebookFrame } from "#/components/grumble/notebook-frame";
-import { Eyebrow } from "#/components/site/eyebrow";
+import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 
 const REPORT = "/data/findings/";
@@ -22,19 +22,22 @@ export const Route = createFileRoute("/findings")({
 function FindingsPage() {
 	return (
 		<Section>
-			<div className="max-w-3xl">
-				<Eyebrow>Findings</Eyebrow>
-				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					Findings report
-				</h1>
-				<p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-					Every number below is computed from the warehouse by a marimo notebook. You can also{" "}
-					<a href={REPORT} className="text-brand underline underline-offset-4">
-						open it on its own
-					</a>
-					, for example to print it.
-				</p>
-			</div>
+			<PageHeader
+				code="findings"
+				eyebrow="Findings"
+				title="Findings report"
+				lead={
+					<>
+						Eight things the complaint data shows, each with its numbers and caveats, and a list of what the
+						data can't tell. You can also{" "}
+						<a href={REPORT} className="text-brand underline underline-offset-4">
+							open the report on its own
+						</a>
+						, for example to print it.
+					</>
+				}
+				how="The report is a marimo notebook, which keeps the explanation and the code that produces it in one document. Every number is worked out again from the newest data each day, and none is typed in by hand. The button below shows the code."
+			/>
 			<div className="relative mt-10">
 				<NotebookFrame src={REPORT} title="Findings report" />
 			</div>

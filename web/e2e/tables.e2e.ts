@@ -26,12 +26,15 @@ test("each table has its row count, spec, columns and working downloads", async 
 	expect(scan.violations).toEqual([]);
 });
 
-test("the header links to the downloads", async ({ page }) => {
+test("the header links to the data pages, and a tab leads to the downloads", async ({ page }) => {
 	await page.goto("/");
 	await page
 		.getByRole("navigation", { name: "Pages" })
 		.getByRole("link", { name: "Data", exact: true })
 		.first()
 		.click();
+	await expect(page).toHaveURL(/\/journey$/);
+	await page.locator("html.hydrated").waitFor();
+	await page.getByRole("navigation", { name: "Data" }).getByRole("link", { name: "Download" }).click();
 	await expect(page).toHaveURL(/\/tables$/);
 });

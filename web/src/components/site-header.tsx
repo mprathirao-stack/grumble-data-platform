@@ -2,10 +2,12 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ComingSoonBadge } from "#/components/grumble/coming-soon";
+import { GitHubIcon } from "#/components/site/github-icon";
 import { ThemeToggle } from "#/components/theme-toggle";
 import { Button } from "#/components/ui/button";
 import { isCurrent, PAGES } from "#/lib/nav";
 import { usePublished } from "#/lib/published";
+import { REPO } from "#/lib/repo";
 import { cn } from "#/lib/utils";
 
 export function SiteHeader() {
@@ -58,6 +60,11 @@ export function SiteHeader() {
 					{links("font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-8")}
 				</nav>
 				<div className="ml-auto flex items-center gap-1">
+					<Button asChild variant="ghost" size="icon">
+						<a href={REPO} aria-label="Code on GitHub" title="Code on GitHub">
+							<GitHubIcon className="size-5" />
+						</a>
+					</Button>
 					<ThemeToggle />
 					<Button
 						variant="ghost"

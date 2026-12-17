@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NotYet } from "#/components/grumble/coming-soon";
 import { ReviewTabs } from "#/components/grumble/review-tabs";
-import { Eyebrow } from "#/components/site/eyebrow";
+import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import { useDesk } from "#/lib/desk-data";
+import { modelName } from "#/lib/model-name";
 import {
 	type Feature,
 	GROUP_LABELS,
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/quality")({
 			{
 				name: "description",
 				content:
-					"Test scores for every AI feature in Grumble, with every run and examples each one got wrong.",
+					"Test scores for every job AI does in Grumble, with every run and examples of what it got wrong.",
 			},
 		],
 	}),
@@ -31,18 +32,15 @@ function QualityPage() {
 	const state = useQuality();
 	return (
 		<Section>
-			<div className="max-w-3xl">
-				<Eyebrow>AI quality</Eyebrow>
-				<h1 className="mt-3 text-balance font-medium text-4xl leading-[1.05] tracking-tight md:text-5xl">
-					How Grumble's AI features score
-				</h1>
-				<p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-					Each AI feature is tested on questions with known answers. This page shows every scored run and real
-					examples of what went wrong. Held-out tests come first, because the feature was not adjusted after
-					seeing them.
-				</p>
+			<PageHeader
+				code="quality"
+				eyebrow="AI quality"
+				title="How well the AI does each job"
+				lead="Grumble gives AI models several jobs, such as writing the weekly review and pulling penalties out of legal orders. AI makes mistakes, so this page shows how each job was tested, every score and real examples of what went wrong. Jobs without a test are listed at the end."
+				how="The AI's answers are compared with known right answers. A practice test is used while the AI's instructions are being improved. A held-out test is kept aside until that work is done, so it shows how the AI does on questions nobody tuned it for. It is the fairer score and comes first."
+			>
 				<ReviewTabs />
-			</div>
+			</PageHeader>
 			<div className="mt-10">
 				{state.status === "loading" && <p className="text-muted-foreground">Loading…</p>}
 				{state.status === "missing" && <NotYet>The scores arrive with the next daily run.</NotYet>}
@@ -60,7 +58,15 @@ function QualityPage() {
 function Scores({ quality }: { quality: Quality }) {
 	return (
 		<>
-			<ul className="grid gap-6" aria-label="AI features">
+			<div className="mb-8 max-w-3xl">
+				<h2 className="font-medium text-2xl tracking-tight">How to read the scores</h2>
+				<p className="mt-3 text-muted-foreground leading-relaxed">
+					“7 of 9” means 7 right answers out of 9. Each column is one time the test was run, newest first, and
+					“instructions v2” is the second version of what the AI was told to do. The smaller “likely” range
+					shows where the true score probably lies. It is wide when the test has few questions.
+				</p>
+			</div>
+			<ul className="grid gap-6" aria-label="Jobs the AI does">
 				{quality.features.map((f) => (
 					<FeatureCard key={f.id} feature={f} />
 				))}
@@ -92,7 +98,7 @@ function Decisions() {
 		<div className="mt-12">
 			<h2 className="font-medium text-2xl tracking-tight">Drafts a person decides on</h2>
 			<p className="mt-3 max-w-3xl text-muted-foreground leading-relaxed">
-				Drafts that would open an issue, set a target or change code wait for a person. Incident drafts are
+				Drafts that would open a task, set a target or change code wait for a person. Incident drafts are
 				shown on the status page first, and a person checks them afterwards.
 			</p>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling table needs keyboard access */}
@@ -140,7 +146,7 @@ function FeatureCard({ feature }: { feature: Feature }) {
 			<h2 className="font-medium text-2xl tracking-tight">{feature.name}</h2>
 			<p className="mt-2 max-w-3xl leading-relaxed">{feature.what}</p>
 			<p className="mt-2 max-w-3xl text-muted-foreground text-sm leading-relaxed">
-				Tested on {feature.test_set} Model: {feature.model}.
+				Tested on {feature.test_set} AI model: {modelName(feature.model)}.
 			</p>
 			{/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling table needs keyboard access */}
 			<section className="mt-5 overflow-x-auto" aria-label={`${feature.name}: scores`} tabIndex={0}>

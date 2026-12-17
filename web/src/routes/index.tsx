@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { BeforeEnforcement } from "#/components/grumble/before-enforcement";
 import { NotYet } from "#/components/grumble/coming-soon";
@@ -12,6 +12,7 @@ import { Pipeline } from "#/components/grumble/pipeline";
 import { RunNotice } from "#/components/grumble/run-notice";
 import { SectionNav } from "#/components/grumble/section-nav";
 import { VolumeForecast } from "#/components/grumble/volume-forecast";
+import { WhatItDoes } from "#/components/grumble/what-it-does";
 import { Section, SectionHeader } from "#/components/site/section";
 import { fmt } from "#/lib/format";
 import { useReveal } from "#/lib/motion";
@@ -60,11 +61,15 @@ function Home() {
 				</p>
 			)}
 
+			<WhatItDoes tests={data?.pipeline.tests} />
+
 			<Section id="latest" tone="muted">
 				<SectionHeader
 					eyebrow="Latest days"
+					code="latest"
 					title="What came in recently"
-					lead="Daily counts from today's copy of the CFPB bulk file, read every morning. Complaints from the last three weeks are still being published, so those days look low at first and the chart shades them."
+					lead="How many complaints arrived each day over the last two months. The newest days always look low, because the CFPB publishes a complaint only once the company responds or 15 days pass. The chart shades those days so nobody reads them as a real drop."
+					how="The counts come from the CFPB's full complaint file, which is checked every morning and downloaded again when it has changed. Every complaint is then counted again."
 				/>
 				<div className="mt-12">{data ? <LatestDays data={data} /> : <Placeholder />}</div>
 			</Section>
@@ -72,8 +77,10 @@ function Home() {
 			<Section id="forecast">
 				<SectionHeader
 					eyebrow="Forecast"
+					code="forecast"
 					title="How many complaints the coming days will bring"
-					lead="A forecast of complaints per day, which also estimates where the still-filling recent days will end up. It is tested the way it would have been used: forecasts from past starting points, scored against what came in, beside the simplest rule there is, repeating last week."
+					lead="An estimate for each coming day, and for the recent days whose complaints are still being published. Knowing what a normal week looks like makes an unusual one easier to spot."
+					how="The forecast was tested by running it from past dates and comparing it with what then came in. It is also measured against a simple guess: that each day repeats the same day last week. If the forecast can't beat that guess, the section says so."
 				/>
 				<div className="mt-12">
 					{data ? (
@@ -91,11 +98,15 @@ function Home() {
 			<Section id="history" tone="muted">
 				<SectionHeader
 					eyebrow="Trends"
+					code="trends"
 					title="Complaints per month since 2011"
 					lead={
 						data
-							? `The three credit bureaus account for ${fmt.pct(data.summary.credit_bureau_share)} of all complaints, so they have a chart of their own. On one scale with them, every other company would be a flat line.`
-							: "The three credit bureaus account for most complaints, so they have a chart of their own."
+							? `The three credit bureaus, which keep people's credit records, account for ${fmt.pct(data.summary.credit_bureau_share)} of all complaints. On a shared chart they would hide everyone else, so banks, lenders and debt collectors have a separate one.`
+							: "The three credit bureaus, which keep people's credit records, account for most complaints. On a shared chart they would hide everyone else, so they have a separate one."
+					}
+					how={
+						"The CFPB has renamed its product categories several times since 2011. A reviewed list maps every old name to one stable group, so a renamed category doesn't look like a sudden change."
 					}
 				/>
 				<div className="mt-12">{data ? <Monthly data={data} /> : <Placeholder />}</div>
@@ -104,8 +115,10 @@ function Home() {
 			<Section id="fair">
 				<SectionHeader
 					eyebrow="Fair comparisons"
+					code="compare"
 					title="Complaints scaled to size"
-					lead="Raw counts mostly rank states and banks by how big they are. Here states are compared per 100,000 people (Census Bureau) and the largest banks per $1 billion of deposits (FDIC)."
+					lead="Big states and big banks get more complaints because they serve more people. Dividing by size gives a fairer comparison: complaints per 100,000 people for states, and per $1 billion of deposits for banks."
+					how="The complaints are combined with two other public sources: the Census Bureau's population estimates and the FDIC's list of bank deposits. The complaints and the FDIC list share no bank ID, so banks are matched by name using rules, with a short reviewed list for the ones the rules miss."
 				/>
 				<div className="mt-12">
 					{data ? (
@@ -123,8 +136,10 @@ function Home() {
 			<Section id="enforcement" tone="muted">
 				<SectionHeader
 					eyebrow="Enforcement"
+					code="enforcement"
 					title="Do complaints rise before the CFPB acts?"
-					lead="Each enforcement action matched to a complaint company is compared with peer companies of the same size that faced no action, over the same months. A rise before an action would be a correlation, not proof that complaints led to it."
+					lead="The CFPB can take action against a company that breaks the law, for example with a fine or a lawsuit. If complaints climbed beforehand, they could work as an early warning. This section tests that idea."
+					how="Each company is compared with others of about the same size that faced no action, over the same months, so a rise across the whole industry isn't mistaken for a warning. Even a clear rise would not prove that complaints led to the action."
 				/>
 				<div className="mt-12">
 					{data ? (
@@ -142,8 +157,10 @@ function Home() {
 			<Section id="changes">
 				<SectionHeader
 					eyebrow="Changes"
+					code="changes"
 					title="Complaints keep changing after they're published"
-					lead="The CFPB publishes only the current version of its bulk file, so earlier versions of each complaint are lost. Grumble stores a copy of the file every day, adds older copies saved by the Internet Archive, and compares them."
+					lead="Companies answer late, categories are corrected and some complaints are removed. The CFPB's file shows only the latest version, so a download today can't show what it said before. Grumble keeps that history."
+					how="Grumble saves a copy of the file each day, adds older copies kept by the Internet Archive and compares them. For each new copy it stores only what changed since the last one, and keeps that only if the full file can be rebuilt from it exactly."
 				/>
 				<div className="mt-12">{data ? <HistorySection history={data.history} /> : <Placeholder />}</div>
 			</Section>
@@ -151,8 +168,10 @@ function Home() {
 			<Section id="feed" tone="muted">
 				<SectionHeader
 					eyebrow="Daily pull"
-					title="How the daily API pull compares with the bulk file"
-					lead="Each day Grumble also pulls the last 30 days from the CFPB's search API. Both come from the same database, so Grumble checks the pull, complaint by complaint, against a copy of the bulk file downloaded the same day. The API also adds what the file leaves out: the time each complaint arrived."
+					code="feed"
+					title="How two CFPB sources compare"
+					lead="The CFPB offers the same complaints in two ways: one large file, and a search service that programs can ask for records (an API). Grumble collects both and compares them complaint by complaint. A difference would be a sign that something was lost or misread."
+					how="Each day's request covers the last 30 days and is checked against the file downloaded the same day. The search service also gives the time each complaint arrived, which the file leaves out. The chart below uses those times."
 				/>
 				<div className="mt-12">{data ? <LiveFeed feed={data.api} /> : <Placeholder />}</div>
 			</Section>
@@ -160,8 +179,19 @@ function Home() {
 			<Section id="pipeline">
 				<SectionHeader
 					eyebrow="Pipeline"
+					code="pipeline"
 					title="How today's numbers were made"
-					lead="Each daily run pulls the API and stores the day's CFPB file as its changes since the last copy. It lands new data in the lake, rebuilds the warehouse with dbt and runs every data test. If any test fails, the site keeps the previous data."
+					lead="A pipeline is the set of automatic steps that turns the CFPB's raw file into the numbers on this site. It runs every day. If a test fails, the site keeps the last good data instead of showing a wrong number. A few tests only give a warning."
+					how={
+						<>
+							Each step has one job, so a problem can be traced to one place. Bronze, silver and gold are
+							common names for data as received, cleaned, and organized for use.{" "}
+							<Link to="/journey" className="text-brand underline underline-offset-4">
+								Follow real complaints through the steps
+							</Link>
+							.
+						</>
+					}
 				/>
 				<div className="mt-12">{data ? <Pipeline data={data} /> : <Placeholder />}</div>
 			</Section>

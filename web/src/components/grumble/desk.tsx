@@ -5,6 +5,7 @@ import { Input } from "#/components/ui/input";
 import { Label } from "#/components/ui/label";
 import { after, type Decision, type DeskSource, type Draft, groups, KINDS, problem } from "#/lib/desk";
 import { diff } from "#/lib/diff";
+import { modelName } from "#/lib/model-name";
 import { cn } from "#/lib/utils";
 
 const STATES = {
@@ -257,7 +258,7 @@ function DraftForm({
 				<div>
 					<p className="text-muted-foreground text-sm">
 						{KINDS[draft.kind]}
-						{draft.drafted_at && `, written by ${draft.model} on ${draft.drafted_at.slice(0, 10)}`}
+						{draft.drafted_at && `, written by ${modelName(draft.model)} on ${draft.drafted_at.slice(0, 10)}`}
 					</p>
 					<h3
 						tabIndex={-1}
