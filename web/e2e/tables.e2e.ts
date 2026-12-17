@@ -1,17 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { placeFolder } from "./place";
 
 // The download page uses the synthetic fixtures (Ada Lending, Rex Servicing), made by running the
 // pipeline's table export (src/grumble/tables.py) on the tiny warehouse in tests/test_tables.py,
 // unless real published tables are already there (local runs after `grumble publish`).
-test.beforeAll(() => {
-	placeFolder(
-		new URL("./fixtures/tables/", import.meta.url),
-		new URL("../public/data/tables/", import.meta.url),
-	);
-});
-
 test("each table has its row count, spec, columns and working downloads", async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/tables");

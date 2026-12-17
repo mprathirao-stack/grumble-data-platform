@@ -1,18 +1,9 @@
-import { mkdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { place } from "./place";
 
 // The browser tests use the small sample built from the synthetic fixture (4 complaints), unless a real
 // published file is already there (local runs after `grumble publish`).
-test.beforeAll(() => {
-	mkdirSync(new URL("../public/data/", import.meta.url), { recursive: true });
-	for (const name of ["site.json", "status.json"]) {
-		const target = new URL(`../public/data/${name}`, import.meta.url);
-		place(new URL(`./fixtures/${name}`, import.meta.url), target);
-	}
-});
-
 test("the home page shows the headline and the complaint count", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByRole("heading", { level: 1 })).toContainText("What consumers tell the CFPB");
