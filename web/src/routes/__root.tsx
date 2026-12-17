@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { PageFeedback } from "#/components/grumble/page-feedback";
 import { GitHubIcon } from "#/components/site/github-icon";
 import { NotFound } from "#/components/site/not-found";
+import { PageLoading } from "#/components/site/page-loading";
 import { SiteHeader } from "#/components/site-header";
 import { REPO } from "#/lib/repo";
 import { SITE_DESCRIPTION, SITE_IMAGE_ALT, SITE_NAME, SITE_URL } from "#/lib/site";
@@ -69,6 +70,7 @@ function RootLayout() {
 				Skip to content
 			</a>
 			<SiteHeader />
+			<PageLoading />
 			{/* Full width: each page sets its own width (the landing spans the page, forms stay narrow). */}
 			<main id="content" tabIndex={-1} className="scroll-mt-16 outline-none">
 				<Outlet />
