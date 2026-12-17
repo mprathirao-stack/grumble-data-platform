@@ -285,6 +285,37 @@ def test_a_same_day_copy_with_far_fewer_complaints_stops_the_build(tmp_path: Pat
     assert "FAIL 1 same_day_copy_not_shrunk" in output
 
 
+def test_the_timely_answer_is_read_as_the_file_gives_it(built: tuple[Path, Path]):
+    """Yes is on time and No is late, complaint by complaint."""
+    import csv
+
+    with FIXTURE.open(newline="") as src:
+        want = {int(r["Complaint ID"]): r["Timely response?"] == "Yes" for r in csv.DictReader(src)}
+    con = duckdb.connect(str(built[0] / "warehouse.duckdb"), read_only=True)
+    got = dict(con.sql("select complaint_id, is_timely from silver.stg_complaints").fetchall())
+    con.close()
+    assert got == want
+    assert set(want.values()) == {True, False}
+
+
+def test_a_timely_answer_that_is_not_yes_or_no_stops_the_build(tmp_path: Path):
+    """If the CFPB changed how it writes the answer, every complaint would look late."""
+    import csv
+
+    with FIXTURE.open(newline="") as src:
+        rows = list(csv.DictReader(src))
+    rows[0]["Timely response?"] = "Y"
+    odd = tmp_path / "odd.csv"
+    with odd.open("w", newline="") as out:
+        writer = csv.DictWriter(out, rows[0])
+        writer.writeheader()
+        writer.writerows(rows)
+    data = tmp_path / "data"
+    land(data, odd, "2026-12-09")
+    output = dbt_build(data, tmp_path / "dbt-target", tmp_path / "logs", expect_ok=False)
+    assert "FAIL 1 not_null_stg_complaints_is_timely" in output
+
+
 def test_a_complaint_removed_between_pulls_is_not_counted_as_api_only(tmp_path: Path):
     """dlt merges pulls, so the API table keeps complaints an earlier pull saw. The CFPB removed
     1003 after the first pull: it is in neither today's file nor today's pull, so it is no

@@ -243,7 +243,10 @@ Here is real code from [stg_complaints.sql](../transform/models/staging/stg_comp
 select
     cast(date_received as date)      as date_received,   -- text becomes a real date
     nullif(sub_product, '')          as sub_product,     -- an empty value is marked as missing
-    timely_response = 'Yes'          as is_timely        -- "Yes" or "No" becomes true or false
+    case timely_response
+        when 'Yes' then true
+        when 'No' then false
+    end                              as is_timely        -- any other value stays blank, and a test stops the build
 from latest
 ```
 
