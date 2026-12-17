@@ -32,6 +32,7 @@ function ComplaintsPage() {
 	return (
 		<Section>
 			<PageHeader
+				code="complaints"
 				eyebrow="Complaints"
 				title="What people complain about"
 				lead="The problems people report most often, in plain English, each with a made-up example or a similar real case. People choose the kind of problem from the CFPB's list when they complain. A complaint is a claim, not proof that a company did something wrong."

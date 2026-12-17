@@ -1,8 +1,10 @@
 import { ArrowDown } from "lucide-react";
 import { Backdrop } from "#/components/site/backdrop";
 import { Eyebrow } from "#/components/site/eyebrow";
+import { GitHubIcon } from "#/components/site/github-icon";
 import { fmt } from "#/lib/format";
 import { stagger } from "#/lib/motion";
+import { REPO } from "#/lib/repo";
 import type { SiteData } from "#/lib/site-data";
 
 /** The first screen: what Grumble is, the one hero number, and the mascot holding today's figures. */
@@ -38,10 +40,10 @@ export function Hero({ data }: { data: SiteData | null }) {
 							See the latest days <ArrowDown className="size-4" aria-hidden="true" />
 						</a>
 						<a
-							href="#pipeline"
-							className="inline-flex items-center rounded-full border bg-background px-5 py-2.5 font-semibold text-[13px] transition hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+							href={REPO}
+							className="inline-flex items-center gap-2 rounded-full border bg-background px-5 py-2.5 font-semibold text-[13px] transition hover:bg-muted focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 						>
-							How the pipeline runs
+							<GitHubIcon className="size-4" /> See the code on GitHub
 						</a>
 					</div>
 				</div>

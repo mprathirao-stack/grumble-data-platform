@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { CodeOnGitHub } from "#/components/grumble/code-on-github";
 import { Section, SectionHeader } from "#/components/site/section";
 import { stagger } from "#/lib/motion";
 
@@ -35,6 +36,7 @@ export function WhatItDoes({ tests }: { tests?: number }) {
 		<Section id="about">
 			<SectionHeader
 				eyebrow="About the project"
+				code="about"
 				title="What Grumble does"
 				lead="The CFPB's database is public, but it is one file of millions of rows that changes every day and keeps no record of what changed. Grumble keeps that record, tests the data and publishes results that can be checked."
 				how="The tools are open source: dlt and Apache Iceberg collect and store the data, DuckDB and dbt turn it into tables and test them, marimo builds the report, and Airflow runs it all on a schedule."
@@ -53,6 +55,7 @@ export function WhatItDoes({ tests }: { tests?: number }) {
 					</li>
 				))}
 			</ol>
+			<CodeOnGitHub />
 		</Section>
 	);
 }

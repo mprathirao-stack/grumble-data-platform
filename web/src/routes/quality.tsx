@@ -33,6 +33,7 @@ function QualityPage() {
 	return (
 		<Section>
 			<PageHeader
+				code="quality"
 				eyebrow="AI quality"
 				title="How well the AI does each job"
 				lead="Grumble gives AI models several jobs, such as writing the weekly review and pulling penalties out of legal orders. AI makes mistakes, so this page shows how each job was tested, every score and real examples of what went wrong. Jobs without a test are listed at the end."

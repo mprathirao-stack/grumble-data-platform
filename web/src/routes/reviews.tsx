@@ -25,6 +25,7 @@ function ReviewsPage() {
 	return (
 		<Section>
 			<PageHeader
+				code="reviews"
 				eyebrow="Weekly review"
 				title="What happened each week"
 				lead="A short summary of each week: how many complaints came in, what the CFPB did and whether Grumble's own daily runs worked."

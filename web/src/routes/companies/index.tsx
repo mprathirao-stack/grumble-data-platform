@@ -28,6 +28,7 @@ function CompaniesPage() {
 	return (
 		<Section>
 			<PageHeader
+				code="companies"
 				eyebrow="Companies"
 				title="Companies named in enforcement actions"
 				lead="The CFPB can take action against a company that breaks the law, for example with a fine or an order to pay customers back. Each company here has a page that shows its complaints over time beside the dates of those actions."

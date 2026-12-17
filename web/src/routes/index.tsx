@@ -66,6 +66,7 @@ function Home() {
 			<Section id="latest" tone="muted">
 				<SectionHeader
 					eyebrow="Latest days"
+					code="latest"
 					title="What came in recently"
 					lead="How many complaints arrived each day over the last two months. The newest days always look low, because the CFPB publishes a complaint only once the company responds or 15 days pass. The chart shades those days so nobody reads them as a real drop."
 					how="The counts come from the CFPB's full complaint file, which is checked every morning and downloaded again when it has changed. Every complaint is then counted again."
@@ -76,6 +77,7 @@ function Home() {
 			<Section id="forecast">
 				<SectionHeader
 					eyebrow="Forecast"
+					code="forecast"
 					title="How many complaints the coming days will bring"
 					lead="An estimate for each coming day, and for the recent days whose complaints are still being published. Knowing what a normal week looks like makes an unusual one easier to spot."
 					how="The forecast was tested by running it from past dates and comparing it with what then came in. It is also measured against a simple guess: that each day repeats the same day last week. If the forecast can't beat that guess, the section says so."
@@ -96,6 +98,7 @@ function Home() {
 			<Section id="history" tone="muted">
 				<SectionHeader
 					eyebrow="Trends"
+					code="trends"
 					title="Complaints per month since 2011"
 					lead={
 						data
@@ -112,6 +115,7 @@ function Home() {
 			<Section id="fair">
 				<SectionHeader
 					eyebrow="Fair comparisons"
+					code="compare"
 					title="Complaints scaled to size"
 					lead="Big states and big banks get more complaints because they serve more people. Dividing by size gives a fairer comparison: complaints per 100,000 people for states, and per $1 billion of deposits for banks."
 					how="The complaints are combined with two other public sources: the Census Bureau's population estimates and the FDIC's list of bank deposits. The complaints and the FDIC list share no bank ID, so banks are matched by name using rules, with a short reviewed list for the ones the rules miss."
@@ -132,6 +136,7 @@ function Home() {
 			<Section id="enforcement" tone="muted">
 				<SectionHeader
 					eyebrow="Enforcement"
+					code="enforcement"
 					title="Do complaints rise before the CFPB acts?"
 					lead="The CFPB can take action against a company that breaks the law, for example with a fine or a lawsuit. If complaints climbed beforehand, they could work as an early warning. This section tests that idea."
 					how="Each company is compared with others of about the same size that faced no action, over the same months, so a rise across the whole industry isn't mistaken for a warning. Even a clear rise would not prove that complaints led to the action."
@@ -152,6 +157,7 @@ function Home() {
 			<Section id="changes">
 				<SectionHeader
 					eyebrow="Changes"
+					code="changes"
 					title="Complaints keep changing after they're published"
 					lead="Companies answer late, categories are corrected and some complaints are removed. The CFPB's file shows only the latest version, so a download today can't show what it said before. Grumble keeps that history."
 					how="Grumble saves a copy of the file each day, adds older copies kept by the Internet Archive and compares them. For each new copy it stores only what changed since the last one, and keeps that only if the full file can be rebuilt from it exactly."
@@ -162,6 +168,7 @@ function Home() {
 			<Section id="feed" tone="muted">
 				<SectionHeader
 					eyebrow="Daily pull"
+					code="feed"
 					title="How two CFPB sources compare"
 					lead="The CFPB offers the same complaints in two ways: one large file, and a search service that programs can ask for records (an API). Grumble collects both and compares them complaint by complaint. A difference would be a sign that something was lost or misread."
 					how="Each day's request covers the last 30 days and is checked against the file downloaded the same day. The search service also gives the time each complaint arrived, which the file leaves out. The chart below uses those times."
@@ -172,6 +179,7 @@ function Home() {
 			<Section id="pipeline">
 				<SectionHeader
 					eyebrow="Pipeline"
+					code="pipeline"
 					title="How today's numbers were made"
 					lead="A pipeline is the set of automatic steps that turns the CFPB's raw file into the numbers on this site. It runs every day. If a test fails, the site keeps the last good data instead of showing a wrong number. A few tests only give a warning."
 					how={

@@ -23,6 +23,7 @@ function FindingsPage() {
 	return (
 		<Section>
 			<PageHeader
+				code="findings"
 				eyebrow="Findings"
 				title="Findings report"
 				lead={

@@ -25,6 +25,7 @@ function TablesPage() {
 	return (
 		<Section>
 			<PageHeader
+				code="tables"
 				eyebrow="Data"
 				title="Download the tables"
 				lead="The finished tables behind this site, free to download and rebuilt each day. Open one in a spreadsheet, or use it in your own analysis."

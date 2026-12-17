@@ -1,8 +1,10 @@
 import { createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { PageFeedback } from "#/components/grumble/page-feedback";
+import { GitHubIcon } from "#/components/site/github-icon";
 import { NotFound } from "#/components/site/not-found";
 import { SiteHeader } from "#/components/site-header";
+import { REPO } from "#/lib/repo";
 import { SITE_DESCRIPTION, SITE_IMAGE_ALT, SITE_NAME, SITE_URL } from "#/lib/site";
 import { stalePageScript } from "#/lib/stale-page";
 import { themeScript } from "#/lib/theme";
@@ -72,6 +74,17 @@ function RootLayout() {
 				<Outlet />
 			</main>
 			<PageFeedback />
+			<footer className="border-t px-6 py-8 text-[13px] text-muted-foreground">
+				<p className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1">
+					Grumble is open source under the MIT license.
+					<a
+						href={REPO}
+						className="inline-flex items-center gap-1.5 font-semibold text-foreground underline-offset-4 hover:underline"
+					>
+						<GitHubIcon className="size-4" /> View the code on GitHub
+					</a>
+				</p>
+			</footer>
 		</div>
 	);
 }

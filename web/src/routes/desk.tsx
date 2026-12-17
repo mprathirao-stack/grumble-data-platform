@@ -35,6 +35,7 @@ function DeskPage() {
 	return (
 		<Section>
 			<PageHeader
+				code="desk"
 				eyebrow="Approval desk"
 				title="Check an AI draft before it is used"
 				lead="When an AI draft would lead to an action, such as opening an issue (a logged task) or changing code, a person has to approve it first. Try that step here: read the evidence, then decide. These four drafts are made-up examples, and not all of them match their evidence."

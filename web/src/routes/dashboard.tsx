@@ -62,6 +62,7 @@ function DashboardPage() {
 	return (
 		<Section>
 			<PageHeader
+				code="dashboard"
 				eyebrow="Dashboard"
 				title="Complaints by year, product, state and company"
 				lead="Pick a year, product, state or company to see how many complaints it has, how many were answered on time and what share are about a credit bureau."

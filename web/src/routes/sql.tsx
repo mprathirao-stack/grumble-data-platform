@@ -30,6 +30,7 @@ function SqlPage() {
 	return (
 		<Section>
 			<PageHeader
+				code="sql"
 				eyebrow="Data"
 				title="Query the tables with SQL"
 				lead="Ask your own questions of the data in SQL, the standard language for querying databases. Start with one of the examples below. You don't need to install anything or create an account."

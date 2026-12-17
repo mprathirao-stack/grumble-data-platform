@@ -6,6 +6,7 @@ import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import { fmt } from "#/lib/format";
 import { useReveal } from "#/lib/motion";
+import { REPO } from "#/lib/repo";
 import {
 	duration,
 	type Incident,
@@ -30,14 +31,13 @@ export const Route = createFileRoute("/status")({
 	component: StatusPage,
 });
 
-const REPO = "https://github.com/mprathirao-stack/grumble-data-platform";
-
 function StatusPage() {
 	useReveal();
 	const state = useStatusData();
 	return (
 		<Section>
 			<PageHeader
+				code="status"
 				eyebrow="Status"
 				title="Data freshness and recent runs"
 				lead="Whether the data on this site is up to date, and how each daily run went, including the ones that failed."

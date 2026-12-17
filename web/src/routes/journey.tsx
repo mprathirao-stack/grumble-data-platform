@@ -7,10 +7,8 @@ import { Section } from "#/components/site/section";
 import { fmt } from "#/lib/format";
 import { type Journey, type JourneyExample, reshaped, useJourney } from "#/lib/journey-data";
 import { tidyName } from "#/lib/names";
+import { onGitHub } from "#/lib/repo";
 import { cn } from "#/lib/utils";
-
-const CODE =
-	"https://github.com/mprathirao-stack/grumble-data-platform/blob/main/transform/models/staging/stg_complaints.sql";
 
 export const Route = createFileRoute("/journey")({
 	head: () => ({
@@ -31,6 +29,7 @@ function JourneyPage() {
 	return (
 		<Section>
 			<PageHeader
+				code="journey"
 				eyebrow="Data"
 				title="From raw to finished"
 				lead="The CFPB publishes its complaints as plain text: no real dates, two facts in one cell, names that change over the years. This page follows real complaints from that file to the numbers on this site, and shows every change made on the way."
@@ -118,7 +117,7 @@ function Steps({ example: e, data }: { example: JourneyExample; data: Journey })
 					title="After cleaning"
 					text="The same complaint, value by value, in the layer called silver. Cleaning changed the values in the shaded rows."
 					link={
-						<a href={CODE} className="underline underline-offset-4">
+						<a href={onGitHub("cleaning")} className="underline underline-offset-4">
 							Read the cleaning code
 						</a>
 					}
