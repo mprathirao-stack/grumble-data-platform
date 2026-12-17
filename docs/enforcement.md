@@ -44,7 +44,8 @@ A dollar figure is classified by the words right after it, or else right before 
 of $64,235 and $100,000", the second amount takes the first one's kind. A page often repeats an
 amount (for example when it describes the order and later its termination), so each distinct
 amount is counted once. An amount the text calls suspended, usually for inability to pay, is kept
-but left out of the totals.
+but left out of the totals. "Suspended" usually follows its amount ("$3 million, which is suspended"). In
+"a suspended civil penalty of $100,000" it comes first, and marks the amount after it.
 
 These are the amounts **ordered, as the page states them**, not what was collected.
 

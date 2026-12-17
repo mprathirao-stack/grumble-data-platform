@@ -138,6 +138,36 @@ def test_find_amounts(text: str, expected: list[tuple[str, int]]) -> None:
     assert [(a.kind, a.usd) for a in enforcement.find_amounts(text)] == expected
 
 
+def test_suspended_said_before_an_amount_is_about_that_amount() -> None:
+    paid, waived = enforcement.find_amounts(
+        "The dealer will pay $700,000 in restitution to consumers, with a suspended civil penalty"
+        " of $100,000."
+    )
+    assert (paid.kind, paid.usd, paid.suspended) == ("redress", 700_000, False)
+    assert (waived.kind, waived.usd, waived.suspended) == ("civil_penalty", 100_000, True)
+    judgment, penalty = enforcement.find_amounts(
+        "The order imposes a suspended judgment for redress of $3 million and imposes a civil money"
+        " penalty of $40,000."
+    )
+    assert (judgment.usd, judgment.suspended) == (3_000_000, True)
+    assert (penalty.usd, penalty.suspended) == (40_000, False)
+
+
+def test_the_comma_after_an_amount_is_not_part_of_it() -> None:
+    [amount] = enforcement.find_amounts(
+        "It imposes a judgment for redress of $30,457,853, to be suspended upon payment of the"
+        " civil money penalties."
+    )
+    assert (amount.kind, amount.usd, amount.suspended) == ("redress", 30_457_853, True)
+
+
+def test_a_stray_space_inside_an_amount_is_read_through() -> None:
+    [amount] = enforcement.find_amounts(
+        "Each defendant is to pay the Bureau $111,135, 620 in civil money penalties."
+    )
+    assert (amount.kind, amount.usd) == ("civil_penalty", 111_135_620)
+
+
 def test_a_suspended_judgment_is_marked_so_it_is_not_counted_as_paid() -> None:
     text = (
         "The order imposes a $6,618,000 judgment for redress, which amount is suspended based on"

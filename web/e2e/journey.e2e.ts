@@ -29,6 +29,19 @@ test("a complaint is shown as published, after cleaning, and in the number that 
 	expect(scan.violations).toEqual([]);
 });
 
+test("the harder transformations show real records before and after", async ({ page }) => {
+	await page.goto("/journey");
+	const history = page.getByRole("region", { name: "Rebuilding each complaint's history" });
+	await expect(history).toContainText("Not in the file yet");
+	await expect(history).toContainText("replaced by Dec 4, 2026");
+	const names = page.getByRole("region", { name: "Matching company names across sources" });
+	await expect(names).toContainText("Both simplify to “ada lending”");
+	await expect(names).toContainText("a different company with a similar name");
+	const money = page.getByRole("region", { name: "Reading money out of legal text" });
+	await expect(money).toContainText("$700,000 counted in the totals");
+	await expect(money).toContainText("$100,000 suspended, so left out of the totals");
+});
+
 test("choosing the removed complaint says it is no longer counted", async ({ page }) => {
 	await page.goto("/journey");
 	await page.locator("html.hydrated").waitFor();

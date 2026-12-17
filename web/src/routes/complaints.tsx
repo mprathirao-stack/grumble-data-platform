@@ -61,7 +61,7 @@ function Lists({ data }: { data: Patterns }) {
 				<h2 className="font-semibold">About the examples</h2>
 				<p className="mt-2">
 					The CFPB no longer publishes what people wrote, so nothing here quotes a real complaint. A{" "}
-					<strong>made-up example</strong> was written by an AI model from the CFPB's label alone, and a
+					<strong>made-up example</strong> was written by a local AI model from the CFPB's label alone, and a
 					person approved it. A <strong>real case</strong> is an action the CFPB took against a company over a
 					similar problem. It is not one of the complaints counted here.
 				</p>

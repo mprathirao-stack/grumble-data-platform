@@ -344,5 +344,102 @@
 				}
 			]
 		}
-	]
+	],
+	"harder": {
+		"history": {
+			"complaint_id": 1001,
+			"in_copies": [
+				{
+					"copy": "2026-12-01",
+					"response": null
+				},
+				{
+					"copy": "2026-12-02",
+					"response": "In progress"
+				},
+				{
+					"copy": "2026-12-03",
+					"response": "In progress"
+				},
+				{
+					"copy": "2026-12-04",
+					"response": "Closed with explanation"
+				}
+			],
+			"versions": [
+				{
+					"seen_from": "2026-12-02",
+					"replaced_in": "2026-12-04",
+					"response": "In progress"
+				},
+				{
+					"seen_from": "2026-12-04",
+					"replaced_in": null,
+					"response": "Closed with explanation"
+				}
+			],
+			"rows_compared": 4000,
+			"changed": 200,
+			"removed": 5,
+			"versions_total": 1200
+		},
+		"matching": {
+			"pairs": [
+				{
+					"outcome": "same",
+					"action": "Ada Lending, LLC",
+					"party": "Ada Lending, LLC",
+					"company": "ADA LENDING",
+					"party_key": "ada lending",
+					"company_key": "ada lending",
+					"note": null
+				},
+				{
+					"outcome": "accepted",
+					"action": "Rex Bank",
+					"party": "Rex Bank",
+					"company": "REX HOLDINGS",
+					"party_key": "rex bank",
+					"company_key": "rex holdings",
+					"note": "the parent company that the complaints name"
+				},
+				{
+					"outcome": "rejected",
+					"action": "Ada Lending, LLC",
+					"party": "Ada Lending, LLC",
+					"company": "Adam Lending, Inc.",
+					"party_key": "ada lending",
+					"company_key": "adam lending",
+					"note": "a different company with a similar name"
+				}
+			],
+			"same": 10,
+			"accepted": 4,
+			"rejected": 3,
+			"actions": 20,
+			"linked": 12
+		},
+		"amounts": {
+			"action": "Ada Lending, LLC",
+			"url": "https://www.consumerfinance.gov/enforcement/actions/example/",
+			"sentence": "Ada will pay $700,000 in restitution, with a suspended civil penalty of $100,000.",
+			"read": [
+				{
+					"kind": "redress",
+					"usd": 700000,
+					"suspended": false
+				},
+				{
+					"kind": "civil_penalty",
+					"usd": 100000,
+					"suspended": true
+				}
+			],
+			"found": 30,
+			"actions": 15,
+			"penalties": 12,
+			"redress": 10,
+			"suspended": 4
+		}
+	}
 }

@@ -15,7 +15,7 @@ test("a review shows its scorecard, its facts and that an AI wrote it", async ({
 	const weeks = page.getByRole("list", { name: "Weekly reviews" }).locator(":scope > li");
 	await expect(weeks).toHaveCount(2);
 	const written = weeks.filter({ hasText: "December 7 to December 13, 2026" });
-	await expect(written).toContainText("Written by an AI model");
+	await expect(written).toContainText("Written by a local AI model");
 	await expect(written.getByText("Pipeline runs that succeeded")).toBeVisible();
 	await written.getByText("The facts this comes from").click();
 	await expect(written.getByRole("link", { name: /^Source/ }).first()).toBeVisible();
@@ -28,7 +28,7 @@ test("a held-back review says so, keeps its scorecard and shows its correction",
 	const held = page.getByRole("listitem").filter({ hasText: "was held back" });
 	await expect(held.getByText("Needs a look").first()).toBeVisible();
 	await expect(held).toContainText("Correction, 2026-12-22:");
-	await expect(held).not.toContainText("Written by an AI model");
+	await expect(held).not.toContainText("Written by a local AI model");
 	await expect(held.getByText(/^1 of|^\d of \d/).first()).toBeVisible();
 });
 

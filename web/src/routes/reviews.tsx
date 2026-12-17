@@ -29,7 +29,7 @@ function ReviewsPage() {
 				eyebrow="Weekly review"
 				title="What happened each week"
 				lead="A short summary of each week: how many complaints came in, what the CFPB did and whether Grumble's own daily runs worked."
-				how="Code works out the facts and the scorecard, and an AI model writes the sentences. Each number in them is checked against the facts it cites, and a review that fails is not published. Nobody reads a review before it is published, so a mistake found later is added as a correction."
+				how="Code works out the facts and the scorecard, and an AI model on the project's own machine writes the sentences. Each number in them is checked against the facts it cites, and a review that fails is not published. Nobody reads a review before it is published, so a mistake found later is added as a correction."
 			>
 				<ReviewTabs />
 			</PageHeader>
@@ -109,7 +109,7 @@ function ReviewCard({ review }: { review: Review }) {
 				</ol>
 			</details>
 			<p className="mt-5 text-muted-foreground text-sm leading-relaxed">
-				{text ? `Written by an AI model (${modelName(review.model)}). ` : ""}Complaints are not proof of
+				{text ? `Written by a local AI model (${modelName(review.model)}). ` : ""}Complaints are not proof of
 				wrongdoing.{" "}
 				<Link to="/quality" className="underline underline-offset-4">
 					How the reviews score

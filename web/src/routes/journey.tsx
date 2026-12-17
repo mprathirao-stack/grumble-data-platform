@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import { NotYet } from "#/components/grumble/coming-soon";
 import { DataTabs } from "#/components/grumble/data-tabs";
+import { HarderTransformations } from "#/components/grumble/harder";
 import { PageHeader } from "#/components/site/page-header";
 import { Section } from "#/components/site/section";
 import { fmt } from "#/lib/format";
@@ -89,6 +90,7 @@ function Ready({ data }: { data: Journey }) {
 				</>
 			)}
 			<WholeFile totals={data.totals} />
+			<HarderTransformations harder={data.harder} />
 			<Sources sources={data.sources} />
 		</>
 	);

@@ -285,6 +285,299 @@
 			],
 			"additionalProperties": false
 		},
+		"harder": {
+			"type": "object",
+			"properties": {
+				"history": {
+					"anyOf": [
+						{
+							"type": "object",
+							"properties": {
+								"complaint_id": {
+									"type": "integer",
+									"minimum": -9007199254740991,
+									"maximum": 9007199254740991
+								},
+								"in_copies": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"copy": {
+												"type": "string"
+											},
+											"response": {
+												"type": [
+													"string",
+													"null"
+												]
+											}
+										},
+										"required": [
+											"copy",
+											"response"
+										],
+										"additionalProperties": false
+									}
+								},
+								"versions": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"seen_from": {
+												"type": "string"
+											},
+											"replaced_in": {
+												"type": [
+													"string",
+													"null"
+												]
+											},
+											"response": {
+												"type": [
+													"string",
+													"null"
+												]
+											}
+										},
+										"required": [
+											"seen_from",
+											"replaced_in",
+											"response"
+										],
+										"additionalProperties": false
+									}
+								},
+								"rows_compared": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"changed": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"removed": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"versions_total": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								}
+							},
+							"required": [
+								"complaint_id",
+								"in_copies",
+								"versions",
+								"rows_compared",
+								"changed",
+								"removed",
+								"versions_total"
+							],
+							"additionalProperties": false
+						},
+						{
+							"type": "null"
+						}
+					]
+				},
+				"matching": {
+					"anyOf": [
+						{
+							"type": "object",
+							"properties": {
+								"pairs": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"outcome": {
+												"type": "string",
+												"enum": [
+													"same",
+													"accepted",
+													"rejected"
+												]
+											},
+											"action": {
+												"type": "string"
+											},
+											"party": {
+												"type": "string"
+											},
+											"company": {
+												"type": "string"
+											},
+											"party_key": {
+												"type": "string"
+											},
+											"company_key": {
+												"type": "string"
+											},
+											"note": {
+												"type": [
+													"string",
+													"null"
+												]
+											}
+										},
+										"required": [
+											"outcome",
+											"action",
+											"party",
+											"company",
+											"party_key",
+											"company_key",
+											"note"
+										],
+										"additionalProperties": false
+									}
+								},
+								"same": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"accepted": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"rejected": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"actions": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"linked": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								}
+							},
+							"required": [
+								"pairs",
+								"same",
+								"accepted",
+								"rejected",
+								"actions",
+								"linked"
+							],
+							"additionalProperties": false
+						},
+						{
+							"type": "null"
+						}
+					]
+				},
+				"amounts": {
+					"anyOf": [
+						{
+							"type": "object",
+							"properties": {
+								"action": {
+									"type": "string"
+								},
+								"url": {
+									"type": "string",
+									"format": "starts_with",
+									"pattern": "^https:\\/\\/www\\.consumerfinance\\.gov\\/.*"
+								},
+								"sentence": {
+									"type": "string"
+								},
+								"read": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"kind": {
+												"type": "string",
+												"enum": [
+													"civil_penalty",
+													"redress",
+													"disgorgement",
+													"other"
+												]
+											},
+											"usd": {
+												"type": "integer",
+												"minimum": 0,
+												"maximum": 9007199254740991
+											},
+											"suspended": {
+												"type": "boolean"
+											}
+										},
+										"required": [
+											"kind",
+											"usd",
+											"suspended"
+										],
+										"additionalProperties": false
+									}
+								},
+								"found": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"actions": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"penalties": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"redress": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								},
+								"suspended": {
+									"type": "integer",
+									"minimum": 0,
+									"maximum": 9007199254740991
+								}
+							},
+							"required": [
+								"action",
+								"url",
+								"sentence",
+								"read",
+								"found",
+								"actions",
+								"penalties",
+								"redress",
+								"suspended"
+							],
+							"additionalProperties": false
+						},
+						{
+							"type": "null"
+						}
+					]
+				}
+			},
+			"required": [
+				"history",
+				"matching",
+				"amounts"
+			],
+			"additionalProperties": false
+		},
 		"sources": {
 			"type": "array",
 			"items": {
@@ -365,6 +658,7 @@
 		"fields",
 		"examples",
 		"totals",
+		"harder",
 		"sources"
 	],
 	"additionalProperties": false
