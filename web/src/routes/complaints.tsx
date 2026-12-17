@@ -35,7 +35,7 @@ function ComplaintsPage() {
 				code="complaints"
 				eyebrow="Complaints"
 				title="What people complain about"
-				lead="The subjects people complain about most often, in plain English, each with a made-up example or a similar real case. People choose the subject from the CFPB's list when they complain, so each name below describes their view. A complaint is one person's account, not a finding about a company."
+				lead="The subjects people complain about most often, in plain English, each with a made-up example or a CFPB action on a similar subject. People choose the subject from the CFPB's list when they complain, so each name below describes their view. A complaint is one person's account, not a finding about a company."
 				how="The counts cover the last 12 full months. The newest months are left out because some of their complaints haven't been published yet, and the missing ones would look like a fall."
 			/>
 			<div className="mt-12">
@@ -62,9 +62,9 @@ function Lists({ data }: { data: Patterns }) {
 				<p className="mt-2">
 					The CFPB no longer publishes what people wrote, so nothing here quotes a real complaint. A{" "}
 					<strong>made-up example</strong> was written by a local AI model from the CFPB's label alone, and a
-					person approved it. A <strong>real case</strong> is an action the CFPB took against a company over a
-					similar subject. Its text says what the CFPB found or alleged, and many companies settle without
-					admitting it. It is not one of the complaints counted here.
+					person approved it. A <strong>CFPB action on a similar subject</strong> is a real case. Its text
+					says what the CFPB found or alleged, and many companies settle without admitting it. It is not one
+					of the complaints counted here.
 				</p>
 			</div>
 			<Part
@@ -144,7 +144,7 @@ function Card({ pattern: p, rank, months }: { pattern: Pattern; rank: number; mo
 					)}
 					{p.case && (
 						<div className="mt-5 border-chart-2 border-l-2 pl-4">
-							<p className="font-semibold text-[13px]">Real case</p>
+							<p className="font-semibold text-[13px]">CFPB action on a similar subject</p>
 							<p className="mt-1 leading-relaxed">{p.case.text}</p>
 							<p className="mt-1 text-[13px] text-muted-foreground">
 								<a className="text-brand underline underline-offset-4" href={p.case.url}>

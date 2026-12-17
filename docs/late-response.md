@@ -129,16 +129,16 @@ on, because nothing it writes is published. The first check, on December 14, 202
 stable: the largest shift was the mix of companies (PSI 0.07).
 
 The bins are fixed ranges, not the training months' deciles. With deciles, the first check reported
-the recent late rate and its number of complaints as drifting (PSI over 6). The three credit bureaus
-file most complaints, so the deciles fell exactly on their values, and a small change in a bureau's
+the recent late rate and its number of complaints as drifting (PSI over 6). Most complaints are about
+the three credit bureaus, so the deciles fell exactly on their values, and a small change in a bureau's
 count moved a third of the rows across a line.
 
 ## Limits
 
 - **It predicts the company, mostly.** A complaint's own details barely matter; whether an answer is
-  late is about which company it goes to and whether that company is behind.
+  late is about which company it goes to and that company's recent late rate.
 - **New episodes are missed at first.** The recent rate is two months old, so the first weeks of a
-  company falling behind look normal.
+  rise in a company's late rate look normal.
 - **Overconfident at the top.** Above 50% predicted risk, 78% were late, not 88%. The daily scoring
   corrects part of it (see above).
 - **Retraining is part of the recipe.** It was tested as retrained on the four months before; a

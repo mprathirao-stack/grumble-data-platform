@@ -104,7 +104,7 @@
 
 {% docs last_complaint_date %}The latest date_received for the company.{% enddocs %}
 
-{% docs complaints_all_time %}Every complaint against the company in the newest snapshot.{% enddocs %}
+{% docs complaints_all_time %}Every complaint about the company in the newest snapshot.{% enddocs %}
 
 {% docs date_day %}The calendar day (one row per day from the first complaint to the snapshot date).{% enddocs %}
 

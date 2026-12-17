@@ -18,16 +18,20 @@ Above the charts, each page has two or three sentences for readers who don't rea
 
 > Conduent Incorporated has received 2,462 complaints through November 2026, starting in April
 > 2016, with the busiest month being May 2020 at 146 complaints. The last 12 months saw 449
-> complaints, up from 221 in the prior 12 months, and Conduent answered 59% on time. Conduent has
-> faced 2 enforcement actions: one in November 2017 with a $1,100,000 civil penalty and another in
-> May 2019 with a $3,900,000 civil penalty.
+> complaints, up from 221 in the prior 12 months. Over the whole period, the CFPB marked 59% of its
+> answers as on time. It was named in 2 CFPB enforcement actions, filed from November 2017 to May
+> 2019. The CFPB now lists both of them as expired, terminated or dismissed.
 
-A local open model writes it (`grumble summaries`, `src/grumble/summaries.py`). It sees nothing but
+A local open model writes the sentences about complaints (`grumble summaries`, `src/grumble/summaries.py`). It sees nothing but
 that company's **facts**, taken from its page and already formatted:
 - complaints in total, and the first, last and busiest months;
-- the last 12 months against the 12 before;
-- the on-time rate;
-- each action's date and penalties.
+- the last 12 months against the 12 before.
+
+The sentences about timely answers and enforcement actions are written by code. The on-time rate covers the
+whole period; a model once put it beside the last 12 months' count, which a check on numbers alone can't see.
+The enforcement sentences come from the CFPB's list. They give the
+number of actions, when they were filed and how many the CFPB now lists as closed. They leave out
+amounts, because an action can name several companies and the amounts may be another one's to pay.
 
 The facts stop at the last complete month, so they change once a month, and a summary is written
 again only when its facts change.
@@ -70,7 +74,7 @@ site's schema. A page loads only its own file, so the home page's data stays the
 
 - Only companies with a matched enforcement action get a page; a company the match missed has none.
 - Complaints filed under a name the match missed are not counted.
-- Complaint counts reflect who chooses to complain and how the CFPB routes complaints, not how a
-  company treats consumers overall.
+- Complaint counts reflect who chooses to complain and how the CFPB routes complaints, and are not a
+  measure of its conduct.
 - Almost every company answers nearly all complaints on time, so that chart says little except for
   the few that don't.

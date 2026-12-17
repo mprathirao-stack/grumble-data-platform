@@ -387,9 +387,9 @@ function Sources({ sources }: { sources: Journey["sources"] }) {
 				The other sources
 			</h2>
 			<p className="mt-3 max-w-3xl text-muted-foreground leading-relaxed">
-				Complaints alone can't say which state or bank gets many for its size, or what the CFPB did next. The
-				sources below fill those gaps and help check the main file. Each arrives in its own form, so one real
-				record from each is shown before and after cleaning.
+				Complaints alone can't say which state or bank gets many for its size, or what actions the CFPB has
+				taken. The sources below fill those gaps and help check the main file. Each arrives in its own form,
+				so one real record from each is shown before and after cleaning.
 			</p>
 			<ul className="mt-6 grid gap-5 lg:grid-cols-2">
 				{sources.map((s) => (

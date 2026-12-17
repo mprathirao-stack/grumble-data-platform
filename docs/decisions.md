@@ -713,14 +713,26 @@ most of the questions and right answers, and the page says an outside assistant 
 ## D63. The wording is neutral, as in a news report (2026-12-17, accepted)
 
 Some sentences stated fault as fact: a company "that breaks the law", someone "treated badly", a debt "that
-isn't theirs". The data can't support that. A complaint is one person's account, and most of the CFPB's orders
+isn't theirs". The data can't support that. A complaint is one person's account, and many of the CFPB's orders
 say the company settled without admitting the findings. So the site and the docs now follow four rules:
 
 - What a person reports is attributed to them ("a debt they say isn't theirs").
 - What the CFPB states is attributed to it ("found" or "alleged", as its own page says).
 - Labels name the subject, not the fault ("Fees and charges", not "Illegal fees").
-- Companies are never ranked or judged, and a closed action is not described as if it were open.
+- Companies are never ranked by conduct or judged, and a closed action is not described as if it were open.
 
 `tests/test_wording.py` fails if a listed phrase comes back. The CFPB's own category names, quoted test questions
 and earlier decisions keep their original words. The theme names changed, but not the descriptions the model
 compares with, so the theme scores are the same.
+
+## D64. An action's amounts are checked against its own order when a text covers several (2026-12-17, accepted)
+
+The CFPB sometimes announces several companies' orders in one text and puts it on each action's page. The
+parser gave every company all the amounts in the text, so 22 actions had money that belonged to another one.
+The amounts now come from each company's own order, as reviewed corrections with their source, and the data
+test `enforcement_amounts_counted_once` fails when two actions filed on the same day count the same amount.
+Considered: having the parser decide from the sentence whose amount it is. Rejected because a wrong guess
+would put a false figure beside a company's name, and these cases are few enough to read.
+
+Company pages changed too. They show the CFPB's status for each action and say when an action's amounts may be
+another party's. The sentences about enforcement in each summary are written by code and leave out amounts.

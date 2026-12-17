@@ -42,8 +42,12 @@ test("a company page shows its written summary, labelled as written by an AI mod
 	const summary = page.getByRole("region", { name: "Summary" });
 	await expect(summary).toBeVisible();
 	await expect(summary).toContainText("1,679 complaints");
-	await expect(summary).toContainText("Written by a local AI model");
+	await expect(summary).toContainText("written by a local AI model");
 	await expect(summary).toContainText("not a finding about the company");
+	await expect(summary).toContainText("named in 1 CFPB enforcement action");
+	await expect(page.getByRole("columnheader", { name: "CFPB status" })).toBeVisible();
+	await expect(page.getByRole("cell", { name: "Expired / Terminated / Dismissed" })).toBeVisible();
+	await expect(page.getByText("may be shared or apply to another party")).toBeVisible();
 	const scan = await new AxeBuilder({ page }).analyze();
 	expect(scan.violations).toEqual([]);
 });

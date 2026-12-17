@@ -340,9 +340,9 @@ def _(first, latest, mo, removals, removed_by_company, stats):
             [
                 (
                     prose(f"""
-                ## 3. Which complaints disappear
+                ## 3. Which complaints are removed
 
-                **Almost every complaint that disappears was still "In progress" just before.**
+                **Almost every complaint that is removed was still "In progress" just before.**
 
                 {_figures}
                 """)
@@ -379,11 +379,11 @@ def _(first, latest, mo, removals, removed_by_company, stats):
                 ),
                 (
                     prose(f"""
-                Removals are not spread evenly: an open complaint at some companies was far
-                likelier to be removed than one at others. **Why** they were removed is not in
-                the data. The CFPB can withdraw complaints (duplicates, complaints filed for
-                someone else, ones that do not meet its criteria), and the public file does not
-                say which applied.
+                Removals are not spread evenly: the share of open complaints removed differed
+                between companies. **Why** they were removed is not in the data, and nothing in it
+                says a company had any part in it. The CFPB can withdraw complaints (duplicates,
+                complaints filed for someone else, ones that do not meet its criteria), and the
+                public file does not say which applied.
 
                 {_how}
                 """)
@@ -431,8 +431,8 @@ def _(latest, mo, servicers, stats, student):
             prose("""
             ## 4. Late responses for student loans
 
-            A company has 15 days to respond to a complaint, and across all products almost every
-            response is on time, except for student loans.
+            A company has 15 days to respond to a complaint, and the CFPB marks almost every
+            response as timely. For student loans, the late share has been higher.
             """)
         )
     ]
@@ -815,13 +815,13 @@ def _(mo, warning):
                 months. It was run month by month from {_from} and judged on alerts up to {_to}, so
                 that 24 months of outcome are known for each.
 
-                **It does not work.** An alert made an action {_lift["value"]:.2f} times as
-                likely as average ({_lift["low"]:.2f} to {_lift["high"]:.2f}): less likely, not
+                **It does not work.** Actions followed alerts {_lift["value"]:.2f} times as
+                often as average ({_lift["low"]:.2f} to {_lift["high"]:.2f}): less often, not
                 more.
 
                 {_figures}
 
-                Missed, for example: {_missed}.
+                Actions with no alert beforehand include those involving: {_missed}.
 
                 The result does not depend on the threshold; none of three beats the base rate:
                 """)
@@ -843,8 +843,8 @@ def _(mo, warning):
             (
                 prose(f"""
                 This agrees with section 7, which found no rise in complaints in the year before a
-                typical action. Why a company's complaints jump is not in the data. A rise is still
-                worth a look for its own sake; it is not a forecast of enforcement.
+                typical action. Why a company's complaints jump is not in the data. A rise can have
+                many causes, and it is not a forecast of enforcement.
 
                 {_how}
                 """)
@@ -859,9 +859,9 @@ def _(mo):
         prose("""
         ## Limits
 
-        - **Complaints are not a sample.** People choose to complain; volumes reflect awareness,
-          campaigns and credit-repair services as much as company conduct. No finding here ranks
-          companies.
+        - **Complaints are not a sample.** People choose to complain; volumes can reflect awareness,
+          campaigns and credit-repair services as well as company conduct. A table sorted by a
+          count is not a ranking of conduct.
         - **Changes show only between stored copies.** A complaint that changed twice between copies
           shows once. Copies are now taken daily; the older ones come from the Internet Archive and
           are months apart.

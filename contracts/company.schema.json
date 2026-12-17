@@ -78,6 +78,18 @@
 							"number",
 							"null"
 						]
+					},
+					"closed": {
+						"type": "boolean"
+					},
+					"status": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"several_parties": {
+						"type": "boolean"
 					}
 				},
 				"required": [
@@ -97,6 +109,9 @@
 					"type": "object",
 					"properties": {
 						"text": {
+							"type": "string"
+						},
+						"by_code": {
 							"type": "string"
 						},
 						"through": {

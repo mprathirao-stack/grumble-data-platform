@@ -38,17 +38,16 @@ companies are to their own group than to the next; higher is better.
 | 10 | 0.82 | 0.63 | 0.34 | |
 
 Five groups come back almost unchanged however the companies are resampled. A sixth group splits
-off only three companies, and silhouette barely moves past five. Those three almost never answer:
-nearly every closed complaint to Mobiloans, IPAC'S and the entry "Servicer under contract with
-Federal Student Aid" is marked untimely. A silhouette of 0.33 means the groups overlap: many companies
+off only three companies, and silhouette barely moves past five. The CFPB marks nearly every closed
+complaint in those three entries as untimely: Mobiloans, IPAC'S and "Servicer under contract with Federal Student Aid". A silhouette of 0.33 means the groups overlap: many companies
 sit between two of them.
 
 ## The five groups
 
-The names were given by reading each group's mixes and largest companies. Averages count each
+The names were given by reading each group's mixes and the companies with the most complaints. Averages count each
 company once, however many complaints it has.
 
-| Group | Companies | Products | Responses | Largest companies |
+| Group | Companies | Products | Responses | Companies with the most complaints |
 |---|---|---|---|---|
 | **Collection agencies that close with an explanation** | 181 | Debt collection 84%, credit reporting 14% | Explanation 97% | CCS Financial Services, I.C. System, National Credit Systems, Transworld Systems |
 | **Consumer lenders, loan servicers and data firms** | 161 | Credit reporting 40%, debt collection 20%, payday and personal loans 15%, vehicle loans 12% | Explanation 95% | Experian, LexisNexis, Navient, Early Warning Services, Ally, MOHELA, Nelnet |
@@ -70,8 +69,8 @@ The most common issues follow the products:
 - **The three credit bureaus are split.** TransUnion and Equifax gave non-monetary relief on 57% and
   46% of their closed complaints. Experian gave it on 15%, and lands with the lenders and data firms.
   Their products are the same (about 98% credit reporting each).
-- **Only the banks pay.** Monetary relief is 2% or less in every group but the banks (9%), where a
-  disputed charge or fee can be refunded.
+- **Monetary relief is most common in the bank group.** It is 9% there, where a disputed charge or
+  fee can be refunded, and 2% or less in every other group.
 
 ## Limits
 

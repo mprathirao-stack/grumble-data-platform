@@ -10,7 +10,9 @@ from grumble.sample import ROOT
 
 LOADED = re.compile(
     r"wrongdoing|treats? \w+ badly|breaks? the law|laws broken|did (any|some)thing wrong"
-    r"|worst (compan|bank|lender)|most complained|illegal fees|scammers?\b|bad actors?",
+    r"|worst (compan|bank|lender)|most complained|illegal fees|scammers?\b|bad actors?"
+    r"|almost never answer|falsely good|law was broken|misconduct|lending schemes"
+    r"|complaints against (a|the|any) compan|how (well )?(a|the) company treats",
     re.IGNORECASE,
 )
 # records that keep the words they were written with

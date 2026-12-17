@@ -35,12 +35,12 @@ page shows only approved text. Publishing checks for company names once more, be
 could have added one. The check knows the companies in the data and a short list of brands, so a person
 still has to read each example.
 
-**Real cases** are CFPB enforcement actions about a similar problem, paired by hand in `CASES` after reading
+**CFPB actions on a similar subject** are real enforcement actions on a similar subject, described by what the CFPB found or alleged and paired by hand in `CASES` after reading
 the CFPB's summary. The date, the link and whether the action is still open come from the enforcement data.
 A kind with no close match has none. A case shows what the problem can look like; it is not one of the
 complaints counted.
 
 ## Limits
 
-- A complaint is a claim, not proof, and the label is the consumer's choice.
+- A complaint is one person's account, not a finding, and the label is the consumer's choice.
 - The labels are broad. An example shows one way a label can happen, not the usual way.

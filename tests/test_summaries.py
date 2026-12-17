@@ -3,13 +3,14 @@ model."""
 
 import json
 from pathlib import Path
+from typing import Any
 
 import httpx
 import pytest
 
 from grumble import summaries
 
-PAGE = {
+PAGE: dict[str, Any] = {
     "slug": "ada-lending",
     "name": "Ada Lending, LLC",
     "months": [
@@ -25,14 +26,19 @@ PAGE = {
             "url": "https://example.com",
             "civil_penalty_usd": 1_500_000,
             "redress_usd": None,
+            "closed": True,
         }
     ],
 }
 BEFORE = "2024-12-01"
 GOOD = (
     "Ada Lending, LLC received 1,600 complaints through November 2024, most in November 2024 "
-    "(1,500). It answered 99% on time. One enforcement action, in June 2024, carried a $1.5 "
-    "million civil penalty."
+    "(1,500). The busiest month was November 2024."
+)
+BY_CODE = (
+    "Over the whole period, the CFPB marked 99% of its answers as on time. "
+    "It was named in 1 CFPB enforcement action, filed in June 2024. The CFPB now lists it as "
+    "expired, terminated or dismissed."
 )
 BAD = "Ada Lending, LLC received 1,650 complaints and two enforcement actions."
 
@@ -55,7 +61,11 @@ def test_facts_stop_at_the_last_complete_month_and_numbers_are_checked():
     assert facts is not None
     assert facts["through"] == "November 2024"
     assert facts["complaints"] == "1,600"  # December is not complete
-    assert facts["answered_on_time"] == "99%"  # weighted by complaints: (90 + 1500) / 1600
+    assert "answered_on_time" not in facts  # code writes that sentence
+    # weighted by complaints: (90 + 1500) / 1600
+    assert summaries.on_time(PAGE, BEFORE) == (
+        "Over the whole period, the CFPB marked 99% of its answers as on time."
+    )
     assert summaries.unmatched(GOOD, facts) == []
     assert summaries.unmatched(BAD, facts) == ["1,650", "two"]
     assert summaries.facts({**PAGE, "months": PAGE["months"][2:]}, BEFORE) is None
@@ -83,7 +93,12 @@ def test_publishing_attaches_current_summaries_and_fails_on_a_wrong_number(tmp_p
         summaries.run({"ada-lending": PAGE}, BEFORE, tmp_path, client)
     page = dict(PAGE)
     assert summaries.attach({"ada-lending": page}, BEFORE, tmp_path) == 1
-    assert page["summary"] == {"text": GOOD, "through": "November 2024", "model": "fake-model"}
+    assert page["summary"] == {
+        "text": GOOD,
+        "by_code": BY_CODE,
+        "through": "November 2024",
+        "model": "fake-model",
+    }
     # a month later the facts have changed: the old summary is not shown
     later = dict(PAGE)
     assert summaries.attach({"ada-lending": later}, "2025-01-01", tmp_path) == 0
@@ -96,12 +111,26 @@ def test_publishing_attaches_current_summaries_and_fails_on_a_wrong_number(tmp_p
         summaries.attach({"ada-lending": dict(PAGE)}, BEFORE, tmp_path)
 
 
-def test_a_company_is_named_in_actions_rather_than_facing_them():
-    assert (
-        summaries.neutral("Rex Bank answered 100% on time and faces 2 enforcement actions.")
-        == "Rex Bank answered 100% on time and has been named in 2 enforcement actions."
+def test_the_enforcement_sentence_gives_dates_and_status_and_no_amounts():
+    action = PAGE["actions"][0]
+    later = {**action, "filed_on": "2025-01-05", "closed": False}
+    assert summaries.named_in([]) is None
+    assert summaries.named_in([later]) == (
+        "It was named in 1 CFPB enforcement action, filed in January 2025."
     )
-    assert summaries.neutral("It has faced 1 enforcement action.") == (
-        "It has been named in 1 enforcement action."
+    assert summaries.named_in([action, later]) == (
+        "It was named in 2 CFPB enforcement actions, filed from June 2024 to January 2025. "
+        "The CFPB now lists 1 of them as expired, terminated or dismissed."
     )
-    assert summaries.neutral("It faced delays.") == "It faced delays."
+
+
+def test_a_rate_is_not_rounded_up_to_everything():
+    assert summaries.rate(1) == "100%"
+    assert summaries.rate(0.998) == "more than 99%"
+    assert summaries.rate(0.001) == "less than 1%"
+
+
+def test_complaints_are_about_a_company():
+    assert summaries.neutral("Rex Bank has accumulated 40 complaints against it.") == (
+        "Rex Bank has 40 complaints about it."
+    )

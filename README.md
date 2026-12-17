@@ -88,11 +88,11 @@ rebuilt from the warehouse with every release):
 
 - **Complaints change after publication.** Between Dec 7, 2025 and Dec 9, 2026, 744,811 complaints
   changed (mostly "In progress" to closed), 11,423 moved to a different company name, and 90,113
-  disappeared. Even in a seven-week gap, about 545,000 changed and 55,000 disappeared.
+  were removed. Even in a seven-week gap, about 545,000 changed and 55,000 were removed.
 - **The two sources agree.** All 624,255 complaints received Nov 10 to Dec 8, 2026 appear in both
   the API pull and the bulk file, with the same date and the same company response.
 - **Enforcement actions, read and matched.** The CFPB's 386 public actions (July 2012 to August
-  2025) state $5.36 billion in civil penalties and $11.9 billion in redress ordered. 215 of them
+  2025) set $5.19 billion in civil penalties and $11.6 billion in redress ordered. 215 of them
   match at least one of 177 complaint companies. A data test caught a typo in the source: one
   page says "$950,000 million" where the court's order says $950,000.
 - **Complaints arrive on a weekly rhythm.** About 26,000 a weekday (31,500 on Tuesdays) against

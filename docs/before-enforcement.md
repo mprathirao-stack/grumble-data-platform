@@ -1,6 +1,6 @@
 # Complaints before enforcement actions
 
-Do complaints against a company rise before the CFPB takes action against it? If they did,
+Do complaints about a company rise before the CFPB takes action against it? If they did,
 complaints could work as an early warning. This page describes how Grumble tests that, and what it
 found. The current numbers are on the [site](https://grumble.mprathi.com/#enforcement) and in
 section 7 of the [findings report](https://grumble.mprathi.com/findings); both are rebuilt
@@ -50,7 +50,7 @@ An **event study with a comparison group** (a difference in differences):
 | 24 months before and 12 after inside the data | Complaints start in December 2011; the newest month is still arriving | 10 |
 
 So the result speaks for companies large enough to draw steady complaints. Most actions against
-small firms, such as debt-relief and lending schemes, are not covered.
+small firms, such as debt-relief companies and small lenders, are not covered.
 
 ## Choices that changed the answer
 
@@ -72,5 +72,5 @@ small firms, such as debt-relief and lending schemes, are not covered.
   [#42](https://github.com/mprathirao-stack/grumble-data-platform/issues/42).
 - Peers are matched on size only, not on product. A mortgage servicer may be compared with credit
   card issuers of the same size.
-- Complaints are not a sample of consumer harm: volumes reflect awareness and campaigns as much as
-  conduct.
+- Complaints are not a statistical sample: volumes can reflect awareness and campaigns as well as
+  company conduct.

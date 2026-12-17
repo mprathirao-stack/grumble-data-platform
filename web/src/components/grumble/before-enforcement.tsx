@@ -34,7 +34,7 @@ function Stat({ label, change, events }: { label: string; change: Change; events
 }
 
 /**
- * Complaints before and after each enforcement action, against size-matched peers that faced no action.
+ * Complaints before and after each enforcement action, against size-matched peers that were named in no action.
  * The band is a 95% bootstrap interval; every action is listed in the table view.
  */
 export function BeforeEnforcement({ study }: { study: Study }) {
@@ -56,12 +56,12 @@ export function BeforeEnforcement({ study }: { study: Study }) {
 				company's complaints moved with its peers' (median {signed(median)}), and {misses} of {study.events}{" "}
 				had no rise at all.
 				{collapsed.length > 0 &&
-					` The average, ${signed(study.before.mean)}, is lower because the complaints of ${collapsed.length} ${collapsed.length === 1 ? "company" : "companies"} fell by more than half: ${collapsed.map((e) => tidyName(e.company)).join("; ")}. The data doesn't say why; a company winding down, or complaints filed under a name the match doesn't cover, would both look like this.`}
+					` The average, ${signed(study.before.mean)}, is lower because the complaints of ${collapsed.length} ${collapsed.length === 1 ? "company" : "companies"} fell by more than half: ${collapsed.map((e) => tidyName(e.company)).join("; ")}. The data doesn't say why.`}
 			</p>
 			<p className="reveal max-w-3xl text-[13px] text-muted-foreground leading-relaxed">
-				Peers are the similar companies that faced no action. The 95% interval shows how far an average could
-				move by chance alone: when it includes 0%, there may be no real change. The median is the company in
-				the middle, which a few extreme cases can't pull up or down.
+				Peers are the similar companies that were named in no action. The 95% interval shows how far an
+				average could move by chance alone: when it includes 0%, there may be no real change. The median is
+				the company in the middle, which a few extreme cases can't pull up or down.
 			</p>
 			<div className="grid gap-5 md:grid-cols-2">
 				<Stat label="The year before the action" change={study.before} events={study.events} />

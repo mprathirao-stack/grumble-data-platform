@@ -58,7 +58,7 @@ group by year
 order by year`,
 	},
 	{
-		label: "Companies with the most complaints in 2025",
+		label: "Complaint counts by company, 2025",
 		sql: `select c.company_name, sum(m.complaints) as complaints
 from agg_company_month m
 join dim_company c using (company_key)

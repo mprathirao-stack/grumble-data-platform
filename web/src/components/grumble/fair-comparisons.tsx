@@ -226,8 +226,9 @@ export function FairComparisons({ fair }: { fair: Fair }) {
 						The {fair.banks.banks.length} largest banks by deposits whose complaints could be matched by name,
 						each with at least {fair.banks.min_complaints} complaints in the 12 months. Deposits are a rough
 						measure of a bank's size; banks with the same deposits can serve very different customers and
-						products. Complaints filed under a name the match misses are not counted, and the credit bureaus
-						are left out.
+						products, and a bank with many card or auto loan customers can have few deposits from them. This
+						is not a ranking of conduct. Complaints filed under a name the match misses are not counted, and
+						the credit bureaus are left out.
 					</p>
 				</>
 			) : (

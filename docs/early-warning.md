@@ -34,7 +34,7 @@ them (185 of them).
 | 3 times | 3 of 185 | 138 | 2.9% | 0.33 times (0.12 to 0.86) |
 
 **The signal does not work.** At the main threshold it caught 5 of 185 actions (2.7%; 95%
-interval 1.2% to 6.2%), and an alert made an action *less* likely than average. No threshold
+interval 1.2% to 6.2%), and actions followed alerts *less* often than average. No threshold
 beats the base rate, so this is not a tuning problem. Hand checks: PayPal's share rose 7.7 times
 in late 2013, about 20 months before its 2015 action (a hit); Wells Fargo's never rose more than
 1.1 times in the 24 months before its 2016 action (a miss).

@@ -65,6 +65,10 @@ test("without data yet it says it is coming", async ({ page }) => {
 test("the breakdowns show the numbers as a table too", async ({ page }) => {
 	await serveCube(page);
 	await page.goto("/dashboard");
-	await page.getByRole("figure").filter({ hasText: "Top companies" }).getByText("Show the numbers").click();
+	await page
+		.getByRole("figure")
+		.filter({ hasText: "Companies by number of complaints" })
+		.getByText("Show the numbers")
+		.click();
 	await expect(page.getByRole("cell", { name: "Rex Servicing" })).toBeVisible();
 });
